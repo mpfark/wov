@@ -26,7 +26,8 @@ import { Checkbox } from '@/components/ui/checkbox';
 import {
   Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
 } from '@/components/ui/select';
-import { Loader2, Save } from 'lucide-react';
+import { Loader2, Plus, Save } from 'lucide-react';
+import AbilityDamagePreview from './AbilityDamagePreview';
 import CalcBuilder from './CalcBuilder';
 import MechanicCalcsEditor from './MechanicCalcsEditor';
 import SimpleFormulaFields from './SimpleFormulaFields';
@@ -68,9 +69,10 @@ interface Props {
   /** Authored abilities already built on this base — mechanic lock signal. */
   usageCount: number;
   onSaved: () => void;
+  onCreateAbility: () => void;
 }
 
-export default function BaseAbilityEditor({ row, usageCount, onSaved }: Props) {
+export default function BaseAbilityEditor({ row, usageCount, onSaved, onCreateAbility }: Props) {
   const [draft, setDraft] = useState<BaseAbilityRow>(row);
   const [saving, setSaving] = useState(false);
   const [sampleLevel, setSampleLevel] = useState(20);
@@ -148,6 +150,10 @@ export default function BaseAbilityEditor({ row, usageCount, onSaved }: Props) {
           <p className="text-[10px] text-muted-foreground">
             Reusable foundation. Class abilities built on it appear in the middle column.
           </p>
+          <AbilityDamagePreview calc={draft.amount_calc} damage={draft.mechanic_key === 'spell_attack' || draft.mechanic_key === 'weapon_attack'} />
+          <Button size="sm" variant="outline" className="self-start gap-1" onClick={onCreateAbility}>
+            <Plus className="h-3 w-3" /> New ability from {row.label}
+          </Button>
         </CardHeader>
         <CardContent className="space-y-3">
           <div className="grid grid-cols-2 lg:grid-cols-3 gap-3">
