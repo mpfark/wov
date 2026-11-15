@@ -43,6 +43,7 @@ export default function ClassAbilityCreateDialog({ open, onOpenChange, base, onC
   const [abilityType, setAbilityType] = useState<string>('damage');
   const [damageType, setDamageType] = useState<string | null>('physical');
   const [targetType, setTargetType] = useState<string>(base.default_target_type);
+  const [keyEdited, setKeyEdited] = useState(false);
   const [draft, setDraft] = useState<NewAbilityDraft>({
     ability_key: '', label: '', description: '', tooltip: '',
     mechanic_key: base.mechanic_key, cp_cost: 10, unlock_level: 1,
@@ -55,10 +56,16 @@ export default function ClassAbilityCreateDialog({ open, onOpenChange, base, onC
 
   useEffect(() => {
     if (!open) return;
+    setKeyEdited(false);
+    setDraft({ ability_key: '', label: '', description: '', tooltip: '',
+      mechanic_key: base.mechanic_key, cp_cost: base.cp_cost ?? 0, unlock_level: 1 });
+    setTargetType(base.default_target_type);
+    setAbilityType(base.mechanic_key === 'heal' ? 'heal' : base.default_target_type === 'enemy' ? 'damage' : 'buff');
+    setDamageType(base.default_target_type === 'enemy' ? 'physical' : null);
     supabase.from('abilities').select('ability_key').then(({ data }) => {
       setExistingKeys((data ?? []).map(r => r.ability_key));
     });
-  }, [open]);
+  }, [open, base.id, base.mechanic_key, base.cp_cost, base.default_target_type]);
 
   const targets = useMemo(
     () => (base.allowed_target_types?.length ? base.allowed_target_types : [base.default_target_type]),
@@ -84,7 +91,10 @@ export default function ClassAbilityCreateDialog({ open, onOpenChange, base, onC
       damage_type: damageType,
       target_type: targetType,
       activation_mode: base.activation_mode,
-      cp_cost: draft.cp_cost,
+      cp_cost: base.cp_cost ?? 0,
+      class_scale: 1,
+      primary_attribute: base.mechanic_key === 'spell_attack' ? 'int' : null,
+      accuracy_stat: base.mechanic_key === 'spell_attack' ? 'int' : base.mechanic_key === 'weapon_attack' ? 'dex' : null,
       // Seed the base-owned numbers so the draft is publishable as authored.
       // The publish guard requires whatever the mechanic requires; the base is
       // the canonical source of those calcs, and the class may retune them.
@@ -128,7 +138,7 @@ export default function ClassAbilityCreateDialog({ open, onOpenChange, base, onC
                 onChange={e => setDraft({
                   ...draft,
                   label: e.target.value,
-                  ability_key: draft.ability_key || suggestAbilityKey(e.target.value),
+                  ability_key: keyEdited ? draft.ability_key : suggestAbilityKey(e.target.value),
                 })}
                 className="h-8 text-xs"
               />
@@ -137,8 +147,8 @@ export default function ClassAbilityCreateDialog({ open, onOpenChange, base, onC
               <Label className="text-[11px]">Base CP cost</Label>
               <Input
                 type="number"
-                value={draft.cp_cost}
-                onChange={e => setDraft({ ...draft, cp_cost: Number(e.target.value) })}
+                value={base.cp_cost ?? 0}
+                readOnly
                 className="h-8 text-xs"
               />
             </div>
@@ -158,7 +168,7 @@ export default function ClassAbilityCreateDialog({ open, onOpenChange, base, onC
               <Input
                 aria-label="Ability key"
                 value={draft.ability_key}
-                onChange={e => setDraft({ ...draft, ability_key: suggestAbilityKey(e.target.value) })}
+                onChange={e => { setKeyEdited(true); setDraft({ ...draft, ability_key: suggestAbilityKey(e.target.value) }); }}
                 className="h-8 text-xs font-mono"
               />
             </div>
