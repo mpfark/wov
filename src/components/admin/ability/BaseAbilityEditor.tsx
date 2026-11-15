@@ -29,6 +29,7 @@ import {
 import { Loader2, Save } from 'lucide-react';
 import CalcBuilder from './CalcBuilder';
 import MechanicCalcsEditor from './MechanicCalcsEditor';
+import SimpleFormulaFields from './SimpleFormulaFields';
 import { validateAbilityForPublish } from '@/shared/config/mechanic-templates';
 import type { AbilityCalc, CalcInputs } from '@/shared/formulas/ability-calc';
 import { getKnownAbilityMechanics } from '@/features/combat2/ui/class-abilities';
@@ -325,6 +326,17 @@ export default function BaseAbilityEditor({ row, usageCount, onSaved }: Props) {
               Uses a second attribute
             </label>
           </div>
+          <SimpleFormulaFields
+            title="Amount (damage / healing / shield)"
+            value={draft.amount_calc}
+            onChange={c => setDraft({ ...draft, amount_calc: c })}
+            sample={sample}
+          />
+          <details className="rounded border border-border/40 p-2">
+            <summary className="text-[11px] cursor-pointer text-muted-foreground">
+              Advanced: full formulas, duration and mechanic parameters
+            </summary>
+            <div className="space-y-4 pt-3">
           <CalcBuilder
             title="Amount calc"
             value={draft.amount_calc}
@@ -345,6 +357,8 @@ export default function BaseAbilityEditor({ row, usageCount, onSaved }: Props) {
             onChange={next => setDraft({ ...draft, mechanic_calcs: next })}
             sample={sample}
           />
+            </div>
+          </details>
           {calcErrors.length > 0 && (
             <ul className="text-[10px] text-destructive space-y-0.5">
               {calcErrors.map(e => <li key={e}>{e}</li>)}

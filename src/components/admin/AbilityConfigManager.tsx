@@ -605,7 +605,7 @@ export default function AbilityConfigManager() {
                       <Input value={draft.label} onChange={e => setDraft({ ...draft, label: e.target.value })} className="h-8 text-xs" />
                     </div>
                     <div className="space-y-1">
-                      <Label className="text-[11px]">Class scale</Label>
+                      <Label className="text-[11px]">Scaling (1 = same as base)</Label>
                       <Input
                         type="number" step="0.05" min={0.05} max={4}
                         aria-label="Class scale"
@@ -613,7 +613,7 @@ export default function AbilityConfigManager() {
                         onChange={e => setDraft({ ...draft, class_scale: Number(e.target.value) || 1 })}
                         className="h-8 text-xs"
                       />
-                      <p className="text-[10px] text-muted-foreground">Magnitude multiplier — the only number owned here.</p>
+                      <p className="text-[10px] text-muted-foreground">{draft.class_scale === 1 ? 'Same strength as the base.' : `${Math.round((draft.class_scale - 1) * 100)}% ${draft.class_scale > 1 ? 'stronger' : 'weaker'} than the base.`} The only number set here.</p>
                     </div>
                     <div className="space-y-1">
                       <Label className="text-[11px]">Lifecycle status</Label>
