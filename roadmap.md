@@ -1,5 +1,11 @@
 # Roadmap — WoV Classic Modernization
 
+## Ability editor completion — Mik 2026-11-15
+- [x] Direct creation from the selected base; open the saved draft automatically (persistence test passes).
+- [x] Front-page level-10 / attribute-14 magnitude preview using canonical formulas.
+- [x] Canonical editor examples, 68 focused tests and authenticated desktop/mobile preview verification.
+- [ ] Hosted create/readback: existing abilities RLS refuses requester Steward session; needs separately scoped permission review, no bypass.
+
 ## Live combat latency — Mik 2026-11-14
 - [x] Remove non-gameplay database waits and reuse worker HTTP connections; preserve two-second cadence.
 - [x] Test and deploy both combat workers; measure live phase timings against the 150ms target (127 tests; ten rounds, 113–537ms, median203ms, no skipped rounds).

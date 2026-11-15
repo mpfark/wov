@@ -10,6 +10,13 @@ Current E/F rollout (2026-10-22): owner and published Lovable reports confirm 00
 
 ## Now — engine stabilization
 
+### ENG-ABILITY-EDITOR-001 — Simple base-to-specific authoring
+
+- **Engine area / status:** admin ability presentation; `implemented_source`.
+- **Outcome:** direct creation from a selected base opens the saved specific draft; front-page level-10 / attribute-14 reference uses canonical role binding, dice and scaling; existing optional Status Application and advanced formulas remain available.
+- **Specification sections:** Effects and stances — Ability editor examples. Formula ownership, combat rules, CP costs, class assignment and the single two-second heartbeat are preserved; no catalogue rebalance or backend release.
+- **Verification / release:** numeric reference and creation tests, authenticated editor checks; exact evidence in project state. Frontend publication remains Mik's manual action.
+
 ### ENG-MODERNIZE-005 — Retire alternative combat screens
 
 - **Engine area / status:** combat presentation and reconnect recovery; `implemented_source`.

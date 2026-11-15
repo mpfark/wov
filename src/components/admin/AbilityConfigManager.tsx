@@ -44,6 +44,7 @@ import { Switch } from '@/components/ui/switch';
 import GlobalModifiersPanel from './ability/GlobalModifiersPanel';
 import BaseAbilityCreateDialog from './ability/BaseAbilityCreateDialog';
 import ClassAbilityCreateDialog from './ability/ClassAbilityCreateDialog';
+import AbilityDamagePreview from './ability/AbilityDamagePreview';
 import BaseAbilityEditor, { type BaseAbilityRow } from './ability/BaseAbilityEditor';
 import {
   ABILITY_TYPES, capabilityList,
@@ -213,7 +214,7 @@ export default function AbilityConfigManager() {
       supports_secondary_scaling: !!b.supports_secondary_scaling,
     })));
 
-    setRows(((abilityRes.data ?? []) as any[]).map(a => ({
+    const authoredRows = ((abilityRes.data ?? []) as any[]).map(a => ({
       id: a.id,
       base_ability_id: a.base_ability_id,
       ability_key: a.ability_key,
@@ -235,7 +236,8 @@ export default function AbilityConfigManager() {
       status_chance_pct: typeof a.status_chance_pct === 'number' ? a.status_chance_pct : null,
       status_application_enabled: a.status_application_enabled === true,
 
-    })));
+    }));
+    setRows(authoredRows);
 
     setUsage(((usageRes.data ?? []) as any[])
       .filter(r => r.ability_id && r.role)
@@ -250,6 +252,7 @@ export default function AbilityConfigManager() {
         unlock_level: r.unlock_level ?? null,
         overrides: (r.overrides ?? {}) as Record<string, unknown>,
       })));
+    return authoredRows;
   }, []);
 
   useEffect(() => { load(); }, [load]);
@@ -405,7 +408,13 @@ export default function AbilityConfigManager() {
           open={creatingAbility}
           onOpenChange={setCreatingAbility}
           base={selectedBase}
-          onCreated={async id => { await load(); setSelectedId(id); }}
+          onCreated={async id => {
+            const refreshed = await load();
+            const created = refreshed?.find(r => r.id === id);
+            setSearch('');
+            setStatusFilter('all');
+            if (created) select(created);
+          }}
         />
       )}
 
@@ -578,6 +587,7 @@ export default function AbilityConfigManager() {
               row={selectedBase}
               usageCount={countForBase(selectedBase.id)}
               onSaved={load}
+              onCreateAbility={() => setCreatingAbility(true)}
             />
           )}
 
@@ -597,6 +607,7 @@ export default function AbilityConfigManager() {
                     <span className="font-mono">{draft.mechanic_key}</span>, which{' '}
                     {TRIGGER_LABELS[draftBase?.trigger_type ?? 'none']}.
                   </p>
+                  <AbilityDamagePreview calc={composed?.amount_calc} damage={draft.ability_type === 'damage'} />
                 </CardHeader>
                 <CardContent className="space-y-3">
                   <div className="grid grid-cols-2 xl:grid-cols-4 gap-3">
