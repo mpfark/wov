@@ -390,7 +390,6 @@ export default function CharacterPanel({
             {/* Portrait tab temporarily disabled — feature coming later. */}
           </TabsList>
 
-          {equipmentLockReason && <p role="status" className="text-xs text-muted-foreground">{equipmentLockReason}</p>}
           {/* Gold — always visible */}
           <div className="flex justify-center">
             <span className="t-numeric text-primary text-xs">Gold {character.gold}</span>
