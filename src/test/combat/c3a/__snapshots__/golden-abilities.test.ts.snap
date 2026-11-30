@@ -12,13 +12,13 @@ exports[`C3a golden abilities > assassin:backstab > matches its stored golden di
     {
       "cp": "90->80",
       "died": false,
-      "hp": "70->69",
+      "hp": "70->59",
       "id": "char-caster",
     },
   ],
   "creatures": [
     {
-      "hp": "400->347",
+      "hp": "400->321",
       "id": "crt-1",
       "killed": false,
     },
@@ -28,7 +28,7 @@ exports[`C3a golden abilities > assassin:backstab > matches its stored golden di
   "events": [
     "ability_hit",
     "autoattack_hit",
-    "autoattack_hit",
+    "autoattack_crit",
     "creature_hit",
   ],
   "rngDraws": 13,
@@ -53,7 +53,7 @@ exports[`C3a golden abilities > assassin:cloak_of_shadows > matches its stored g
   ],
   "creatures": [
     {
-      "hp": "400->383",
+      "hp": "400->368",
       "id": "crt-1",
       "killed": false,
     },
@@ -71,7 +71,7 @@ exports[`C3a golden abilities > assassin:cloak_of_shadows > matches its stored g
   "events": [
     "buff",
     "autoattack_hit",
-    "autoattack_hit",
+    "autoattack_crit",
     "dodge",
   ],
   "rngDraws": 8,
@@ -90,13 +90,13 @@ exports[`C3a golden abilities > assassin:envenom > matches its stored golden dig
     {
       "cp": "90->80",
       "died": false,
-      "hp": "70->69",
+      "hp": "70->59",
       "id": "char-caster",
     },
   ],
   "creatures": [
     {
-      "hp": "400->383",
+      "hp": "400->368",
       "id": "crt-1",
       "killed": false,
     },
@@ -114,7 +114,7 @@ exports[`C3a golden abilities > assassin:envenom > matches its stored golden dig
   "events": [
     "buff",
     "autoattack_hit",
-    "autoattack_hit",
+    "autoattack_crit",
     "creature_hit",
   ],
   "rngDraws": 10,
@@ -133,13 +133,13 @@ exports[`C3a golden abilities > assassin:eviscerate > matches its stored golden 
     {
       "cp": "90->80",
       "died": false,
-      "hp": "70->69",
+      "hp": "70->59",
       "id": "char-caster",
     },
   ],
   "creatures": [
     {
-      "hp": "400->331",
+      "hp": "400->316",
       "id": "crt-1",
       "killed": false,
     },
@@ -149,7 +149,7 @@ exports[`C3a golden abilities > assassin:eviscerate > matches its stored golden 
   "events": [
     "ability_crit",
     "autoattack_hit",
-    "autoattack_hit",
+    "autoattack_crit",
     "creature_hit",
   ],
   "rngDraws": 12,
@@ -168,13 +168,13 @@ exports[`C3a golden abilities > assassin:shadowstep > matches its stored golden 
     {
       "cp": "90->80",
       "died": false,
-      "hp": "70->69",
+      "hp": "70->59",
       "id": "char-caster",
     },
   ],
   "creatures": [
     {
-      "hp": "400->367",
+      "hp": "400->344",
       "id": "crt-1",
       "killed": false,
     },
@@ -185,7 +185,7 @@ exports[`C3a golden abilities > assassin:shadowstep > matches its stored golden 
     "buff",
     "buff_consumed",
     "autoattack_hit",
-    "autoattack_hit",
+    "autoattack_crit",
     "creature_hit",
   ],
   "rngDraws": 10,
@@ -204,13 +204,13 @@ exports[`C3a golden abilities > bard:crescendo > matches its stored golden diges
     {
       "cp": "90->80",
       "died": false,
-      "hp": "70->69",
+      "hp": "70->59",
       "id": "char-caster",
     },
   ],
   "creatures": [
     {
-      "hp": "400->383",
+      "hp": "400->368",
       "id": "crt-1",
       "killed": false,
     },
@@ -228,7 +228,7 @@ exports[`C3a golden abilities > bard:crescendo > matches its stored golden diges
   "events": [
     "buff",
     "autoattack_hit",
-    "autoattack_hit",
+    "autoattack_crit",
     "creature_hit",
   ],
   "rngDraws": 10,
@@ -247,13 +247,13 @@ exports[`C3a golden abilities > bard:cutting_words > matches its stored golden d
     {
       "cp": "90->80",
       "died": false,
-      "hp": "70->69",
+      "hp": "70->59",
       "id": "char-caster",
     },
   ],
   "creatures": [
     {
-      "hp": "400->363",
+      "hp": "400->348",
       "id": "crt-1",
       "killed": false,
     },
@@ -263,7 +263,7 @@ exports[`C3a golden abilities > bard:cutting_words > matches its stored golden d
   "events": [
     "ability_hit",
     "autoattack_hit",
-    "autoattack_hit",
+    "autoattack_crit",
     "creature_hit",
   ],
   "rngDraws": 12,
@@ -288,7 +288,7 @@ exports[`C3a golden abilities > bard:dissonance > matches its stored golden dige
   ],
   "creatures": [
     {
-      "hp": "400->383",
+      "hp": "400->368",
       "id": "crt-1",
       "killed": false,
     },
@@ -306,7 +306,7 @@ exports[`C3a golden abilities > bard:dissonance > matches its stored golden dige
   "events": [
     "debuff",
     "autoattack_hit",
-    "autoattack_hit",
+    "autoattack_crit",
     "creature_hit",
   ],
   "rngDraws": 10,
@@ -325,13 +325,13 @@ exports[`C3a golden abilities > bard:grand_finale > matches its stored golden di
     {
       "cp": "90->80",
       "died": false,
-      "hp": "70->69",
+      "hp": "70->59",
       "id": "char-caster",
     },
   ],
   "creatures": [
     {
-      "hp": "400->383",
+      "hp": "400->348",
       "id": "crt-1",
       "killed": false,
     },
@@ -339,12 +339,12 @@ exports[`C3a golden abilities > bard:grand_finale > matches its stored golden di
   "effectDeletes": 0,
   "effectUpserts": [],
   "events": [
-    "ability_miss",
+    "ability_hit",
     "autoattack_hit",
-    "autoattack_hit",
+    "autoattack_crit",
     "creature_hit",
   ],
-  "rngDraws": 11,
+  "rngDraws": 12,
 }
 `;
 
@@ -360,13 +360,13 @@ exports[`C3a golden abilities > bard:inspire > matches its stored golden digest 
     {
       "cp": "90->80",
       "died": false,
-      "hp": "70->69",
+      "hp": "70->59",
       "id": "char-caster",
     },
   ],
   "creatures": [
     {
-      "hp": "400->383",
+      "hp": "400->368",
       "id": "crt-1",
       "killed": false,
     },
@@ -384,7 +384,7 @@ exports[`C3a golden abilities > bard:inspire > matches its stored golden digest 
   "events": [
     "buff",
     "autoattack_hit",
-    "autoattack_hit",
+    "autoattack_crit",
     "creature_hit",
   ],
   "rngDraws": 10,
@@ -403,13 +403,13 @@ exports[`C3a golden abilities > healer:divine_aegis > matches its stored golden 
     {
       "cp": "90->80",
       "died": false,
-      "hp": "70->69",
+      "hp": "70->59",
       "id": "char-caster",
     },
   ],
   "creatures": [
     {
-      "hp": "400->384",
+      "hp": "400->369",
       "id": "crt-1",
       "killed": false,
     },
@@ -427,7 +427,7 @@ exports[`C3a golden abilities > healer:divine_aegis > matches its stored golden 
   "events": [
     "buff",
     "autoattack_hit",
-    "autoattack_hit",
+    "autoattack_crit",
     "creature_hit",
   ],
   "rngDraws": 10,
@@ -446,13 +446,13 @@ exports[`C3a golden abilities > healer:heal > matches its stored golden digest 1
     {
       "cp": "90->80",
       "died": false,
-      "hp": "70->89",
+      "hp": "70->79",
       "id": "char-caster",
     },
   ],
   "creatures": [
     {
-      "hp": "400->384",
+      "hp": "400->369",
       "id": "crt-1",
       "killed": false,
     },
@@ -462,7 +462,7 @@ exports[`C3a golden abilities > healer:heal > matches its stored golden digest 1
   "events": [
     "heal",
     "autoattack_hit",
-    "autoattack_hit",
+    "autoattack_crit",
     "creature_hit",
   ],
   "rngDraws": 10,
@@ -481,13 +481,13 @@ exports[`C3a golden abilities > healer:purifying_light > matches its stored gold
     {
       "cp": "90->80",
       "died": false,
-      "hp": "70->69",
+      "hp": "70->59",
       "id": "char-caster",
     },
   ],
   "creatures": [
     {
-      "hp": "400->384",
+      "hp": "400->369",
       "id": "crt-1",
       "killed": false,
     },
@@ -505,7 +505,7 @@ exports[`C3a golden abilities > healer:purifying_light > matches its stored gold
   "events": [
     "buff",
     "autoattack_hit",
-    "autoattack_hit",
+    "autoattack_crit",
     "creature_hit",
   ],
   "rngDraws": 10,
@@ -524,13 +524,13 @@ exports[`C3a golden abilities > healer:smite > matches its stored golden digest 
     {
       "cp": "90->80",
       "died": false,
-      "hp": "70->69",
+      "hp": "70->59",
       "id": "char-caster",
     },
   ],
   "creatures": [
     {
-      "hp": "400->384",
+      "hp": "400->369",
       "id": "crt-1",
       "killed": false,
     },
@@ -540,7 +540,7 @@ exports[`C3a golden abilities > healer:smite > matches its stored golden digest 
   "events": [
     "ability_miss",
     "autoattack_hit",
-    "autoattack_hit",
+    "autoattack_crit",
     "creature_hit",
   ],
   "rngDraws": 11,
@@ -559,13 +559,13 @@ exports[`C3a golden abilities > healer:transfer_health > matches its stored gold
     {
       "cp": "90->80",
       "died": false,
-      "hp": "70->49",
+      "hp": "70->39",
       "id": "char-caster",
     },
   ],
   "creatures": [
     {
-      "hp": "400->384",
+      "hp": "400->369",
       "id": "crt-1",
       "killed": false,
     },
@@ -575,7 +575,7 @@ exports[`C3a golden abilities > healer:transfer_health > matches its stored gold
   "events": [
     "hp_transfer",
     "autoattack_hit",
-    "autoattack_hit",
+    "autoattack_crit",
     "creature_hit",
   ],
   "rngDraws": 10,
@@ -594,13 +594,13 @@ exports[`C3a golden abilities > ranger:aimed_shot > matches its stored golden di
     {
       "cp": "90->80",
       "died": false,
-      "hp": "70->69",
+      "hp": "70->59",
       "id": "char-caster",
     },
   ],
   "creatures": [
     {
-      "hp": "400->384",
+      "hp": "400->320",
       "id": "crt-1",
       "killed": false,
     },
@@ -608,16 +608,140 @@ exports[`C3a golden abilities > ranger:aimed_shot > matches its stored golden di
   "effectDeletes": 0,
   "effectUpserts": [],
   "events": [
-    "ability_miss",
+    "ability_hit",
     "autoattack_hit",
-    "autoattack_hit",
+    "autoattack_crit",
     "creature_hit",
   ],
-  "rngDraws": 11,
+  "rngDraws": 13,
 }
 `;
 
 exports[`C3a golden abilities > ranger:barrage > matches its stored golden digest 1`] = `
+{
+  "characters": [
+    {
+      "cp": "60->60",
+      "died": false,
+      "hp": "40->40",
+      "id": "char-ally",
+    },
+    {
+      "cp": "90->80",
+      "died": false,
+      "hp": "70->59",
+      "id": "char-caster",
+    },
+  ],
+  "creatures": [
+    {
+      "hp": "400->271",
+      "id": "crt-1",
+      "killed": false,
+    },
+  ],
+  "effectDeletes": 0,
+  "effectUpserts": [],
+  "events": [
+    "ability_hit",
+    "ability_hit",
+    "ability_hit",
+    "volley",
+    "autoattack_hit",
+    "autoattack_crit",
+    "creature_hit",
+  ],
+  "rngDraws": 17,
+}
+`;
+
+exports[`C3a golden abilities > ranger:disengage > matches its stored golden digest 1`] = `
+{
+  "characters": [
+    {
+      "cp": "60->60",
+      "died": false,
+      "hp": "40->40",
+      "id": "char-ally",
+    },
+    {
+      "cp": "90->80",
+      "died": false,
+      "hp": "70->70",
+      "id": "char-caster",
+    },
+  ],
+  "creatures": [
+    {
+      "hp": "400->347",
+      "id": "crt-1",
+      "killed": false,
+    },
+  ],
+  "effectDeletes": 0,
+  "effectUpserts": [
+    {
+      "amountPerTick": 0,
+      "mechanic": "evasion_buff",
+      "stacks": 1,
+      "target": "character:char-caster",
+      "type": "disengage",
+    },
+  ],
+  "events": [
+    "buff",
+    "autoattack_hit",
+    "autoattack_crit",
+    "dodge",
+  ],
+  "rngDraws": 8,
+}
+`;
+
+exports[`C3a golden abilities > ranger:eagle_eye > matches its stored golden digest 1`] = `
+{
+  "characters": [
+    {
+      "cp": "60->60",
+      "died": false,
+      "hp": "40->40",
+      "id": "char-ally",
+    },
+    {
+      "cp": "90->80",
+      "died": false,
+      "hp": "70->59",
+      "id": "char-caster",
+    },
+  ],
+  "creatures": [
+    {
+      "hp": "400->369",
+      "id": "crt-1",
+      "killed": false,
+    },
+  ],
+  "effectDeletes": 0,
+  "effectUpserts": [
+    {
+      "amountPerTick": 0,
+      "mechanic": "offense_buff",
+      "stacks": 1,
+      "target": "character:char-caster",
+      "type": "eagle_eye",
+    },
+  ],
+  "events": [
+    "buff",
+    "autoattack_hit",
+    "autoattack_crit",
+    "creature_hit",
+  ],
+  "rngDraws": 10,
+}
+`;
+
+exports[`C3a golden abilities > ranger:natures_snare > matches its stored golden digest 1`] = `
 {
   "characters": [
     {
@@ -635,7 +759,302 @@ exports[`C3a golden abilities > ranger:barrage > matches its stored golden diges
   ],
   "creatures": [
     {
-      "hp": "400->301",
+      "hp": "400->369",
+      "id": "crt-1",
+      "killed": false,
+    },
+  ],
+  "effectDeletes": 0,
+  "effectUpserts": [
+    {
+      "amountPerTick": 0,
+      "mechanic": "control_debuff",
+      "stacks": 1,
+      "target": "creature:crt-1",
+      "type": "natures_snare",
+    },
+  ],
+  "events": [
+    "debuff",
+    "autoattack_hit",
+    "autoattack_crit",
+    "creature_hit",
+  ],
+  "rngDraws": 10,
+}
+`;
+
+exports[`C3a golden abilities > templar:consecrate > matches its stored golden digest 1`] = `
+{
+  "characters": [
+    {
+      "cp": "60->60",
+      "died": false,
+      "hp": "40->40",
+      "id": "char-ally",
+    },
+    {
+      "cp": "90->80",
+      "died": false,
+      "hp": "70->59",
+      "id": "char-caster",
+    },
+  ],
+  "creatures": [
+    {
+      "hp": "400->368",
+      "id": "crt-1",
+      "killed": false,
+    },
+  ],
+  "effectDeletes": 0,
+  "effectUpserts": [
+    {
+      "amountPerTick": 20,
+      "mechanic": "aura_pulse",
+      "stacks": 1,
+      "target": "character:char-caster",
+      "type": "consecrate",
+    },
+  ],
+  "events": [
+    "buff",
+    "autoattack_hit",
+    "autoattack_crit",
+    "creature_hit",
+  ],
+  "rngDraws": 10,
+}
+`;
+
+exports[`C3a golden abilities > templar:divine_challenge > matches its stored golden digest 1`] = `
+{
+  "characters": [
+    {
+      "cp": "60->60",
+      "died": false,
+      "hp": "40->40",
+      "id": "char-ally",
+    },
+    {
+      "cp": "90->80",
+      "died": false,
+      "hp": "70->59",
+      "id": "char-caster",
+    },
+  ],
+  "creatures": [
+    {
+      "hp": "400->368",
+      "id": "crt-1",
+      "killed": false,
+    },
+  ],
+  "effectDeletes": 0,
+  "effectUpserts": [
+    {
+      "amountPerTick": 0,
+      "mechanic": "mitigation_buff",
+      "stacks": 1,
+      "target": "character:char-caster",
+      "type": "divine_challenge",
+    },
+  ],
+  "events": [
+    "buff",
+    "autoattack_hit",
+    "autoattack_crit",
+    "creature_hit",
+  ],
+  "rngDraws": 10,
+}
+`;
+
+exports[`C3a golden abilities > templar:holy_shield > matches its stored golden digest 1`] = `
+{
+  "characters": [
+    {
+      "cp": "60->60",
+      "died": false,
+      "hp": "40->40",
+      "id": "char-ally",
+    },
+    {
+      "cp": "90->80",
+      "died": false,
+      "hp": "70->59",
+      "id": "char-caster",
+    },
+  ],
+  "creatures": [
+    {
+      "hp": "400->361",
+      "id": "crt-1",
+      "killed": false,
+    },
+  ],
+  "effectDeletes": 0,
+  "effectUpserts": [
+    {
+      "amountPerTick": 0,
+      "mechanic": "reactive_holy",
+      "stacks": 1,
+      "target": "character:char-caster",
+      "type": "holy_shield",
+    },
+  ],
+  "events": [
+    "buff",
+    "autoattack_hit",
+    "autoattack_crit",
+    "creature_hit",
+    "holy_shield_return",
+  ],
+  "rngDraws": 10,
+}
+`;
+
+exports[`C3a golden abilities > templar:judgment > matches its stored golden digest 1`] = `
+{
+  "characters": [
+    {
+      "cp": "60->60",
+      "died": false,
+      "hp": "40->40",
+      "id": "char-ally",
+    },
+    {
+      "cp": "90->80",
+      "died": false,
+      "hp": "70->59",
+      "id": "char-caster",
+    },
+  ],
+  "creatures": [
+    {
+      "hp": "400->348",
+      "id": "crt-1",
+      "killed": false,
+    },
+  ],
+  "effectDeletes": 0,
+  "effectUpserts": [],
+  "events": [
+    "ability_crit",
+    "autoattack_hit",
+    "autoattack_crit",
+    "creature_hit",
+  ],
+  "rngDraws": 12,
+}
+`;
+
+exports[`C3a golden abilities > templar:shield_wall > matches its stored golden digest 1`] = `
+{
+  "characters": [
+    {
+      "cp": "60->60",
+      "died": false,
+      "hp": "40->40",
+      "id": "char-ally",
+    },
+    {
+      "cp": "90->80",
+      "died": false,
+      "hp": "70->70",
+      "id": "char-caster",
+    },
+  ],
+  "creatures": [
+    {
+      "hp": "400->368",
+      "id": "crt-1",
+      "killed": false,
+    },
+  ],
+  "effectDeletes": 0,
+  "effectUpserts": [
+    {
+      "amountPerTick": 0,
+      "mechanic": "block_buff",
+      "stacks": 1,
+      "target": "character:char-caster",
+      "type": "shield_wall",
+    },
+  ],
+  "events": [
+    "buff",
+    "autoattack_hit",
+    "autoattack_crit",
+    "block",
+    "creature_hit",
+  ],
+  "rngDraws": 10,
+}
+`;
+
+exports[`C3a golden abilities > warrior:battle_cry > matches its stored golden digest 1`] = `
+{
+  "characters": [
+    {
+      "cp": "60->60",
+      "died": false,
+      "hp": "40->40",
+      "id": "char-ally",
+    },
+    {
+      "cp": "90->80",
+      "died": false,
+      "hp": "70->59",
+      "id": "char-caster",
+    },
+  ],
+  "creatures": [
+    {
+      "hp": "400->368",
+      "id": "crt-1",
+      "killed": false,
+    },
+  ],
+  "effectDeletes": 0,
+  "effectUpserts": [
+    {
+      "amountPerTick": 0,
+      "mechanic": "mitigation_buff",
+      "stacks": 1,
+      "target": "character:char-caster",
+      "type": "battle_cry",
+    },
+  ],
+  "events": [
+    "buff",
+    "autoattack_hit",
+    "autoattack_crit",
+    "creature_hit",
+  ],
+  "rngDraws": 10,
+}
+`;
+
+exports[`C3a golden abilities > warrior:power_strike > matches its stored golden digest 1`] = `
+{
+  "characters": [
+    {
+      "cp": "60->60",
+      "died": false,
+      "hp": "40->40",
+      "id": "char-ally",
+    },
+    {
+      "cp": "90->80",
+      "died": false,
+      "hp": "70->59",
+      "id": "char-caster",
+    },
+  ],
+  "creatures": [
+    {
+      "hp": "400->324",
       "id": "crt-1",
       "killed": false,
     },
@@ -644,18 +1063,249 @@ exports[`C3a golden abilities > ranger:barrage > matches its stored golden diges
   "effectUpserts": [],
   "events": [
     "ability_hit",
-    "ability_hit",
-    "ability_hit",
-    "volley",
     "autoattack_hit",
-    "autoattack_hit",
+    "autoattack_crit",
     "creature_hit",
   ],
-  "rngDraws": 17,
+  "rngDraws": 13,
 }
 `;
 
-exports[`C3a golden abilities > ranger:disengage > matches its stored golden digest 1`] = `
+exports[`C3a golden abilities > warrior:rend > matches its stored golden digest 1`] = `
+{
+  "characters": [
+    {
+      "cp": "60->60",
+      "died": false,
+      "hp": "40->40",
+      "id": "char-ally",
+    },
+    {
+      "cp": "90->80",
+      "died": false,
+      "hp": "70->59",
+      "id": "char-caster",
+    },
+  ],
+  "creatures": [
+    {
+      "hp": "400->368",
+      "id": "crt-1",
+      "killed": false,
+    },
+  ],
+  "effectDeletes": 0,
+  "effectUpserts": [
+    {
+      "amountPerTick": 20,
+      "mechanic": "dot_debuff",
+      "stacks": 1,
+      "target": "creature:crt-1",
+      "type": "bleed",
+    },
+  ],
+  "events": [
+    "debuff",
+    "autoattack_hit",
+    "autoattack_crit",
+    "creature_hit",
+  ],
+  "rngDraws": 10,
+}
+`;
+
+exports[`C3a golden abilities > warrior:second_wind > matches its stored golden digest 1`] = `
+{
+  "characters": [
+    {
+      "cp": "60->60",
+      "died": false,
+      "hp": "40->40",
+      "id": "char-ally",
+    },
+    {
+      "cp": "90->80",
+      "died": false,
+      "hp": "70->79",
+      "id": "char-caster",
+    },
+  ],
+  "creatures": [
+    {
+      "hp": "400->368",
+      "id": "crt-1",
+      "killed": false,
+    },
+  ],
+  "effectDeletes": 0,
+  "effectUpserts": [],
+  "events": [
+    "heal",
+    "autoattack_hit",
+    "autoattack_crit",
+    "creature_hit",
+  ],
+  "rngDraws": 10,
+}
+`;
+
+exports[`C3a golden abilities > warrior:sunder_armor > matches its stored golden digest 1`] = `
+{
+  "characters": [
+    {
+      "cp": "60->60",
+      "died": false,
+      "hp": "40->40",
+      "id": "char-ally",
+    },
+    {
+      "cp": "90->80",
+      "died": false,
+      "hp": "70->69",
+      "id": "char-caster",
+    },
+  ],
+  "creatures": [
+    {
+      "hp": "400->368",
+      "id": "crt-1",
+      "killed": false,
+    },
+  ],
+  "effectDeletes": 0,
+  "effectUpserts": [
+    {
+      "amountPerTick": 0,
+      "mechanic": "control_debuff",
+      "stacks": 1,
+      "target": "creature:crt-1",
+      "type": "sunder_armor",
+    },
+  ],
+  "events": [
+    "debuff",
+    "autoattack_hit",
+    "autoattack_crit",
+    "creature_hit",
+  ],
+  "rngDraws": 10,
+}
+`;
+
+exports[`C3a golden abilities > wizard:arcane_surge > matches its stored golden digest 1`] = `
+{
+  "characters": [
+    {
+      "cp": "60->60",
+      "died": false,
+      "hp": "40->40",
+      "id": "char-ally",
+    },
+    {
+      "cp": "90->80",
+      "died": false,
+      "hp": "70->59",
+      "id": "char-caster",
+    },
+  ],
+  "creatures": [
+    {
+      "hp": "400->369",
+      "id": "crt-1",
+      "killed": false,
+    },
+  ],
+  "effectDeletes": 0,
+  "effectUpserts": [
+    {
+      "amountPerTick": 0,
+      "mechanic": "offense_buff",
+      "stacks": 1,
+      "target": "character:char-caster",
+      "type": "arcane_surge",
+    },
+  ],
+  "events": [
+    "buff",
+    "autoattack_hit",
+    "autoattack_crit",
+    "creature_hit",
+  ],
+  "rngDraws": 10,
+}
+`;
+
+exports[`C3a golden abilities > wizard:conflagrate > matches its stored golden digest 1`] = `
+{
+  "characters": [
+    {
+      "cp": "60->60",
+      "died": false,
+      "hp": "40->40",
+      "id": "char-ally",
+    },
+    {
+      "cp": "90->80",
+      "died": false,
+      "hp": "70->59",
+      "id": "char-caster",
+    },
+  ],
+  "creatures": [
+    {
+      "hp": "400->369",
+      "id": "crt-1",
+      "killed": false,
+    },
+  ],
+  "effectDeletes": 1,
+  "effectUpserts": [],
+  "events": [
+    "ability_miss",
+    "autoattack_hit",
+    "autoattack_crit",
+    "creature_hit",
+  ],
+  "rngDraws": 11,
+}
+`;
+
+exports[`C3a golden abilities > wizard:fireball > matches its stored golden digest 1`] = `
+{
+  "characters": [
+    {
+      "cp": "60->60",
+      "died": false,
+      "hp": "40->40",
+      "id": "char-ally",
+    },
+    {
+      "cp": "90->80",
+      "died": false,
+      "hp": "70->59",
+      "id": "char-caster",
+    },
+  ],
+  "creatures": [
+    {
+      "hp": "400->349",
+      "id": "crt-1",
+      "killed": false,
+    },
+  ],
+  "effectDeletes": 0,
+  "effectUpserts": [],
+  "events": [
+    "ability_hit",
+    "autoattack_hit",
+    "autoattack_crit",
+    "creature_hit",
+  ],
+  "rngDraws": 12,
+}
+`;
+
+exports[`C3a golden abilities > wizard:force_shield > matches its stored golden digest 1`] = `
 {
   "characters": [
     {
@@ -682,656 +1332,6 @@ exports[`C3a golden abilities > ranger:disengage > matches its stored golden dig
   "effectUpserts": [
     {
       "amountPerTick": 0,
-      "mechanic": "evasion_buff",
-      "stacks": 1,
-      "target": "character:char-caster",
-      "type": "disengage",
-    },
-  ],
-  "events": [
-    "buff",
-    "autoattack_hit",
-    "autoattack_hit",
-    "dodge",
-  ],
-  "rngDraws": 8,
-}
-`;
-
-exports[`C3a golden abilities > ranger:eagle_eye > matches its stored golden digest 1`] = `
-{
-  "characters": [
-    {
-      "cp": "60->60",
-      "died": false,
-      "hp": "40->40",
-      "id": "char-ally",
-    },
-    {
-      "cp": "90->80",
-      "died": false,
-      "hp": "70->69",
-      "id": "char-caster",
-    },
-  ],
-  "creatures": [
-    {
-      "hp": "400->384",
-      "id": "crt-1",
-      "killed": false,
-    },
-  ],
-  "effectDeletes": 0,
-  "effectUpserts": [
-    {
-      "amountPerTick": 0,
-      "mechanic": "offense_buff",
-      "stacks": 1,
-      "target": "character:char-caster",
-      "type": "eagle_eye",
-    },
-  ],
-  "events": [
-    "buff",
-    "autoattack_hit",
-    "autoattack_hit",
-    "creature_hit",
-  ],
-  "rngDraws": 10,
-}
-`;
-
-exports[`C3a golden abilities > ranger:natures_snare > matches its stored golden digest 1`] = `
-{
-  "characters": [
-    {
-      "cp": "60->60",
-      "died": false,
-      "hp": "40->40",
-      "id": "char-ally",
-    },
-    {
-      "cp": "90->80",
-      "died": false,
-      "hp": "70->69",
-      "id": "char-caster",
-    },
-  ],
-  "creatures": [
-    {
-      "hp": "400->384",
-      "id": "crt-1",
-      "killed": false,
-    },
-  ],
-  "effectDeletes": 0,
-  "effectUpserts": [
-    {
-      "amountPerTick": 0,
-      "mechanic": "control_debuff",
-      "stacks": 1,
-      "target": "creature:crt-1",
-      "type": "natures_snare",
-    },
-  ],
-  "events": [
-    "debuff",
-    "autoattack_hit",
-    "autoattack_hit",
-    "creature_hit",
-  ],
-  "rngDraws": 10,
-}
-`;
-
-exports[`C3a golden abilities > templar:consecrate > matches its stored golden digest 1`] = `
-{
-  "characters": [
-    {
-      "cp": "60->60",
-      "died": false,
-      "hp": "40->40",
-      "id": "char-ally",
-    },
-    {
-      "cp": "90->80",
-      "died": false,
-      "hp": "70->69",
-      "id": "char-caster",
-    },
-  ],
-  "creatures": [
-    {
-      "hp": "400->383",
-      "id": "crt-1",
-      "killed": false,
-    },
-  ],
-  "effectDeletes": 0,
-  "effectUpserts": [
-    {
-      "amountPerTick": 20,
-      "mechanic": "aura_pulse",
-      "stacks": 1,
-      "target": "character:char-caster",
-      "type": "consecrate",
-    },
-  ],
-  "events": [
-    "buff",
-    "autoattack_hit",
-    "autoattack_hit",
-    "creature_hit",
-  ],
-  "rngDraws": 10,
-}
-`;
-
-exports[`C3a golden abilities > templar:divine_challenge > matches its stored golden digest 1`] = `
-{
-  "characters": [
-    {
-      "cp": "60->60",
-      "died": false,
-      "hp": "40->40",
-      "id": "char-ally",
-    },
-    {
-      "cp": "90->80",
-      "died": false,
-      "hp": "70->69",
-      "id": "char-caster",
-    },
-  ],
-  "creatures": [
-    {
-      "hp": "400->383",
-      "id": "crt-1",
-      "killed": false,
-    },
-  ],
-  "effectDeletes": 0,
-  "effectUpserts": [
-    {
-      "amountPerTick": 0,
-      "mechanic": "mitigation_buff",
-      "stacks": 1,
-      "target": "character:char-caster",
-      "type": "divine_challenge",
-    },
-  ],
-  "events": [
-    "buff",
-    "autoattack_hit",
-    "autoattack_hit",
-    "creature_hit",
-  ],
-  "rngDraws": 10,
-}
-`;
-
-exports[`C3a golden abilities > templar:holy_shield > matches its stored golden digest 1`] = `
-{
-  "characters": [
-    {
-      "cp": "60->60",
-      "died": false,
-      "hp": "40->40",
-      "id": "char-ally",
-    },
-    {
-      "cp": "90->80",
-      "died": false,
-      "hp": "70->69",
-      "id": "char-caster",
-    },
-  ],
-  "creatures": [
-    {
-      "hp": "400->376",
-      "id": "crt-1",
-      "killed": false,
-    },
-  ],
-  "effectDeletes": 0,
-  "effectUpserts": [
-    {
-      "amountPerTick": 0,
-      "mechanic": "reactive_holy",
-      "stacks": 1,
-      "target": "character:char-caster",
-      "type": "holy_shield",
-    },
-  ],
-  "events": [
-    "buff",
-    "autoattack_hit",
-    "autoattack_hit",
-    "creature_hit",
-    "holy_shield_return",
-  ],
-  "rngDraws": 10,
-}
-`;
-
-exports[`C3a golden abilities > templar:judgment > matches its stored golden digest 1`] = `
-{
-  "characters": [
-    {
-      "cp": "60->60",
-      "died": false,
-      "hp": "40->40",
-      "id": "char-ally",
-    },
-    {
-      "cp": "90->80",
-      "died": false,
-      "hp": "70->69",
-      "id": "char-caster",
-    },
-  ],
-  "creatures": [
-    {
-      "hp": "400->363",
-      "id": "crt-1",
-      "killed": false,
-    },
-  ],
-  "effectDeletes": 0,
-  "effectUpserts": [],
-  "events": [
-    "ability_hit",
-    "autoattack_hit",
-    "autoattack_hit",
-    "creature_hit",
-  ],
-  "rngDraws": 12,
-}
-`;
-
-exports[`C3a golden abilities > templar:shield_wall > matches its stored golden digest 1`] = `
-{
-  "characters": [
-    {
-      "cp": "60->60",
-      "died": false,
-      "hp": "40->40",
-      "id": "char-ally",
-    },
-    {
-      "cp": "90->80",
-      "died": false,
-      "hp": "70->70",
-      "id": "char-caster",
-    },
-  ],
-  "creatures": [
-    {
-      "hp": "400->383",
-      "id": "crt-1",
-      "killed": false,
-    },
-  ],
-  "effectDeletes": 0,
-  "effectUpserts": [
-    {
-      "amountPerTick": 0,
-      "mechanic": "block_buff",
-      "stacks": 1,
-      "target": "character:char-caster",
-      "type": "shield_wall",
-    },
-  ],
-  "events": [
-    "buff",
-    "autoattack_hit",
-    "autoattack_hit",
-    "block",
-    "creature_hit",
-  ],
-  "rngDraws": 10,
-}
-`;
-
-exports[`C3a golden abilities > warrior:battle_cry > matches its stored golden digest 1`] = `
-{
-  "characters": [
-    {
-      "cp": "60->60",
-      "died": false,
-      "hp": "40->40",
-      "id": "char-ally",
-    },
-    {
-      "cp": "90->80",
-      "died": false,
-      "hp": "70->69",
-      "id": "char-caster",
-    },
-  ],
-  "creatures": [
-    {
-      "hp": "400->383",
-      "id": "crt-1",
-      "killed": false,
-    },
-  ],
-  "effectDeletes": 0,
-  "effectUpserts": [
-    {
-      "amountPerTick": 0,
-      "mechanic": "mitigation_buff",
-      "stacks": 1,
-      "target": "character:char-caster",
-      "type": "battle_cry",
-    },
-  ],
-  "events": [
-    "buff",
-    "autoattack_hit",
-    "autoattack_hit",
-    "creature_hit",
-  ],
-  "rngDraws": 10,
-}
-`;
-
-exports[`C3a golden abilities > warrior:power_strike > matches its stored golden digest 1`] = `
-{
-  "characters": [
-    {
-      "cp": "60->60",
-      "died": false,
-      "hp": "40->40",
-      "id": "char-ally",
-    },
-    {
-      "cp": "90->80",
-      "died": false,
-      "hp": "70->69",
-      "id": "char-caster",
-    },
-  ],
-  "creatures": [
-    {
-      "hp": "400->350",
-      "id": "crt-1",
-      "killed": false,
-    },
-  ],
-  "effectDeletes": 0,
-  "effectUpserts": [],
-  "events": [
-    "ability_hit",
-    "autoattack_hit",
-    "autoattack_hit",
-    "creature_hit",
-  ],
-  "rngDraws": 13,
-}
-`;
-
-exports[`C3a golden abilities > warrior:rend > matches its stored golden digest 1`] = `
-{
-  "characters": [
-    {
-      "cp": "60->60",
-      "died": false,
-      "hp": "40->40",
-      "id": "char-ally",
-    },
-    {
-      "cp": "90->80",
-      "died": false,
-      "hp": "70->69",
-      "id": "char-caster",
-    },
-  ],
-  "creatures": [
-    {
-      "hp": "400->383",
-      "id": "crt-1",
-      "killed": false,
-    },
-  ],
-  "effectDeletes": 0,
-  "effectUpserts": [
-    {
-      "amountPerTick": 20,
-      "mechanic": "dot_debuff",
-      "stacks": 1,
-      "target": "creature:crt-1",
-      "type": "bleed",
-    },
-  ],
-  "events": [
-    "debuff",
-    "autoattack_hit",
-    "autoattack_hit",
-    "creature_hit",
-  ],
-  "rngDraws": 10,
-}
-`;
-
-exports[`C3a golden abilities > warrior:second_wind > matches its stored golden digest 1`] = `
-{
-  "characters": [
-    {
-      "cp": "60->60",
-      "died": false,
-      "hp": "40->40",
-      "id": "char-ally",
-    },
-    {
-      "cp": "90->80",
-      "died": false,
-      "hp": "70->89",
-      "id": "char-caster",
-    },
-  ],
-  "creatures": [
-    {
-      "hp": "400->383",
-      "id": "crt-1",
-      "killed": false,
-    },
-  ],
-  "effectDeletes": 0,
-  "effectUpserts": [],
-  "events": [
-    "heal",
-    "autoattack_hit",
-    "autoattack_hit",
-    "creature_hit",
-  ],
-  "rngDraws": 10,
-}
-`;
-
-exports[`C3a golden abilities > warrior:sunder_armor > matches its stored golden digest 1`] = `
-{
-  "characters": [
-    {
-      "cp": "60->60",
-      "died": false,
-      "hp": "40->40",
-      "id": "char-ally",
-    },
-    {
-      "cp": "90->80",
-      "died": false,
-      "hp": "70->69",
-      "id": "char-caster",
-    },
-  ],
-  "creatures": [
-    {
-      "hp": "400->383",
-      "id": "crt-1",
-      "killed": false,
-    },
-  ],
-  "effectDeletes": 0,
-  "effectUpserts": [
-    {
-      "amountPerTick": 0,
-      "mechanic": "control_debuff",
-      "stacks": 1,
-      "target": "creature:crt-1",
-      "type": "sunder_armor",
-    },
-  ],
-  "events": [
-    "debuff",
-    "autoattack_hit",
-    "autoattack_hit",
-    "creature_hit",
-  ],
-  "rngDraws": 10,
-}
-`;
-
-exports[`C3a golden abilities > wizard:arcane_surge > matches its stored golden digest 1`] = `
-{
-  "characters": [
-    {
-      "cp": "60->60",
-      "died": false,
-      "hp": "40->40",
-      "id": "char-ally",
-    },
-    {
-      "cp": "90->80",
-      "died": false,
-      "hp": "70->69",
-      "id": "char-caster",
-    },
-  ],
-  "creatures": [
-    {
-      "hp": "400->384",
-      "id": "crt-1",
-      "killed": false,
-    },
-  ],
-  "effectDeletes": 0,
-  "effectUpserts": [
-    {
-      "amountPerTick": 0,
-      "mechanic": "offense_buff",
-      "stacks": 1,
-      "target": "character:char-caster",
-      "type": "arcane_surge",
-    },
-  ],
-  "events": [
-    "buff",
-    "autoattack_hit",
-    "autoattack_hit",
-    "creature_hit",
-  ],
-  "rngDraws": 10,
-}
-`;
-
-exports[`C3a golden abilities > wizard:conflagrate > matches its stored golden digest 1`] = `
-{
-  "characters": [
-    {
-      "cp": "60->60",
-      "died": false,
-      "hp": "40->40",
-      "id": "char-ally",
-    },
-    {
-      "cp": "90->80",
-      "died": false,
-      "hp": "70->69",
-      "id": "char-caster",
-    },
-  ],
-  "creatures": [
-    {
-      "hp": "400->384",
-      "id": "crt-1",
-      "killed": false,
-    },
-  ],
-  "effectDeletes": 1,
-  "effectUpserts": [],
-  "events": [
-    "ability_miss",
-    "autoattack_hit",
-    "autoattack_hit",
-    "creature_hit",
-  ],
-  "rngDraws": 11,
-}
-`;
-
-exports[`C3a golden abilities > wizard:fireball > matches its stored golden digest 1`] = `
-{
-  "characters": [
-    {
-      "cp": "60->60",
-      "died": false,
-      "hp": "40->40",
-      "id": "char-ally",
-    },
-    {
-      "cp": "90->80",
-      "died": false,
-      "hp": "70->69",
-      "id": "char-caster",
-    },
-  ],
-  "creatures": [
-    {
-      "hp": "400->364",
-      "id": "crt-1",
-      "killed": false,
-    },
-  ],
-  "effectDeletes": 0,
-  "effectUpserts": [],
-  "events": [
-    "ability_hit",
-    "autoattack_hit",
-    "autoattack_hit",
-    "creature_hit",
-  ],
-  "rngDraws": 12,
-}
-`;
-
-exports[`C3a golden abilities > wizard:force_shield > matches its stored golden digest 1`] = `
-{
-  "characters": [
-    {
-      "cp": "60->60",
-      "died": false,
-      "hp": "40->40",
-      "id": "char-ally",
-    },
-    {
-      "cp": "90->80",
-      "died": false,
-      "hp": "70->70",
-      "id": "char-caster",
-    },
-  ],
-  "creatures": [
-    {
-      "hp": "400->384",
-      "id": "crt-1",
-      "killed": false,
-    },
-  ],
-  "effectDeletes": 0,
-  "effectUpserts": [
-    {
-      "amountPerTick": 0,
       "mechanic": "absorb_buff",
       "stacks": 1,
       "target": "character:char-caster",
@@ -1341,7 +1341,7 @@ exports[`C3a golden abilities > wizard:force_shield > matches its stored golden 
   "events": [
     "buff",
     "autoattack_hit",
-    "autoattack_hit",
+    "autoattack_crit",
     "creature_hit",
   ],
   "rngDraws": 10,
@@ -1360,13 +1360,13 @@ exports[`C3a golden abilities > wizard:frostbolt > matches its stored golden dig
     {
       "cp": "90->80",
       "died": false,
-      "hp": "70->69",
+      "hp": "70->59",
       "id": "char-caster",
     },
   ],
   "creatures": [
     {
-      "hp": "400->364",
+      "hp": "400->349",
       "id": "crt-1",
       "killed": false,
     },
@@ -1376,7 +1376,7 @@ exports[`C3a golden abilities > wizard:frostbolt > matches its stored golden dig
   "events": [
     "ability_hit",
     "autoattack_hit",
-    "autoattack_hit",
+    "autoattack_crit",
     "creature_hit",
   ],
   "rngDraws": 12,
@@ -1395,13 +1395,13 @@ exports[`C3a golden abilities > wizard:orbs_of_fire > matches its stored golden 
     {
       "cp": "90->80",
       "died": false,
-      "hp": "70->69",
+      "hp": "70->59",
       "id": "char-caster",
     },
   ],
   "creatures": [
     {
-      "hp": "400->384",
+      "hp": "400->369",
       "id": "crt-1",
       "killed": false,
     },
@@ -1419,7 +1419,7 @@ exports[`C3a golden abilities > wizard:orbs_of_fire > matches its stored golden 
   "events": [
     "buff",
     "autoattack_hit",
-    "autoattack_hit",
+    "autoattack_crit",
     "creature_hit",
   ],
   "rngDraws": 10,

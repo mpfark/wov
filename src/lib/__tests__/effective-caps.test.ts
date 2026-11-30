@@ -18,29 +18,29 @@ import {
 } from '@/shared/formulas';
 
 describe('Base max formulas — fixed snapshots (drift guard)', () => {
-  it('warrior L1 con=10 → 24 HP', () => {
-    expect(getMaxHp('warrior', 10, 1)).toBe(24);
+  it('warrior L1 con=10 → 24 + 10 = 34 HP', () => {
+    expect(getMaxHp('warrior', 10, 1)).toBe(34);
   });
-  it('warrior L10 con=14 → 24 + 4 + 45 = 73 HP', () => {
-    expect(getMaxHp('warrior', 14, 10)).toBe(73);
+  it('warrior L10 con=14 → 24 + 14 + 45 = 83 HP', () => {
+    expect(getMaxHp('warrior', 14, 10)).toBe(83);
   });
-  it('wizard L20 con=10 → 16 + 0 + 95 = 111 HP', () => {
-    expect(getMaxHp('wizard', 10, 20)).toBe(111);
+  it('wizard L20 con=10 → 16 + 10 + 95 = 121 HP', () => {
+    expect(getMaxHp('wizard', 10, 20)).toBe(121);
   });
-  it('CP L1 int=10 wis=10 → 30', () => {
-    expect(getMaxCp(1, 10, 10)).toBe(30);
+  it('CP L1 int=10 wis=10 → 30 + 20 = 50', () => {
+    expect(getMaxCp(1, 10, 10)).toBe(50);
   });
-  it('CP L10 int=14 wis=14 → 30 + 27 + 12 = 69', () => {
-    expect(getMaxCp(10, 14, 14)).toBe(69);
+  it('CP L10 int=14 wis=14 → 30 + 27 + 28 = 85', () => {
+    expect(getMaxCp(10, 14, 14)).toBe(85);
   });
-  it('clamps each negative INT/WIS modifier to zero', () => {
-    expect(getMaxCp(1, 4, 8)).toBe(30);
+  it('adds raw INT and WIS even when low', () => {
+    expect(getMaxCp(1, 4, 8)).toBe(42);
   });
-  it('MP L1 dex=10 → 100', () => {
-    expect(getMaxMp(1, 10)).toBe(100);
+  it('MP L1 dex=10 → 100 + 50 = 150', () => {
+    expect(getMaxMp(1, 10)).toBe(150);
   });
-  it('MP L10 dex=16 → 100 + 30 + 18 = 148', () => {
-    expect(getMaxMp(10, 16)).toBe(148);
+  it('MP L10 dex=16 → 100 + 80 + 18 = 198', () => {
+    expect(getMaxMp(10, 16)).toBe(198);
   });
 });
 
@@ -54,13 +54,13 @@ describe('Gear-effective caps add bonuses correctly', () => {
     const eff = getEffectiveMaxHp('warrior', 10, 5, { con: 4 });
     expect(eff).toBe(base + 4);
   });
-  it('+4 wis raises CP by wisMod_delta * 3 = 6', () => {
+  it('+4 wis raises CP by 4', () => {
     const base = getMaxCp(5, 10, 10);
-    expect(getEffectiveMaxCp(5, 10, 10, { wis: 4 })).toBe(base + 6);
+    expect(getEffectiveMaxCp(5, 10, 10, { wis: 4 })).toBe(base + 4);
   });
   it('+4 int raises CP while CHA does not', () => {
     const base = getMaxCp(5, 10, 10);
-    expect(getEffectiveMaxCp(5, 10, 10, { int: 4, cha: 4 })).toBe(base + 6);
+    expect(getEffectiveMaxCp(5, 10, 10, { int: 4, cha: 4 })).toBe(base + 4);
   });
   it('+4 dex raises MP by 20', () => {
     const base = getMaxMp(5, 10);
