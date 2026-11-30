@@ -183,6 +183,32 @@
   box-shadow: var(--shadow-rise);
 }
 
+/* Combat round divider — thin gilded line with a small centred round label */
+.round-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.375rem 0;
+  min-height: 1px;
+}
+.round-divider::before,
+.round-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, transparent, hsl(var(--gold) / 0.38));
+}
+.round-divider::after {
+  background: linear-gradient(to left, transparent, hsl(var(--gold) / 0.38));
+}
+.round-divider-label {
+  font-size: 0.625rem;
+  line-height: 1;
+  font-variant: small-caps;
+  letter-spacing: 0.08em;
+  color: hsl(var(--muted-foreground) / 0.8);
+}
+
 /* Gilded hairline divider — replaces flat border-t for section breaks */
 .divider-hairline {
   height: 1px;

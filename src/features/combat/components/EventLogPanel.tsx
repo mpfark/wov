@@ -46,7 +46,12 @@ export default function EventLogPanel({
 
   // Newest first; preserve original index in the key so React keys stay stable.
   const reversedLog = useMemo(
-    () => filteredEventLog.map((event, i) => ({ event, key: event.id || String(i) })).reverse(),
+    () => filteredEventLog
+      .map((event, i) => ({ event, key: event.id || String(i) }))
+      // Never draw two round dividers back to back (e.g. catch-up + round).
+      .filter(({ event }, i, all) => !(event.effectType === 'tick_separator'
+        && i > 0 && all[i - 1].event.effectType === 'tick_separator'))
+      .reverse(),
     [filteredEventLog],
   );
 
@@ -66,7 +71,11 @@ export default function EventLogPanel({
 
   const renderEvent = ({ event, key }: { event: GameLogEvent; key: string }) => {
     if (event.effectType === 'tick_separator') {
-      return <div key={key} className="divider-hairline my-2" />;
+      return (
+        <div key={key} className="round-divider" role="separator" aria-label={event.message || 'New round'}>
+          {event.message ? <span className="round-divider-label">{event.message}</span> : null}
+        </div>
+      );
     }
     return <EventLogLine key={key} event={event} displayMode={displayMode} />;
   };

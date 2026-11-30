@@ -190,15 +190,25 @@ export function interpretCombatTickResult(
   // ── Format log messages ──
   const formattedLogMessages: TickLogLine[] = [];
   const bossDeathCries: { creatureName: string; text: string }[] = [];
-  if (data.events.length > 0) {
-    formattedLogMessages.push('---tick---');
-  }
+  // Round divider: one per resolved round, labelled with the encounter round
+  // when the server sends it. Never two in a row.
+  const roundNumber = typeof data.encounter_tick === 'number' ? data.encounter_tick : null;
+  const pushRoundDivider = () => {
+    const last = formattedLogMessages[formattedLogMessages.length - 1];
+    if (last && typeof last !== 'string' && isGameLogEvent(last) && last.effectType === 'tick_separator') return;
+    formattedLogMessages.push(createLogEvent({
+      type: 'system',
+      effectType: 'tick_separator',
+      message: roundNumber !== null ? `Round ${roundNumber}` : '',
+    }));
+  };
+  if (data.events.length > 0) pushRoundDivider();
   // Presentation-only: correlated events (pulse + stack, swing + full block)
   // become one line here. The authoritative batch is untouched.
   const logEvents = foldPresentationGroups(data.events as any[]);
   for (const ev of logEvents) {
     if (ev.type === 'tick_separator') {
-      formattedLogMessages.push('---tick---');
+      pushRoundDivider();
       continue;
     }
     // Surface boss death cries separately — they're broadcast globally,
