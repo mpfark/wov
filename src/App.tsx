@@ -13,6 +13,8 @@ import { useClassRegistry } from "@/hooks/useClassRegistry";
 import { useRaceRegistry } from "@/hooks/useRaceRegistry";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
+import { UnsupportedDeviceScreen } from "@/components/UnsupportedDeviceScreen";
+import { isCurrentDeviceUnsupported } from "@/shared/device/support";
 
 
 const GameRoute = lazy(() => import("./pages/GameRoute"));
@@ -29,7 +31,7 @@ const LoadingFallback = () => (
   </div>
 );
 
-const App = () => {
+const SupportedApp = () => {
   // Load configurable class rows into the shared class registry.
   useClassRegistry();
   // Load configurable race rows into the shared race registry.
@@ -65,5 +67,8 @@ const App = () => {
   </QueryClientProvider>
   );
 };
+
+// Phones are refused before login, registries or routing load.
+const App = () => (isCurrentDeviceUnsupported() ? <UnsupportedDeviceScreen /> : <SupportedApp />);
 
 export default App;

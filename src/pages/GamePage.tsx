@@ -46,7 +46,7 @@ import { CLASS_ABILITIES } from '@/features/combat2/ui/class-abilities';
 import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
-import { User, Map as MapIconLucide, MessageCircle, Users } from 'lucide-react';
+import { User, MessageCircle, Users } from 'lucide-react';
 
 import { useKeyboardMovement, type Direction } from '@/features/world';
 
@@ -164,18 +164,13 @@ export default function GamePage({ character, updateCharacter: writeCharacter, u
   useItemCache(); // Preload item cache on game entry
 
   // Tablet detection: left panel becomes a slide-out sheet on screens ≤1024px
-  // Mobile detection: right panel also becomes a sheet on screens ≤768px
   const [isTablet, setIsTablet] = useState(false);
-  const [isMobile, setIsMobile] = useState(false);
   const [charPanelOpen, setCharPanelOpen] = useState(false);
-  const [mapPanelOpen, setMapPanelOpen] = useState(false);
 
   // Wayfarer's Guide — informational reader; never mutates game state.
   const [guideOpen, setGuideOpen] = useState(false);
   const guide = useGuide(character?.id);
   const openGuide = useCallback(() => {
-    // Mobile: close the map sheet first so overlays never nest.
-    setMapPanelOpen(false);
     setGuideOpen(true);
   }, []);
 
@@ -210,20 +205,16 @@ export default function GamePage({ character, updateCharacter: writeCharacter, u
   const canFitChat = gutterWidth >= CHAT_MIN_WIDTH;
   useEffect(() => {
     const tabletMql = window.matchMedia('(max-width: 1024px)');
-    const mobileMql = window.matchMedia('(max-width: 768px)');
     const wideMql = window.matchMedia('(min-width: 1600px)');
     const onChange = () => {
       setIsTablet(tabletMql.matches);
-      setIsMobile(mobileMql.matches);
       setIsWideScreen(wideMql.matches);
     };
     tabletMql.addEventListener('change', onChange);
-    mobileMql.addEventListener('change', onChange);
     wideMql.addEventListener('change', onChange);
     onChange();
     return () => {
       tabletMql.removeEventListener('change', onChange);
-      mobileMql.removeEventListener('change', onChange);
       wideMql.removeEventListener('change', onChange);
     };
   }, []);
@@ -1765,32 +1756,14 @@ export default function GamePage({ character, updateCharacter: writeCharacter, u
             onChatInputChange={setChatInput}
             onChatSubmit={handleChatSubmit}
             chatInputRef={chatInputRef}
-            isMobile={isMobile}
             trailing={<EventLogControls display={eventLogDisplay} />}
           />
         </div>
 
-        {/* Right: Map + Party — desktop/tablet: fixed sidebar, mobile: sheet overlay */}
-        {isMobile ? (
-          <Sheet open={mapPanelOpen} onOpenChange={setMapPanelOpen}>
-            <SheetTrigger asChild>
-              <Button
-                variant="ghost"
-                size="icon"
-                className="fixed right-2 top-1/3 -translate-y-1/2 z-30 h-10 w-10 rounded-full ornate-border bg-card/90 shadow-lg"
-              >
-                <MapIconLucide className="h-5 w-5" />
-              </Button>
-            </SheetTrigger>
-            <SheetContent side="right" className="w-[400px] max-w-[90vw] p-0 overflow-y-auto bg-card/95">
-              <MapPanel {...mapPanelProps} />
-            </SheetContent>
-          </Sheet>
-        ) : (
+        {/* Right: Map + Party — fixed sidebar */}
           <div className="h-full w-[400px] shrink-0 ornate-border bg-card/60 overflow-y-auto">
             <MapPanel {...mapPanelProps} />
           </div>
-        )}
 
       </div>
 
@@ -2106,7 +2079,7 @@ export default function GamePage({ character, updateCharacter: writeCharacter, u
       {isTablet && <MovementPad currentNode={movementCurrentNode} onMove={handleMovementInput} disabled={movementInputDisabled} unlockedConnections={unlockedConnections} />}
 
       {/* First-time hint pointing at the keyboard shortcuts button */}
-      {!isMobile && !isTablet && character && (
+      {!isTablet && character && (
         <OnboardingCoachmark
           targetId="keyboard-shortcuts"
           title="Keyboard Shortcuts"
@@ -2119,7 +2092,6 @@ export default function GamePage({ character, updateCharacter: writeCharacter, u
         open={guideOpen}
         onOpenChange={setGuideOpen}
         characterId={character?.id}
-        isMobile={isMobile}
       />
 
       {/* First-time hint pointing at the Guide button — dismissed per character */}

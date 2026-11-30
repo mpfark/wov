@@ -12,12 +12,11 @@ interface CommandInputBarProps {
   onChatInputChange: (value: string) => void;
   onChatSubmit: () => void;
   chatInputRef: RefObject<HTMLInputElement>;
-  isMobile?: boolean;
   trailing?: ReactNode;
 }
 
 export default function CommandInputBar({
-  chatInput, onChatInputChange, onChatSubmit, chatInputRef, isMobile, trailing,
+  chatInput, onChatInputChange, onChatSubmit, chatInputRef, trailing,
 }: CommandInputBarProps) {
   const [history] = useState<string[]>(() => []);
   const historyIndexRef = useRef(-1);
@@ -77,9 +76,7 @@ export default function CommandInputBar({
     }
   }, [chatInput, history, onChatInputChange, chatInputRef, handleSubmit]);
 
-  const wrapper = isMobile
-    ? 'fixed bottom-0 left-0 right-0 z-40 px-3 pb-[env(safe-area-inset-bottom,8px)] pt-1 bg-card/95 border-t border-border'
-    : 'shrink-0 px-3 pb-2 pt-1';
+  const wrapper = 'shrink-0 px-3 pb-2 pt-1';
 
   return (
     <div className={wrapper}>

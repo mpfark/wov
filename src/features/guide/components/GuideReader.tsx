@@ -1,14 +1,11 @@
 /**
  * GuideReader — the Wayfarer's Guide reading surface.
- * Desktop: Dialog. Mobile: bottom Sheet (GamePage closes the map sheet first).
+ * Dialog reader.
  * Purely informational; opening or reading it changes no game state.
  */
 import { useEffect, useMemo, useState } from 'react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
-import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from '@/components/ui/sheet';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { Button } from '@/components/ui/button';
-import { ChevronLeft } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { GuideBody } from './GuideBody';
 import { useGuide } from '../hooks/useGuide';
@@ -20,13 +17,11 @@ interface Props {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   characterId: string | undefined;
-  isMobile?: boolean;
 }
 
-export function GuideReader({ open, onOpenChange, characterId, isMobile = false }: Props) {
+export function GuideReader({ open, onOpenChange, characterId }: Props) {
   const { groups, entries, loading, error, unreadEntryIds, markRead } = useGuide(characterId);
   const [selectedId, setSelectedId] = useState<string | null>(null);
-  const [showListOnMobile, setShowListOnMobile] = useState(true);
 
   // Default selection: Getting Started if present, else first entry.
   const defaultId = useMemo(() => {
@@ -36,7 +31,6 @@ export function GuideReader({ open, onOpenChange, characterId, isMobile = false 
 
   useEffect(() => {
     if (!open) return;
-    setShowListOnMobile(false);
     setSelectedId(prev => prev ?? defaultId);
   }, [open, defaultId]);
 
@@ -63,7 +57,6 @@ export function GuideReader({ open, onOpenChange, characterId, isMobile = false 
                   type="button"
                   onClick={() => {
                     setSelectedId(entry.id);
-                    setShowListOnMobile(false);
                   }}
                   className={cn(
                     'flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-left text-sm transition-colors',
@@ -120,34 +113,6 @@ export function GuideReader({ open, onOpenChange, characterId, isMobile = false 
       {GUIDE_MOTTO}
     </div>
   );
-
-  if (isMobile) {
-    return (
-      <Sheet open={open} onOpenChange={onOpenChange}>
-        <SheetContent side="bottom" className="h-[85vh] p-0 flex flex-col bg-card/95">
-          <SheetHeader className="border-b border-border px-4 py-3 text-left">
-            <SheetTitle className="font-display text-base text-primary">The Wayfarer's Guide</SheetTitle>
-            <SheetDescription className="text-xs">
-              Mostly accurate. Occasionally load-bearing.
-            </SheetDescription>
-          </SheetHeader>
-          <div className="flex items-center gap-2 border-b border-border px-2 py-1">
-            <Button
-              variant="ghost"
-              size="sm"
-              className="h-7 text-xs"
-              onClick={() => setShowListOnMobile(v => !v)}
-            >
-              <ChevronLeft className="mr-1 h-3.5 w-3.5" />
-              {showListOnMobile ? 'Close contents' : 'Contents'}
-            </Button>
-          </div>
-          <div className="min-h-0 flex-1">{showListOnMobile ? nav : reading}</div>
-          {footer}
-        </SheetContent>
-      </Sheet>
-    );
-  }
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
