@@ -1,6 +1,6 @@
+import { creatureCondition } from './creature-condition';
 import { Crosshair, Shield, Swords } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Progress } from '@/components/ui/progress';
 import type { Creature } from '@/features/creatures';
 import { Combat2EffectPills } from '../Combat2EffectPills';
 import { Combat2TelegraphIndicator } from '../Combat2TelegraphIndicator';
@@ -39,34 +39,31 @@ export function EngineCreatureRoster(props: Props) {
       const active = props.activeTargetId === creature.id;
       const telegraph = props.telegraphs?.[life];
       const tanking = props.tankByLife?.[life] === true;
-      const pct = Math.max(0, Math.min(100, hp / Math.max(1, creature.max_hp) * 100));
-      const border = active ? 'border-destructive/60' : selected ? 'border-primary/60' : engaged ? 'border-dwarvish/50' : 'border-border';
-      return <article key={life} aria-label={creature.name} className={`min-w-0 rounded border bg-background/50 p-2 ${border} ${props.flashingIds?.has(creature.id) ? 'motion-safe:animate-aggro-flash' : ''}`}>
+      const condition = creatureCondition(hp, creature.max_hp);
+      const border = active ? 'border-2 border-destructive/70' : selected ? 'border-2 border-primary/60' : engaged ? 'border-2 border-dwarvish/70' : 'border border-border';
+      const bg = creature.is_aggressive ? 'bg-destructive/10' : 'bg-background/50';
+      return <article key={life} aria-label={creature.name} data-engaged={engaged || undefined} data-aggressive={creature.is_aggressive || undefined} className={`min-w-0 rounded ${bg} p-2 ${border} ${props.flashingIds?.has(creature.id) ? 'motion-safe:animate-aggro-flash' : ''}`}>
         <div className="flex items-start gap-2">
           <Button variant="ghost" disabled={!living || !props.onSelectTarget} aria-pressed={selected}
             aria-label={`Target ${creature.name}`} onClick={() => props.onSelectTarget?.(creature.id)}
             className="h-auto min-h-8 min-w-0 flex-1 justify-start whitespace-normal px-0 py-1 text-left">
+            <span className="shrink-0 text-[10px] text-muted-foreground">L{creature.level}</span>
             <span className="min-w-0 break-words font-display text-xs">{creature.name}</span>
             {selected && <Crosshair className="h-3 w-3 shrink-0 text-primary" />}
           </Button>
-          <span className="shrink-0 pt-2 text-[10px] text-muted-foreground">L{creature.level}</span>
+          <span aria-label={`${creature.name} HP`} className={`shrink-0 rounded px-1 pt-2 text-[10px] ${hpReady ? condition.tone : 'text-muted-foreground'} ${telegraph ? 'ring-1 ring-destructive/60' : ''}`}>
+            {hpReady ? condition.label : <span role="status" aria-label={`Loading HP for ${creature.name}`}>Sizing up…</span>}
+          </span>
           {shouldShowAttackControl({ authoritative: true, living, engaged, pending, legacyAvailable: false }) &&
             <Button size="sm" variant="destructive" disabled={!props.rosterActionable || props.playerAlive === false}
               title={props.rosterActionable ? undefined : 'Confirming who stands here…'}
               onClick={() => { if (props.rosterActionable && living && props.playerAlive !== false) props.onAttack(creature.id); }}
               className="h-8 shrink-0 gap-1 px-2 font-display text-[10px]"><Swords className="h-3 w-3" />Attack</Button>}
         </div>
-        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[9px]">
-          {selected && <span className="text-primary">Selected target</span>}
+        {(pending || tanking) && <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[9px]">
           {pending && <span role="status" className="text-elvish">Attack preparing</span>}
-          {engaged && <span className="text-dwarvish">Engaged</span>}
           {tanking && <span className="flex items-center gap-1 text-chart-2"><Shield className="h-3 w-3" />Tanking</span>}
-          {creature.is_aggressive && <span className="text-destructive">Aggressive</span>}
-        </div>
-        <div className="mt-1 flex items-center gap-2">
-          <Progress value={hpReady ? pct : 0} aria-label={`${creature.name} HP`} className={`h-2 min-w-0 flex-1 ${telegraph ? 'ring-1 ring-destructive/60' : ''}`} />
-          <span className="shrink-0 text-[10px] tabular-nums text-muted-foreground">{hpReady ? `${hp}/${creature.max_hp}` : <span role="status" aria-label={`Loading HP for ${creature.name}`}>HP…</span>}</span>
-        </div>
+        </div>}
         <div className="mt-1 flex flex-wrap gap-1 min-w-0 break-words">
           <Combat2EffectPills effects={props.effects?.[creature.id] ?? []} />
           {telegraph && <Combat2TelegraphIndicator telegraph={telegraph} encounterTick={props.encounterTick} />}

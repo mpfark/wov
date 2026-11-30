@@ -336,6 +336,7 @@ export default function NodeView({
                     return (
                       <div key={p.id} className={`p-1.5 bg-background/50 rounded border ${isPartyMate ? 'border-elvish/40' : 'border-primary/30'}`}>
                         <div className="flex items-center gap-1.5">
+                          <span className="text-[10px] text-muted-foreground shrink-0">L{p.level}</span>
                           <button
                             className="text-xs font-display text-primary truncate text-left hover:underline cursor-pointer"
                             onClick={() => setInspectPlayer({ id: p.id, name: p.name, family_name: (p as any).family_name ?? null, level: p.level, race: p.race, class: p.class, gender: p.gender, is_king_slayer: (p as any).is_king_slayer })}
@@ -347,7 +348,6 @@ export default function NodeView({
                             })()}
                             {p.name}{(p as any).family_name ? ` ${(p as any).family_name}` : ''}
                           </button>
-                          <span className="text-[10px] text-muted-foreground">L{p.level}</span>
                           {isPartyMate && hpData && (
                             <div className="ml-auto flex items-center gap-1 shrink-0">
                               <div className="w-[120px] h-2 bg-background rounded-full overflow-hidden border border-border">
