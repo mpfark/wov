@@ -17,7 +17,6 @@ import {
   getWisAntiCrit,
   type AccuracyStat,
 } from '@/shared/formulas/combat';
-import { attributeBonus, diminishing } from '@/shared/formulas/stats';
 import { seededAttackRoll } from '@/shared/combat/pure/rolls';
 import type { RngStream, TickRandom } from '@/shared/combat/pure/rng';
 import { predictConservativeDamage } from '@/features/combat/utils/combat-predictor';
@@ -83,19 +82,13 @@ function attack(opts: {
 }
 
 describe('Combat Insight — restored getIntHitBonus', () => {
-  it('matches the historical curve and cap exactly', () => {
-    // Historical implementation: diminishing(attributeBonus(int), 5)
+  it('is INT / 5 rounded down, capped at +5 (ENG-ATTR-002)', () => {
     for (let int = 0; int <= 60; int++) {
-      expect(getIntHitBonus(int)).toBe(diminishing(attributeBonus(int), 5));
+      expect(getIntHitBonus(int)).toBe(Math.min(5, Math.floor(int / 5)));
     }
-    // Spot checks of the shipped curve, including the +5 cap.
-    expect(getIntHitBonus(10)).toBe(0);
-    expect(getIntHitBonus(12)).toBe(1);
-    expect(getIntHitBonus(18)).toBe(2);
-    expect(getIntHitBonus(28)).toBe(3);
-    expect(getIntHitBonus(42)).toBe(4);
-    expect(getIntHitBonus(60)).toBe(5);
-    expect(getIntHitBonus(200)).toBe(5);
+    expect(getIntHitBonus(10)).toBe(2);
+    expect(getIntHitBonus(18)).toBe(3);
+    expect(getIntHitBonus(28)).toBe(5);
   });
 
   it('suppresses itself only for INT-primary accuracy', () => {
@@ -117,7 +110,7 @@ describe('Combat Insight — resolver to-hit', () => {
     it(`${label} gains accuracy from INT`, () => {
       const low = attack({ accuracyStat: stat, weaponBased, int: 10, creatureAC: 20 });
       const high = attack({ accuracyStat: stat, weaponBased, int: 30, creatureAC: 20 });
-      expect(high.res.totalAtk - low.res.totalAtk).toBe(getIntHitBonus(30));
+      expect(high.res.totalAtk - low.res.totalAtk).toBe(getIntHitBonus(30) - getIntHitBonus(10));
       expect(high.res.totalAtk).toBeGreaterThan(low.res.totalAtk);
     });
   }
@@ -127,7 +120,7 @@ describe('Combat Insight — resolver to-hit', () => {
     const high = attack({ accuracyStat: 'int', weaponBased: false, int: 30, creatureAC: 20 });
     // The only INT contribution is the primary accuracy bonus.
     const expected =
-      getAccuracyBonus(attributeBonus(30)) - getAccuracyBonus(attributeBonus(10));
+      getAccuracyBonus(30) - getAccuracyBonus(10);
     expect(high.res.totalAtk - low.res.totalAtk).toBe(expected);
   });
 
@@ -144,7 +137,7 @@ describe('Combat Insight — resolver to-hit', () => {
     const expected =
       7
       + getAccuracyProficiency(12)
-      + getAccuracyBonus(attributeBonus(14)) // DEX
+      + getAccuracyBonus(14) // DEX
       + getIntHitBonus(18)
       + 1; // warrior/sword affinity
     expect(res.totalAtk).toBe(expected);
@@ -163,7 +156,7 @@ describe('Combat Insight — resolver to-hit', () => {
     const expected =
       7
       + getAccuracyProficiency(12)
-      + getAccuracyBonus(attributeBonus(14)) // WIS
+      + getAccuracyBonus(14) // WIS
       + getIntHitBonus(18); // no affinity term
     expect(spell.res.totalAtk).toBe(expected);
   });
@@ -186,7 +179,7 @@ describe('Combat Insight — resolver to-hit', () => {
     // Client preview bonus (CharacterPanel / StatPlanner / predictor share these terms).
     const previewBonus =
       getAccuracyProficiency(level)
-      + getAccuracyBonus(attributeBonus(dex))
+      + getAccuracyBonus(dex)
       + getCombatInsightBonus('dex', int)
       + 1; // affinity
     expect(res.totalAtk - 11).toBe(previewBonus);
@@ -209,10 +202,10 @@ describe('Combat Insight — resolver to-hit', () => {
     expect(prediction.shouldPredict).toBe(hitChance >= 0.7);
   });
 
-  it('leaves WIS critical-hit reduction unchanged', () => {
-    expect(getWisAntiCrit(10)).toBe(0);
-    expect(getWisAntiCrit(14)).toBeCloseTo(Math.sqrt(2) * 0.03, 10);
-    expect(getWisAntiCrit(20)).toBeCloseTo(Math.sqrt(5) * 0.03, 10);
+  it('keeps WIS critical-hit reduction at WIS / 2 percent (ENG-ATTR-002)', () => {
+    expect(getWisAntiCrit(10)).toBeCloseTo(0.05, 10);
+    expect(getWisAntiCrit(14)).toBeCloseTo(0.07, 10);
+    expect(getWisAntiCrit(20)).toBeCloseTo(0.10, 10);
     expect(getWisAntiCrit(200)).toBeCloseTo(0.15, 10);
   });
 

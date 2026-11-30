@@ -118,7 +118,7 @@ describe('resource formulas and approved ordinary level policy — no persistent
     const level = r.transition.after.level;
     const final = { maxHp: getEffectiveMaxHp('healer', 12, level, {}), maxCp: getEffectiveMaxCp(level, 10, 12, {}), maxMp: getEffectiveMaxMp(level, 10, {}), effectiveAc: getEffectiveAC('healer', 10, {}, false) };
     expect(applyLevelResourcePolicy({ levelGained: true, alive: true, current: { hp: 2, cp: 7, mp: 8 }, final }))
-      .toEqual({ maxHp: 50, hp: 50, maxCp: 51, cp: 7, maxMp: 112, mp: 8, effectiveAc: 9 });
+      .toEqual({ maxHp: 60, hp: 60, maxCp: 70, cp: 7, maxMp: 162, mp: 8, effectiveAc: 14 });
   });
 });
 

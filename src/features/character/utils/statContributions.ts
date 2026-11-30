@@ -26,7 +26,6 @@ import {
   getIntHitBonus,
 } from '@/lib/game-data';
 import { getWisAntiCrit } from '@/shared/formulas/combat';
-import { attributeBonus } from '@/shared/formulas/stats';
 
 export type StatKey = 'str' | 'dex' | 'con' | 'int' | 'wis' | 'cha';
 
@@ -86,7 +85,7 @@ export const STAT_CONTRIBUTIONS: Record<StatKey, {
       { label: 'Combat Insight', value: e => fmtPlus(getIntHitBonus(e)) },
       // INT is the accuracy attribute of arcane abilities only; each ability
       // names its own accuracy attribute.
-      { label: 'Arcane Accuracy', value: e => fmtPlus(getAccuracyBonus(attributeBonus(e))) },
+      { label: 'Arcane Accuracy', value: e => fmtPlus(getAccuracyBonus(e)) },
     ],
   },
   wis: {
@@ -129,7 +128,7 @@ if (import.meta.env.DEV) {
       ['DEX → Max MP', () => getMaxMp(10, 20)],
       ['STR → Damage floor', () => getStrDamageFloor(20)],
       ['DEX → Crit bonus', () => getDexCritBonus(20)],
-      ['INT → Accuracy bonus', () => getAccuracyBonus(attributeBonus(20))],
+      ['INT → Accuracy bonus', () => getAccuracyBonus(20)],
       ['INT → Combat Insight', () => getIntHitBonus(20)],
       ['WIS → Anti-crit', () => getWisAntiCrit(20)],
       ['CHA → Buy discount', () => getChaBuyDiscount(20)],

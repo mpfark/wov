@@ -29,4 +29,4 @@ Combat presentation has no alternative creature/death/timing/trace screens: node
 Character rows arrive by realtime; the browser poll is a 15 s safety net (4 s only while realtime is down) and unchanged rows keep object identity, preventing whole-game re-renders every few seconds.
 Combat workers reuse a warm-isolate HTTP connection pool and privileged RPC client; diagnostic lookups and writes never gate claim/resolve/commit or the dispatch response, so observability cannot delay gameplay.
 Phones (device short side under 768 CSS px) are refused at the app root before login, registries or routing load; no phone layouts are maintained, keeping UI work to tablet and desktop sizes.
-Attributes feed every formula through attributeBonus ((A-10)/2, unrounded) and round once per formula; no floor((A-10)/2) modifier exists, so odd attributes scale smoothly (ENG-ATTR-001).
+Formulas read raw attributes times their own coefficient and round once; no attribute bonus/modifier helper exists, so authors work with one number per attribute (ENG-ATTR-002).

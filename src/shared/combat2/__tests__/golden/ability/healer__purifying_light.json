@@ -6,7 +6,7 @@
       "characters": [
         {
           "id": "hero",
-          "hp": 399,
+          "hp": 390,
           "cp": 160,
           "mp": 0,
           "died": false
@@ -17,7 +17,7 @@
           "id": "spawn",
           "creature_id": "creature",
           "spawn_seq": 1,
-          "hp": 295,
+          "hp": 288,
           "is_alive": true,
           "damaged": true,
           "hostile_attempt": true,
@@ -33,7 +33,7 @@
           "target_character_id": "hero",
           "source_character_id": "hero",
           "stacks": 1,
-          "magnitude": 5,
+          "magnitude": 6,
           "config": {
             "source": "healer",
             "resolved_by": "client-loop",
@@ -41,7 +41,7 @@
             "stat": "wis",
             "duration_stat": "con",
             "activated_at_tick": 6,
-            "expires_after_tick": 15,
+            "expires_after_tick": 16,
             "interval_ticks": 1,
             "next_pulse_tick": 7,
             "presence_effect": true,
@@ -51,7 +51,7 @@
             "target_fighter_id": "f-hero",
             "target_entry_seq": 1
           },
-          "expires_at": "2026-09-09T12:00:20.000Z",
+          "expires_at": "2026-09-09T12:00:21.000Z",
           "next_due_at": "2026-09-09T12:00:04.000Z",
           "interval_ms": 2000,
           "is_reservation": false
@@ -107,10 +107,10 @@
             "id": "hero",
             "name": "hero"
           },
-          "amount": 5,
+          "amount": 6,
           "meta": {
             "effectKind": "party_regen",
-            "durationMs": 18000,
+            "durationMs": 19000,
             "intervalMs": 2000,
             "cpPerTick": 0
           },
@@ -128,8 +128,8 @@
             "id": "creature",
             "name": "Golden Wolf"
           },
-          "hitQuality": "normal",
-          "amount": 5,
+          "hitQuality": "strong",
+          "amount": 12,
           "meta": {
             "basicAttack": true,
             "isCrit": false,
@@ -150,8 +150,8 @@
             "id": "hero",
             "name": "hero"
           },
-          "hitQuality": "glancing",
-          "amount": 1,
+          "hitQuality": "normal",
+          "amount": 10,
           "meta": {
             "isCrit": false,
             "percentMitigated": 0,
@@ -188,7 +188,7 @@
       "characters": [
         {
           "id": "hero",
-          "hp": 391,
+          "hp": 386,
           "cp": 160,
           "mp": 0,
           "died": false
@@ -199,7 +199,7 @@
           "id": "spawn",
           "creature_id": "creature",
           "spawn_seq": 1,
-          "hp": 295,
+          "hp": 288,
           "is_alive": true,
           "damaged": true,
           "hostile_attempt": true,
@@ -215,7 +215,7 @@
           "target_character_id": "hero",
           "source_character_id": "hero",
           "stacks": 1,
-          "magnitude": 5,
+          "magnitude": 6,
           "config": {
             "source": "healer",
             "resolved_by": "client-loop",
@@ -223,7 +223,7 @@
             "stat": "wis",
             "duration_stat": "con",
             "activated_at_tick": 6,
-            "expires_after_tick": 15,
+            "expires_after_tick": 16,
             "interval_ticks": 1,
             "next_pulse_tick": 7,
             "presence_effect": true,
@@ -233,7 +233,7 @@
             "target_fighter_id": "f-hero",
             "target_entry_seq": 1
           },
-          "expires_at": "2026-09-09T12:00:20.000Z",
+          "expires_at": "2026-09-09T12:00:21.000Z",
           "next_due_at": "2026-09-09T12:00:04.000Z",
           "interval_ms": 2000,
           "is_reservation": false
@@ -289,10 +289,10 @@
             "id": "hero",
             "name": "hero"
           },
-          "amount": 5,
+          "amount": 6,
           "meta": {
             "effectKind": "party_regen",
-            "durationMs": 18000,
+            "durationMs": 19000,
             "intervalMs": 2000,
             "cpPerTick": 0
           },
@@ -310,8 +310,8 @@
             "id": "creature",
             "name": "Golden Wolf"
           },
-          "hitQuality": "normal",
-          "amount": 5,
+          "hitQuality": "strong",
+          "amount": 12,
           "meta": {
             "basicAttack": true,
             "isCrit": false,
@@ -333,7 +333,7 @@
             "name": "hero"
           },
           "hitQuality": "normal",
-          "amount": 9,
+          "amount": 14,
           "meta": {
             "isCrit": false,
             "percentMitigated": 0,
@@ -370,7 +370,7 @@
       "characters": [
         {
           "id": "hero",
-          "hp": 389,
+          "hp": 383,
           "cp": 160,
           "mp": 0,
           "died": false
@@ -381,7 +381,7 @@
           "id": "spawn",
           "creature_id": "creature",
           "spawn_seq": 1,
-          "hp": 293,
+          "hp": 287,
           "is_alive": true,
           "damaged": true,
           "hostile_attempt": true,
@@ -397,7 +397,7 @@
           "target_character_id": "hero",
           "source_character_id": "hero",
           "stacks": 1,
-          "magnitude": 5,
+          "magnitude": 6,
           "config": {
             "source": "healer",
             "resolved_by": "client-loop",
@@ -405,7 +405,7 @@
             "stat": "wis",
             "duration_stat": "con",
             "activated_at_tick": 6,
-            "expires_after_tick": 15,
+            "expires_after_tick": 16,
             "interval_ticks": 1,
             "next_pulse_tick": 7,
             "presence_effect": true,
@@ -415,7 +415,7 @@
             "target_fighter_id": "f-hero",
             "target_entry_seq": 1
           },
-          "expires_at": "2026-09-09T12:00:20.000Z",
+          "expires_at": "2026-09-09T12:00:21.000Z",
           "next_due_at": "2026-09-09T12:00:04.000Z",
           "interval_ms": 2000,
           "is_reservation": false
@@ -471,10 +471,10 @@
             "id": "hero",
             "name": "hero"
           },
-          "amount": 5,
+          "amount": 6,
           "meta": {
             "effectKind": "party_regen",
-            "durationMs": 18000,
+            "durationMs": 19000,
             "intervalMs": 2000,
             "cpPerTick": 0
           },
@@ -493,7 +493,7 @@
             "name": "Golden Wolf"
           },
           "hitQuality": "strong",
-          "amount": 7,
+          "amount": 13,
           "meta": {
             "basicAttack": true,
             "isCrit": false,
@@ -515,7 +515,7 @@
             "name": "hero"
           },
           "hitQuality": "strong",
-          "amount": 11,
+          "amount": 17,
           "meta": {
             "isCrit": true,
             "percentMitigated": 0,
@@ -552,7 +552,7 @@
       "characters": [
         {
           "id": "hero",
-          "hp": 393,
+          "hp": 388,
           "cp": 160,
           "mp": 0,
           "died": false
@@ -563,7 +563,7 @@
           "id": "spawn",
           "creature_id": "creature",
           "spawn_seq": 1,
-          "hp": 293,
+          "hp": 287,
           "is_alive": true,
           "damaged": true,
           "hostile_attempt": true,
@@ -579,7 +579,7 @@
           "target_character_id": "hero",
           "source_character_id": "hero",
           "stacks": 1,
-          "magnitude": 5,
+          "magnitude": 6,
           "config": {
             "source": "healer",
             "resolved_by": "client-loop",
@@ -587,7 +587,7 @@
             "stat": "wis",
             "duration_stat": "con",
             "activated_at_tick": 6,
-            "expires_after_tick": 15,
+            "expires_after_tick": 16,
             "interval_ticks": 1,
             "next_pulse_tick": 7,
             "presence_effect": true,
@@ -597,7 +597,7 @@
             "target_fighter_id": "f-hero",
             "target_entry_seq": 1
           },
-          "expires_at": "2026-09-09T12:00:20.000Z",
+          "expires_at": "2026-09-09T12:00:21.000Z",
           "next_due_at": "2026-09-09T12:00:04.000Z",
           "interval_ms": 2000,
           "is_reservation": false
@@ -653,10 +653,10 @@
             "id": "hero",
             "name": "hero"
           },
-          "amount": 5,
+          "amount": 6,
           "meta": {
             "effectKind": "party_regen",
-            "durationMs": 18000,
+            "durationMs": 19000,
             "intervalMs": 2000,
             "cpPerTick": 0
           },
@@ -675,7 +675,7 @@
             "name": "Golden Wolf"
           },
           "hitQuality": "strong",
-          "amount": 7,
+          "amount": 13,
           "meta": {
             "basicAttack": true,
             "isCrit": false,
@@ -697,7 +697,7 @@
             "name": "hero"
           },
           "hitQuality": "normal",
-          "amount": 7,
+          "amount": 12,
           "meta": {
             "isCrit": false,
             "percentMitigated": 0,

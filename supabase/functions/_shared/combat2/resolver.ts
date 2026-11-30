@@ -11,7 +11,6 @@ import { getCreatureXp, getXpPenalty } from './rules/xp.ts';
 import { getChaGoldMultiplier } from './rules/economy.ts';
 import { getPartyXpBonus } from './rules/party-xp.ts';
 import { getCreatureDamageDie, getCreatureAttackBonus, CREATURE_CRIT_MULT, HIT_QUALITY_MULT, getEffectiveAC, type WeaponProgressionConfig } from './rules/combat.ts';
-import { attributeBonus } from './rules/stats.ts';
 import { effectiveItemStats } from './rules/items.ts';
 import { getCpRegen, getEffectiveMaxCp, getEffectiveMaxHp, getEffectiveMaxMp, getMilestoneCpRegen } from './rules/resources.ts';
 import { applyMitigationPipeline, readMitigationParams } from './mitigation.ts';
@@ -1571,7 +1570,7 @@ export function resolveNodeTick(snapshot: NodeSnapshot, deps: ResolveDeps): Prop
     }
 
     const die = getCreatureDamageDie(creature.row.level, creature.row.rarity ?? 'common');
-    const strMod = attributeBonus(creature.row.stats?.str ?? 10);
+    const strMod = (creature.row.stats?.str ?? 10) / 2;
     const unreducedBase = flatMagnitude > 0
       ? flatMagnitude
       : Math.max(1, Math.floor(rng.roll(`${stream}:dmg`, die, targetFighter.character_id, tick) + strMod));

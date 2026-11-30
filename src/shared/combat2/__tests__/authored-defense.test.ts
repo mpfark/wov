@@ -13,8 +13,8 @@ const NOW = '2026-09-04T00:00:00.000Z';
 const CHARACTER = 'aaaa0000-0000-4000-8000-000000000001';
 const FIGHTER = 'aaaa0000-0000-4000-8000-000000000002';
 // Independently calculated from the checked-in STR/WIS diminishing_float formulas.
-const PERCENT = 0.1 + Math.min(0.12, Math.sqrt(4) * 0.02); // STR 18
-const FLAT = Math.round(6 + Math.min(18, Math.sqrt(4) * 1.8)); // WIS 18
+const PERCENT = 0.139996; // ENG-ATTR-002: 0.10 + 0.002222 x STR 18 (matches the pre-rebalance value at 18)
+const FLAT = 10; // ENG-ATTR-002: round(6 + 0.2 x WIS 18)
 
 function snapshot(): NodeSnapshot {
   return {
@@ -125,7 +125,7 @@ describe('real authored defensive activation → proposal → decoded next tick'
   it('allows zero integer reduction on a small landed hit without losing the fraction', () => {
     const input = next(activate('battle_cry'));
     input.creatures[0].level = 1;
-    input.creatures[0].stats = { str: 1 };
+    input.creatures[0].stats = { str: -9 }; // ENG-ATTR-002: STR/2 = -4.5 keeps the landed hit at its 1-damage floor
     const { out } = seeded(input, out => attacks(out)[0]?.hitQuality === 'normal');
     expect(input.effects.find(e => e.kind === 'mitigation')?.magnitude).toBe(PERCENT);
     expect(attacks(out)[0]).toMatchObject({ amount: 1, meta: { percentMitigated: 0 } });
@@ -168,7 +168,7 @@ describe('real authored defensive activation → proposal → decoded next tick'
     const proposal = activate('divine_challenge');
     const mitigation = proposal.effects_insert.filter(effect => effect.kind === 'mitigation');
     expect(mitigation).toHaveLength(1);
-    expect(mitigation[0]).toMatchObject({ magnitude: FLAT, config: { mitigation_mode: 'flat' }, expires_at: '2026-09-04T00:00:33.000Z' });
+    expect(mitigation[0]).toMatchObject({ magnitude: FLAT, config: { mitigation_mode: 'flat' }, expires_at: '2026-09-04T00:00:34.000Z' });
     expect(proposal.events.find(e => e.kind === 'buff_applied')?.amount).toBe(FLAT);
     expect(proposal.characters.find(c => c.id === CHARACTER)?.cp).toBe(340);
     const input = next(proposal);

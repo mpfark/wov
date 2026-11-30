@@ -8,7 +8,6 @@
  * State classification: Local UI state (synced from server but owned locally for rendering)
  */
 import { useState, useCallback } from 'react';
-import { attributeBonus } from '@/lib/game-data';
 import { LEGACY_AMBUSH_MULT } from '@/shared/config/mechanic-templates';
 import { mapServerEffectsToStacks, type ServerDotState } from '../utils/mapServerEffectsToBuffState';
 import type {
@@ -125,8 +124,7 @@ export function useBuffState(params: UseBuffStateParams) {
 
   // ── Add poison stack from server proc event ──
   const handleAddPoisonStack = useCallback((creatureId: string) => {
-    const dexMod = attributeBonus(characterDex);
-    const dmgPerTick = Math.max(1, Math.floor(dexMod * 1.2 * 0.67));
+    const dmgPerTick = Math.max(1, Math.floor(characterDex * 0.3 * 0.67));
     const creature = creatures.find(c => c.id === creatureId);
     setPoisonStacks(prev => {
       const existing = prev[creatureId];
@@ -148,13 +146,12 @@ export function useBuffState(params: UseBuffStateParams) {
 
   // ── Add ignite stack from server proc event ──
   const handleAddIgniteStack = useCallback((creatureId: string) => {
-    const intMod = attributeBonus(characterInt);
-    const dmgPerTick = Math.max(1, Math.floor(intMod * 0.7 * 0.67));
+    const dmgPerTick = Math.max(1, Math.floor(characterInt * 0.175 * 0.67));
     const creature = creatures.find(c => c.id === creatureId);
     setIgniteStacks(prev => {
       const existing = prev[creatureId];
       const newStacks = existing ? Math.min(existing.stacks + 1, 5) : 1;
-      const duration = Math.min(45000, 30000 + intMod * 1000);
+      const duration = Math.min(45000, 30000 + characterInt * 250);
       return { ...prev, [creatureId]: {
         stacks: newStacks, damagePerTick: dmgPerTick, expiresAt: Date.now() + duration,
         creatureName: existing?.creatureName || creature?.name || 'Unknown',

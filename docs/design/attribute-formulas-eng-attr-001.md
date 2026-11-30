@@ -1,6 +1,6 @@
 # ENG-ATTR-001 — Attributes i stedet for modifiers (fase 1: formeltabel)
 
-Status: **godkendt af Mik 2026-11-30, implementeret i kildekoden; kampserveren er ikke udrullet endnu.**
+Status: **erstattet af ENG-ATTR-002 (rå attributter), se attribute-formulas-eng-attr-002.md.**
 
 Princip: hvert modifier-led `k × floor((A−10)/2)` bliver `k/2 × (A−10)`, og afrunding flyttes til sidst i formlen. Ved lige attributes giver det præcis samme tal som i dag; ved ulige attributes (13, 15, 17 …) tæller det halve point nu med, så skaleringen bliver jævn i stedet for trinvis.
 

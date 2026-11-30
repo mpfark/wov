@@ -235,7 +235,8 @@
         "max_stacks_calc": {
           "base": 5,
           "unit": "count",
-          "terms": []
+          "terms": [],
+          "attrScale": "raw"
         }
       },
       "default_damage_type": "physical",
@@ -261,7 +262,8 @@
         "max_stacks_calc": {
           "base": 1,
           "unit": "count",
-          "terms": []
+          "terms": [],
+          "attrScale": "raw"
         }
       },
       "default_damage_type": null,
@@ -304,7 +306,8 @@
         "max_stacks_calc": {
           "base": 5,
           "unit": "count",
-          "terms": []
+          "terms": [],
+          "attrScale": "raw"
         }
       },
       "default_damage_type": "fire",
@@ -340,13 +343,12 @@
               "role": "secondary",
               "stat": "cha",
               "source": "stat",
-              "transform": {
-                "cap": 4,
-                "kind": "diminishing"
-              },
-              "clampAtZero": true
+              "clampAtZero": true,
+              "mult": 0.111111
             }
-          ]
+          ],
+          "attrScale": "raw",
+          "cap": 7
         }
       },
       "default_damage_type": "poison",
@@ -373,7 +375,8 @@
         "max_stacks_calc": {
           "base": 3,
           "unit": "count",
-          "terms": []
+          "terms": [],
+          "attrScale": "raw"
         }
       },
       "default_damage_type": "fire",
@@ -435,22 +438,18 @@
               "fallbackDie": 4
             },
             {
-              "mult": 1,
+              "mult": 0.25,
               "role": "primary",
               "stat": "str",
-              "label": "raw modifier",
+              "label": "attribute",
               "source": "stat"
             },
             {
-              "mult": 1,
+              "mult": 0.25,
               "role": "primary",
               "stat": "str",
               "source": "stat",
               "rounding": "round",
-              "transform": {
-                "kind": "soft",
-                "profile": "damage"
-              },
               "clampAtZero": true
             },
             {
@@ -460,7 +459,8 @@
             }
           ],
           "version": 2,
-          "rounding": "none"
+          "rounding": "none",
+          "attrScale": "raw"
         },
         "duration_calc": null,
         "interval_ms": null,
@@ -541,22 +541,18 @@
                 "fallbackDie": 4
               },
               {
-                "mult": 1,
+                "mult": 0.25,
                 "role": "primary",
                 "stat": "str",
-                "label": "raw modifier",
+                "label": "attribute",
                 "source": "stat"
               },
               {
-                "mult": 1,
+                "mult": 0.25,
                 "role": "primary",
                 "stat": "str",
                 "source": "stat",
                 "rounding": "round",
-                "transform": {
-                  "kind": "soft",
-                  "profile": "damage"
-                },
                 "clampAtZero": true
               },
               {
@@ -566,7 +562,8 @@
               }
             ],
             "version": 2,
-            "rounding": "none"
+            "rounding": "none",
+            "attrScale": "raw"
           },
           "duration_calc": null,
           "interval_ms": null,
@@ -619,24 +616,20 @@
         "cp_cost": 60,
         "cp_reserve_pct": null,
         "amount_calc": {
-          "cap": null,
+          "cap": 0.6,
           "base": 0.4,
           "note": "CHA dodge chance",
           "unit": "percent",
           "floor": null,
           "terms": [
             {
-              "mult": 1,
+              "mult": 0.003333,
               "stat": "cha",
               "source": "stat",
-              "transform": {
-                "cap": 0.2,
-                "kind": "diminishing_float",
-                "perPoint": 0.03
-              },
               "clampAtZero": true
             }
-          ]
+          ],
+          "attrScale": "raw"
         },
         "duration_calc": {
           "cap": 15000,
@@ -645,11 +638,12 @@
           "unit": "ms",
           "terms": [
             {
-              "mult": 500,
+              "mult": 125,
               "stat": "dex",
               "source": "stat"
             }
-          ]
+          ],
+          "attrScale": "raw"
         },
         "interval_ms": null,
         "effect_config": {
@@ -703,24 +697,20 @@
           "cp_reserve_pct": null,
           "target_type": "self",
           "amount_calc": {
-            "cap": null,
+            "cap": 0.6,
             "base": 0.4,
             "note": "CHA dodge chance",
             "unit": "percent",
             "floor": null,
             "terms": [
               {
-                "mult": 1,
+                "mult": 0.003333,
                 "stat": "cha",
                 "source": "stat",
-                "transform": {
-                  "cap": 0.2,
-                  "kind": "diminishing_float",
-                  "perPoint": 0.03
-                },
                 "clampAtZero": true
               }
-            ]
+            ],
+            "attrScale": "raw"
           },
           "duration_calc": {
             "cap": 15000,
@@ -729,11 +719,12 @@
             "unit": "ms",
             "terms": [
               {
-                "mult": 500,
+                "mult": 125,
                 "stat": "dex",
                 "source": "stat"
               }
-            ]
+            ],
+            "attrScale": "raw"
           },
           "interval_ms": null,
           "mechanic_calcs": {},
@@ -780,24 +771,20 @@
         "cp_cost": 50,
         "cp_reserve_pct": 0.2,
         "amount_calc": {
-          "cap": null,
+          "cap": 0.45,
           "base": 0.25,
           "note": "DEX hit-proc chance",
           "unit": "percent",
           "floor": null,
           "terms": [
             {
-              "mult": 1,
+              "mult": 0.004444,
               "stat": "dex",
               "source": "stat",
-              "transform": {
-                "cap": 0.2,
-                "kind": "diminishing_float",
-                "perPoint": 0.04
-              },
               "clampAtZero": true
             }
-          ]
+          ],
+          "attrScale": "raw"
         },
         "duration_calc": null,
         "interval_ms": null,
@@ -807,7 +794,7 @@
           "stack_noun": "poison",
           "effect_type": "poison",
           "resolved_by": "combat-tick",
-          "dot_stat_mult": 1.2,
+          "dot_stat_mult": 0.3,
           "consumes_all_cp": true,
           "dot_duration_ms": 25000,
           "dot_global_mult": 0.67,
@@ -818,17 +805,17 @@
               {
                 "stat": "cha",
                 "source": "stat",
-                "transform": {
-                  "cap": 4,
-                  "kind": "diminishing"
-                },
-                "clampAtZero": true
+                "clampAtZero": true,
+                "mult": 0.111111
               }
-            ]
+            ],
+            "attrScale": "raw",
+            "cap": 7
           },
           "mutually_exclusive_with": [
             "ignite"
-          ]
+          ],
+          "attr_scale": "raw"
         },
         "combat_text": {
           "proc_text": "{attacker}'s attack poisons {target}!",
@@ -848,13 +835,12 @@
               {
                 "stat": "cha",
                 "source": "stat",
-                "transform": {
-                  "cap": 4,
-                  "kind": "diminishing"
-                },
-                "clampAtZero": true
+                "clampAtZero": true,
+                "mult": 0.111111
               }
-            ]
+            ],
+            "attrScale": "raw",
+            "cap": 7
           }
         },
         "calc_version": 2,
@@ -903,24 +889,20 @@
           "cp_reserve_pct": 0.2,
           "target_type": "self",
           "amount_calc": {
-            "cap": null,
+            "cap": 0.45,
             "base": 0.25,
             "note": "DEX hit-proc chance",
             "unit": "percent",
             "floor": null,
             "terms": [
               {
-                "mult": 1,
+                "mult": 0.004444,
                 "stat": "dex",
                 "source": "stat",
-                "transform": {
-                  "cap": 0.2,
-                  "kind": "diminishing_float",
-                  "perPoint": 0.04
-                },
                 "clampAtZero": true
               }
-            ]
+            ],
+            "attrScale": "raw"
           },
           "duration_calc": null,
           "interval_ms": null,
@@ -933,13 +915,12 @@
                 {
                   "stat": "cha",
                   "source": "stat",
-                  "transform": {
-                    "cap": 4,
-                    "kind": "diminishing"
-                  },
-                  "clampAtZero": true
+                  "clampAtZero": true,
+                  "mult": 0.111111
                 }
-              ]
+              ],
+              "attrScale": "raw",
+              "cap": 7
             }
           },
           "effect_config": {
@@ -1004,19 +985,15 @@
               "fallbackDie": 4
             },
             {
-              "mult": 1,
+              "mult": 0.25,
               "stat": "dex",
-              "label": "raw modifier",
+              "label": "attribute",
               "source": "stat"
             },
             {
-              "mult": 1,
+              "mult": 0.25,
               "stat": "dex",
               "source": "stat",
-              "transform": {
-                "kind": "soft",
-                "profile": "damage"
-              },
               "clampAtZero": true
             },
             {
@@ -1026,7 +1003,8 @@
             }
           ],
           "version": 2,
-          "rounding": "none"
+          "rounding": "none",
+          "attrScale": "raw"
         },
         "duration_calc": null,
         "interval_ms": null,
@@ -1060,17 +1038,14 @@
             "floor": null,
             "terms": [
               {
-                "mult": 0.02,
+                "mult": 0.005,
                 "stat": "cha",
                 "source": "stat",
-                "transform": {
-                  "kind": "soft",
-                  "profile": "stacking"
-                },
                 "clampAtZero": true
               }
             ],
-            "version": 2
+            "version": 2,
+            "attrScale": "raw"
           }
         },
         "calc_version": 2,
@@ -1129,19 +1104,15 @@
                 "fallbackDie": 4
               },
               {
-                "mult": 1,
+                "mult": 0.25,
                 "stat": "dex",
-                "label": "raw modifier",
+                "label": "attribute",
                 "source": "stat"
               },
               {
-                "mult": 1,
+                "mult": 0.25,
                 "stat": "dex",
                 "source": "stat",
-                "transform": {
-                  "kind": "soft",
-                  "profile": "damage"
-                },
                 "clampAtZero": true
               },
               {
@@ -1151,7 +1122,8 @@
               }
             ],
             "version": 2,
-            "rounding": "none"
+            "rounding": "none",
+            "attrScale": "raw"
           },
           "duration_calc": null,
           "interval_ms": null,
@@ -1164,17 +1136,14 @@
               "floor": null,
               "terms": [
                 {
-                  "mult": 0.02,
+                  "mult": 0.005,
                   "stat": "cha",
                   "source": "stat",
-                  "transform": {
-                    "kind": "soft",
-                    "profile": "stacking"
-                  },
                   "clampAtZero": true
                 }
               ],
-              "version": 2
+              "version": 2,
+              "attrScale": "raw"
             }
           },
           "effect_config": {
@@ -1237,12 +1206,13 @@
           "floor": null,
           "terms": [
             {
-              "mult": 0.05,
+              "mult": 0.0125,
               "stat": "cha",
               "source": "stat",
               "clampAtZero": true
             }
-          ]
+          ],
+          "attrScale": "raw"
         },
         "duration_calc": {
           "cap": 25000,
@@ -1251,11 +1221,12 @@
           "unit": "ms",
           "terms": [
             {
-              "mult": 1000,
+              "mult": 250,
               "stat": "dex",
               "source": "stat"
             }
-          ]
+          ],
+          "attrScale": "raw"
         },
         "interval_ms": null,
         "effect_config": {
@@ -1318,12 +1289,13 @@
             "floor": null,
             "terms": [
               {
-                "mult": 0.05,
+                "mult": 0.0125,
                 "stat": "cha",
                 "source": "stat",
                 "clampAtZero": true
               }
-            ]
+            ],
+            "attrScale": "raw"
           },
           "duration_calc": {
             "cap": 25000,
@@ -1332,11 +1304,12 @@
             "unit": "ms",
             "terms": [
               {
-                "mult": 1000,
+                "mult": 250,
                 "stat": "dex",
                 "source": "stat"
               }
-            ]
+            ],
+            "attrScale": "raw"
           },
           "interval_ms": null,
           "mechanic_calcs": {},
@@ -1394,12 +1367,13 @@
           "floor": 1,
           "terms": [
             {
-              "mult": 1,
+              "mult": 0.25,
               "role": "primary",
               "stat": "cha",
               "source": "stat"
             }
-          ]
+          ],
+          "attrScale": "raw"
         },
         "duration_calc": {
           "cap": 30000,
@@ -1408,13 +1382,14 @@
           "unit": "ms",
           "terms": [
             {
-              "mult": 1000,
+              "mult": 250,
               "role": "secondary",
               "stat": "int",
               "source": "stat",
               "clampAtZero": true
             }
-          ]
+          ],
+          "attrScale": "raw"
         },
         "interval_ms": 3000,
         "effect_config": {
@@ -1481,12 +1456,13 @@
             "floor": 1,
             "terms": [
               {
-                "mult": 1,
+                "mult": 0.25,
                 "role": "primary",
                 "stat": "wis",
                 "source": "stat"
               }
-            ]
+            ],
+            "attrScale": "raw"
           },
           "duration_calc": {
             "cap": 30000,
@@ -1495,13 +1471,14 @@
             "unit": "ms",
             "terms": [
               {
-                "mult": 1000,
+                "mult": 250,
                 "role": "secondary",
                 "stat": "con",
                 "source": "stat",
                 "clampAtZero": true
               }
-            ]
+            ],
+            "attrScale": "raw"
           },
           "interval_ms": 3000,
           "mechanic_calcs": {},
@@ -1561,15 +1538,11 @@
           "floor": 1,
           "terms": [
             {
-              "mult": 2,
+              "mult": 0.5,
               "role": "primary",
               "stat": "cha",
               "source": "stat",
               "rounding": "round",
-              "transform": {
-                "kind": "soft",
-                "profile": "damage"
-              },
               "clampAtZero": true
             },
             {
@@ -1579,7 +1552,8 @@
             }
           ],
           "version": 2,
-          "rounding": "floor"
+          "rounding": "floor",
+          "attrScale": "raw"
         },
         "duration_calc": null,
         "interval_ms": null,
@@ -1650,15 +1624,11 @@
             "floor": 1,
             "terms": [
               {
-                "mult": 2,
+                "mult": 0.5,
                 "role": "primary",
                 "stat": "int",
                 "source": "stat",
                 "rounding": "round",
-                "transform": {
-                  "kind": "soft",
-                  "profile": "damage"
-                },
                 "clampAtZero": true
               },
               {
@@ -1668,7 +1638,8 @@
               }
             ],
             "version": 2,
-            "rounding": "floor"
+            "rounding": "floor",
+            "attrScale": "raw"
           },
           "duration_calc": null,
           "interval_ms": null,
@@ -1719,24 +1690,20 @@
         "cp_cost": 25,
         "cp_reserve_pct": null,
         "amount_calc": {
-          "cap": null,
+          "cap": 0.4,
           "base": 0.25,
           "note": "CHA-scaled outgoing-damage reduction",
           "unit": "percent",
           "floor": null,
           "terms": [
             {
-              "mult": 1,
+              "mult": 0.002222,
               "stat": "cha",
               "source": "stat",
-              "transform": {
-                "cap": 0.15,
-                "kind": "diminishing_float",
-                "perPoint": 0.02
-              },
               "clampAtZero": true
             }
-          ]
+          ],
+          "attrScale": "raw"
         },
         "duration_calc": {
           "cap": 15000,
@@ -1745,12 +1712,13 @@
           "unit": "ms",
           "terms": [
             {
-              "mult": 1000,
+              "mult": 250,
               "stat": "int",
               "source": "stat",
               "clampAtZero": true
             }
-          ]
+          ],
+          "attrScale": "raw"
         },
         "interval_ms": null,
         "effect_config": {
@@ -1806,24 +1774,20 @@
           "cp_reserve_pct": null,
           "target_type": "enemy",
           "amount_calc": {
-            "cap": null,
+            "cap": 0.4,
             "base": 0.25,
             "note": "scaling stat = INT for bards",
             "unit": "percent",
             "floor": null,
             "terms": [
               {
-                "mult": 1,
+                "mult": 0.002222,
                 "stat": "int",
                 "source": "stat",
-                "transform": {
-                  "cap": 0.15,
-                  "kind": "diminishing_float",
-                  "perPoint": 0.02
-                },
                 "clampAtZero": true
               }
-            ]
+            ],
+            "attrScale": "raw"
           },
           "duration_calc": {
             "cap": 15000,
@@ -1832,12 +1796,13 @@
             "unit": "ms",
             "terms": [
               {
-                "mult": 1000,
+                "mult": 250,
                 "stat": "int",
                 "source": "stat",
                 "clampAtZero": true
               }
-            ]
+            ],
+            "attrScale": "raw"
           },
           "interval_ms": null,
           "mechanic_calcs": {},
@@ -1891,14 +1856,10 @@
           "floor": 8,
           "terms": [
             {
-              "mult": 4,
+              "mult": 1,
               "stat": "cha",
               "source": "stat",
               "rounding": "round",
-              "transform": {
-                "kind": "soft",
-                "profile": "burst"
-              },
               "clampAtZero": true
             },
             {
@@ -1908,7 +1869,8 @@
             }
           ],
           "version": 2,
-          "rounding": "none"
+          "rounding": "none",
+          "attrScale": "raw"
         },
         "duration_calc": null,
         "interval_ms": null,
@@ -1936,14 +1898,15 @@
             "floor": null,
             "terms": [
               {
-                "mult": 0.5,
+                "mult": 0.125,
                 "stat": "int",
                 "source": "stat",
                 "rounding": "floor",
                 "clampAtZero": true
               }
             ],
-            "version": 2
+            "version": 2,
+            "attrScale": "raw"
           }
         },
         "calc_version": 2,
@@ -1994,14 +1957,10 @@
             "floor": 8,
             "terms": [
               {
-                "mult": 4,
+                "mult": 1,
                 "stat": "cha",
                 "source": "stat",
                 "rounding": "round",
-                "transform": {
-                  "kind": "soft",
-                  "profile": "burst"
-                },
                 "clampAtZero": true
               },
               {
@@ -2011,7 +1970,8 @@
               }
             ],
             "version": 2,
-            "rounding": "none"
+            "rounding": "none",
+            "attrScale": "raw"
           },
           "duration_calc": null,
           "interval_ms": null,
@@ -2024,14 +1984,15 @@
               "floor": null,
               "terms": [
                 {
-                  "mult": 0.5,
+                  "mult": 0.125,
                   "stat": "int",
                   "source": "stat",
                   "rounding": "floor",
                   "clampAtZero": true
                 }
               ],
-              "version": 2
+              "version": 2,
+              "attrScale": "raw"
             }
           },
           "effect_config": {
@@ -2089,12 +2050,13 @@
           "floor": 2,
           "terms": [
             {
-              "mult": 1,
+              "mult": 0.25,
               "stat": "cha",
               "source": "stat",
               "clampAtZero": true
             }
-          ]
+          ],
+          "attrScale": "raw"
         },
         "duration_calc": {
           "cap": 180000,
@@ -2104,12 +2066,13 @@
           "floor": 60000,
           "terms": [
             {
-              "mult": 8000,
+              "mult": 2000,
               "stat": "int",
               "source": "stat",
               "clampAtZero": true
             }
-          ]
+          ],
+          "attrScale": "raw"
         },
         "interval_ms": null,
         "effect_config": {
@@ -2120,13 +2083,14 @@
             "floor": 1,
             "terms": [
               {
-                "mult": 0.5,
+                "mult": 0.125,
                 "stat": "cha",
                 "source": "stat",
                 "rounding": "ceil",
                 "clampAtZero": true
               }
-            ]
+            ],
+            "attrScale": "raw"
           },
           "cp_stat": "cha",
           "hp_stat": "cha",
@@ -2150,13 +2114,14 @@
             "floor": 1,
             "terms": [
               {
-                "mult": 0.5,
+                "mult": 0.125,
                 "stat": "cha",
                 "source": "stat",
                 "rounding": "ceil",
                 "clampAtZero": true
               }
-            ]
+            ],
+            "attrScale": "raw"
           }
         },
         "calc_version": 2,
@@ -2209,12 +2174,13 @@
             "floor": 2,
             "terms": [
               {
-                "mult": 1,
+                "mult": 0.25,
                 "stat": "cha",
                 "source": "stat",
                 "clampAtZero": true
               }
-            ]
+            ],
+            "attrScale": "raw"
           },
           "duration_calc": {
             "cap": 180000,
@@ -2224,12 +2190,13 @@
             "floor": 60000,
             "terms": [
               {
-                "mult": 8000,
+                "mult": 2000,
                 "stat": "int",
                 "source": "stat",
                 "clampAtZero": true
               }
-            ]
+            ],
+            "attrScale": "raw"
           },
           "interval_ms": null,
           "mechanic_calcs": {
@@ -2240,13 +2207,14 @@
               "floor": 1,
               "terms": [
                 {
-                  "mult": 0.5,
+                  "mult": 0.125,
                   "stat": "cha",
                   "source": "stat",
                   "rounding": "ceil",
                   "clampAtZero": true
                 }
-              ]
+              ],
+              "attrScale": "raw"
             }
           },
           "effect_config": {
@@ -2257,13 +2225,14 @@
               "floor": 1,
               "terms": [
                 {
-                  "mult": 0.5,
+                  "mult": 0.125,
                   "stat": "cha",
                   "source": "stat",
                   "rounding": "ceil",
                   "clampAtZero": true
                 }
-              ]
+              ],
+              "attrScale": "raw"
             },
             "stat_roles": {
               "cp_stat": "primary",
@@ -2320,7 +2289,7 @@
           "floor": null,
           "terms": [
             {
-              "mult": 2,
+              "mult": 0.5,
               "role": "primary",
               "stat": "wis",
               "source": "stat"
@@ -2330,7 +2299,8 @@
               "source": "level",
               "rounding": "floor"
             }
-          ]
+          ],
+          "attrScale": "raw"
         },
         "duration_calc": {
           "cap": 60000,
@@ -2339,13 +2309,14 @@
           "unit": "ms",
           "terms": [
             {
-              "mult": 2000,
+              "mult": 500,
               "role": "secondary",
               "stat": "con",
               "source": "stat",
               "clampAtZero": true
             }
-          ]
+          ],
+          "attrScale": "raw"
         },
         "interval_ms": null,
         "effect_config": {
@@ -2411,7 +2382,7 @@
             "floor": null,
             "terms": [
               {
-                "mult": 2,
+                "mult": 0.5,
                 "role": "primary",
                 "stat": "wis",
                 "source": "stat"
@@ -2421,7 +2392,8 @@
                 "source": "level",
                 "rounding": "floor"
               }
-            ]
+            ],
+            "attrScale": "raw"
           },
           "duration_calc": {
             "cap": 60000,
@@ -2430,13 +2402,14 @@
             "unit": "ms",
             "terms": [
               {
-                "mult": 2000,
+                "mult": 500,
                 "role": "secondary",
                 "stat": "con",
                 "source": "stat",
                 "clampAtZero": true
               }
-            ]
+            ],
+            "attrScale": "raw"
           },
           "interval_ms": null,
           "mechanic_calcs": {},
@@ -2495,7 +2468,7 @@
           "floor": 3,
           "terms": [
             {
-              "mult": 3,
+              "mult": 0.75,
               "role": "primary",
               "stat": "wis",
               "source": "stat"
@@ -2504,7 +2477,8 @@
               "mult": 1,
               "source": "level"
             }
-          ]
+          ],
+          "attrScale": "raw"
         },
         "duration_calc": null,
         "interval_ms": null,
@@ -2565,7 +2539,7 @@
             "floor": 3,
             "terms": [
               {
-                "mult": 3,
+                "mult": 0.75,
                 "role": "primary",
                 "stat": "wis",
                 "source": "stat"
@@ -2574,7 +2548,8 @@
                 "mult": 1,
                 "source": "level"
               }
-            ]
+            ],
+            "attrScale": "raw"
           },
           "duration_calc": null,
           "interval_ms": null,
@@ -2627,12 +2602,13 @@
           "floor": 1,
           "terms": [
             {
-              "mult": 1,
+              "mult": 0.25,
               "role": "primary",
               "stat": "wis",
               "source": "stat"
             }
-          ]
+          ],
+          "attrScale": "raw"
         },
         "duration_calc": {
           "cap": 30000,
@@ -2641,13 +2617,14 @@
           "unit": "ms",
           "terms": [
             {
-              "mult": 1000,
+              "mult": 250,
               "role": "secondary",
               "stat": "con",
               "source": "stat",
               "clampAtZero": true
             }
-          ]
+          ],
+          "attrScale": "raw"
         },
         "interval_ms": 3000,
         "effect_config": {
@@ -2714,12 +2691,13 @@
             "floor": 1,
             "terms": [
               {
-                "mult": 1,
+                "mult": 0.25,
                 "role": "primary",
                 "stat": "wis",
                 "source": "stat"
               }
-            ]
+            ],
+            "attrScale": "raw"
           },
           "duration_calc": {
             "cap": 30000,
@@ -2728,13 +2706,14 @@
             "unit": "ms",
             "terms": [
               {
-                "mult": 1000,
+                "mult": 250,
                 "role": "secondary",
                 "stat": "con",
                 "source": "stat",
                 "clampAtZero": true
               }
-            ]
+            ],
+            "attrScale": "raw"
           },
           "interval_ms": 3000,
           "mechanic_calcs": {},
@@ -2794,15 +2773,11 @@
           "floor": 1,
           "terms": [
             {
-              "mult": 2,
+              "mult": 0.5,
               "role": "primary",
               "stat": "wis",
               "source": "stat",
               "rounding": "round",
-              "transform": {
-                "kind": "soft",
-                "profile": "damage"
-              },
               "clampAtZero": true
             },
             {
@@ -2812,7 +2787,8 @@
             }
           ],
           "version": 2,
-          "rounding": "floor"
+          "rounding": "floor",
+          "attrScale": "raw"
         },
         "duration_calc": null,
         "interval_ms": null,
@@ -2883,15 +2859,11 @@
             "floor": 1,
             "terms": [
               {
-                "mult": 2,
+                "mult": 0.5,
                 "role": "primary",
                 "stat": "int",
                 "source": "stat",
                 "rounding": "round",
-                "transform": {
-                  "kind": "soft",
-                  "profile": "damage"
-                },
                 "clampAtZero": true
               },
               {
@@ -2901,7 +2873,8 @@
               }
             ],
             "version": 2,
-            "rounding": "floor"
+            "rounding": "floor",
+            "attrScale": "raw"
           },
           "duration_calc": null,
           "interval_ms": null,
@@ -2959,7 +2932,7 @@
           "floor": 3,
           "terms": [
             {
-              "mult": 2,
+              "mult": 0.5,
               "stat": "wis",
               "source": "stat"
             },
@@ -2968,7 +2941,8 @@
               "source": "level",
               "rounding": "floor"
             }
-          ]
+          ],
+          "attrScale": "raw"
         },
         "duration_calc": null,
         "interval_ms": null,
@@ -2984,9 +2958,11 @@
             "terms": [
               {
                 "stat": "con",
-                "source": "stat"
+                "source": "stat",
+                "mult": 0.25
               }
-            ]
+            ],
+            "attrScale": "raw"
           }
         },
         "combat_text": {
@@ -3006,9 +2982,11 @@
             "terms": [
               {
                 "stat": "con",
-                "source": "stat"
+                "source": "stat",
+                "mult": 0.25
               }
-            ]
+            ],
+            "attrScale": "raw"
           }
         },
         "calc_version": 2,
@@ -3057,7 +3035,7 @@
             "floor": 3,
             "terms": [
               {
-                "mult": 2,
+                "mult": 0.5,
                 "stat": "wis",
                 "source": "stat"
               },
@@ -3066,7 +3044,8 @@
                 "source": "level",
                 "rounding": "floor"
               }
-            ]
+            ],
+            "attrScale": "raw"
           },
           "duration_calc": null,
           "interval_ms": null,
@@ -3079,9 +3058,11 @@
               "terms": [
                 {
                   "stat": "con",
-                  "source": "stat"
+                  "source": "stat",
+                  "mult": 0.25
                 }
-              ]
+              ],
+              "attrScale": "raw"
             }
           },
           "effect_config": {
@@ -3098,9 +3079,11 @@
               "terms": [
                 {
                   "stat": "con",
-                  "source": "stat"
+                  "source": "stat",
+                  "mult": 0.25
                 }
-              ]
+              ],
+              "attrScale": "raw"
             }
           },
           "supports_secondary_scaling": true
@@ -3157,22 +3140,18 @@
               "fallbackDie": 4
             },
             {
-              "mult": 1,
+              "mult": 0.25,
               "role": "primary",
               "stat": "str",
-              "label": "raw modifier",
+              "label": "attribute",
               "source": "stat"
             },
             {
-              "mult": 1,
+              "mult": 0.25,
               "role": "primary",
               "stat": "str",
               "source": "stat",
               "rounding": "round",
-              "transform": {
-                "kind": "soft",
-                "profile": "damage"
-              },
               "clampAtZero": true
             },
             {
@@ -3182,7 +3161,8 @@
             }
           ],
           "version": 2,
-          "rounding": "none"
+          "rounding": "none",
+          "attrScale": "raw"
         },
         "duration_calc": null,
         "interval_ms": null,
@@ -3261,22 +3241,18 @@
                 "fallbackDie": 4
               },
               {
-                "mult": 1,
+                "mult": 0.25,
                 "role": "primary",
                 "stat": "str",
-                "label": "raw modifier",
+                "label": "attribute",
                 "source": "stat"
               },
               {
-                "mult": 1,
+                "mult": 0.25,
                 "role": "primary",
                 "stat": "str",
                 "source": "stat",
                 "rounding": "round",
-                "transform": {
-                  "kind": "soft",
-                  "profile": "damage"
-                },
                 "clampAtZero": true
               },
               {
@@ -3286,7 +3262,8 @@
               }
             ],
             "version": 2,
-            "rounding": "none"
+            "rounding": "none",
+            "attrScale": "raw"
           },
           "duration_calc": null,
           "interval_ms": null,
@@ -3353,7 +3330,7 @@
               "fallbackDie": 4
             },
             {
-              "mult": 0.5,
+              "mult": 0.125,
               "stat": "dex",
               "source": "stat",
               "rounding": "floor",
@@ -3361,7 +3338,8 @@
             }
           ],
           "version": 2,
-          "rounding": "none"
+          "rounding": "none",
+          "attrScale": "raw"
         },
         "duration_calc": null,
         "interval_ms": null,
@@ -3380,7 +3358,7 @@
                 "stat": "dex",
                 "steps": [
                   {
-                    "at": 3,
+                    "at": 16,
                     "add": 1
                   }
                 ],
@@ -3390,13 +3368,14 @@
                 "stat": "wis",
                 "steps": [
                   {
-                    "at": 4,
+                    "at": 18,
                     "add": 1
                   }
                 ],
                 "source": "stat_threshold"
               }
-            ]
+            ],
+            "attrScale": "raw"
           }
         },
         "combat_text": {
@@ -3419,7 +3398,7 @@
                 "stat": "dex",
                 "steps": [
                   {
-                    "at": 3,
+                    "at": 16,
                     "add": 1
                   }
                 ],
@@ -3429,13 +3408,14 @@
                 "stat": "wis",
                 "steps": [
                   {
-                    "at": 4,
+                    "at": 18,
                     "add": 1
                   }
                 ],
                 "source": "stat_threshold"
               }
-            ]
+            ],
+            "attrScale": "raw"
           }
         },
         "calc_version": 2,
@@ -3497,7 +3477,7 @@
                 "fallbackDie": 4
               },
               {
-                "mult": 0.5,
+                "mult": 0.125,
                 "stat": "dex",
                 "source": "stat",
                 "rounding": "floor",
@@ -3505,7 +3485,8 @@
               }
             ],
             "version": 2,
-            "rounding": "none"
+            "rounding": "none",
+            "attrScale": "raw"
           },
           "duration_calc": null,
           "interval_ms": null,
@@ -3520,7 +3501,7 @@
                   "stat": "dex",
                   "steps": [
                     {
-                      "at": 3,
+                      "at": 16,
                       "add": 1
                     }
                   ],
@@ -3530,13 +3511,14 @@
                   "stat": "wis",
                   "steps": [
                     {
-                      "at": 4,
+                      "at": 18,
                       "add": 1
                     }
                   ],
                   "source": "stat_threshold"
                 }
-              ]
+              ],
+              "attrScale": "raw"
             }
           },
           "effect_config": {
@@ -3555,7 +3537,7 @@
                   "stat": "dex",
                   "steps": [
                     {
-                      "at": 3,
+                      "at": 16,
                       "add": 1
                     }
                   ],
@@ -3565,13 +3547,14 @@
                   "stat": "wis",
                   "steps": [
                     {
-                      "at": 4,
+                      "at": 18,
                       "add": 1
                     }
                   ],
                   "source": "stat_threshold"
                 }
-              ]
+              ],
+              "attrScale": "raw"
             }
           },
           "supports_secondary_scaling": true
@@ -3614,24 +3597,20 @@
         "cp_cost": 60,
         "cp_reserve_pct": null,
         "amount_calc": {
-          "cap": null,
+          "cap": 1.7,
           "base": 1.3,
           "note": "WIS next-hit damage multiplier",
           "unit": "multiplier",
           "floor": null,
           "terms": [
             {
-              "mult": 1,
+              "mult": 0.005556,
               "stat": "wis",
               "source": "stat",
-              "transform": {
-                "cap": 0.4,
-                "kind": "diminishing_float",
-                "perPoint": 0.05
-              },
               "clampAtZero": true
             }
-          ]
+          ],
+          "attrScale": "raw"
         },
         "duration_calc": {
           "cap": 8000,
@@ -3640,11 +3619,12 @@
           "unit": "ms",
           "terms": [
             {
-              "mult": 500,
+              "mult": 125,
               "stat": "dex",
               "source": "stat"
             }
-          ]
+          ],
+          "attrScale": "raw"
         },
         "interval_ms": null,
         "effect_config": {
@@ -3700,24 +3680,20 @@
           "cp_reserve_pct": null,
           "target_type": "self",
           "amount_calc": {
-            "cap": null,
+            "cap": 1.7,
             "base": 1.3,
             "note": "WIS next-hit damage multiplier",
             "unit": "multiplier",
             "floor": null,
             "terms": [
               {
-                "mult": 1,
+                "mult": 0.005556,
                 "stat": "wis",
                 "source": "stat",
-                "transform": {
-                  "cap": 0.4,
-                  "kind": "diminishing_float",
-                  "perPoint": 0.05
-                },
                 "clampAtZero": true
               }
-            ]
+            ],
+            "attrScale": "raw"
           },
           "duration_calc": {
             "cap": 8000,
@@ -3726,11 +3702,12 @@
             "unit": "ms",
             "terms": [
               {
-                "mult": 500,
+                "mult": 125,
                 "stat": "dex",
                 "source": "stat"
               }
-            ]
+            ],
+            "attrScale": "raw"
           },
           "interval_ms": null,
           "mechanic_calcs": {},
@@ -3786,26 +3763,28 @@
           "floor": 1,
           "terms": [
             {
-              "mult": 0.5,
+              "mult": 0.125,
               "stat": "dex",
               "source": "stat",
               "clampAtZero": true
             },
             {
-              "mult": 0.5,
+              "mult": 0.125,
               "stat": "wis",
               "source": "stat",
               "clampAtZero": true
             }
           ],
-          "rounding": "floor"
+          "rounding": "floor",
+          "attrScale": "raw"
         },
         "duration_calc": {
           "cap": null,
           "base": 30000,
           "note": "legacy timed preview path (stance has no duration)",
           "unit": "ms",
-          "terms": []
+          "terms": [],
+          "attrScale": "raw"
         },
         "interval_ms": null,
         "effect_config": {
@@ -3867,26 +3846,28 @@
             "floor": 1,
             "terms": [
               {
-                "mult": 0.5,
+                "mult": 0.125,
                 "stat": "dex",
                 "source": "stat",
                 "clampAtZero": true
               },
               {
-                "mult": 0.5,
+                "mult": 0.125,
                 "stat": "wis",
                 "source": "stat",
                 "clampAtZero": true
               }
             ],
-            "rounding": "floor"
+            "rounding": "floor",
+            "attrScale": "raw"
           },
           "duration_calc": {
             "cap": null,
             "base": 30000,
             "note": "legacy timed preview path (stance has no duration)",
             "unit": "ms",
-            "terms": []
+            "terms": [],
+            "attrScale": "raw"
           },
           "interval_ms": null,
           "mechanic_calcs": {},
@@ -3933,24 +3914,20 @@
         "cp_cost": 40,
         "cp_reserve_pct": null,
         "amount_calc": {
-          "cap": null,
+          "cap": 0.4,
           "base": 0.25,
           "note": "DEX-scaled outgoing-damage reduction",
           "unit": "percent",
           "floor": null,
           "terms": [
             {
-              "mult": 1,
+              "mult": 0.002222,
               "stat": "dex",
               "source": "stat",
-              "transform": {
-                "cap": 0.15,
-                "kind": "diminishing_float",
-                "perPoint": 0.02
-              },
               "clampAtZero": true
             }
-          ]
+          ],
+          "attrScale": "raw"
         },
         "duration_calc": {
           "cap": 15000,
@@ -3959,12 +3936,13 @@
           "unit": "ms",
           "terms": [
             {
-              "mult": 1000,
+              "mult": 250,
               "stat": "wis",
               "source": "stat",
               "clampAtZero": true
             }
-          ]
+          ],
+          "attrScale": "raw"
         },
         "interval_ms": null,
         "effect_config": {
@@ -4020,24 +3998,20 @@
           "cp_reserve_pct": null,
           "target_type": "enemy",
           "amount_calc": {
-            "cap": null,
+            "cap": 0.4,
             "base": 0.25,
             "note": "WIS-scaled damage reduction (live formula uses the scaling stat)",
             "unit": "percent",
             "floor": null,
             "terms": [
               {
-                "mult": 1,
+                "mult": 0.002222,
                 "stat": "wis",
                 "source": "stat",
-                "transform": {
-                  "cap": 0.15,
-                  "kind": "diminishing_float",
-                  "perPoint": 0.02
-                },
                 "clampAtZero": true
               }
-            ]
+            ],
+            "attrScale": "raw"
           },
           "duration_calc": {
             "cap": 15000,
@@ -4046,12 +4020,13 @@
             "unit": "ms",
             "terms": [
               {
-                "mult": 1000,
+                "mult": 250,
                 "stat": "wis",
                 "source": "stat",
                 "clampAtZero": true
               }
-            ]
+            ],
+            "attrScale": "raw"
           },
           "interval_ms": null,
           "mechanic_calcs": {},
@@ -4104,7 +4079,7 @@
           "floor": null,
           "terms": [
             {
-              "mult": 1,
+              "mult": 0.25,
               "stat": "wis",
               "source": "stat",
               "clampAtZero": true
@@ -4112,7 +4087,8 @@
           ],
           "version": 2,
           "rounding": "none",
-          "finalMult": 0.65
+          "finalMult": 0.65,
+          "attrScale": "raw"
         },
         "duration_calc": {
           "cap": 10000,
@@ -4125,17 +4101,18 @@
               "stat": "con",
               "steps": [
                 {
-                  "at": 3,
+                  "at": 16,
                   "add": 1
                 },
                 {
-                  "at": 6,
+                  "at": 22,
                   "add": 1
                 }
               ],
               "source": "stat_threshold"
             }
-          ]
+          ],
+          "attrScale": "raw"
         },
         "interval_ms": 2000,
         "effect_config": {
@@ -4204,7 +4181,7 @@
             "floor": null,
             "terms": [
               {
-                "mult": 1,
+                "mult": 0.25,
                 "stat": "wis",
                 "source": "stat",
                 "clampAtZero": true
@@ -4212,7 +4189,8 @@
             ],
             "version": 2,
             "rounding": "none",
-            "finalMult": 0.65
+            "finalMult": 0.65,
+            "attrScale": "raw"
           },
           "duration_calc": {
             "cap": 10000,
@@ -4225,17 +4203,18 @@
                 "stat": "con",
                 "steps": [
                   {
-                    "at": 3,
+                    "at": 16,
                     "add": 1
                   },
                   {
-                    "at": 6,
+                    "at": 22,
                     "add": 1
                   }
                 ],
                 "source": "stat_threshold"
               }
-            ]
+            ],
+            "attrScale": "raw"
           },
           "interval_ms": 2000,
           "mechanic_calcs": {},
@@ -4289,25 +4268,21 @@
         "cp_cost": 60,
         "cp_reserve_pct": null,
         "amount_calc": {
-          "cap": null,
+          "cap": 24,
           "base": 6,
           "note": "WIS flat mitigation per hit",
           "unit": "flat",
           "floor": null,
           "terms": [
             {
-              "mult": 1,
+              "mult": 0.2,
               "stat": "wis",
               "source": "stat",
-              "transform": {
-                "cap": 18,
-                "kind": "diminishing_float",
-                "perPoint": 1.8
-              },
               "clampAtZero": true
             }
           ],
-          "rounding": "round"
+          "rounding": "round",
+          "attrScale": "raw"
         },
         "duration_calc": {
           "cap": 45000,
@@ -4316,12 +4291,13 @@
           "unit": "ms",
           "terms": [
             {
-              "mult": 1000,
+              "mult": 250,
               "stat": "con",
               "source": "stat",
               "clampAtZero": true
             }
-          ]
+          ],
+          "attrScale": "raw"
         },
         "interval_ms": null,
         "effect_config": {
@@ -4378,25 +4354,21 @@
           "cp_reserve_pct": null,
           "target_type": "self",
           "amount_calc": {
-            "cap": null,
+            "cap": 24,
             "base": 6,
             "note": "WIS flat mitigation per hit",
             "unit": "flat",
             "floor": null,
             "terms": [
               {
-                "mult": 1,
+                "mult": 0.2,
                 "stat": "wis",
                 "source": "stat",
-                "transform": {
-                  "cap": 18,
-                  "kind": "diminishing_float",
-                  "perPoint": 1.8
-                },
                 "clampAtZero": true
               }
             ],
-            "rounding": "round"
+            "rounding": "round",
+            "attrScale": "raw"
           },
           "duration_calc": {
             "cap": 45000,
@@ -4405,12 +4377,13 @@
             "unit": "ms",
             "terms": [
               {
-                "mult": 1000,
+                "mult": 250,
                 "stat": "con",
                 "source": "stat",
                 "clampAtZero": true
               }
-            ]
+            ],
+            "attrScale": "raw"
           },
           "interval_ms": null,
           "mechanic_calcs": {},
@@ -4464,7 +4437,8 @@
           "base": 30000,
           "note": "legacy timed preview path (stance has no duration)",
           "unit": "ms",
-          "terms": []
+          "terms": [],
+          "attrScale": "raw"
         },
         "interval_ms": null,
         "effect_config": {
@@ -4489,24 +4463,16 @@
             "floor": 1,
             "terms": [
               {
-                "mult": 0.8,
+                "mult": 0.2,
                 "stat": "wis",
                 "source": "stat",
                 "rounding": "floor",
-                "transform": {
-                  "kind": "soft",
-                  "profile": "damage"
-                },
                 "clampAtZero": true
               },
               {
-                "mult": 1,
+                "mult": 0.25,
                 "stat": "con",
                 "source": "stat",
-                "transform": {
-                  "kind": "soft",
-                  "profile": "damage"
-                },
                 "clampAtZero": true
               },
               {
@@ -4516,7 +4482,8 @@
               }
             ],
             "version": 2,
-            "rounding": "round"
+            "rounding": "round",
+            "attrScale": "raw"
           }
         },
         "calc_version": 2,
@@ -4565,7 +4532,8 @@
             "base": 30000,
             "note": "legacy timed preview path (stance has no duration)",
             "unit": "ms",
-            "terms": []
+            "terms": [],
+            "attrScale": "raw"
           },
           "interval_ms": null,
           "mechanic_calcs": {
@@ -4577,24 +4545,16 @@
               "floor": 1,
               "terms": [
                 {
-                  "mult": 0.8,
+                  "mult": 0.2,
                   "stat": "wis",
                   "source": "stat",
                   "rounding": "floor",
-                  "transform": {
-                    "kind": "soft",
-                    "profile": "damage"
-                  },
                   "clampAtZero": true
                 },
                 {
-                  "mult": 1,
+                  "mult": 0.25,
                   "stat": "con",
                   "source": "stat",
-                  "transform": {
-                    "kind": "soft",
-                    "profile": "damage"
-                  },
                   "clampAtZero": true
                 },
                 {
@@ -4604,7 +4564,8 @@
                 }
               ],
               "version": 2,
-              "rounding": "round"
+              "rounding": "round",
+              "attrScale": "raw"
             }
           },
           "effect_config": {
@@ -4662,15 +4623,11 @@
           "floor": 1,
           "terms": [
             {
-              "mult": 2,
+              "mult": 0.5,
               "role": "primary",
               "stat": "wis",
               "source": "stat",
               "rounding": "round",
-              "transform": {
-                "kind": "soft",
-                "profile": "damage"
-              },
               "clampAtZero": true
             },
             {
@@ -4681,7 +4638,8 @@
           ],
           "version": 2,
           "rounding": "floor",
-          "finalMult": 0.8
+          "finalMult": 0.8,
+          "attrScale": "raw"
         },
         "duration_calc": null,
         "interval_ms": null,
@@ -4754,15 +4712,11 @@
             "floor": 1,
             "terms": [
               {
-                "mult": 2,
+                "mult": 0.5,
                 "role": "primary",
                 "stat": "int",
                 "source": "stat",
                 "rounding": "round",
-                "transform": {
-                  "kind": "soft",
-                  "profile": "damage"
-                },
                 "clampAtZero": true
               },
               {
@@ -4772,7 +4726,8 @@
               }
             ],
             "version": 2,
-            "rounding": "floor"
+            "rounding": "floor",
+            "attrScale": "raw"
           },
           "duration_calc": null,
           "interval_ms": null,
@@ -4839,45 +4794,38 @@
         "updated_at": "2026-08-06T21:10:45.992581+00:00",
         "mechanic_calcs": {
           "block_amount": {
-            "cap": null,
+            "cap": 9.35,
             "base": 4.25,
             "note": "CON bonus block amount",
             "unit": "hp",
             "floor": null,
             "terms": [
               {
-                "mult": 1,
+                "mult": 0.111111,
                 "stat": "con",
                 "source": "stat",
-                "transform": {
-                  "cap": 5.1,
-                  "kind": "diminishing"
-                },
                 "clampAtZero": true
               }
             ],
-            "version": 2
+            "version": 2,
+            "attrScale": "raw"
           },
           "block_chance": {
-            "cap": null,
+            "cap": 0.4675,
             "base": 0.255,
             "note": "WIS bonus block chance (clamped to 95% at the call site)",
             "unit": "percent",
             "floor": null,
             "terms": [
               {
-                "mult": 1,
+                "mult": 0.004722,
                 "stat": "wis",
                 "source": "stat",
-                "transform": {
-                  "cap": 0.2125,
-                  "kind": "diminishing_float",
-                  "perPoint": 0.0425
-                },
                 "clampAtZero": true
               }
             ],
-            "version": 2
+            "version": 2,
+            "attrScale": "raw"
           }
         },
         "calc_version": 2,
@@ -4924,45 +4872,38 @@
           "interval_ms": null,
           "mechanic_calcs": {
             "block_amount": {
-              "cap": null,
+              "cap": 9.35,
               "base": 4.25,
               "note": "CON bonus block amount",
               "unit": "hp",
               "floor": null,
               "terms": [
                 {
-                  "mult": 1,
+                  "mult": 0.111111,
                   "stat": "con",
                   "source": "stat",
-                  "transform": {
-                    "cap": 5.1,
-                    "kind": "diminishing"
-                  },
                   "clampAtZero": true
                 }
               ],
-              "version": 2
+              "version": 2,
+              "attrScale": "raw"
             },
             "block_chance": {
-              "cap": null,
+              "cap": 0.4675,
               "base": 0.255,
               "note": "WIS bonus block chance (clamped to 95% at the call site)",
               "unit": "percent",
               "floor": null,
               "terms": [
                 {
-                  "mult": 1,
+                  "mult": 0.004722,
                   "stat": "wis",
                   "source": "stat",
-                  "transform": {
-                    "cap": 0.2125,
-                    "kind": "diminishing_float",
-                    "perPoint": 0.0425
-                  },
                   "clampAtZero": true
                 }
               ],
-              "version": 2
+              "version": 2,
+              "attrScale": "raw"
             }
           },
           "effect_config": {
@@ -5014,24 +4955,20 @@
         "cp_cost": 25,
         "cp_reserve_pct": 0.15,
         "amount_calc": {
-          "cap": null,
+          "cap": 0.22,
           "base": 0.1,
           "note": "STR magnitude; +0.05 DR with a shield equipped",
           "unit": "percent",
           "floor": null,
           "terms": [
             {
-              "mult": 1,
+              "mult": 0.002222,
               "stat": "str",
               "source": "stat",
-              "transform": {
-                "cap": 0.12,
-                "kind": "diminishing_float",
-                "perPoint": 0.02
-              },
               "clampAtZero": true
             }
-          ]
+          ],
+          "attrScale": "raw"
         },
         "duration_calc": null,
         "interval_ms": null,
@@ -5089,24 +5026,20 @@
           "cp_reserve_pct": 0.15,
           "target_type": "self",
           "amount_calc": {
-            "cap": null,
+            "cap": 0.22,
             "base": 0.1,
             "note": "STR magnitude; +0.05 DR with a shield equipped",
             "unit": "percent",
             "floor": null,
             "terms": [
               {
-                "mult": 1,
+                "mult": 0.002222,
                 "stat": "str",
                 "source": "stat",
-                "transform": {
-                  "cap": 0.12,
-                  "kind": "diminishing_float",
-                  "perPoint": 0.02
-                },
                 "clampAtZero": true
               }
-            ]
+            ],
+            "attrScale": "raw"
           },
           "duration_calc": null,
           "interval_ms": null,
@@ -5172,22 +5105,18 @@
               "fallbackDie": 4
             },
             {
-              "mult": 1,
+              "mult": 0.25,
               "role": "primary",
               "stat": "str",
-              "label": "raw modifier",
+              "label": "attribute",
               "source": "stat"
             },
             {
-              "mult": 1,
+              "mult": 0.25,
               "role": "primary",
               "stat": "str",
               "source": "stat",
               "rounding": "round",
-              "transform": {
-                "kind": "soft",
-                "profile": "damage"
-              },
               "clampAtZero": true
             },
             {
@@ -5197,7 +5126,8 @@
             }
           ],
           "version": 2,
-          "rounding": "none"
+          "rounding": "none",
+          "attrScale": "raw"
         },
         "duration_calc": null,
         "interval_ms": null,
@@ -5276,22 +5206,18 @@
                 "fallbackDie": 4
               },
               {
-                "mult": 1,
+                "mult": 0.25,
                 "role": "primary",
                 "stat": "str",
-                "label": "raw modifier",
+                "label": "attribute",
                 "source": "stat"
               },
               {
-                "mult": 1,
+                "mult": 0.25,
                 "role": "primary",
                 "stat": "str",
                 "source": "stat",
                 "rounding": "round",
-                "transform": {
-                  "kind": "soft",
-                  "profile": "damage"
-                },
                 "clampAtZero": true
               },
               {
@@ -5301,7 +5227,8 @@
               }
             ],
             "version": 2,
-            "rounding": "none"
+            "rounding": "none",
+            "attrScale": "raw"
           },
           "duration_calc": null,
           "interval_ms": null,
@@ -5361,18 +5288,15 @@
           "floor": 1,
           "terms": [
             {
-              "mult": 1.5,
+              "mult": 0.375,
               "stat": "str",
               "source": "stat",
-              "transform": {
-                "kind": "soft",
-                "profile": "dot"
-              },
               "clampAtZero": true
             }
           ],
           "postMult": 0.67,
-          "rounding": "floor"
+          "rounding": "floor",
+          "attrScale": "raw"
         },
         "duration_calc": {
           "cap": 30000,
@@ -5381,12 +5305,13 @@
           "unit": "ms",
           "terms": [
             {
-              "mult": 1000,
+              "mult": 250,
               "stat": "dex",
               "source": "stat",
               "clampAtZero": true
             }
-          ]
+          ],
+          "attrScale": "raw"
         },
         "interval_ms": 2000,
         "effect_config": {
@@ -5456,18 +5381,15 @@
             "floor": 1,
             "terms": [
               {
-                "mult": 1.5,
+                "mult": 0.375,
                 "stat": "str",
                 "source": "stat",
-                "transform": {
-                  "kind": "soft",
-                  "profile": "dot"
-                },
                 "clampAtZero": true
               }
             ],
             "postMult": 0.67,
-            "rounding": "floor"
+            "rounding": "floor",
+            "attrScale": "raw"
           },
           "duration_calc": {
             "cap": 30000,
@@ -5476,12 +5398,13 @@
             "unit": "ms",
             "terms": [
               {
-                "mult": 1000,
+                "mult": 250,
                 "stat": "dex",
                 "source": "stat",
                 "clampAtZero": true
               }
-            ]
+            ],
+            "attrScale": "raw"
           },
           "interval_ms": 2000,
           "mechanic_calcs": {},
@@ -5542,7 +5465,7 @@
           "floor": 3,
           "terms": [
             {
-              "mult": 3,
+              "mult": 0.75,
               "role": "primary",
               "stat": "con",
               "source": "stat"
@@ -5551,7 +5474,8 @@
               "mult": 1,
               "source": "level"
             }
-          ]
+          ],
+          "attrScale": "raw"
         },
         "duration_calc": null,
         "interval_ms": null,
@@ -5612,7 +5536,7 @@
             "floor": 3,
             "terms": [
               {
-                "mult": 3,
+                "mult": 0.75,
                 "role": "primary",
                 "stat": "wis",
                 "source": "stat"
@@ -5621,7 +5545,8 @@
                 "mult": 1,
                 "source": "level"
               }
-            ]
+            ],
+            "attrScale": "raw"
           },
           "duration_calc": null,
           "interval_ms": null,
@@ -5674,17 +5599,14 @@
           "floor": null,
           "terms": [
             {
-              "mult": 1,
+              "mult": 0.25,
               "stat": "str",
               "source": "stat",
-              "transform": {
-                "kind": "soft",
-                "profile": "utility"
-              },
               "clampAtZero": true
             }
           ],
-          "rounding": "round"
+          "rounding": "round",
+          "attrScale": "raw"
         },
         "duration_calc": {
           "cap": 20000,
@@ -5693,12 +5615,13 @@
           "unit": "ms",
           "terms": [
             {
-              "mult": 1000,
+              "mult": 250,
               "stat": "dex",
               "source": "stat",
               "clampAtZero": true
             }
-          ]
+          ],
+          "attrScale": "raw"
         },
         "interval_ms": null,
         "effect_config": {
@@ -5760,17 +5683,14 @@
             "floor": null,
             "terms": [
               {
-                "mult": 1,
+                "mult": 0.25,
                 "stat": "str",
                 "source": "stat",
-                "transform": {
-                  "kind": "soft",
-                  "profile": "utility"
-                },
                 "clampAtZero": true
               }
             ],
-            "rounding": "round"
+            "rounding": "round",
+            "attrScale": "raw"
           },
           "duration_calc": {
             "cap": 20000,
@@ -5779,12 +5699,13 @@
             "unit": "ms",
             "terms": [
               {
-                "mult": 1000,
+                "mult": 250,
                 "stat": "dex",
                 "source": "stat",
                 "clampAtZero": true
               }
-            ]
+            ],
+            "attrScale": "raw"
           },
           "interval_ms": null,
           "mechanic_calcs": {},
@@ -5831,24 +5752,20 @@
         "cp_cost": 25,
         "cp_reserve_pct": 0.15,
         "amount_calc": {
-          "cap": null,
+          "cap": 1.22,
           "base": 1.1,
           "note": "INT magnitude",
           "unit": "multiplier",
           "floor": null,
           "terms": [
             {
-              "mult": 1,
+              "mult": 0.002222,
               "stat": "int",
               "source": "stat",
-              "transform": {
-                "cap": 0.12,
-                "kind": "diminishing_float",
-                "perPoint": 0.02
-              },
               "clampAtZero": true
             }
-          ]
+          ],
+          "attrScale": "raw"
         },
         "duration_calc": null,
         "interval_ms": null,
@@ -5904,24 +5821,20 @@
           "cp_reserve_pct": 0.15,
           "target_type": "self",
           "amount_calc": {
-            "cap": null,
+            "cap": 1.22,
             "base": 1.1,
             "note": "INT magnitude",
             "unit": "multiplier",
             "floor": null,
             "terms": [
               {
-                "mult": 1,
+                "mult": 0.002222,
                 "stat": "int",
                 "source": "stat",
-                "transform": {
-                  "cap": 0.12,
-                  "kind": "diminishing_float",
-                  "perPoint": 0.02
-                },
                 "clampAtZero": true
               }
-            ]
+            ],
+            "attrScale": "raw"
           },
           "duration_calc": null,
           "interval_ms": null,
@@ -5976,14 +5889,10 @@
           "floor": 1,
           "terms": [
             {
-              "mult": 2,
+              "mult": 0.5,
               "stat": "int",
               "source": "stat",
               "rounding": "round",
-              "transform": {
-                "kind": "soft",
-                "profile": "burst"
-              },
               "clampAtZero": true
             },
             {
@@ -5993,7 +5902,8 @@
             }
           ],
           "version": 2,
-          "rounding": "none"
+          "rounding": "none",
+          "attrScale": "raw"
         },
         "duration_calc": null,
         "interval_ms": null,
@@ -6017,24 +5927,20 @@
         "updated_at": "2026-08-22T00:22:36.939125+00:00",
         "mechanic_calcs": {
           "per_stack_multiplier": {
-            "cap": null,
+            "cap": 0.7,
             "base": 0.3,
             "note": "INT bonus damage per consumed burn stack",
             "unit": "percent",
             "floor": null,
             "terms": [
               {
-                "mult": 1,
+                "mult": 0.005556,
                 "stat": "int",
                 "source": "stat",
-                "transform": {
-                  "cap": 0.4,
-                  "kind": "diminishing_float",
-                  "perPoint": 0.05
-                },
                 "clampAtZero": true
               }
-            ]
+            ],
+            "attrScale": "raw"
           }
         },
         "calc_version": 2,
@@ -6086,14 +5992,10 @@
             "floor": 1,
             "terms": [
               {
-                "mult": 2,
+                "mult": 0.5,
                 "stat": "int",
                 "source": "stat",
                 "rounding": "round",
-                "transform": {
-                  "kind": "soft",
-                  "profile": "burst"
-                },
                 "clampAtZero": true
               },
               {
@@ -6103,30 +6005,27 @@
               }
             ],
             "version": 2,
-            "rounding": "none"
+            "rounding": "none",
+            "attrScale": "raw"
           },
           "duration_calc": null,
           "interval_ms": null,
           "mechanic_calcs": {
             "per_stack_multiplier": {
-              "cap": null,
+              "cap": 0.7,
               "base": 0.3,
               "note": "INT bonus damage per consumed burn stack",
               "unit": "percent",
               "floor": null,
               "terms": [
                 {
-                  "mult": 1,
+                  "mult": 0.005556,
                   "stat": "int",
                   "source": "stat",
-                  "transform": {
-                    "cap": 0.4,
-                    "kind": "diminishing_float",
-                    "perPoint": 0.05
-                  },
                   "clampAtZero": true
                 }
-              ]
+              ],
+              "attrScale": "raw"
             }
           },
           "effect_config": {
@@ -6186,15 +6085,11 @@
           "floor": 1,
           "terms": [
             {
-              "mult": 2,
+              "mult": 0.5,
               "role": "primary",
               "stat": "int",
               "source": "stat",
               "rounding": "round",
-              "transform": {
-                "kind": "soft",
-                "profile": "damage"
-              },
               "clampAtZero": true
             },
             {
@@ -6204,7 +6099,8 @@
             }
           ],
           "version": 2,
-          "rounding": "floor"
+          "rounding": "floor",
+          "attrScale": "raw"
         },
         "duration_calc": null,
         "interval_ms": null,
@@ -6275,15 +6171,11 @@
             "floor": 1,
             "terms": [
               {
-                "mult": 2,
+                "mult": 0.5,
                 "role": "primary",
                 "stat": "int",
                 "source": "stat",
                 "rounding": "round",
-                "transform": {
-                  "kind": "soft",
-                  "profile": "damage"
-                },
                 "clampAtZero": true
               },
               {
@@ -6293,7 +6185,8 @@
               }
             ],
             "version": 2,
-            "rounding": "floor"
+            "rounding": "floor",
+            "attrScale": "raw"
           },
           "duration_calc": null,
           "interval_ms": null,
@@ -6351,7 +6244,7 @@
           "floor": 1,
           "terms": [
             {
-              "mult": 1,
+              "mult": 0.25,
               "role": "primary",
               "stat": "wis",
               "source": "stat"
@@ -6361,7 +6254,8 @@
               "source": "level",
               "rounding": "floor"
             }
-          ]
+          ],
+          "attrScale": "raw"
         },
         "duration_calc": {
           "cap": 15000,
@@ -6370,12 +6264,13 @@
           "unit": "ms",
           "terms": [
             {
-              "mult": 1000,
+              "mult": 250,
               "role": "secondary",
               "stat": "int",
               "source": "stat"
             }
-          ]
+          ],
+          "attrScale": "raw"
         },
         "interval_ms": null,
         "effect_config": {
@@ -6443,7 +6338,7 @@
             "floor": 1,
             "terms": [
               {
-                "mult": 1,
+                "mult": 0.25,
                 "role": "primary",
                 "stat": "wis",
                 "source": "stat"
@@ -6453,7 +6348,8 @@
                 "source": "level",
                 "rounding": "floor"
               }
-            ]
+            ],
+            "attrScale": "raw"
           },
           "duration_calc": {
             "cap": 15000,
@@ -6462,12 +6358,13 @@
             "unit": "ms",
             "terms": [
               {
-                "mult": 1000,
+                "mult": 250,
                 "role": "secondary",
                 "stat": "int",
                 "source": "stat"
               }
-            ]
+            ],
+            "attrScale": "raw"
           },
           "interval_ms": null,
           "mechanic_calcs": {},
@@ -6527,15 +6424,11 @@
           "floor": 1,
           "terms": [
             {
-              "mult": 2,
+              "mult": 0.5,
               "role": "primary",
               "stat": "int",
               "source": "stat",
               "rounding": "round",
-              "transform": {
-                "kind": "soft",
-                "profile": "damage"
-              },
               "clampAtZero": true
             },
             {
@@ -6545,7 +6438,8 @@
             }
           ],
           "version": 2,
-          "rounding": "floor"
+          "rounding": "floor",
+          "attrScale": "raw"
         },
         "duration_calc": null,
         "interval_ms": null,
@@ -6611,15 +6505,11 @@
             "floor": 1,
             "terms": [
               {
-                "mult": 2,
+                "mult": 0.5,
                 "role": "primary",
                 "stat": "int",
                 "source": "stat",
                 "rounding": "round",
-                "transform": {
-                  "kind": "soft",
-                  "profile": "damage"
-                },
                 "clampAtZero": true
               },
               {
@@ -6629,7 +6519,8 @@
               }
             ],
             "version": 2,
-            "rounding": "floor"
+            "rounding": "floor",
+            "attrScale": "raw"
           },
           "duration_calc": null,
           "interval_ms": null,
@@ -6682,24 +6573,20 @@
         "cp_cost": 50,
         "cp_reserve_pct": 0.2,
         "amount_calc": {
-          "cap": null,
+          "cap": 0.5,
           "base": 0.25,
           "note": "INT orb proc chance per heartbeat",
           "unit": "percent",
           "floor": null,
           "terms": [
             {
-              "mult": 1,
+              "mult": 0.004444,
               "stat": "int",
               "source": "stat",
-              "transform": {
-                "cap": 0.25,
-                "kind": "diminishing_float",
-                "perPoint": 0.04
-              },
               "clampAtZero": true
             }
-          ]
+          ],
+          "attrScale": "raw"
         },
         "duration_calc": null,
         "interval_ms": null,
@@ -6709,7 +6596,7 @@
           "stack_noun": "burn",
           "effect_type": "ignite",
           "resolved_by": "combat-tick",
-          "dot_stat_mult": 0.7,
+          "dot_stat_mult": 0.175,
           "engages_target": true,
           "consumes_all_cp": true,
           "dot_duration_ms": 30000,
@@ -6721,7 +6608,8 @@
           "mutually_exclusive_with": [
             "envenom"
           ],
-          "dot_duration_per_point_ms": 1000
+          "dot_duration_per_point_ms": 250,
+          "attr_scale": "raw"
         },
         "combat_text": {
           "pulse_text": "A flaming orb leaps from {attacker} and sears {target} (burn x{stacks})! [{damage}]",
@@ -6737,7 +6625,8 @@
             "base": 5,
             "note": "Burn stack ceiling",
             "unit": "count",
-            "terms": []
+            "terms": [],
+            "attrScale": "raw"
           }
         },
         "calc_version": 2,
@@ -6788,24 +6677,20 @@
           "cp_reserve_pct": 0.2,
           "target_type": "self",
           "amount_calc": {
-            "cap": null,
+            "cap": 0.5,
             "base": 0.25,
             "note": "INT orb proc chance per heartbeat",
             "unit": "percent",
             "floor": null,
             "terms": [
               {
-                "mult": 1,
+                "mult": 0.004444,
                 "stat": "int",
                 "source": "stat",
-                "transform": {
-                  "cap": 0.25,
-                  "kind": "diminishing_float",
-                  "perPoint": 0.04
-                },
                 "clampAtZero": true
               }
-            ]
+            ],
+            "attrScale": "raw"
           },
           "duration_calc": null,
           "interval_ms": null,
@@ -6814,13 +6699,15 @@
               "base": 5,
               "note": "Burn stack ceiling",
               "unit": "count",
-              "terms": []
+              "terms": [],
+              "attrScale": "raw"
             }
           },
           "effect_config": {
             "trigger": "pulse",
             "stat_roles": {
-              "pulse_damage_stat": "primary"
+              "pulse_damage_stat": "primary",
+              "attr_scale": "raw"
             },
             "resolved_by": "combat-tick",
             "engages_target": true,

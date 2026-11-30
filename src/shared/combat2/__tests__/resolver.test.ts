@@ -16,8 +16,8 @@ describe('ENG-COMBAT-HIT-001 creature grazing', () => {
     vi.spyOn(TickRandom.prototype, 'roll').mockReturnValue(damage);
   }
   function grazing() {
-    return snapshot({ fighters: [fighter({ character_id: 'ch-1', ac: 15 })],
-      creatures: [creature({ hp: 10000, max_hp: 10000, stats: { str: 10 } })] }); // roll 10 + level bonus 4 - AC 15 = -1
+    return snapshot({ fighters: [fighter({ character_id: 'ch-1', ac: 20 })],
+      creatures: [creature({ hp: 10000, max_hp: 10000, stats: { str: 0 } })] }); // ENG-ATTR-002: roll 10 + level bonus 4 + 5 - AC 20 = -1; STR 0 adds no damage
   }
   function effect(kind: SnapshotEffect['kind'], magnitude: number, config = {}): SnapshotEffect {
     return { ...absorbEffect(kind, 'ch-1', magnitude), kind, ability_key: kind, config };
@@ -26,7 +26,7 @@ describe('ENG-COMBAT-HIT-001 creature grazing', () => {
   it.each([[-6, 'miss', 0], [-5, 'glancing', 10], [-1, 'glancing', 10], [0, 'normal', 41], [7, 'normal', 41]] as const)(
     'margin %i resolves as %s without a grazing cap', (margin, quality, amount) => {
       rolls();
-      const input = grazing(); input.fighters[0].ac = 14 - margin;
+      const input = grazing(); input.fighters[0].ac = 19 - margin;
       expect(hit(run(input))).toMatchObject({ hitQuality: quality, amount });
     });
 
@@ -66,7 +66,7 @@ describe('ENG-COMBAT-HIT-001 creature grazing', () => {
     expect(out.events.some(e => e.kind === 'attack_evaded')).toBe(true);
     expect(out.effects_delete).toContain('evasion');
     expect(out.events.some(e => e.kind === 'effect_pulse')).toBe(false);
-    for (const [roll, ac] of [[1, 0], [10, 20]]) {
+    for (const [roll, ac] of [[1, 0], [10, 25]]) {
       vi.mocked(TickRandom.prototype.d20).mockReturnValue(roll);
       input.fighters[0].ac = ac;
       expect(hit(run(input)).hitQuality).toBe('miss');
@@ -118,7 +118,7 @@ describe('ENG-COMBAT-HIT-001 creature grazing', () => {
 
   it.each([false, true])('grazes direct ability primary and secondary targets (pending cast: %s)', windup => {
     rolls(); const input = grazing();
-    input.fighters.push(fighter({ character_id: 'ch-2', ac: 19 }));
+    input.fighters.push(fighter({ character_id: 'ch-2', ac: 24 }));
     input.boss_abilities = [bossAbility({ targeting: 'tank_plus_others', magnitude: 41, secondary_magnitude: 23,
       windup_ticks: windup ? 2 : 0 })];
     if (windup) input.creatures[0].pending_action = pending({ target_mode: 'tank_plus_others', primary_magnitude: 41, secondary_magnitude: 23 });
@@ -172,7 +172,7 @@ describe('ENG-COMBAT-HIT-001 creature grazing', () => {
     expect({ d20: d20.mock.calls, damage: damage.mock.calls, sample: sample.mock.calls }).toEqual(calls);
     // The AC change only reclassifies a formerly landed hit if moved into the new band.
     if (roll > 1 && roll < 20) {
-      input.fighters[0].ac = roll + 5;
+      input.fighters[0].ac = roll + 10;
       expect(hit(run(input)).amount).toBe(Math.floor(base / 4));
     }
   });

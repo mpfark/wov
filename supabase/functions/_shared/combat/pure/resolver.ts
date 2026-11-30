@@ -21,7 +21,6 @@
  * Ordering, seeds and the claim-based ownership model are identical in both.
  */
 
-import { attributeBonus } from '../../formulas/stats.ts';
 import { DEFAULT_WEAPON_PROGRESSION } from '../../formulas/combat.ts';
 import { getCreatureXp, getXpForLevel, getXpPenalty } from '../../formulas/xp.ts';
 import { getClassLevelBonuses } from '../../formulas/classes.ts';
@@ -2962,7 +2961,6 @@ function dedupeEngagements(rows: EngagementSnapshot[]): EngagementSnapshot[] {
 }
 
 /** Re-exported so callers do not import the impure formula module directly. */
-export { attributeBonus };
 
 /**
  * The set of mechanics this resolver actually branches on. The C3a

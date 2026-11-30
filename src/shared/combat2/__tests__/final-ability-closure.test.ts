@@ -176,7 +176,10 @@ describe('final Combat2 authored ability closure', () => {
     const ally = out.characters.find(c => c.id === 'ally');
     const event = out.events.find(e => e.kind === 'hp_transfer');
     expect(caster?.hp).toBe(75);
-    expect(ally?.hp).toBeGreaterThan(95); // the later creature phase may damage the healed ally
+    // The later creature phase may damage the healed ally: 95 + 5 healed - creature damage.
+    const allyHit = out.events.filter(e => e.kind === 'creature_attack' && (e as any).target?.id === 'ally')
+      .reduce((sum, e) => sum + (e.amount ?? 0), 0);
+    expect(ally?.hp).toBe(Math.min(100, 100 - allyHit));
     expect(event?.amount).toBe(5);
     expect(event?.meta).toMatchObject({ applied: 5, removedFromCaster: 5 });
   });

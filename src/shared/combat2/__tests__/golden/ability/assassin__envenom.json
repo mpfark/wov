@@ -6,7 +6,7 @@
       "characters": [
         {
           "id": "hero",
-          "hp": 399,
+          "hp": 390,
           "cp": 150,
           "mp": 0,
           "died": false
@@ -17,7 +17,7 @@
           "id": "spawn",
           "creature_id": "creature",
           "spawn_seq": 1,
-          "hp": 295,
+          "hp": 288,
           "is_alive": true,
           "damaged": true,
           "hostile_attempt": true,
@@ -33,7 +33,7 @@
           "target_character_id": "hero",
           "source_character_id": "hero",
           "stacks": 1,
-          "magnitude": 0.3192820323027551,
+          "magnitude": 0.321104,
           "config": {
             "trigger": "on_hit",
             "resolved_by": "combat-tick",
@@ -62,19 +62,18 @@
                   "role": "secondary",
                   "stat": "cha",
                   "source": "stat",
-                  "transform": {
-                    "cap": 4,
-                    "kind": "diminishing"
-                  },
-                  "clampAtZero": true
+                  "clampAtZero": true,
+                  "mult": 0.111111
                 }
-              ]
+              ],
+              "attrScale": "raw",
+              "cap": 7
             },
             "stack_trigger": "weapon_hit",
             "stack_effect_type": "poison",
             "stack_duration_ms": 25000,
             "stack_interval_ms": 2000,
-            "dot_per_tick": 2,
+            "dot_per_tick": 12,
             "max_stacks": 4,
             "pulse_damage": 0,
             "source_fighter_id": "f-hero",
@@ -143,8 +142,8 @@
             "id": "creature",
             "name": "Golden Wolf"
           },
-          "hitQuality": "normal",
-          "amount": 5,
+          "hitQuality": "strong",
+          "amount": 12,
           "meta": {
             "basicAttack": true,
             "isCrit": false,
@@ -165,8 +164,8 @@
             "id": "hero",
             "name": "hero"
           },
-          "hitQuality": "glancing",
-          "amount": 1,
+          "hitQuality": "normal",
+          "amount": 10,
           "meta": {
             "isCrit": false,
             "percentMitigated": 0,
@@ -203,7 +202,7 @@
       "characters": [
         {
           "id": "hero",
-          "hp": 391,
+          "hp": 386,
           "cp": 150,
           "mp": 0,
           "died": false
@@ -214,7 +213,7 @@
           "id": "spawn",
           "creature_id": "creature",
           "spawn_seq": 1,
-          "hp": 295,
+          "hp": 288,
           "is_alive": true,
           "damaged": true,
           "hostile_attempt": true,
@@ -230,7 +229,7 @@
           "target_character_id": "hero",
           "source_character_id": "hero",
           "stacks": 1,
-          "magnitude": 0.3192820323027551,
+          "magnitude": 0.321104,
           "config": {
             "trigger": "on_hit",
             "resolved_by": "combat-tick",
@@ -259,19 +258,18 @@
                   "role": "secondary",
                   "stat": "cha",
                   "source": "stat",
-                  "transform": {
-                    "cap": 4,
-                    "kind": "diminishing"
-                  },
-                  "clampAtZero": true
+                  "clampAtZero": true,
+                  "mult": 0.111111
                 }
-              ]
+              ],
+              "attrScale": "raw",
+              "cap": 7
             },
             "stack_trigger": "weapon_hit",
             "stack_effect_type": "poison",
             "stack_duration_ms": 25000,
             "stack_interval_ms": 2000,
-            "dot_per_tick": 2,
+            "dot_per_tick": 12,
             "max_stacks": 4,
             "pulse_damage": 0,
             "source_fighter_id": "f-hero",
@@ -340,8 +338,8 @@
             "id": "creature",
             "name": "Golden Wolf"
           },
-          "hitQuality": "normal",
-          "amount": 5,
+          "hitQuality": "strong",
+          "amount": 12,
           "meta": {
             "basicAttack": true,
             "isCrit": false,
@@ -363,7 +361,7 @@
             "name": "hero"
           },
           "hitQuality": "normal",
-          "amount": 9,
+          "amount": 14,
           "meta": {
             "isCrit": false,
             "percentMitigated": 0,
@@ -400,7 +398,7 @@
       "characters": [
         {
           "id": "hero",
-          "hp": 389,
+          "hp": 383,
           "cp": 150,
           "mp": 0,
           "died": false
@@ -411,7 +409,7 @@
           "id": "spawn",
           "creature_id": "creature",
           "spawn_seq": 1,
-          "hp": 293,
+          "hp": 287,
           "is_alive": true,
           "damaged": true,
           "hostile_attempt": true,
@@ -427,7 +425,7 @@
           "target_character_id": "hero",
           "source_character_id": "hero",
           "stacks": 1,
-          "magnitude": 0.3192820323027551,
+          "magnitude": 0.321104,
           "config": {
             "trigger": "on_hit",
             "resolved_by": "combat-tick",
@@ -456,19 +454,18 @@
                   "role": "secondary",
                   "stat": "cha",
                   "source": "stat",
-                  "transform": {
-                    "cap": 4,
-                    "kind": "diminishing"
-                  },
-                  "clampAtZero": true
+                  "clampAtZero": true,
+                  "mult": 0.111111
                 }
-              ]
+              ],
+              "attrScale": "raw",
+              "cap": 7
             },
             "stack_trigger": "weapon_hit",
             "stack_effect_type": "poison",
             "stack_duration_ms": 25000,
             "stack_interval_ms": 2000,
-            "dot_per_tick": 2,
+            "dot_per_tick": 12,
             "max_stacks": 4,
             "pulse_damage": 0,
             "source_fighter_id": "f-hero",
@@ -538,7 +535,7 @@
             "name": "Golden Wolf"
           },
           "hitQuality": "strong",
-          "amount": 7,
+          "amount": 13,
           "meta": {
             "basicAttack": true,
             "isCrit": false,
@@ -560,7 +557,7 @@
             "name": "hero"
           },
           "hitQuality": "strong",
-          "amount": 11,
+          "amount": 17,
           "meta": {
             "isCrit": true,
             "percentMitigated": 0,
@@ -597,7 +594,7 @@
       "characters": [
         {
           "id": "hero",
-          "hp": 393,
+          "hp": 388,
           "cp": 150,
           "mp": 0,
           "died": false
@@ -608,7 +605,7 @@
           "id": "spawn",
           "creature_id": "creature",
           "spawn_seq": 1,
-          "hp": 293,
+          "hp": 287,
           "is_alive": true,
           "damaged": true,
           "hostile_attempt": true,
@@ -624,7 +621,7 @@
           "target_character_id": "hero",
           "source_character_id": "hero",
           "stacks": 1,
-          "magnitude": 0.3192820323027551,
+          "magnitude": 0.321104,
           "config": {
             "trigger": "on_hit",
             "resolved_by": "combat-tick",
@@ -653,19 +650,18 @@
                   "role": "secondary",
                   "stat": "cha",
                   "source": "stat",
-                  "transform": {
-                    "cap": 4,
-                    "kind": "diminishing"
-                  },
-                  "clampAtZero": true
+                  "clampAtZero": true,
+                  "mult": 0.111111
                 }
-              ]
+              ],
+              "attrScale": "raw",
+              "cap": 7
             },
             "stack_trigger": "weapon_hit",
             "stack_effect_type": "poison",
             "stack_duration_ms": 25000,
             "stack_interval_ms": 2000,
-            "dot_per_tick": 2,
+            "dot_per_tick": 12,
             "max_stacks": 4,
             "pulse_damage": 0,
             "source_fighter_id": "f-hero",
@@ -735,7 +731,7 @@
             "name": "Golden Wolf"
           },
           "hitQuality": "strong",
-          "amount": 7,
+          "amount": 13,
           "meta": {
             "basicAttack": true,
             "isCrit": false,
@@ -757,7 +753,7 @@
             "name": "hero"
           },
           "hitQuality": "normal",
-          "amount": 7,
+          "amount": 12,
           "meta": {
             "isCrit": false,
             "percentMitigated": 0,

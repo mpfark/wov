@@ -22,7 +22,6 @@
  *     snapshot (`config_conflict`).
  */
 
-import { attributeBonus } from '../../formulas/stats';
 import { GEM_DROP_CHANCE } from '../../formulas/gems';
 import {
   resolveAbilityConfig,
@@ -117,7 +116,7 @@ function effectiveAttrs(participant: any): Attributes {
 function attrMods(attrs: Attributes): Attributes {
   const mods: Record<string, number> = {};
   for (const key of ATTR_KEYS) {
-    mods[key] = attributeBonus((attrs as unknown as Record<string, number>)[key] ?? 10);
+    mods[key] = (attrs as unknown as Record<string, number>)[key] ?? 10;
   }
   return mods as unknown as Attributes;
 }

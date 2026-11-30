@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 // Allocation/respec confirmation dialogs removed — handled in TrainerPanel.
 import { Character } from '@/features/character';
 import { InventoryItem } from '@/features/inventory';
-import { RACE_LABELS, CLASS_LABELS, attributeBonus, getCharacterTitle, getCarryCapacity, getBagWeight, getStatRegen, getCpRegen, getMpRegenRate, getAccuracyBonus, getAccuracyProficiency, getCombatInsightBonus, getDexCritBonus, getChaSellMultiplier, getChaBuyDiscount, getStrDamageFloor, CLASS_LEVEL_BONUSES, calculateStats, CLASS_WEAPON_AFFINITY, WEAPON_TAG_LABELS, getEffectiveMaxHp, getEffectiveMaxCp, getEffectiveMaxMp, getEffectiveAC } from '@/lib/game-data';
+import { RACE_LABELS, CLASS_LABELS, getCharacterTitle, getCarryCapacity, getBagWeight, getStatRegen, getCpRegen, getMpRegenRate, getAccuracyBonus, getAccuracyProficiency, getCombatInsightBonus, getDexCritBonus, getChaSellMultiplier, getChaBuyDiscount, getStrDamageFloor, CLASS_LEVEL_BONUSES, calculateStats, CLASS_WEAPON_AFFINITY, WEAPON_TAG_LABELS, getEffectiveMaxHp, getEffectiveMaxCp, getEffectiveMaxMp, getEffectiveAC } from '@/lib/game-data';
 import { getWisAntiCrit, SHIELD_AC_BONUS, SHIELD_ANTI_CRIT_BONUS, OFFHAND_DAMAGE_MULT, isShield, isOffhandWeapon, getCreatureAttackBonus, getShieldBlockChance, getShieldBlockAmount, getShieldWallChanceBonus, getShieldWallAmountBonus } from '@/shared/formulas';
 import { getWeaponDieForItem } from '@/shared/formulas/combat';
 import { useWeaponProgression } from '@/features/combat/hooks/useWeaponProgression';
@@ -750,7 +750,6 @@ export default function CharacterPanel({
                     const base = (character as any)[stat] as number;
                     const bonus = equipmentBonuses[stat] || 0;
                     const effective = base + bonus;
-                    const attrBonus = attributeBonus(effective);
                     const renown = ((character.bhp_trained || {}) as Record<string, number>)[stat] || 0;
                     const basePoints = base - renown;
                     // Calculate non-manual base: creation stats + class level bonuses
@@ -776,7 +775,6 @@ export default function CharacterPanel({
                               <span>{basePoints}</span>
                               <span className="text-elvish w-5 text-right">{renown > 0 ? `+${renown}` : ''}</span>
                               <span className="t-numeric-pos w-5 text-right">{bonus > 0 ? `+${bonus}` : ''}</span>
-                              <span className="text-muted-foreground w-6 text-right text-[10px]">({attrBonus >= 0 ? '+' : ''}{attrBonus})</span>
                             </span>
                           </div>
                         </TooltipTrigger>
@@ -787,7 +785,7 @@ export default function CharacterPanel({
                             Base {basePoints}
                             {renown > 0 && <> + Renown {renown}</>}
                             {bonus > 0 && <> + Gear {bonus}</>}
-                            {' '}= {effective} (bonus {attrBonus >= 0 ? '+' : ''}{attrBonus})
+                            {' '}= {effective}
                           </p>
                           {derivedLines.length > 0 && (
                             <div className="mt-0.5 border-t border-border-subtle/50 pt-0.5 space-y-0">
@@ -857,16 +855,14 @@ export default function CharacterPanel({
                   // Autoattack: to-hit uses DEX, damage uses STR.
                   // (Class identity lives in T0 abilities, not in basic-attack stats.)
                   const weaponDie = getWeaponDieForItem(mainHandTag ?? null, isTwoHanded ? 2 : 1, mainHandLevel ?? null, weaponProgression, mainHandRarity ?? null);
-                  const dmgMod = attributeBonus(character.str + (equipmentBonuses.str || 0));   // STR — damage
-                  const hitMod = getAccuracyBonus(attributeBonus(character.dex + (equipmentBonuses.dex || 0))); // DEX — accuracy
+                  const dmgMod = (character.str + (equipmentBonuses.str || 0)) / 2;   // STR / 2 — damage
+                  const hitMod = getAccuracyBonus(character.dex + (equipmentBonuses.dex || 0)); // DEX — accuracy
                   const proficiency = getAccuracyProficiency(character.level);
                   const insightBonus = getCombatInsightBonus('dex', eInt); // INT Combat Insight
                   const dexCrit = getDexCritBonus(eDex);
                   const baseCritRange = getClassCritRange(character.class) - dexCrit;
-                  const dexModForCrit = attributeBonus(eDex);
-                  const wisModForCrit = attributeBonus(eWis);
                   const eagleEyeBonus = eagleEyeActive
-                    ? Math.max(1, Math.min(5, Math.floor((Math.max(0, dexModForCrit) + Math.max(0, wisModForCrit)) / 2)))
+                    ? Math.max(1, Math.min(5, Math.floor((Math.max(0, eDex) + Math.max(0, eWis)) / 9)))
                     : 0;
                   const critStanceActive = eagleEyeActive || !!critBuffActive;
                   const critBonusAmount = eagleEyeActive ? eagleEyeBonus : (critBuffActive ? critBuff!.bonus : 0);
@@ -920,7 +916,7 @@ export default function CharacterPanel({
                   const poolRows: DerivedRow[] = [
                     (() => { const effMaxHp = getEffectiveMaxHp(character.class, character.con, character.level, equipmentBonuses); return { label: 'Max HP', value: `${effMaxHp}${absorbActive ? ` (+${absorbBuff!.shieldHp})` : ''}`, tip: `Base ${character.max_hp} + gear bonuses${absorbActive ? ` + ${absorbBuff!.shieldHp} Force Shield` : ''}`, buffed: !!absorbActive, buffColor: 'text-primary' }; })(),
                     { label: 'HP Regen', value: `${effectiveHpRegen}/tick`, tip: `Base ${hpRegen}${foodBuffActive ? ` + ${foodBuff!.flatRegen} food` : ''}${isAtInn ? ' + 10 inn' : ''}${milestoneHpFlat > 0 ? ` + ${milestoneHpFlat} milestone` : ''}${partyRegenActive ? ` + ${partyRegenBuff!.healPerTick} Crescendo` : ''}${inspireActive ? ` + ${inspireBuff!.hpPerTick} Inspire` : ''} (every 4s)`, buffed: hpRegenBuffed || inspireActive, buffColor: 'text-elvish' },
-                     { label: 'Max CP', value: `${maxCp}`, tip: `30 + (level-1)×3 + WIS bonus×6` },
+                     { label: 'Max CP', value: `${maxCp}`, tip: `30 + (level-1)×3 + INT + WIS` },
                      (() => {
                        const foodCpBonus = foodBuffActive ? foodBuff!.flatRegen : 0;
                        const milestoneCpFlat = (() => { const l = character.level; if (l >= 40) return 5; if (l >= 35) return 4; if (l >= 30) return 3; if (l >= 25) return 2; if (l >= 20) return 1; return 0; })();
@@ -929,7 +925,7 @@ export default function CharacterPanel({
                        const cpRegenBuffed = foodBuffActive || isAtInn || inspireActive;
                        return { label: 'CP Regen', value: `${effectiveCpRegen}/tick`, tip: `Base ${baseCpRegen}${foodBuffActive ? ` + ${foodCpBonus} food` : ''}${isAtInn ? ' + 10 inn' : ''}${milestoneCpFlat > 0 ? ` + ${milestoneCpFlat} milestone` : ''}${inspireActive ? ` + ${inspireCpBonus} Inspire` : ''} (every 4s)`, buffed: cpRegenBuffed, buffColor: 'text-elvish' } as DerivedRow;
                      })(),
-                    { label: 'Max Stamina', value: `${maxMp}`, tip: `100 + DEX bonus×10 + (level-1)×2` },
+                    { label: 'Max Stamina', value: `${maxMp}`, tip: `100 + DEX×5 + (level-1)×2` },
                     (() => {
                       const baseMpPerTick = mpRegen * 2; // game loop applies ×2 per 4s tick
                       const effectiveMpRegen = baseMpPerTick + innFlat;
@@ -938,12 +934,12 @@ export default function CharacterPanel({
                   ];
 
                   const offenseRows: DerivedRow[] = [
-                    { label: 'Attack', value: `1d${weaponDie} ${dmgMod >= 0 ? '+' : ''}${dmgMod}${isProficient ? '' : ''}${dmgMultParts.length > 0 ? ' ✦' : ''}`, tip: `Autoattack damage: 1d${weaponDie} weapon die + STR bonus${isTwoHanded ? ' (two-handed)' : ''}${mainHandTag ? '' : ' (unarmed)'}\nTo-hit uses DEX (separate from damage).${isProficient ? '\n Proficient: +1 Hit, ×1.10 Damage' : ''}${dmgMultParts.length > 0 ? '\n' + dmgMultParts.join(', ') : ''}`, buffed: dmgMultParts.length > 0, buffColor: 'text-elvish' },
+                    { label: 'Attack', value: `1d${weaponDie} +${Math.floor(dmgMod)}${isProficient ? '' : ''}${dmgMultParts.length > 0 ? ' ✦' : ''}`, tip: `Autoattack damage: 1d${weaponDie} weapon die + STR/2${isTwoHanded ? ' (two-handed)' : ''}${mainHandTag ? '' : ' (unarmed)'}\nTo-hit uses DEX (separate from damage).${isProficient ? '\n Proficient: +1 Hit, ×1.10 Damage' : ''}${dmgMultParts.length > 0 ? '\n' + dmgMultParts.join(', ') : ''}`, buffed: dmgMultParts.length > 0, buffColor: 'text-elvish' },
                     { label: 'Atk Speed', value: `${atkSpeed}s`, tip: `Fixed 2.0s heartbeat` },
                     { label: 'Hit Chance', value: `${hitChance}%`, tip: `d20 + ${proficiency} proficiency + ${hitMod} DEX accuracy${insightBonus ? ` + ${insightBonus} INT Combat Insight` : ''}${affinityHit ? ' + 1 Affinity' : ''} → ${hitChance}% vs same-level creature (AC ${sameLevelAC})\n(Autoattack damage scales from STR; accuracy from DEX. INT adds Combat Insight to every attack that is not INT-based. Each ability names its own accuracy attribute.)` },
                     { label: 'Combat Insight', value: insightBonus > 0 ? `+${insightBonus}` : '–', tip: insightBonus > 0 ? `INT adds +${insightBonus} to-hit on attacks whose accuracy attribute is not INT (max +5). INT-based abilities count INT once, through their own accuracy bonus.` : 'INT 12+ grants Combat Insight: a to-hit bonus on every attack that is not INT-based (max +5).' },
-                    { label: 'Crit Range', value: effectiveCrit === 20 ? '20' : `${effectiveCrit}–20`, tip: `${dexCrit > 0 ? `+${dexCrit} DEX bonus` : 'DEX bonus at 14+'}${critStanceActive ? `, +${critBonusAmount} Eagle Eye` : ''}`, buffed: critStanceActive, buffColor: 'text-primary' },
-                    { label: 'Min Damage', value: strFloor > 0 ? `+${strFloor}` : '–', tip: strFloor > 0 ? 'STR bonus: minimum damage floor on all attacks' : 'STR 14+ for minimum damage floor on all attacks' },
+                    { label: 'Crit Range', value: effectiveCrit === 20 ? '20' : `${effectiveCrit}–20`, tip: `${dexCrit > 0 ? `+${dexCrit} from DEX` : 'DEX 7+ widens crit range'}${critStanceActive ? `, +${critBonusAmount} Eagle Eye` : ''}`, buffed: critStanceActive, buffColor: 'text-primary' },
+                    { label: 'Min Damage', value: strFloor > 0 ? `+${strFloor}` : '–', tip: strFloor > 0 ? 'From STR: minimum damage floor on all attacks' : 'STR 8+ for minimum damage floor on all attacks' },
                   ];
 
                   // Off-hand info row
@@ -974,7 +970,7 @@ export default function CharacterPanel({
                     { label: 'AC', value: `${totalAC}`, tip: `Base ${totalAC}${offHandIsShield ? ' (incl. +1 Shield)' : ''} vs regular creature atk +${creatureAtkMod}` },
                     ...(battleCryActive ? [{ label: 'Dmg Reduction', value: `${Math.round(battleCryBuff!.damageReduction * 100)}%`, tip: `Battle Cry reduces incoming damage by ${Math.round(battleCryBuff!.damageReduction * 100)}%. Crits reduced by additional ${Math.round(battleCryBuff!.critReduction * 100)}%.`, buffed: true, buffColor: 'text-dwarvish' }] : []),
                     { label: 'Dodge', value: `${effectiveDodge}%${evasionActive ? ' ✦' : ''}`, tip: `Chance a same-level creature misses you (AC ${totalAC})${evasionActive ? `\n+${Math.round(evasionBuff!.dodgeChance * 100)}% ${evasionBuff!.source === 'disengage' ? 'Disengage' : 'Cloak of Shadows'}` : ''}`, buffed: !!evasionActive, buffColor: 'text-primary' },
-                    { label: 'Crit Resistance', value: wisAntiCritChance > 0 ? `${Math.round(wisAntiCritChance * 100)}%` : '–', tip: wisAntiCritChance > 0 ? `WIS bonus: chance to downgrade incoming crits${offHandIsShield ? ' (incl. +5% Shield)' : ''}` : 'WIS 12+ for crit resistance' },
+                    { label: 'Crit Resistance', value: wisAntiCritChance > 0 ? `${Math.round(wisAntiCritChance * 100)}%` : '–', tip: wisAntiCritChance > 0 ? `From WIS: chance to downgrade incoming crits${offHandIsShield ? ' (incl. +5% Shield)' : ''}` : 'WIS above 0 gives crit resistance' },
                     ...(offHandIsShield ? [{ label: 'Block', value: `${Math.round(blockChance * 100)}% / ${blockAmount}${shieldWallActive ? ' ✦' : ''}`, tip: `${Math.round(blockChance * 100)}% chance to block, reducing damage by ${blockAmount} (DEX → chance, STR → amount)${shieldWallActive ? `\n Shield Wall: +${Math.round(swChanceBonus * 100)}% block chance (WIS), +${swAmountBonus} block amount (CON) — base ${Math.round(baseBlockChance * 100)}% / ${baseBlockAmount}` : ''}`, buffed: shieldWallActive, buffColor: 'text-dwarvish' }] : []),
                     { label: 'Vendor Bonus', value: buyDisc > 0 ? `-${Math.round(buyDisc * 100)}% / +${Math.round(sellMult * 100)}%` : '–', tip: buyDisc > 0 ? 'CHA bonus: better buy/sell prices' : 'CHA 12+ for better buy/sell prices' },
                   ];

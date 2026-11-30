@@ -156,7 +156,7 @@ describe('001D opt-in Fire foundation', () => {
     expect(resolveNodeTick(found.snap, deps)).toEqual(found.out);
   });
 
-  it.each([[8, 2, 30000], [26, 4, 38000], [100, 13, 45000]])('WIS%s sets full per-stack magnitude and retained duration', (wis, magnitude, duration) => {
+  it.each([[8, 4, 38000], [26, 8, 45000], [100, 27, 45000]])('WIS%s sets full per-stack magnitude and retained duration', (wis, magnitude, duration) => {
     const snap = input('wizard', 'fireball', 'ability'); snap.fighters[0].wis = wis;
     const out = findOutcome(snap, o => o.effects_insert.some(e => e.kind === 'stack')).out;
     expect(out.effects_insert.find(e => e.kind === 'stack')).toMatchObject({ magnitude,
@@ -165,7 +165,7 @@ describe('001D opt-in Fire foundation', () => {
     expect(orb.config).toMatchObject({ dot_per_tick: magnitude, stack_duration_ms: duration });
   });
 
-  it.each([[10, 2], [50, 22], [100, 33], [150, 44]])('INT%s reuses existing damage-soft profile for Orb damage', (int, damage) => {
+  it.each([[10, 12], [50, 35], [100, 58], [150, 80]])('INT%s reuses existing damage-soft profile for Orb damage', (int, damage) => {
     const snap = input('wizard', 'fireball', 'ability'); snap.intents = []; snap.fighters[0].int = int;
     snap.effects = [source(snap)];
     const out = resolveNodeTick(snap, deps);
@@ -177,7 +177,7 @@ describe('001D opt-in Fire foundation', () => {
     const out = findOutcome(snap, o => o.events.filter(e => e.kind === 'stack_applied').length === 2).out;
     expect(out.effects_insert.filter(e => e.kind === 'stack')).toHaveLength(0);
     expect(out.effects_update.find(e => e.id === 'ignite-stack')).toMatchObject({ stacks: 5,
-      expires_at: new Date(NOW + 33000).toISOString(), next_due_at: new Date(NOW + 2000).toISOString() });
+      expires_at: new Date(NOW + 45000).toISOString(), next_due_at: new Date(NOW + 2000).toISOString() });
     // The already-due old group pulses once before the two applications; refresh adds no pulse.
     expect(out.events.filter(e => e.kind === 'effect_pulse').map(e => e.amount)).toEqual([15]);
   });

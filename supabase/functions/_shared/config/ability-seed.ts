@@ -14,6 +14,7 @@
  *    (weapon-die rolls, stack consumption). Those move in Phase 2.
  */
 
+import { toRawAttributeCalc, toRawAttributeCalcMap, toRawAttributeConfig } from '../combat2/rules/raw-attribute-calc.ts';
 import type { AbilityCalc } from '../formulas/ability-calc.ts';
 
 export type AbilityActivationMode = 'instant' | 'queued' | 'stance';
@@ -191,7 +192,7 @@ const shieldDuration = (
 /** Shared absorb contract: identity/presentation comes from the class row. */
 const ABSORB_CONFIG = { absorb_shield: true, resolved_by: 'client-cast' };
 
-export const ABILITY_SEED: AbilitySeed[] = [
+const AUTHORED_SEED: AbilitySeed[] = [
   // ══════════════════ Warrior ══════════════════
   {
     ability_key: 'power_strike', label: 'Power Strike', description: 'A heavy, focused blow. Rolls your equipped weapon damage + STR + ability bonus (unarmed falls back to 1d4).',
@@ -782,6 +783,15 @@ export const ABILITY_SEED: AbilitySeed[] = [
     class_key: 'templar', slot: 4,
   },
 ];
+
+/** ENG-ATTR-002: authored coefficients rebalanced for raw attributes. */
+export const ABILITY_SEED: AbilitySeed[] = AUTHORED_SEED.map(entry => ({
+  ...entry,
+  amount_calc: toRawAttributeCalc(entry.amount_calc),
+  duration_calc: toRawAttributeCalc(entry.duration_calc),
+  mechanic_calcs: toRawAttributeCalcMap(entry.mechanic_calcs),
+  effect_config: toRawAttributeConfig(entry.effect_config),
+}));
 
 /** All distinct playable class keys covered by the seed. */
 export const SEEDED_CLASS_KEYS = Array.from(new Set(ABILITY_SEED.map(a => a.class_key)));

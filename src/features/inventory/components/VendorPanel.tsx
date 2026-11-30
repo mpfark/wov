@@ -5,7 +5,7 @@ import { ServicePanelShell, ServicePanelEmpty, useMiniLog } from '@/components/u
 import { supabase } from '@/integrations/supabase/client';
 import { Coins, ArrowUpFromLine } from 'lucide-react';
 import { InventoryItem } from '@/features/inventory';
-import { getChaSellMultiplier, getChaBuyDiscount, attributeBonus } from '@/lib/game-data';
+import { getChaSellMultiplier, getChaBuyDiscount } from '@/lib/game-data';
 import { buildErrorEvent, buildSystemEvent } from '@/features/combat/events/client-event-builder';
 import type { GameLogEvent } from '@/features/combat/events/log-event';
 
@@ -68,7 +68,7 @@ export default function VendorPanel({ open, onClose, nodeId, characterId, gold, 
   const effectiveCha = cha + (equipmentBonuses.cha || 0);
   const buyDiscount = getChaBuyDiscount(effectiveCha);
   const sellMultiplier = getChaSellMultiplier(effectiveCha);
-  const chaMod = attributeBonus(effectiveCha);
+  const chaMod = getChaBuyDiscount(effectiveCha);
 
   const [vendorItems, setVendorItems] = useState<VendorItem[]>([]);
   const [tab, setTab] = useState<'buy' | 'sell'>('buy');

@@ -6,7 +6,7 @@
       "characters": [
         {
           "id": "hero",
-          "hp": 399,
+          "hp": 390,
           "cp": 175,
           "mp": 0,
           "died": false
@@ -17,7 +17,7 @@
           "id": "spawn",
           "creature_id": "creature",
           "spawn_seq": 1,
-          "hp": 291,
+          "hp": 282,
           "is_alive": true,
           "damaged": true,
           "hostile_attempt": true,
@@ -82,12 +82,12 @@
             "id": "creature",
             "name": "Golden Wolf"
           },
-          "hitQuality": "normal",
-          "amount": 2,
+          "hitQuality": "strong",
+          "amount": 3,
           "meta": {
             "isCrit": false,
             "roll": 4,
-            "total": 20,
+            "total": 23,
             "damageType": "physical",
             "weaponDie": 3
           },
@@ -124,12 +124,12 @@
             "id": "creature",
             "name": "Golden Wolf"
           },
-          "hitQuality": "normal",
-          "amount": 2,
+          "hitQuality": "strong",
+          "amount": 3,
           "meta": {
             "isCrit": false,
             "roll": 2,
-            "total": 18,
+            "total": 21,
             "damageType": "physical",
             "weaponDie": 3
           },
@@ -143,7 +143,7 @@
             "id": "hero",
             "name": "hero"
           },
-          "amount": 4,
+          "amount": 6,
           "meta": {
             "attacks": 3
           },
@@ -161,8 +161,8 @@
             "id": "creature",
             "name": "Golden Wolf"
           },
-          "hitQuality": "normal",
-          "amount": 5,
+          "hitQuality": "strong",
+          "amount": 12,
           "meta": {
             "basicAttack": true,
             "isCrit": false,
@@ -183,8 +183,8 @@
             "id": "hero",
             "name": "hero"
           },
-          "hitQuality": "glancing",
-          "amount": 1,
+          "hitQuality": "normal",
+          "amount": 10,
           "meta": {
             "isCrit": false,
             "percentMitigated": 0,
@@ -229,7 +229,7 @@
       "characters": [
         {
           "id": "hero",
-          "hp": 391,
+          "hp": 386,
           "cp": 175,
           "mp": 0,
           "died": false
@@ -240,7 +240,7 @@
           "id": "spawn",
           "creature_id": "creature",
           "spawn_seq": 1,
-          "hp": 287,
+          "hp": 275,
           "is_alive": true,
           "damaged": true,
           "hostile_attempt": true,
@@ -306,11 +306,11 @@
             "name": "Golden Wolf"
           },
           "hitQuality": "strong",
-          "amount": 3,
+          "amount": 5,
           "meta": {
             "isCrit": false,
             "roll": 13,
-            "total": 29,
+            "total": 32,
             "damageType": "physical",
             "weaponDie": 3
           },
@@ -330,11 +330,11 @@
             "name": "Golden Wolf"
           },
           "hitQuality": "strong",
-          "amount": 3,
+          "amount": 5,
           "meta": {
             "isCrit": false,
             "roll": 14,
-            "total": 30,
+            "total": 33,
             "damageType": "physical",
             "weaponDie": 3
           },
@@ -354,11 +354,11 @@
             "name": "Golden Wolf"
           },
           "hitQuality": "strong",
-          "amount": 2,
+          "amount": 3,
           "meta": {
             "isCrit": false,
             "roll": 13,
-            "total": 29,
+            "total": 32,
             "damageType": "physical",
             "weaponDie": 3
           },
@@ -372,7 +372,7 @@
             "id": "hero",
             "name": "hero"
           },
-          "amount": 8,
+          "amount": 13,
           "meta": {
             "attacks": 3
           },
@@ -390,8 +390,8 @@
             "id": "creature",
             "name": "Golden Wolf"
           },
-          "hitQuality": "normal",
-          "amount": 5,
+          "hitQuality": "strong",
+          "amount": 12,
           "meta": {
             "basicAttack": true,
             "isCrit": false,
@@ -413,7 +413,7 @@
             "name": "hero"
           },
           "hitQuality": "normal",
-          "amount": 9,
+          "amount": 14,
           "meta": {
             "isCrit": false,
             "percentMitigated": 0,
@@ -458,7 +458,7 @@
       "characters": [
         {
           "id": "hero",
-          "hp": 389,
+          "hp": 383,
           "cp": 175,
           "mp": 0,
           "died": false
@@ -469,7 +469,7 @@
           "id": "spawn",
           "creature_id": "creature",
           "spawn_seq": 1,
-          "hp": 286,
+          "hp": 276,
           "is_alive": true,
           "damaged": true,
           "hostile_attempt": true,
@@ -534,12 +534,12 @@
             "id": "creature",
             "name": "Golden Wolf"
           },
-          "hitQuality": "normal",
-          "amount": 3,
+          "hitQuality": "strong",
+          "amount": 5,
           "meta": {
             "isCrit": false,
             "roll": 2,
-            "total": 18,
+            "total": 21,
             "damageType": "physical",
             "weaponDie": 3
           },
@@ -559,11 +559,11 @@
             "name": "Golden Wolf"
           },
           "hitQuality": "strong",
-          "amount": 2,
+          "amount": 3,
           "meta": {
             "isCrit": false,
             "roll": 17,
-            "total": 33,
+            "total": 36,
             "damageType": "physical",
             "weaponDie": 3
           },
@@ -583,11 +583,11 @@
             "name": "Golden Wolf"
           },
           "hitQuality": "strong",
-          "amount": 2,
+          "amount": 3,
           "meta": {
             "isCrit": false,
             "roll": 8,
-            "total": 24,
+            "total": 27,
             "damageType": "physical",
             "weaponDie": 3
           },
@@ -601,7 +601,7 @@
             "id": "hero",
             "name": "hero"
           },
-          "amount": 7,
+          "amount": 11,
           "meta": {
             "attacks": 3
           },
@@ -620,7 +620,7 @@
             "name": "Golden Wolf"
           },
           "hitQuality": "strong",
-          "amount": 7,
+          "amount": 13,
           "meta": {
             "basicAttack": true,
             "isCrit": false,
@@ -642,7 +642,7 @@
             "name": "hero"
           },
           "hitQuality": "strong",
-          "amount": 11,
+          "amount": 17,
           "meta": {
             "isCrit": true,
             "percentMitigated": 0,
@@ -687,7 +687,7 @@
       "characters": [
         {
           "id": "hero",
-          "hp": 393,
+          "hp": 388,
           "cp": 175,
           "mp": 0,
           "died": false
@@ -698,7 +698,7 @@
           "id": "spawn",
           "creature_id": "creature",
           "spawn_seq": 1,
-          "hp": 284,
+          "hp": 273,
           "is_alive": true,
           "damaged": true,
           "hostile_attempt": true,
@@ -763,12 +763,12 @@
             "id": "creature",
             "name": "Golden Wolf"
           },
-          "hitQuality": "normal",
-          "amount": 2,
+          "hitQuality": "strong",
+          "amount": 3,
           "meta": {
             "isCrit": false,
             "roll": 3,
-            "total": 19,
+            "total": 22,
             "damageType": "physical",
             "weaponDie": 3
           },
@@ -788,11 +788,11 @@
             "name": "Golden Wolf"
           },
           "hitQuality": "strong",
-          "amount": 3,
+          "amount": 5,
           "meta": {
             "isCrit": false,
             "roll": 9,
-            "total": 25,
+            "total": 28,
             "damageType": "physical",
             "weaponDie": 3
           },
@@ -811,12 +811,12 @@
             "id": "creature",
             "name": "Golden Wolf"
           },
-          "hitQuality": "normal",
-          "amount": 4,
+          "hitQuality": "strong",
+          "amount": 6,
           "meta": {
             "isCrit": false,
             "roll": 3,
-            "total": 19,
+            "total": 22,
             "damageType": "physical",
             "weaponDie": 3
           },
@@ -830,7 +830,7 @@
             "id": "hero",
             "name": "hero"
           },
-          "amount": 9,
+          "amount": 14,
           "meta": {
             "attacks": 3
           },
@@ -849,7 +849,7 @@
             "name": "Golden Wolf"
           },
           "hitQuality": "strong",
-          "amount": 7,
+          "amount": 13,
           "meta": {
             "basicAttack": true,
             "isCrit": false,
@@ -871,7 +871,7 @@
             "name": "hero"
           },
           "hitQuality": "normal",
-          "amount": 7,
+          "amount": 12,
           "meta": {
             "isCrit": false,
             "percentMitigated": 0,

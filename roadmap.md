@@ -39,6 +39,13 @@ Plan: .lovable/plan/wov-classic-architectural-modernization-plan-2026-11-09.md
 
 - [x] ENG-MODERNIZE-005: alternative combat presentation retired; engine controls tested; real-world Sharp-Tooth Rat fight ended tick12; reconnect respawn repaired and verified16/16HP Hearthvale. World asleep/maintenance/scheduler off.126 tests pass; no publication.
 
+## ENG-ATTR-002 Formler med attributten direkte
+- [x] Ny formeltabel godkendt af Mik (docs/design/attribute-formulas-eng-attr-002.md)
+- [x] Kampregler, abilities (database + reservedata), databasens egne formler og skærme
+- [x] Tests og golden master genereret
+- [ ] Udrul kampserveren og spil testkampe
+- [ ] Balancejustering efter testkampe (Mik)
+
 ## ENG-ATTR-001 Attributes i stedet for modifiers
 - [x] Fase 1: formeltabel (docs/design/attribute-formulas-eng-attr-001.md)
 - [x] Godkendt af Mik

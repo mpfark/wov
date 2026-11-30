@@ -20,7 +20,7 @@
  *   → finalAppliedDamage
  */
 
-import { attributeBonus, rollD20, rollDamage, diminishing, diminishingFloat } from './stats';
+import { rollD20, rollDamage } from './stats';
 import {
   CLASS_BASE_AC, getWeaponAffinityBonus, getClassCritRange,
 } from './classes';
@@ -154,7 +154,7 @@ export function rollWeaponAttackDamage(
   rarity?: string | null,
 ): number {
   const die = getWeaponDieForItem(weaponTag, hands, itemLevel, cfg, rarity);
-  return Math.floor(rollDamage(1, die) + attributeBonus(str));
+  return Math.floor(rollDamage(1, die) + str / 2);
 }
 
 // ── Accuracy ─────────────────────────────────────────────────────
@@ -181,16 +181,16 @@ export function getAccuracyProficiency(level: number): number {
  * sqrt curve (cap +8); a negative modifier is carried through in full so a
  * neglected accuracy attribute still hurts.
  */
-export function getAccuracyBonus(modifier: number): number {
-  if (modifier < 0) return Math.floor(modifier);
-  return Math.min(8, Math.floor(1.5 * Math.sqrt(modifier)));
+export function getAccuracyBonus(attribute: number): number {
+  // ENG-ATTR-002: accuracy attribute / 4, capped at +8.
+  return Math.min(8, Math.floor(Math.max(0, attribute) / 4));
 }
 
 // ── Cross-stat bonuses ───────────────────────────────────────────
 
 /** INT → Hit Bonus: sqrt curve, capped at +5 */
 export function getIntHitBonus(int: number): number {
-  return diminishing(attributeBonus(int), 5);
+  return Math.min(5, Math.floor(Math.max(0, int) / 5));
 }
 
 /**
@@ -208,7 +208,7 @@ export function getCombatInsightBonus(accuracyStat: AccuracyStat, int: number): 
 
 /** DEX → Critical Hit Range reduction: sqrt curve, capped at +4 (16-20 max) */
 export function getDexCritBonus(dex: number): number {
-  return diminishing(attributeBonus(dex), 4);
+  return Math.min(4, Math.floor(Math.max(0, dex) / 7));
 }
 
 /**
@@ -216,12 +216,12 @@ export function getDexCritBonus(dex: number): number {
  * sqrt curve, capped at 15%. Shield adds +5% separately.
  */
 export function getWisAntiCrit(wis: number): number {
-  return diminishingFloat(attributeBonus(wis), 0.03, 0.15);
+  return Math.min(0.15, Math.max(0, wis) * 0.005);
 }
 
 /** STR → Minimum damage floor: sqrt curve, capped at +3 */
 export function getStrDamageFloor(str: number): number {
-  return diminishing(attributeBonus(str), 3);
+  return Math.min(3, Math.floor(Math.max(0, str) / 8));
 }
 
 // ── AC ───────────────────────────────────────────────────────────
@@ -229,7 +229,7 @@ export function getStrDamageFloor(str: number): number {
 /** AC = base class AC + DEX modifier */
 export function calculateAC(charClass: string, dex: number): number {
   const baseAC = CLASS_BASE_AC[charClass] || 10;
-  return Math.floor(baseAC + attributeBonus(dex));
+  return Math.floor(baseAC + dex / 2);
 }
 
 /** Effective AC with gear bonuses and optional shield. */
@@ -246,13 +246,11 @@ export function getEffectiveAC(
 // ── Shield block ─────────────────────────────────────────────────
 
 export function getShieldBlockChance(dex: number): number {
-  const mod = Math.max(attributeBonus(dex), 0);
-  return 0.05 + Math.sqrt(mod) * 0.045;
+  return Math.min(0.25, 0.05 + Math.max(0, dex) * 0.005);
 }
 
 export function getShieldBlockAmount(str: number): number {
-  const mod = Math.max(attributeBonus(str), 0);
-  return Math.round(11 + 2.5 * Math.sqrt(mod));
+  return Math.round(11 + 0.25 * Math.max(0, str));
 }
 
 export function rollBlock(dex: number, str: number): { blocked: boolean; amount: number } {
@@ -265,22 +263,20 @@ export function rollBlock(dex: number, str: number): { blocked: boolean; amount:
 //
 // Templar primaries are WIS + CON. Shield Wall adds:
 //   WIS → bonus block chance (values reduced 15% from prior tuning)
-//        = 0.255 + diminishingFloat(wisMod, 0.0425, 0.2125)
+//        = 0.255 + min(0.2125, WIS x 0.005)
 //        → floor +25.5%, up to +46.75% at high WIS. Final block chance
 //          is still clamped to 95% at the call site.
 //   CON → bonus block amount (values reduced 15% from prior tuning)
-//        = 4.25 + diminishing(conMod, 5.1)
+//        = 4.25 + min(5.1, CON / 9)
 //        → floor +~4, up to ~+9 flat damage absorbed per block.
 //
 // Mirrored byte-for-byte in supabase/functions/_shared/formulas/combat.ts.
 export function getShieldWallChanceBonus(wis: number): number {
-  const mod = Math.max(attributeBonus(wis), 0);
-  return 0.255 + diminishingFloat(mod, 0.0425, 0.2125);
+  return 0.255 + Math.min(0.2125, Math.max(0, wis) * 0.005);
 }
 
 export function getShieldWallAmountBonus(con: number): number {
-  const mod = Math.max(attributeBonus(con), 0);
-  return 4.25 + diminishing(mod, 5.1);
+  return 4.25 + Math.min(5.1, Math.max(0, con) / 9);
 }
 
 // ── Creature damage ──────────────────────────────────────────────
@@ -302,7 +298,8 @@ export function getCreatureLevelGapMultiplier(creatureLevel: number, playerLevel
 
 /** Level-based creature attack bonus to scale hit rates */
 export function getCreatureAttackBonus(level: number): number {
-  return Math.floor(level * 0.4);
+  // ENG-ATTR-002: +5 matches the raw-DEX AC shift (DEX 10 now adds +5 AC).
+  return Math.floor(level * 0.4) + 5;
 }
 
 /** Resolve creature counterattack damage (before defensive buffs) */
@@ -313,7 +310,7 @@ export function rollCreatureDamage(
   playerLevel?: number,
 ): number {
   const dmgDie = getCreatureDamageDie(creatureLevel, creatureRarity);
-  const baseDmg = Math.max(Math.floor(rollDamage(1, dmgDie) + attributeBonus(creatureStr)), 1);
+  const baseDmg = Math.max(Math.floor(rollDamage(1, dmgDie) + creatureStr / 2), 1);
   if (playerLevel != null) {
     return Math.max(Math.floor(baseDmg * getCreatureLevelGapMultiplier(creatureLevel, playerLevel)), 1);
   }
@@ -411,10 +408,10 @@ export function resolveAttackRoll(
 ): AttackResult {
   // Autoattacks are weapon-based and DEX-driven for every class; INT adds
   // Combat Insight on top of the DEX accuracy bonus.
-  const accuracyBonus = getAccuracyBonus(attributeBonus(ctx.attackerStat));
+  const accuracyBonus = getAccuracyBonus(ctx.attackerStat);
   const insightBonus = getCombatInsightBonus('dex', ctx.int);
   const proficiency = getAccuracyProficiency(ctx.level);
-  const strDmgMod = attributeBonus(ctx.str);
+  const strDmgMod = ctx.str / 2;
   const dcb = getDexCritBonus(ctx.dex);
   const mileCrit = ctx.level >= 28 ? 1 : 0;
   const baseCrit = getClassCritRange(ctx.classKey);

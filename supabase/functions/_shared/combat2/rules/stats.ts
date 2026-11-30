@@ -1,21 +1,14 @@
 /**
  * stats.ts — Core stat math primitives.
  *
- * CANONICAL OWNER for: attributeBonus, diminishing returns, dice rolling.
+ * CANONICAL OWNER for: diminishing returns, dice rolling.
  *
  * Pure TS, zero deps. Mirrored byte-for-byte to
  * `supabase/functions/_shared/formulas/stats.ts` for Deno consumption.
  */
 
-/**
- * ENG-ATTR-001 attribute bonus: half the attribute points above 10, exact
- * (no intermediate rounding). Formulas round once at their end, so even
- * attributes match the retired floor((stat-10)/2) modifier and odd
- * attributes count their half point.
- */
-export function attributeBonus(stat: number): number {
-  return (stat - 10) / 2;
-}
+// ENG-ATTR-002: there is no attribute bonus/modifier. Every formula multiplies
+// the raw attribute by its own coefficient and rounds once at the end.
 
 /** Roll a d20 (1–20) */
 export function rollD20(): number {

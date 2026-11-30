@@ -412,6 +412,15 @@ B–H are not implemented or authorized by 001A. Later task preparation may be d
 - **Acceptance criteria:** explicit supported/refused states; admin identity derived server-side; deterministic locks/fences and replay; no rewards/death side effects; effects, targets and engagement resolved explicitly; unrelated state preserved; auditable result; focused installed and bounded live proof.
 - **Specification sections:** Engine principles and authority; Creatures, targeting and initiation; Failure, diagnostics and verification.
 
+### ENG-ATTR-002 — Raw attributes in every formula
+
+- **Engine area / status / priority:** rules/balance; `in progress`; owner-approved 2026-11-30.
+- **Problem or decision:** Mik wants authors to work with attribute values directly, without an attribute-to-bonus step. Supersedes ENG-ATTR-001.
+- **Intended outcome:** every formula multiplies the raw attribute by its own coefficient; approved coefficient table in `docs/design/attribute-formulas-eng-attr-002.md`.
+- **Evidence/current state:** engine rules, Edge mirror, authored ability data (database migration 0038 with backup table, inventory JSON, seed), database-side resource/vendor/carry/stance formulas and screens converted; all characters' max HP/CP/MP recomputed; golden master regenerated. Combat workers redeploy and live test fights pending; balance tuning after live fights is Mik's.
+- **Acceptance criteria:** no bonus helper remains; table values pinned by `src/shared/combat2/rules/__tests__/raw-attributes.test.ts`; live fights at several levels complete.
+- **Specification sections:** Raw attributes (ENG-ATTR-002).
+
 ENG-ABILITY-001 follow-up: fresh configured export and eight-stance source-SQL comparison completed locally; installed SQL definitions remain unverified. Battle Cry removes 10 percentage points of incoming enemy crit chance (separate from critical damage softening); Grand Finale has no bonus die; Consecrate keeps eligible hostile living node scope; Rend initial weapon hit awaits balance design. No CP cost/reservation/resource formula or heartbeat change. See [ability publication contract](../design/ability-publication-and-semantics.md).
 
 D2 current local status: [admin character containment](../operations/progression-001G-D2-admin-character-containment.md) restricts generic edits to active target name/gender and retires seven Edge convenience operations; UI controls disabled. NOT DEPLOYED/PUBLISHED. Direct admin_teleport remains a separately scoped containment proposal; no SQL authored. Regions/nodes/items/creatures unchanged. D remains open, C2 and four F limitations preserved.

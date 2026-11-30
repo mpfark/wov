@@ -54,11 +54,11 @@ export const RESOURCE_POLICY_VECTORS: readonly { name: string; input: ResourcePo
 ];
 const stats = (con: number, int: number, wis: number, dex: number): StatValues => ({ str: 10, cha: 10, con, int, wis, dex });
 export const RESOURCE_FORMULA_VECTORS = [
-  { name: 'odd attributes count their half point (ENG-ATTR-001)', level: 1, stats: stats(11, 11, 11, 11), gear: {}, shield: false, expected: [25, 33, 105, 12] },
-  { name: 'INT boundary', level: 1, stats: stats(11, 12, 11, 11), gear: {}, shield: false, expected: [25, 34, 105, 12] },
-  { name: 'WIS boundary', level: 1, stats: stats(11, 11, 12, 11), gear: {}, shield: false, expected: [25, 34, 105, 12] },
-  { name: 'CON boundary', level: 1, stats: stats(12, 11, 11, 11), gear: {}, shield: false, expected: [26, 33, 105, 12] },
-  { name: 'DEX boundary', level: 1, stats: stats(11, 11, 11, 12), gear: {}, shield: false, expected: [25, 33, 110, 13] },
-  { name: 'mental negative excluded, CON negative retained', level: 1, stats: stats(8, 8, 8, 8), gear: {}, shield: false, expected: [22, 30, 100, 11] },
-  { name: 'preaggregated valid gear plus shield once', level: 2, stats: stats(10, 10, 10, 10), gear: { hp: 5, con: 2, int: 2, wis: 2, dex: 2, ac: 3 }, shield: true, expected: [36, 39, 112, 17] },
+  { name: 'raw attributes (ENG-ATTR-002)', level: 1, stats: stats(11, 11, 11, 11), gear: {}, shield: false, expected: [35, 52, 155, 17] },
+  { name: 'INT boundary', level: 1, stats: stats(11, 12, 11, 11), gear: {}, shield: false, expected: [35, 53, 155, 17] },
+  { name: 'WIS boundary', level: 1, stats: stats(11, 11, 12, 11), gear: {}, shield: false, expected: [35, 53, 155, 17] },
+  { name: 'CON boundary', level: 1, stats: stats(12, 11, 11, 11), gear: {}, shield: false, expected: [36, 52, 155, 17] },
+  { name: 'DEX boundary', level: 1, stats: stats(11, 11, 11, 12), gear: {}, shield: false, expected: [35, 52, 160, 18] },
+  { name: 'all attributes add their raw value', level: 1, stats: stats(8, 8, 8, 8), gear: {}, shield: false, expected: [32, 46, 140, 16] },
+  { name: 'preaggregated valid gear plus shield once', level: 2, stats: stats(10, 10, 10, 10), gear: { hp: 5, con: 2, int: 2, wis: 2, dex: 2, ac: 3 }, shield: true, expected: [46, 57, 162, 22] },
 ] as const;

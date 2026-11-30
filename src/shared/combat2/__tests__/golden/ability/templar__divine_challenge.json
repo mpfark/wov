@@ -6,7 +6,7 @@
       "characters": [
         {
           "id": "hero",
-          "hp": 399,
+          "hp": 390,
           "cp": 140,
           "mp": 0,
           "died": false
@@ -17,7 +17,7 @@
           "id": "spawn",
           "creature_id": "creature",
           "spawn_seq": 1,
-          "hp": 295,
+          "hp": 288,
           "is_alive": true,
           "damaged": true,
           "hostile_attempt": true,
@@ -46,7 +46,7 @@
             "target_fighter_id": "f-hero",
             "target_entry_seq": 1
           },
-          "expires_at": "2026-09-09T12:00:35.000Z",
+          "expires_at": "2026-09-09T12:00:36.000Z",
           "next_due_at": "2026-09-09T12:00:04.000Z",
           "interval_ms": null,
           "is_reservation": false
@@ -127,8 +127,8 @@
             "id": "creature",
             "name": "Golden Wolf"
           },
-          "hitQuality": "normal",
-          "amount": 5,
+          "hitQuality": "strong",
+          "amount": 12,
           "meta": {
             "basicAttack": true,
             "isCrit": false,
@@ -149,8 +149,8 @@
             "id": "hero",
             "name": "hero"
           },
-          "hitQuality": "glancing",
-          "amount": 1,
+          "hitQuality": "normal",
+          "amount": 10,
           "meta": {
             "isCrit": false,
             "percentMitigated": 0,
@@ -187,7 +187,7 @@
       "characters": [
         {
           "id": "hero",
-          "hp": 391,
+          "hp": 386,
           "cp": 140,
           "mp": 0,
           "died": false
@@ -198,7 +198,7 @@
           "id": "spawn",
           "creature_id": "creature",
           "spawn_seq": 1,
-          "hp": 295,
+          "hp": 288,
           "is_alive": true,
           "damaged": true,
           "hostile_attempt": true,
@@ -227,7 +227,7 @@
             "target_fighter_id": "f-hero",
             "target_entry_seq": 1
           },
-          "expires_at": "2026-09-09T12:00:35.000Z",
+          "expires_at": "2026-09-09T12:00:36.000Z",
           "next_due_at": "2026-09-09T12:00:04.000Z",
           "interval_ms": null,
           "is_reservation": false
@@ -308,8 +308,8 @@
             "id": "creature",
             "name": "Golden Wolf"
           },
-          "hitQuality": "normal",
-          "amount": 5,
+          "hitQuality": "strong",
+          "amount": 12,
           "meta": {
             "basicAttack": true,
             "isCrit": false,
@@ -331,7 +331,7 @@
             "name": "hero"
           },
           "hitQuality": "normal",
-          "amount": 9,
+          "amount": 14,
           "meta": {
             "isCrit": false,
             "percentMitigated": 0,
@@ -368,7 +368,7 @@
       "characters": [
         {
           "id": "hero",
-          "hp": 389,
+          "hp": 383,
           "cp": 140,
           "mp": 0,
           "died": false
@@ -379,7 +379,7 @@
           "id": "spawn",
           "creature_id": "creature",
           "spawn_seq": 1,
-          "hp": 293,
+          "hp": 287,
           "is_alive": true,
           "damaged": true,
           "hostile_attempt": true,
@@ -408,7 +408,7 @@
             "target_fighter_id": "f-hero",
             "target_entry_seq": 1
           },
-          "expires_at": "2026-09-09T12:00:35.000Z",
+          "expires_at": "2026-09-09T12:00:36.000Z",
           "next_due_at": "2026-09-09T12:00:04.000Z",
           "interval_ms": null,
           "is_reservation": false
@@ -490,7 +490,7 @@
             "name": "Golden Wolf"
           },
           "hitQuality": "strong",
-          "amount": 7,
+          "amount": 13,
           "meta": {
             "basicAttack": true,
             "isCrit": false,
@@ -512,7 +512,7 @@
             "name": "hero"
           },
           "hitQuality": "strong",
-          "amount": 11,
+          "amount": 17,
           "meta": {
             "isCrit": true,
             "percentMitigated": 0,
@@ -549,7 +549,7 @@
       "characters": [
         {
           "id": "hero",
-          "hp": 393,
+          "hp": 388,
           "cp": 140,
           "mp": 0,
           "died": false
@@ -560,7 +560,7 @@
           "id": "spawn",
           "creature_id": "creature",
           "spawn_seq": 1,
-          "hp": 293,
+          "hp": 287,
           "is_alive": true,
           "damaged": true,
           "hostile_attempt": true,
@@ -589,7 +589,7 @@
             "target_fighter_id": "f-hero",
             "target_entry_seq": 1
           },
-          "expires_at": "2026-09-09T12:00:35.000Z",
+          "expires_at": "2026-09-09T12:00:36.000Z",
           "next_due_at": "2026-09-09T12:00:04.000Z",
           "interval_ms": null,
           "is_reservation": false
@@ -671,7 +671,7 @@
             "name": "Golden Wolf"
           },
           "hitQuality": "strong",
-          "amount": 7,
+          "amount": 13,
           "meta": {
             "basicAttack": true,
             "isCrit": false,
@@ -693,7 +693,7 @@
             "name": "hero"
           },
           "hitQuality": "normal",
-          "amount": 7,
+          "amount": 12,
           "meta": {
             "isCrit": false,
             "percentMitigated": 0,

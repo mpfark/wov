@@ -15,7 +15,8 @@ import {
   buildCalcInputs, type AbilityCalcConfigRow,
 } from '@/features/combat/utils/ability-calcs';
 import { CLASS_ABILITIES } from '@/features/combat/utils/class-abilities';
-import { attributeBonus } from '@/shared/formulas/stats';
+// ENG-ATTR-002: authored stat coefficients act on 0.25 x raw attribute.
+const raw = (a: number) => a * 0.25;
 
 afterEach(() => resetAbilityCalcRegistry());
 
@@ -38,9 +39,9 @@ describe('ability calc registry coverage', () => {
   });
 });
 
-describe('seeded magnitudes match the legacy inline math', () => {
+describe('seeded magnitudes follow the raw-attribute rebalance', () => {
   const inputs = buildCalcInputs(CHAR);
-  const mod = attributeBonus(18);
+  const mod = raw(18);
 
   it('Second Wind heal (warrior slot 1) = max(3, CON×3 + level)', () => {
     expect(resolveAmount('warrior', 1, inputs, -1))
@@ -71,9 +72,9 @@ describe('seeded magnitudes match the legacy inline math', () => {
   it('Crescendo (bard slot 3) scales with CHA, Purifying Light with WIS', () => {
     const skewed = buildCalcInputs({ ...CHAR, cha: 20, wis: 10 });
     expect(resolveAmount('bard', 3, skewed, -1))
-      .toBe(Math.max(1, attributeBonus(20) + 2));
+      .toBe(Math.max(1, raw(20) + 2));
     expect(resolveAmount('healer', 3, skewed, -1))
-      .toBe(Math.max(1, attributeBonus(10) + 2));
+      .toBe(Math.max(1, raw(10) + 2));
   });
 });
 

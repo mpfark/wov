@@ -15,7 +15,7 @@
           "id": "hero",
           "name": "hero"
         },
-        "amount": 0.14,
+        "amount": 0.139996,
         "meta": {
           "effectKind": "mitigation",
           "mode": "percent",
@@ -36,7 +36,7 @@
           "name": "Golden Wolf"
         },
         "hitQuality": "strong",
-        "amount": 9,
+        "amount": 18,
         "meta": {
           "basicAttack": true,
           "isCrit": true,
@@ -58,7 +58,7 @@
           "name": "hero"
         },
         "hitQuality": "normal",
-        "amount": 8,
+        "amount": 13,
         "meta": {
           "isCrit": false,
           "percentMitigated": 0,
@@ -90,11 +90,11 @@
           "name": "Golden Wolf"
         },
         "hitQuality": "strong",
-        "amount": 22,
+        "amount": 23,
         "meta": {
           "isCrit": false,
           "roll": 13,
-          "total": 29,
+          "total": 32,
           "damageType": "physical",
           "weaponDie": 3
         },
@@ -132,11 +132,11 @@
           "id": "hero",
           "name": "hero"
         },
-        "hitQuality": "glancing",
-        "amount": 2,
+        "hitQuality": "normal",
+        "amount": 12,
         "meta": {
           "isCrit": false,
-          "percentMitigated": 0,
+          "percentMitigated": 1,
           "shieldBonusApplied": 0,
           "critSoftened": 0,
           "flatMitigated": 0,
@@ -182,7 +182,7 @@
         "amount": 5,
         "meta": {
           "effectKind": "dot",
-          "durationMs": 23000,
+          "durationMs": 24000,
           "intervalMs": 2000
         },
         "seq": 1
@@ -200,7 +200,7 @@
           "name": "Golden Wolf"
         },
         "hitQuality": "strong",
-        "amount": 6,
+        "amount": 12,
         "meta": {
           "basicAttack": true,
           "isCrit": false,
@@ -221,11 +221,11 @@
           "id": "hero",
           "name": "hero"
         },
-        "hitQuality": "glancing",
-        "amount": 3,
+        "hitQuality": "normal",
+        "amount": 16,
         "meta": {
           "isCrit": false,
-          "percentMitigated": 0,
+          "percentMitigated": 2,
           "shieldBonusApplied": 0,
           "critSoftened": 0,
           "flatMitigated": 0,
@@ -268,10 +268,10 @@
           "id": "hero",
           "name": "hero"
         },
-        "amount": 32,
+        "amount": 33,
         "meta": {
-          "requested": 32,
-          "applied": 32,
+          "requested": 33,
+          "applied": 33,
           "wasted": 0,
           "removedFromCaster": 0
         },
@@ -290,7 +290,7 @@
           "name": "Golden Wolf"
         },
         "hitQuality": "strong",
-        "amount": 9,
+        "amount": 18,
         "meta": {
           "basicAttack": true,
           "isCrit": true,
@@ -312,10 +312,10 @@
           "name": "hero"
         },
         "hitQuality": "normal",
-        "amount": 19,
+        "amount": 23,
         "meta": {
           "isCrit": false,
-          "percentMitigated": 2,
+          "percentMitigated": 3,
           "shieldBonusApplied": 0,
           "critSoftened": 0,
           "flatMitigated": 0,
@@ -373,10 +373,10 @@
           "id": "creature",
           "name": "Golden Wolf"
         },
-        "amount": 6,
+        "amount": 7,
         "meta": {
           "effectKind": "control",
-          "durationMs": 15000,
+          "durationMs": 16000,
           "intervalMs": null
         },
         "seq": 2
@@ -393,8 +393,8 @@
           "id": "creature",
           "name": "Golden Wolf"
         },
-        "hitQuality": "normal",
-        "amount": 6,
+        "hitQuality": "strong",
+        "amount": 13,
         "meta": {
           "basicAttack": true,
           "isCrit": false,
@@ -415,11 +415,11 @@
           "id": "hero",
           "name": "hero"
         },
-        "hitQuality": "glancing",
-        "amount": 2,
+        "hitQuality": "normal",
+        "amount": 12,
         "meta": {
           "isCrit": false,
-          "percentMitigated": 0,
+          "percentMitigated": 1,
           "shieldBonusApplied": 0,
           "critSoftened": 0,
           "flatMitigated": 0,
@@ -462,7 +462,7 @@
           "id": "hero",
           "name": "hero"
         },
-        "amount": 0.14,
+        "amount": 0.139996,
         "meta": {
           "effectKind": "mitigation",
           "mode": "percent",
@@ -483,7 +483,7 @@
           "name": "Golden Wolf"
         },
         "hitQuality": "strong",
-        "amount": 8,
+        "amount": 15,
         "meta": {
           "basicAttack": true,
           "isCrit": false,
@@ -505,7 +505,7 @@
           "name": "hero"
         },
         "hitQuality": "normal",
-        "amount": 7,
+        "amount": 12,
         "meta": {
           "isCrit": false,
           "percentMitigated": 1,
@@ -567,11 +567,11 @@
           "name": "Golden Wolf"
         },
         "hitQuality": "strong",
-        "amount": 34,
+        "amount": 37,
         "meta": {
           "isCrit": true,
           "roll": 20,
-          "total": 36,
+          "total": 39,
           "damageType": "physical",
           "weaponDie": 3
         },
@@ -590,7 +590,7 @@
           "name": "Golden Wolf"
         },
         "hitQuality": "strong",
-        "amount": 6,
+        "amount": 12,
         "meta": {
           "basicAttack": true,
           "isCrit": false,
@@ -612,10 +612,10 @@
           "name": "hero"
         },
         "hitQuality": "normal",
-        "amount": 15,
+        "amount": 19,
         "meta": {
           "isCrit": false,
-          "percentMitigated": 2,
+          "percentMitigated": 3,
           "shieldBonusApplied": 0,
           "critSoftened": 0,
           "flatMitigated": 0,
@@ -664,7 +664,7 @@
           "name": "Golden Wolf"
         },
         "hitQuality": "strong",
-        "amount": 8,
+        "amount": 15,
         "meta": {
           "basicAttack": true,
           "isCrit": false,
@@ -698,7 +698,7 @@
       "fighters": [
         [
           "hero",
-          376,
+          326,
           30
         ],
         [
@@ -707,7 +707,7 @@
           200
         ]
       ],
-      "creature_hp": 1867,
+      "creature_hp": 1812,
       "effects": [
         [
           "autoattack",
@@ -731,13 +731,13 @@
           "control",
           "sunder_armor",
           1,
-          6
+          7
         ],
         [
           "mitigation",
           "battle_cry",
           1,
-          0.14
+          0.139996
         ]
       ]
     }

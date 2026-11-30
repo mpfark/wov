@@ -4042,6 +4042,39 @@ export type Database = {
           },
         ]
       }
+      eng_attr_002_ability_backup: {
+        Row: {
+          amount_calc: Json | null
+          backed_up_at: string
+          duration_calc: Json | null
+          effect_config: Json | null
+          mechanic_calcs: Json | null
+          row_key: string
+          source_table: string
+          stacks: Json | null
+        }
+        Insert: {
+          amount_calc?: Json | null
+          backed_up_at?: string
+          duration_calc?: Json | null
+          effect_config?: Json | null
+          mechanic_calcs?: Json | null
+          row_key: string
+          source_table: string
+          stacks?: Json | null
+        }
+        Update: {
+          amount_calc?: Json | null
+          backed_up_at?: string
+          duration_calc?: Json | null
+          effect_config?: Json | null
+          mechanic_calcs?: Json | null
+          row_key?: string
+          source_table?: string
+          stacks?: Json | null
+        }
+        Relationships: []
+      }
       families: {
         Row: {
           created_at: string

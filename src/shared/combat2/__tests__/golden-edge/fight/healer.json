@@ -15,10 +15,10 @@
           "id": "ally",
           "name": "ally"
         },
-        "amount": 20,
+        "amount": 22,
         "meta": {
           "effectKind": "absorb",
-          "durationMs": 36000,
+          "durationMs": 38000,
           "stance": false
         },
         "seq": 0
@@ -36,7 +36,7 @@
           "name": "Golden Wolf"
         },
         "hitQuality": "strong",
-        "amount": 7,
+        "amount": 13,
         "meta": {
           "basicAttack": true,
           "isCrit": false,
@@ -58,7 +58,7 @@
           "name": "hero"
         },
         "hitQuality": "normal",
-        "amount": 4,
+        "amount": 9,
         "meta": {
           "isCrit": false,
           "percentMitigated": 0,
@@ -89,10 +89,10 @@
           "id": "hero",
           "name": "hero"
         },
-        "amount": 29,
+        "amount": 32,
         "meta": {
-          "requested": 29,
-          "applied": 29,
+          "requested": 32,
+          "applied": 32,
           "wasted": 0,
           "removedFromCaster": 0
         },
@@ -111,7 +111,7 @@
           "name": "Golden Wolf"
         },
         "hitQuality": "strong",
-        "amount": 7,
+        "amount": 13,
         "meta": {
           "basicAttack": true,
           "isCrit": false,
@@ -133,7 +133,7 @@
           "name": "hero"
         },
         "hitQuality": "normal",
-        "amount": 8,
+        "amount": 13,
         "meta": {
           "isCrit": false,
           "percentMitigated": 0,
@@ -174,10 +174,10 @@
           "id": "hero",
           "name": "hero"
         },
-        "amount": 5,
+        "amount": 6,
         "meta": {
           "effectKind": "party_regen",
-          "durationMs": 18000,
+          "durationMs": 19000,
           "intervalMs": 2000,
           "cpPerTick": 0
         },
@@ -196,7 +196,7 @@
           "name": "Golden Wolf"
         },
         "hitQuality": "strong",
-        "amount": 8,
+        "amount": 15,
         "meta": {
           "basicAttack": true,
           "isCrit": false,
@@ -218,7 +218,7 @@
           "name": "hero"
         },
         "hitQuality": "normal",
-        "amount": 19,
+        "amount": 24,
         "meta": {
           "isCrit": false,
           "percentMitigated": 0,
@@ -249,10 +249,10 @@
           "id": "ally",
           "name": "ally"
         },
-        "amount": 5,
+        "amount": 6,
         "meta": {
-          "requested": 5,
-          "applied": 5,
+          "requested": 6,
+          "applied": 6,
           "wasted": 0,
           "cpRequested": 0,
           "cpApplied": 0,
@@ -274,10 +274,10 @@
           "id": "hero",
           "name": "hero"
         },
-        "amount": 5,
+        "amount": 6,
         "meta": {
-          "requested": 5,
-          "applied": 5,
+          "requested": 6,
+          "applied": 6,
           "wasted": 0,
           "cpRequested": 0,
           "cpApplied": 0,
@@ -299,12 +299,12 @@
           "id": "creature",
           "name": "Golden Wolf"
         },
-        "hitQuality": "normal",
-        "amount": 17,
+        "hitQuality": "strong",
+        "amount": 23,
         "meta": {
           "isCrit": false,
           "roll": 3,
-          "total": 19,
+          "total": 22,
           "damageType": "holy",
           "weaponDie": null
         },
@@ -323,7 +323,7 @@
           "name": "Golden Wolf"
         },
         "hitQuality": "strong",
-        "amount": 7,
+        "amount": 13,
         "meta": {
           "basicAttack": true,
           "isCrit": false,
@@ -345,7 +345,7 @@
           "name": "hero"
         },
         "hitQuality": "normal",
-        "amount": 18,
+        "amount": 23,
         "meta": {
           "isCrit": false,
           "percentMitigated": 0,
@@ -376,10 +376,10 @@
           "id": "ally",
           "name": "ally"
         },
-        "amount": 5,
+        "amount": 6,
         "meta": {
-          "requested": 5,
-          "applied": 5,
+          "requested": 6,
+          "applied": 6,
           "wasted": 0,
           "cpRequested": 0,
           "cpApplied": 0,
@@ -401,10 +401,10 @@
           "id": "hero",
           "name": "hero"
         },
-        "amount": 5,
+        "amount": 6,
         "meta": {
-          "requested": 5,
-          "applied": 5,
+          "requested": 6,
+          "applied": 6,
           "wasted": 0,
           "cpRequested": 0,
           "cpApplied": 0,
@@ -441,13 +441,13 @@
           "id": "ally",
           "name": "ally"
         },
-        "amount": 16,
+        "amount": 18,
         "meta": {
-          "reserveHp": 3,
-          "requested": 16,
-          "applied": 16,
+          "reserveHp": 4,
+          "requested": 18,
+          "applied": 18,
           "wasted": 0,
-          "removedFromCaster": 16
+          "removedFromCaster": 18
         },
         "seq": 3
       },
@@ -464,7 +464,7 @@
           "name": "Golden Wolf"
         },
         "hitQuality": "strong",
-        "amount": 8,
+        "amount": 15,
         "meta": {
           "basicAttack": true,
           "isCrit": false,
@@ -509,10 +509,10 @@
           "id": "ally",
           "name": "ally"
         },
-        "amount": 5,
+        "amount": 6,
         "meta": {
-          "requested": 5,
-          "applied": 5,
+          "requested": 6,
+          "applied": 6,
           "wasted": 0,
           "cpRequested": 0,
           "cpApplied": 0,
@@ -534,10 +534,10 @@
           "id": "hero",
           "name": "hero"
         },
-        "amount": 5,
+        "amount": 6,
         "meta": {
-          "requested": 5,
-          "applied": 5,
+          "requested": 6,
+          "applied": 6,
           "wasted": 0,
           "cpRequested": 0,
           "cpApplied": 0,
@@ -559,10 +559,10 @@
           "id": "ally",
           "name": "ally"
         },
-        "amount": 20,
+        "amount": 22,
         "meta": {
           "effectKind": "absorb",
-          "durationMs": 36000,
+          "durationMs": 38000,
           "stance": false
         },
         "seq": 2
@@ -580,7 +580,7 @@
           "name": "Golden Wolf"
         },
         "hitQuality": "strong",
-        "amount": 7,
+        "amount": 13,
         "meta": {
           "basicAttack": true,
           "isCrit": false,
@@ -602,7 +602,7 @@
           "name": "hero"
         },
         "hitQuality": "normal",
-        "amount": 11,
+        "amount": 16,
         "meta": {
           "isCrit": false,
           "percentMitigated": 0,
@@ -633,10 +633,10 @@
           "id": "ally",
           "name": "ally"
         },
-        "amount": 5,
+        "amount": 6,
         "meta": {
-          "requested": 5,
-          "applied": 5,
+          "requested": 6,
+          "applied": 6,
           "wasted": 0,
           "cpRequested": 0,
           "cpApplied": 0,
@@ -658,10 +658,10 @@
           "id": "hero",
           "name": "hero"
         },
-        "amount": 5,
+        "amount": 6,
         "meta": {
-          "requested": 5,
-          "applied": 5,
+          "requested": 6,
+          "applied": 6,
           "wasted": 0,
           "cpRequested": 0,
           "cpApplied": 0,
@@ -703,8 +703,8 @@
           "id": "creature",
           "name": "Golden Wolf"
         },
-        "hitQuality": "normal",
-        "amount": 5,
+        "hitQuality": "strong",
+        "amount": 12,
         "meta": {
           "basicAttack": true,
           "isCrit": false,
@@ -725,8 +725,8 @@
           "id": "hero",
           "name": "hero"
         },
-        "hitQuality": "glancing",
-        "amount": 1,
+        "hitQuality": "normal",
+        "amount": 9,
         "meta": {
           "isCrit": false,
           "percentMitigated": 0,
@@ -757,10 +757,10 @@
           "id": "ally",
           "name": "ally"
         },
-        "amount": 5,
+        "amount": 6,
         "meta": {
-          "requested": 5,
-          "applied": 5,
+          "requested": 6,
+          "applied": 6,
           "wasted": 0,
           "cpRequested": 0,
           "cpApplied": 0,
@@ -782,10 +782,10 @@
           "id": "hero",
           "name": "hero"
         },
-        "amount": 5,
+        "amount": 6,
         "meta": {
-          "requested": 5,
-          "applied": 5,
+          "requested": 6,
+          "applied": 6,
           "wasted": 0,
           "cpRequested": 0,
           "cpApplied": 0,
@@ -812,8 +812,8 @@
           "id": "creature",
           "name": "Golden Wolf"
         },
-        "hitQuality": "normal",
-        "amount": 5,
+        "hitQuality": "strong",
+        "amount": 12,
         "meta": {
           "basicAttack": true,
           "isCrit": false,
@@ -835,7 +835,7 @@
           "name": "hero"
         },
         "hitQuality": "normal",
-        "amount": 10,
+        "amount": 15,
         "meta": {
           "isCrit": false,
           "percentMitigated": 0,
@@ -855,16 +855,16 @@
       "fighters": [
         [
           "hero",
-          367,
+          335,
           5
         ],
         [
           "ally",
-          441,
+          448,
           200
         ]
       ],
-      "creature_hp": 1929,
+      "creature_hp": 1871,
       "effects": [
         [
           "autoattack",
@@ -882,13 +882,13 @@
           "party_regen",
           "purifying_light",
           1,
-          5
+          6
         ],
         [
           "absorb",
           "divine_aegis",
           1,
-          20
+          22
         ]
       ]
     }

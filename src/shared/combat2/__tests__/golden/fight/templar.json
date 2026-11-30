@@ -30,10 +30,10 @@
           "name": "Golden Wolf"
         },
         "hitQuality": "strong",
-        "amount": 6,
+        "amount": 18,
         "meta": {
           "basicAttack": true,
-          "isCrit": false,
+          "isCrit": true,
           "damageType": "physical",
           "weaponDie": 3
         },
@@ -52,7 +52,7 @@
           "name": "hero"
         },
         "hitQuality": "normal",
-        "amount": 14,
+        "amount": 19,
         "meta": {
           "isCrit": false,
           "percentMitigated": 0,
@@ -108,14 +108,14 @@
           "id": "hero",
           "name": "hero"
         },
-        "amount": -263,
+        "amount": -248,
         "meta": {
           "requested": 3,
-          "applied": -263,
-          "wasted": 266,
+          "applied": -248,
+          "wasted": 251,
           "cpRequested": 0,
-          "cpApplied": -52,
-          "cpWasted": 52,
+          "cpApplied": -39,
+          "cpWasted": 39,
           "effectKind": "aura"
         },
         "seq": 1
@@ -175,7 +175,7 @@
           "name": "Golden Wolf"
         },
         "hitQuality": "strong",
-        "amount": 8,
+        "amount": 15,
         "meta": {
           "basicAttack": true,
           "isCrit": false,
@@ -197,7 +197,7 @@
           "name": "hero"
         },
         "hitQuality": "normal",
-        "amount": 8,
+        "amount": 13,
         "meta": {
           "isCrit": false,
           "percentMitigated": 0,
@@ -314,7 +314,7 @@
           "id": "hero",
           "name": "hero"
         },
-        "amount": 12,
+        "amount": 14,
         "meta": {
           "effectKind": "reactive"
         },
@@ -353,7 +353,7 @@
           "name": "hero"
         },
         "hitQuality": "normal",
-        "amount": 0,
+        "amount": 5,
         "meta": {
           "isCrit": false,
           "percentMitigated": 0,
@@ -456,11 +456,11 @@
           "name": "Golden Wolf"
         },
         "hitQuality": "strong",
-        "amount": 21,
+        "amount": 23,
         "meta": {
           "isCrit": false,
           "roll": 17,
-          "total": 33,
+          "total": 36,
           "damageType": "holy",
           "weaponDie": null
         },
@@ -479,7 +479,7 @@
           "name": "Golden Wolf"
         },
         "hitQuality": "strong",
-        "amount": 6,
+        "amount": 12,
         "meta": {
           "basicAttack": true,
           "isCrit": false,
@@ -507,7 +507,7 @@
           "percentMitigated": 0,
           "shieldBonusApplied": 0,
           "critSoftened": 0,
-          "flatMitigated": 2,
+          "flatMitigated": 3,
           "blocked": 0,
           "absorbed": 0
         },
@@ -526,7 +526,7 @@
           "id": "creature",
           "name": "Golden Wolf"
         },
-        "amount": 12,
+        "amount": 14,
         "meta": {
           "effectKind": "reactive",
           "reactive": true,
@@ -578,11 +578,11 @@
           "id": "hero",
           "name": "hero"
         },
-        "amount": 2,
+        "amount": 3,
         "meta": {
           "requested": 3,
-          "applied": 2,
-          "wasted": 1,
+          "applied": 3,
+          "wasted": 0,
           "cpRequested": 0,
           "cpApplied": 0,
           "cpWasted": 0,
@@ -639,10 +639,10 @@
           "id": "hero",
           "name": "hero"
         },
-        "amount": 5,
+        "amount": 6,
         "meta": {
           "effectKind": "block",
-          "blockChance": 0.3286121593216773
+          "blockChance": 0.330552
         },
         "seq": 4
       },
@@ -659,7 +659,7 @@
           "name": "Golden Wolf"
         },
         "hitQuality": "strong",
-        "amount": 7,
+        "amount": 13,
         "meta": {
           "basicAttack": true,
           "isCrit": false,
@@ -681,7 +681,7 @@
           "name": "hero"
         },
         "hitQuality": "normal",
-        "amount": 11,
+        "amount": 16,
         "meta": {
           "isCrit": false,
           "percentMitigated": 0,
@@ -706,7 +706,7 @@
           "id": "creature",
           "name": "Golden Wolf"
         },
-        "amount": 12,
+        "amount": 14,
         "meta": {
           "effectKind": "reactive",
           "reactive": true,
@@ -748,7 +748,7 @@
           "name": "Golden Wolf"
         },
         "hitQuality": "strong",
-        "amount": 7,
+        "amount": 13,
         "meta": {
           "basicAttack": true,
           "isCrit": false,
@@ -776,7 +776,7 @@
           "percentMitigated": 0,
           "shieldBonusApplied": 0,
           "critSoftened": 0,
-          "flatMitigated": 1,
+          "flatMitigated": 3,
           "blocked": 0,
           "absorbed": 0
         },
@@ -795,7 +795,7 @@
           "id": "creature",
           "name": "Golden Wolf"
         },
-        "amount": 12,
+        "amount": 14,
         "meta": {
           "effectKind": "reactive",
           "reactive": true,
@@ -843,7 +843,7 @@
           "name": "Golden Wolf"
         },
         "hitQuality": "strong",
-        "amount": 8,
+        "amount": 15,
         "meta": {
           "basicAttack": true,
           "isCrit": false,
@@ -871,7 +871,7 @@
           "percentMitigated": 0,
           "shieldBonusApplied": 0,
           "critSoftened": 0,
-          "flatMitigated": 4,
+          "flatMitigated": 5,
           "blocked": 0,
           "blockAbilityKey": "shield_wall",
           "absorbed": 0
@@ -891,7 +891,7 @@
           "id": "creature",
           "name": "Golden Wolf"
         },
-        "amount": 12,
+        "amount": 14,
         "meta": {
           "effectKind": "reactive",
           "reactive": true,
@@ -906,9 +906,22 @@
     "round": 7,
     "events": [
       {
-        "kind": "action_rejected",
-        "outcomeReason": "insufficient_cp",
+        "kind": "buff_applied",
         "abilityKey": "holy_shield",
+        "actor": {
+          "type": "character",
+          "id": "hero",
+          "name": "hero"
+        },
+        "target": {
+          "type": "character",
+          "id": "hero",
+          "name": "hero"
+        },
+        "amount": 14,
+        "meta": {
+          "effectKind": "reactive"
+        },
         "seq": 0
       },
       {
@@ -923,8 +936,8 @@
           "id": "creature",
           "name": "Golden Wolf"
         },
-        "hitQuality": "normal",
-        "amount": 7,
+        "hitQuality": "strong",
+        "amount": 15,
         "meta": {
           "basicAttack": true,
           "isCrit": false,
@@ -946,49 +959,28 @@
           "name": "hero"
         },
         "hitQuality": "normal",
-        "amount": 0,
+        "amount": 4,
         "meta": {
           "isCrit": false,
           "percentMitigated": 0,
           "shieldBonusApplied": 0,
           "critSoftened": 0,
-          "flatMitigated": 8,
+          "flatMitigated": 9,
           "blocked": 0,
           "absorbed": 0
         },
         "seq": 2
-      },
-      {
-        "kind": "effect_pulse",
-        "abilityKey": "holy_shield",
-        "actor": {
-          "type": "character",
-          "id": "hero",
-          "name": "hero"
-        },
-        "target": {
-          "type": "creature",
-          "id": "creature",
-          "name": "Golden Wolf"
-        },
-        "amount": 12,
-        "meta": {
-          "effectKind": "reactive",
-          "reactive": true,
-          "damageType": "holy"
-        },
-        "seq": 3
       }
     ],
-    "effects_after": 0
+    "effects_after": 1
   },
   {
     "final": {
       "fighters": [
         [
           "hero",
-          112,
-          13
+          104,
+          11
         ],
         [
           "ally",
@@ -996,7 +988,7 @@
           200
         ]
       ],
-      "creature_hp": 1858,
+      "creature_hp": 1808,
       "effects": [
         [
           "autoattack",
@@ -1017,16 +1009,16 @@
           9
         ],
         [
-          "reactive",
-          "holy_shield",
-          1,
-          12
-        ],
-        [
           "block",
           "shield_wall",
           1,
-          5
+          6
+        ],
+        [
+          "reactive",
+          "holy_shield",
+          1,
+          14
         ]
       ]
     }

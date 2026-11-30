@@ -78,7 +78,7 @@ export interface CalcTerm {
   stat?: CalcStat;
   /** Multiplier applied after the transform. Defaults to 1. */
   mult?: number;
-  /** Clamp a negative stat modifier to 0 before use. Defaults to false. */
+  /** Clamp a negative value to 0 before use. Defaults to false. */
   clampAtZero?: boolean;
   /** Optional non-linear shaping (stat sources only). */
   transform?: CalcTransform;
@@ -144,6 +144,8 @@ export interface AbilityCalc {
   unit: CalcUnit;
   /** Free-form admin note describing intent (e.g. "STR magnitude"). */
   note?: string;
+  /** ENG-ATTR-002 marker: stat coefficients are authored for raw attributes. */
+  attrScale?: 'raw';
 }
 
 /** Injectable dice roller: given the number of sides, return 1..sides. */
@@ -163,7 +165,7 @@ export type RangeMode = 'mid' | 'min' | 'max';
 
 export interface CalcInputs {
   level: number;
-  /** Pre-computed stat *modifiers* (base + renown + gear, already modded). */
+  /** Raw attribute values (base + renown + gear). ENG-ATTR-002: no bonus conversion. */
   mods: Record<CalcStat, number>;
   /** Runtime context values readable by `context` terms. */
   context?: Partial<Record<CalcContextKey, number>>;

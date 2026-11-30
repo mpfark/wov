@@ -1,6 +1,6 @@
 # ENG-ATTR-002 — Formler med attributten direkte (fase 1: forslag til ny balance)
 
-Status: **forslag, venter på Miks godkendelse. Intet i spillet er ændret.**
+Status: **godkendt af Mik 2026-11-30 og bygget ind i spillet.**
 
 Princip: ingen formel omregner en attribut til bonus/modifier. Formlen ganger attributværdien direkte med en koefficient og runder én gang til sidst. Fordi INT 10 nu giver 10 i stedet for 0, er alle tal større; koefficienterne herunder er mit forslag til en ny balance fra bunden.
 

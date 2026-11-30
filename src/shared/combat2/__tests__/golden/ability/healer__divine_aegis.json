@@ -6,7 +6,7 @@
       "characters": [
         {
           "id": "hero",
-          "hp": 399,
+          "hp": 390,
           "cp": 140,
           "mp": 0,
           "died": false
@@ -17,7 +17,7 @@
           "id": "spawn",
           "creature_id": "creature",
           "spawn_seq": 1,
-          "hp": 295,
+          "hp": 288,
           "is_alive": true,
           "damaged": true,
           "hostile_attempt": true,
@@ -33,20 +33,20 @@
           "target_character_id": "ally",
           "source_character_id": "hero",
           "stacks": 1,
-          "magnitude": 20,
+          "magnitude": 22,
           "config": {
             "resolved_by": "client-cast",
             "absorb_shield": true,
             "stat": "wis",
             "duration_stat": "con",
             "activated_at_tick": 6,
-            "expires_after_tick": 24,
+            "expires_after_tick": 25,
             "interval_ticks": 1,
             "next_pulse_tick": 7,
             "target_fighter_id": "f-ally",
             "target_entry_seq": 1
           },
-          "expires_at": "2026-09-09T12:00:38.000Z",
+          "expires_at": "2026-09-09T12:00:40.000Z",
           "next_due_at": "2026-09-09T12:00:04.000Z",
           "interval_ms": null,
           "is_reservation": false
@@ -107,10 +107,10 @@
             "id": "ally",
             "name": "ally"
           },
-          "amount": 20,
+          "amount": 22,
           "meta": {
             "effectKind": "absorb",
-            "durationMs": 36000,
+            "durationMs": 38000,
             "stance": false
           },
           "seq": 0
@@ -127,8 +127,8 @@
             "id": "creature",
             "name": "Golden Wolf"
           },
-          "hitQuality": "normal",
-          "amount": 5,
+          "hitQuality": "strong",
+          "amount": 12,
           "meta": {
             "basicAttack": true,
             "isCrit": false,
@@ -149,8 +149,8 @@
             "id": "hero",
             "name": "hero"
           },
-          "hitQuality": "glancing",
-          "amount": 1,
+          "hitQuality": "normal",
+          "amount": 10,
           "meta": {
             "isCrit": false,
             "percentMitigated": 0,
@@ -187,7 +187,7 @@
       "characters": [
         {
           "id": "hero",
-          "hp": 391,
+          "hp": 386,
           "cp": 140,
           "mp": 0,
           "died": false
@@ -198,7 +198,7 @@
           "id": "spawn",
           "creature_id": "creature",
           "spawn_seq": 1,
-          "hp": 295,
+          "hp": 288,
           "is_alive": true,
           "damaged": true,
           "hostile_attempt": true,
@@ -214,20 +214,20 @@
           "target_character_id": "ally",
           "source_character_id": "hero",
           "stacks": 1,
-          "magnitude": 20,
+          "magnitude": 22,
           "config": {
             "resolved_by": "client-cast",
             "absorb_shield": true,
             "stat": "wis",
             "duration_stat": "con",
             "activated_at_tick": 6,
-            "expires_after_tick": 24,
+            "expires_after_tick": 25,
             "interval_ticks": 1,
             "next_pulse_tick": 7,
             "target_fighter_id": "f-ally",
             "target_entry_seq": 1
           },
-          "expires_at": "2026-09-09T12:00:38.000Z",
+          "expires_at": "2026-09-09T12:00:40.000Z",
           "next_due_at": "2026-09-09T12:00:04.000Z",
           "interval_ms": null,
           "is_reservation": false
@@ -288,10 +288,10 @@
             "id": "ally",
             "name": "ally"
           },
-          "amount": 20,
+          "amount": 22,
           "meta": {
             "effectKind": "absorb",
-            "durationMs": 36000,
+            "durationMs": 38000,
             "stance": false
           },
           "seq": 0
@@ -308,8 +308,8 @@
             "id": "creature",
             "name": "Golden Wolf"
           },
-          "hitQuality": "normal",
-          "amount": 5,
+          "hitQuality": "strong",
+          "amount": 12,
           "meta": {
             "basicAttack": true,
             "isCrit": false,
@@ -331,7 +331,7 @@
             "name": "hero"
           },
           "hitQuality": "normal",
-          "amount": 9,
+          "amount": 14,
           "meta": {
             "isCrit": false,
             "percentMitigated": 0,
@@ -368,7 +368,7 @@
       "characters": [
         {
           "id": "hero",
-          "hp": 389,
+          "hp": 383,
           "cp": 140,
           "mp": 0,
           "died": false
@@ -379,7 +379,7 @@
           "id": "spawn",
           "creature_id": "creature",
           "spawn_seq": 1,
-          "hp": 293,
+          "hp": 287,
           "is_alive": true,
           "damaged": true,
           "hostile_attempt": true,
@@ -395,20 +395,20 @@
           "target_character_id": "ally",
           "source_character_id": "hero",
           "stacks": 1,
-          "magnitude": 20,
+          "magnitude": 22,
           "config": {
             "resolved_by": "client-cast",
             "absorb_shield": true,
             "stat": "wis",
             "duration_stat": "con",
             "activated_at_tick": 6,
-            "expires_after_tick": 24,
+            "expires_after_tick": 25,
             "interval_ticks": 1,
             "next_pulse_tick": 7,
             "target_fighter_id": "f-ally",
             "target_entry_seq": 1
           },
-          "expires_at": "2026-09-09T12:00:38.000Z",
+          "expires_at": "2026-09-09T12:00:40.000Z",
           "next_due_at": "2026-09-09T12:00:04.000Z",
           "interval_ms": null,
           "is_reservation": false
@@ -469,10 +469,10 @@
             "id": "ally",
             "name": "ally"
           },
-          "amount": 20,
+          "amount": 22,
           "meta": {
             "effectKind": "absorb",
-            "durationMs": 36000,
+            "durationMs": 38000,
             "stance": false
           },
           "seq": 0
@@ -490,7 +490,7 @@
             "name": "Golden Wolf"
           },
           "hitQuality": "strong",
-          "amount": 7,
+          "amount": 13,
           "meta": {
             "basicAttack": true,
             "isCrit": false,
@@ -512,7 +512,7 @@
             "name": "hero"
           },
           "hitQuality": "strong",
-          "amount": 11,
+          "amount": 17,
           "meta": {
             "isCrit": true,
             "percentMitigated": 0,
@@ -549,7 +549,7 @@
       "characters": [
         {
           "id": "hero",
-          "hp": 393,
+          "hp": 388,
           "cp": 140,
           "mp": 0,
           "died": false
@@ -560,7 +560,7 @@
           "id": "spawn",
           "creature_id": "creature",
           "spawn_seq": 1,
-          "hp": 293,
+          "hp": 287,
           "is_alive": true,
           "damaged": true,
           "hostile_attempt": true,
@@ -576,20 +576,20 @@
           "target_character_id": "ally",
           "source_character_id": "hero",
           "stacks": 1,
-          "magnitude": 20,
+          "magnitude": 22,
           "config": {
             "resolved_by": "client-cast",
             "absorb_shield": true,
             "stat": "wis",
             "duration_stat": "con",
             "activated_at_tick": 6,
-            "expires_after_tick": 24,
+            "expires_after_tick": 25,
             "interval_ticks": 1,
             "next_pulse_tick": 7,
             "target_fighter_id": "f-ally",
             "target_entry_seq": 1
           },
-          "expires_at": "2026-09-09T12:00:38.000Z",
+          "expires_at": "2026-09-09T12:00:40.000Z",
           "next_due_at": "2026-09-09T12:00:04.000Z",
           "interval_ms": null,
           "is_reservation": false
@@ -650,10 +650,10 @@
             "id": "ally",
             "name": "ally"
           },
-          "amount": 20,
+          "amount": 22,
           "meta": {
             "effectKind": "absorb",
-            "durationMs": 36000,
+            "durationMs": 38000,
             "stance": false
           },
           "seq": 0
@@ -671,7 +671,7 @@
             "name": "Golden Wolf"
           },
           "hitQuality": "strong",
-          "amount": 7,
+          "amount": 13,
           "meta": {
             "basicAttack": true,
             "isCrit": false,
@@ -693,7 +693,7 @@
             "name": "hero"
           },
           "hitQuality": "normal",
-          "amount": 7,
+          "amount": 12,
           "meta": {
             "isCrit": false,
             "percentMitigated": 0,

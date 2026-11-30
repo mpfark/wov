@@ -6,7 +6,7 @@
       "characters": [
         {
           "id": "hero",
-          "hp": 399,
+          "hp": 398,
           "cp": 175,
           "mp": 0,
           "died": false
@@ -17,7 +17,7 @@
           "id": "spawn",
           "creature_id": "creature",
           "spawn_seq": 1,
-          "hp": 295,
+          "hp": 288,
           "is_alive": true,
           "damaged": true,
           "hostile_attempt": true,
@@ -33,14 +33,14 @@
           "target_character_id": "hero",
           "source_character_id": "hero",
           "stacks": 1,
-          "magnitude": 5,
+          "magnitude": 6,
           "config": {
             "resolved_by": "combat-tick",
             "requires_shield": true,
             "block_chance_cap": 0.95,
             "amount_stat": "con",
             "chance_stat": "wis",
-            "block_chance": 0.3286121593216773,
+            "block_chance": 0.330552,
             "target_fighter_id": "f-hero",
             "target_entry_seq": 1,
             "persistent_stance": true
@@ -128,10 +128,10 @@
             "id": "hero",
             "name": "hero"
           },
-          "amount": 5,
+          "amount": 6,
           "meta": {
             "effectKind": "block",
-            "blockChance": 0.3286121593216773
+            "blockChance": 0.330552
           },
           "seq": 0
         },
@@ -147,8 +147,8 @@
             "id": "creature",
             "name": "Golden Wolf"
           },
-          "hitQuality": "normal",
-          "amount": 5,
+          "hitQuality": "strong",
+          "amount": 12,
           "meta": {
             "basicAttack": true,
             "isCrit": false,
@@ -170,7 +170,7 @@
             "name": "hero"
           },
           "hitQuality": "glancing",
-          "amount": 1,
+          "amount": 2,
           "meta": {
             "isCrit": false,
             "percentMitigated": 0,
@@ -207,7 +207,7 @@
       "characters": [
         {
           "id": "hero",
-          "hp": 391,
+          "hp": 386,
           "cp": 175,
           "mp": 0,
           "died": false
@@ -218,7 +218,7 @@
           "id": "spawn",
           "creature_id": "creature",
           "spawn_seq": 1,
-          "hp": 295,
+          "hp": 288,
           "is_alive": true,
           "damaged": true,
           "hostile_attempt": true,
@@ -234,14 +234,14 @@
           "target_character_id": "hero",
           "source_character_id": "hero",
           "stacks": 1,
-          "magnitude": 5,
+          "magnitude": 6,
           "config": {
             "resolved_by": "combat-tick",
             "requires_shield": true,
             "block_chance_cap": 0.95,
             "amount_stat": "con",
             "chance_stat": "wis",
-            "block_chance": 0.3286121593216773,
+            "block_chance": 0.330552,
             "target_fighter_id": "f-hero",
             "target_entry_seq": 1,
             "persistent_stance": true
@@ -329,10 +329,10 @@
             "id": "hero",
             "name": "hero"
           },
-          "amount": 5,
+          "amount": 6,
           "meta": {
             "effectKind": "block",
-            "blockChance": 0.3286121593216773
+            "blockChance": 0.330552
           },
           "seq": 0
         },
@@ -348,8 +348,8 @@
             "id": "creature",
             "name": "Golden Wolf"
           },
-          "hitQuality": "normal",
-          "amount": 5,
+          "hitQuality": "strong",
+          "amount": 12,
           "meta": {
             "basicAttack": true,
             "isCrit": false,
@@ -371,7 +371,7 @@
             "name": "hero"
           },
           "hitQuality": "normal",
-          "amount": 9,
+          "amount": 14,
           "meta": {
             "isCrit": false,
             "percentMitigated": 0,
@@ -408,7 +408,7 @@
       "characters": [
         {
           "id": "hero",
-          "hp": 389,
+          "hp": 383,
           "cp": 175,
           "mp": 0,
           "died": false
@@ -419,7 +419,7 @@
           "id": "spawn",
           "creature_id": "creature",
           "spawn_seq": 1,
-          "hp": 293,
+          "hp": 287,
           "is_alive": true,
           "damaged": true,
           "hostile_attempt": true,
@@ -435,14 +435,14 @@
           "target_character_id": "hero",
           "source_character_id": "hero",
           "stacks": 1,
-          "magnitude": 5,
+          "magnitude": 6,
           "config": {
             "resolved_by": "combat-tick",
             "requires_shield": true,
             "block_chance_cap": 0.95,
             "amount_stat": "con",
             "chance_stat": "wis",
-            "block_chance": 0.3286121593216773,
+            "block_chance": 0.330552,
             "target_fighter_id": "f-hero",
             "target_entry_seq": 1,
             "persistent_stance": true
@@ -530,10 +530,10 @@
             "id": "hero",
             "name": "hero"
           },
-          "amount": 5,
+          "amount": 6,
           "meta": {
             "effectKind": "block",
-            "blockChance": 0.3286121593216773
+            "blockChance": 0.330552
           },
           "seq": 0
         },
@@ -550,7 +550,7 @@
             "name": "Golden Wolf"
           },
           "hitQuality": "strong",
-          "amount": 7,
+          "amount": 13,
           "meta": {
             "basicAttack": true,
             "isCrit": false,
@@ -572,7 +572,7 @@
             "name": "hero"
           },
           "hitQuality": "strong",
-          "amount": 11,
+          "amount": 17,
           "meta": {
             "isCrit": true,
             "percentMitigated": 0,
@@ -609,7 +609,7 @@
       "characters": [
         {
           "id": "hero",
-          "hp": 393,
+          "hp": 388,
           "cp": 175,
           "mp": 0,
           "died": false
@@ -620,7 +620,7 @@
           "id": "spawn",
           "creature_id": "creature",
           "spawn_seq": 1,
-          "hp": 293,
+          "hp": 287,
           "is_alive": true,
           "damaged": true,
           "hostile_attempt": true,
@@ -636,14 +636,14 @@
           "target_character_id": "hero",
           "source_character_id": "hero",
           "stacks": 1,
-          "magnitude": 5,
+          "magnitude": 6,
           "config": {
             "resolved_by": "combat-tick",
             "requires_shield": true,
             "block_chance_cap": 0.95,
             "amount_stat": "con",
             "chance_stat": "wis",
-            "block_chance": 0.3286121593216773,
+            "block_chance": 0.330552,
             "target_fighter_id": "f-hero",
             "target_entry_seq": 1,
             "persistent_stance": true
@@ -731,10 +731,10 @@
             "id": "hero",
             "name": "hero"
           },
-          "amount": 5,
+          "amount": 6,
           "meta": {
             "effectKind": "block",
-            "blockChance": 0.3286121593216773
+            "blockChance": 0.330552
           },
           "seq": 0
         },
@@ -751,7 +751,7 @@
             "name": "Golden Wolf"
           },
           "hitQuality": "strong",
-          "amount": 7,
+          "amount": 13,
           "meta": {
             "basicAttack": true,
             "isCrit": false,
@@ -773,7 +773,7 @@
             "name": "hero"
           },
           "hitQuality": "normal",
-          "amount": 7,
+          "amount": 12,
           "meta": {
             "isCrit": false,
             "percentMitigated": 0,

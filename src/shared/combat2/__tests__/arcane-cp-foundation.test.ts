@@ -92,8 +92,8 @@ function arcaneRecords() {
   overload.damageType = 'arcane'; overload.cpCost = 30; overload.appliedStatus = null; overload.statusTrigger = null;
   overload.statusChancePct = null; overload.mechanicCalcs = {};
   overload.effectConfig = { stat: 'int', accuracy_stat: 'int', extra_cp_max: 30 };
-  overload.amountCalc = { base: 12, floor: 1, unit: 'hp', terms: [
-    { source: 'stat', stat: 'int', mult: 3, clampAtZero: true, rounding: 'round', transform: { kind: 'soft', profile: 'burst' } },
+  overload.amountCalc = { base: 12, floor: 1, unit: 'hp', attrScale: 'raw', terms: [
+    { source: 'stat', stat: 'int', mult: 0.75, clampAtZero: true, rounding: 'round' },
     { source: 'level', mult: 1 / 3, rounding: 'floor' },
     { source: 'context', contextKey: 'extra_cp', mult: 1.5 },
   ] }; rows.push(overload);
@@ -182,7 +182,7 @@ describe('001F opt-in Arcane and CP preparation', () => {
   it('Overload evaluates the approved burst formula with authoritative extra_cp context', () => {
     const snap = input('wizard', 'arcane_overload', 'ability'); snap.fighters[0].cp = 42;
     const found = findOutcome(snap, o => attack(o)?.hitQuality === 'strong' && !attack(o)?.meta?.isCrit);
-    // INT20 -> i5, L20 -> base12+15+6=33;12extra ->18; strong quality1.25.
+    // INT20 x 0.75 -> 15, L20 -> base12+15+6=33;12extra ->18; strong quality1.25.
     expect(attack(found.out).amount).toBe(Math.floor(51 * 1.25));
   });
 
@@ -286,9 +286,9 @@ describe('001F opt-in Arcane and CP preparation', () => {
       .toBeGreaterThan(without.events.find(e => e.kind === 'attack')!.amount!);
   });
 
-  it.each([[10, 1.10], [20, 1.10 + .02 * Math.sqrt(5)], [100, 1.22]])('Surge at INT%s retains its original multiplier', (int, multiplier) => {
+  it.each([[10, 1.12222], [20, 1.14444], [100, 1.22]])('Surge at INT%s scales linearly with raw INT up to its cap', (int, multiplier) => {
     const snap = input('wizard', 'fireball', 'ability'); snap.fighters[0].int = int;
-    expect(effectFor(snap, 'arcane_surge')[0].magnitude).toBeCloseTo(multiplier, 12);
+    expect(effectFor(snap, 'arcane_surge')[0].magnitude).toBeCloseTo(multiplier, 5);
   });
 
   it('Surge does not amplify item damage procs', () => {

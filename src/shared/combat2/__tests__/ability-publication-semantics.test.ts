@@ -56,11 +56,11 @@ describe('published ability semantic contract', () => {
   it.each(['aimed_shot', 'backstab'])('%s evaluates DEX, independent of STR', key => {
     const ctx = context();
     const amount = resolveAmount(ctx, spec(key), 'test', 4);
-    expect(amount).toBe(26); // D3 + DEX7 + base3 + soft7 + level6
+    expect(amount).toBe(24); // ENG-ATTR-002: D3 + 0.25xDEX24 + base3 + 0.25xDEX24 + level6
     ctx.actor = { ...ctx.actor, str: 40 };
     expect(resolveAmount(ctx, spec(key), 'test', 4)).toBe(amount);
     ctx.actor = { ...ctx.actor, dex: 10 };
-    expect(resolveAmount(ctx, spec(key), 'test', 4)).toBe(12);
+    expect(resolveAmount(ctx, spec(key), 'test', 4)).toBe(17);
   });
   it.each(['arcane_surge', 'natures_snare', 'dissonance', 'cloak_of_shadows', 'disengage', 'shadowstep'])(
     '%s preserves authored fractional values through effect creation', key => {

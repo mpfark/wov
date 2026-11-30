@@ -9,7 +9,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { Plus, Trash2, Skull, Swords } from 'lucide-react';
 import { AdminEditorHeader, AdminFormSection, AdminStickyActions, AdminEmptyState, AdminPageShell, AdminToolSection } from './common';
-import { generateCreatureStats, getCreatureDamageDie, attributeBonus } from '@/lib/game-data';
+import { generateCreatureStats, getCreatureDamageDie } from '@/lib/game-data';
 import { TICK_RATE_MS } from '@/shared/formulas/combat';
 import NodePicker from './NodePicker';
 import LootTablePicker from './LootTablePicker';
@@ -684,8 +684,8 @@ export default function CreatureManager() {
                   <span>DEX: <strong>{previewStats.stats.dex}</strong></span>
                 </div>
                 <div className="mt-1.5 pt-1.5 border-t border-border/50 flex items-center gap-3 text-xs">
-                  <span> Damage: <strong className="text-primary">1d{getCreatureDamageDie(form.level, form.rarity)} + {attributeBonus(previewStats.stats.str)}</strong></span>
-                  <span className="text-muted-foreground">({1 + attributeBonus(previewStats.stats.str)}–{getCreatureDamageDie(form.level, form.rarity) + attributeBonus(previewStats.stats.str)})</span>
+                  <span> Damage: <strong className="text-primary">1d{getCreatureDamageDie(form.level, form.rarity)} + STR/2 ({previewStats.stats.str / 2})</strong></span>
+                  <span className="text-muted-foreground">({Math.floor(1 + previewStats.stats.str / 2)}–{Math.floor(getCreatureDamageDie(form.level, form.rarity) + previewStats.stats.str / 2)})</span>
                 </div>
               </div>
               </AdminFormSection>

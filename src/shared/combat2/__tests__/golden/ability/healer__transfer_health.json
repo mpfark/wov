@@ -6,14 +6,14 @@
       "characters": [
         {
           "id": "hero",
-          "hp": 383,
+          "hp": 372,
           "cp": 175,
           "mp": 0,
           "died": false
         },
         {
           "id": "ally",
-          "hp": 416,
+          "hp": 418,
           "cp": 200,
           "mp": 0,
           "died": false
@@ -24,7 +24,7 @@
           "id": "spawn",
           "creature_id": "creature",
           "spawn_seq": 1,
-          "hp": 295,
+          "hp": 288,
           "is_alive": true,
           "damaged": true,
           "hostile_attempt": true,
@@ -89,13 +89,13 @@
             "id": "ally",
             "name": "ally"
           },
-          "amount": 16,
+          "amount": 18,
           "meta": {
-            "reserveHp": 3,
-            "requested": 16,
-            "applied": 16,
+            "reserveHp": 4,
+            "requested": 18,
+            "applied": 18,
             "wasted": 0,
-            "removedFromCaster": 16
+            "removedFromCaster": 18
           },
           "seq": 0
         },
@@ -111,8 +111,8 @@
             "id": "creature",
             "name": "Golden Wolf"
           },
-          "hitQuality": "normal",
-          "amount": 5,
+          "hitQuality": "strong",
+          "amount": 12,
           "meta": {
             "basicAttack": true,
             "isCrit": false,
@@ -133,8 +133,8 @@
             "id": "hero",
             "name": "hero"
           },
-          "hitQuality": "glancing",
-          "amount": 1,
+          "hitQuality": "normal",
+          "amount": 10,
           "meta": {
             "isCrit": false,
             "percentMitigated": 0,
@@ -171,14 +171,14 @@
       "characters": [
         {
           "id": "hero",
-          "hp": 375,
+          "hp": 368,
           "cp": 175,
           "mp": 0,
           "died": false
         },
         {
           "id": "ally",
-          "hp": 416,
+          "hp": 418,
           "cp": 200,
           "mp": 0,
           "died": false
@@ -189,7 +189,7 @@
           "id": "spawn",
           "creature_id": "creature",
           "spawn_seq": 1,
-          "hp": 295,
+          "hp": 288,
           "is_alive": true,
           "damaged": true,
           "hostile_attempt": true,
@@ -254,13 +254,13 @@
             "id": "ally",
             "name": "ally"
           },
-          "amount": 16,
+          "amount": 18,
           "meta": {
-            "reserveHp": 3,
-            "requested": 16,
-            "applied": 16,
+            "reserveHp": 4,
+            "requested": 18,
+            "applied": 18,
             "wasted": 0,
-            "removedFromCaster": 16
+            "removedFromCaster": 18
           },
           "seq": 0
         },
@@ -276,8 +276,8 @@
             "id": "creature",
             "name": "Golden Wolf"
           },
-          "hitQuality": "normal",
-          "amount": 5,
+          "hitQuality": "strong",
+          "amount": 12,
           "meta": {
             "basicAttack": true,
             "isCrit": false,
@@ -299,7 +299,7 @@
             "name": "hero"
           },
           "hitQuality": "normal",
-          "amount": 9,
+          "amount": 14,
           "meta": {
             "isCrit": false,
             "percentMitigated": 0,
@@ -336,14 +336,14 @@
       "characters": [
         {
           "id": "hero",
-          "hp": 373,
+          "hp": 365,
           "cp": 175,
           "mp": 0,
           "died": false
         },
         {
           "id": "ally",
-          "hp": 416,
+          "hp": 418,
           "cp": 200,
           "mp": 0,
           "died": false
@@ -354,7 +354,7 @@
           "id": "spawn",
           "creature_id": "creature",
           "spawn_seq": 1,
-          "hp": 293,
+          "hp": 287,
           "is_alive": true,
           "damaged": true,
           "hostile_attempt": true,
@@ -419,13 +419,13 @@
             "id": "ally",
             "name": "ally"
           },
-          "amount": 16,
+          "amount": 18,
           "meta": {
-            "reserveHp": 3,
-            "requested": 16,
-            "applied": 16,
+            "reserveHp": 4,
+            "requested": 18,
+            "applied": 18,
             "wasted": 0,
-            "removedFromCaster": 16
+            "removedFromCaster": 18
           },
           "seq": 0
         },
@@ -442,7 +442,7 @@
             "name": "Golden Wolf"
           },
           "hitQuality": "strong",
-          "amount": 7,
+          "amount": 13,
           "meta": {
             "basicAttack": true,
             "isCrit": false,
@@ -464,7 +464,7 @@
             "name": "hero"
           },
           "hitQuality": "strong",
-          "amount": 11,
+          "amount": 17,
           "meta": {
             "isCrit": true,
             "percentMitigated": 0,
@@ -501,14 +501,14 @@
       "characters": [
         {
           "id": "hero",
-          "hp": 377,
+          "hp": 370,
           "cp": 175,
           "mp": 0,
           "died": false
         },
         {
           "id": "ally",
-          "hp": 416,
+          "hp": 418,
           "cp": 200,
           "mp": 0,
           "died": false
@@ -519,7 +519,7 @@
           "id": "spawn",
           "creature_id": "creature",
           "spawn_seq": 1,
-          "hp": 293,
+          "hp": 287,
           "is_alive": true,
           "damaged": true,
           "hostile_attempt": true,
@@ -584,13 +584,13 @@
             "id": "ally",
             "name": "ally"
           },
-          "amount": 16,
+          "amount": 18,
           "meta": {
-            "reserveHp": 3,
-            "requested": 16,
-            "applied": 16,
+            "reserveHp": 4,
+            "requested": 18,
+            "applied": 18,
             "wasted": 0,
-            "removedFromCaster": 16
+            "removedFromCaster": 18
           },
           "seq": 0
         },
@@ -607,7 +607,7 @@
             "name": "Golden Wolf"
           },
           "hitQuality": "strong",
-          "amount": 7,
+          "amount": 13,
           "meta": {
             "basicAttack": true,
             "isCrit": false,
@@ -629,7 +629,7 @@
             "name": "hero"
           },
           "hitQuality": "normal",
-          "amount": 7,
+          "amount": 12,
           "meta": {
             "isCrit": false,
             "percentMitigated": 0,

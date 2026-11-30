@@ -12,7 +12,6 @@
  * a re-resolved tick reproduces the same numbers exactly.
  */
 
-import { attributeBonus } from './rules/stats.ts';
 import { getClassCritRange, getWeaponAffinityBonus } from './rules/classes.ts';
 import {
   evaluateCalc,
@@ -237,12 +236,12 @@ export function hasShield(equipment: readonly SnapshotEquipment[]): boolean {
 
 function modsOf(actor: SnapshotFighter): Record<CalcStat, number> {
   return {
-    str: attributeBonus(actor.str),
-    dex: attributeBonus(actor.dex),
-    con: attributeBonus(actor.con),
-    int: attributeBonus(actor.int),
-    wis: attributeBonus(actor.wis),
-    cha: attributeBonus(actor.cha),
+    str: actor.str,
+    dex: actor.dex,
+    con: actor.con,
+    int: actor.int,
+    wis: actor.wis,
+    cha: actor.cha,
   };
 }
 
@@ -359,7 +358,7 @@ export function decideAttack(
   const accValue = ctx.actor[accStat as keyof SnapshotFighter] as number;
   const bonus =
     getAccuracyProficiency(ctx.actor.level) +
-    getAccuracyBonus(attributeBonus(accValue)) +
+    getAccuracyBonus(accValue) +
     getCombatInsightBonus(accStat, ctx.actor.int);
 
   const roll = ctx.rng.d20(stream, ctx.actor.character_id, spec.abilityKey, ctx.tick);
@@ -509,7 +508,7 @@ export function resolveBasicAttack(ctx: MechanicContext): MechanicOutcome {
   const stealthMultiplier = stealth ? Math.max(1, stealth.magnitude ?? 1) : 1;
   const nextHit = effects.find(effect => effect.kind === 'offense' && effect.config?.offense_mode === 'next_hit_mult');
   const nextHitMultiplier = nextHit ? Math.max(1, nextHit.magnitude ?? 1) : 1;
-  const raw = Math.max(1, Math.floor((rolled + attributeBonus(ctx.actor.str)) * affinity.damageMult
+  const raw = Math.max(1, Math.floor((rolled + ctx.actor.str / 2) * affinity.damageMult
     * offenseMultiplier * stealthMultiplier * nextHitMultiplier));
   if (nextHit) outcome.consumeEffectIds.push(nextHit.id);
   if (stealth) outcome.consumeEffectIds.push(stealth.id);
@@ -868,7 +867,7 @@ export const MECHANIC_HANDLERS: Record<MechanicKey, MechanicHandler> = {
     if (!creature && spec.activation === 'stance' && spec.targetType === 'self') {
       const trigger = spec.config.trigger === 'pulse' ? 'successful_pulse_hit' : 'weapon_hit';
       const stat = (key: unknown): number => typeof key === 'string' && key in ctx.actor
-        ? attributeBonus(Number(ctx.actor[key as keyof SnapshotFighter])) : 0;
+        ? Number(ctx.actor[key as keyof SnapshotFighter]) : 0;
       const dotStat = stat(spec.config.dot_stat);
       const dotPerTick = Math.max(0, Math.floor(
         dotStat * Number(spec.config.dot_stat_mult ?? 0) * Number(spec.config.dot_global_mult ?? 1),
@@ -880,7 +879,8 @@ export const MECHANIC_HANDLERS: Record<MechanicKey, MechanicHandler> = {
       const stackDurationMs = Math.min(durationCap, durationBase + durationExtra);
       const maxStacks = Math.max(1, Math.floor(resolveMechanicCalc(ctx, spec, 'max_stacks') ?? 1));
       const pulseDamage = trigger === 'successful_pulse_hit'
-        ? Math.max(1, Math.floor(Number(spec.config.pulse_damage_base ?? 0) + stat(spec.config.pulse_damage_stat)))
+        ? Math.max(1, Math.floor(Number(spec.config.pulse_damage_base ?? 0)
+          + stat(spec.config.pulse_damage_stat) * Number(spec.config.pulse_damage_stat_mult ?? 0.25)))
         : 0;
       const magnitude = Math.min(1, Math.max(0, spec.amountCalc
         ? evaluateCalc(spec.amountCalc, calcInputs(ctx, spec, 'stack_source:chance', null)) : 0));

@@ -15,7 +15,7 @@
           "id": "hero",
           "name": "hero"
         },
-        "amount": 1.1400000000000001,
+        "amount": 1.139996,
         "meta": {
           "effectKind": "offense",
           "durationMs": null,
@@ -36,7 +36,7 @@
           "name": "Golden Wolf"
         },
         "hitQuality": "strong",
-        "amount": 6,
+        "amount": 12,
         "meta": {
           "basicAttack": true,
           "isCrit": false,
@@ -58,7 +58,7 @@
           "name": "hero"
         },
         "hitQuality": "normal",
-        "amount": 10,
+        "amount": 15,
         "meta": {
           "isCrit": false,
           "percentMitigated": 0,
@@ -90,14 +90,14 @@
           "name": "Golden Wolf"
         },
         "hitQuality": "strong",
-        "amount": 25,
+        "amount": 27,
         "meta": {
           "isCrit": false,
           "roll": 11,
-          "total": 26,
+          "total": 27,
           "damageType": "fire",
           "weaponDie": null,
-          "offenseMultiplier": 1.1400000000000001,
+          "offenseMultiplier": 1.139996,
           "stacksConsumed": 0,
           "stackNoun": "burn"
         },
@@ -116,7 +116,7 @@
           "name": "Golden Wolf"
         },
         "hitQuality": "strong",
-        "amount": 8,
+        "amount": 15,
         "meta": {
           "basicAttack": true,
           "isCrit": false,
@@ -138,7 +138,7 @@
           "name": "hero"
         },
         "hitQuality": "normal",
-        "amount": 18,
+        "amount": 23,
         "meta": {
           "isCrit": false,
           "percentMitigated": 0,
@@ -185,14 +185,14 @@
           "name": "Golden Wolf"
         },
         "hitQuality": "strong",
-        "amount": 27,
+        "amount": 28,
         "meta": {
           "isCrit": false,
           "roll": 14,
-          "total": 29,
+          "total": 30,
           "damageType": "fire",
           "weaponDie": null,
-          "offenseMultiplier": 1.1400000000000001
+          "offenseMultiplier": 1.139996
         },
         "seq": 1
       },
@@ -229,7 +229,7 @@
           "name": "Golden Wolf"
         },
         "hitQuality": "strong",
-        "amount": 6,
+        "amount": 12,
         "meta": {
           "basicAttack": true,
           "isCrit": false,
@@ -251,7 +251,7 @@
           "name": "hero"
         },
         "hitQuality": "normal",
-        "amount": 16,
+        "amount": 21,
         "meta": {
           "isCrit": false,
           "percentMitigated": 0,
@@ -285,7 +285,7 @@
         "amount": 14,
         "meta": {
           "effectKind": "absorb",
-          "durationMs": 12000,
+          "durationMs": 12500,
           "stance": true
         },
         "seq": 0
@@ -303,7 +303,7 @@
           "name": "Golden Wolf"
         },
         "hitQuality": "strong",
-        "amount": 6,
+        "amount": 12,
         "meta": {
           "basicAttack": true,
           "isCrit": false,
@@ -324,8 +324,8 @@
           "id": "hero",
           "name": "hero"
         },
-        "hitQuality": "glancing",
-        "amount": 3,
+        "hitQuality": "normal",
+        "amount": 17,
         "meta": {
           "isCrit": false,
           "percentMitigated": 0,
@@ -372,14 +372,14 @@
           "name": "Golden Wolf"
         },
         "hitQuality": "strong",
-        "amount": 27,
+        "amount": 28,
         "meta": {
           "isCrit": false,
           "roll": 9,
-          "total": 24,
+          "total": 25,
           "damageType": "frost",
           "weaponDie": null,
-          "offenseMultiplier": 1.1400000000000001
+          "offenseMultiplier": 1.139996
         },
         "seq": 1
       },
@@ -419,7 +419,7 @@
           "name": "Golden Wolf"
         },
         "hitQuality": "strong",
-        "amount": 7,
+        "amount": 14,
         "meta": {
           "basicAttack": true,
           "isCrit": false,
@@ -436,10 +436,10 @@
           "id": "hero",
           "name": "hero"
         },
-        "amount": 9,
+        "amount": 14,
         "meta": {
-          "remaining": 5,
-          "depleted": false
+          "remaining": 0,
+          "depleted": true
         },
         "seq": 4
       },
@@ -464,7 +464,7 @@
           "critSoftened": 0,
           "flatMitigated": 0,
           "blocked": 0,
-          "absorbed": 9
+          "absorbed": 14
         },
         "seq": 5
       }
@@ -487,7 +487,7 @@
           "name": "Golden Wolf"
         },
         "hitQuality": "strong",
-        "amount": 6,
+        "amount": 13,
         "meta": {
           "basicAttack": true,
           "isCrit": false,
@@ -495,21 +495,6 @@
           "weaponDie": 3
         },
         "seq": 0
-      },
-      {
-        "kind": "absorb",
-        "abilityKey": "force_shield",
-        "target": {
-          "type": "character",
-          "id": "hero",
-          "name": "hero"
-        },
-        "amount": 5,
-        "meta": {
-          "remaining": 0,
-          "depleted": true
-        },
-        "seq": 1
       },
       {
         "kind": "creature_attack",
@@ -524,7 +509,7 @@
           "name": "hero"
         },
         "hitQuality": "strong",
-        "amount": 6,
+        "amount": 17,
         "meta": {
           "isCrit": true,
           "percentMitigated": 0,
@@ -532,9 +517,9 @@
           "critSoftened": 0,
           "flatMitigated": 0,
           "blocked": 0,
-          "absorbed": 5
+          "absorbed": 0
         },
-        "seq": 2
+        "seq": 1
       }
     ],
     "effects_after": 1
@@ -575,8 +560,8 @@
           "id": "creature",
           "name": "Golden Wolf"
         },
-        "hitQuality": "normal",
-        "amount": 6,
+        "hitQuality": "strong",
+        "amount": 14,
         "meta": {
           "basicAttack": true,
           "isCrit": false,
@@ -638,7 +623,7 @@
           "id": "hero",
           "name": "hero"
         },
-        "amount": 1.1400000000000001,
+        "amount": 1.139996,
         "meta": {
           "effectKind": "offense",
           "durationMs": null,
@@ -659,7 +644,7 @@
           "name": "Golden Wolf"
         },
         "hitQuality": "strong",
-        "amount": 7,
+        "amount": 14,
         "meta": {
           "basicAttack": true,
           "isCrit": false,
@@ -723,7 +708,7 @@
           "name": "hero"
         },
         "hitQuality": "normal",
-        "amount": 20,
+        "amount": 25,
         "meta": {
           "isCrit": false,
           "percentMitigated": 0,
@@ -743,7 +728,7 @@
       "fighters": [
         [
           "hero",
-          327,
+          282,
           20
         ],
         [
@@ -752,7 +737,7 @@
           200
         ]
       ],
-      "creature_hp": 1863,
+      "creature_hp": 1805,
       "effects": [
         [
           "autoattack",
@@ -776,19 +761,19 @@
           "stack_source",
           "ignite",
           1,
-          0.33
+          0.329992
         ],
         [
           "offense",
           "arcane_surge",
           1,
-          1.1400000000000001
+          1.139996
         ],
         [
           "stack",
           "ignite",
           1,
-          1
+          7
         ]
       ]
     }

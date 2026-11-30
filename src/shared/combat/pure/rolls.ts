@@ -10,7 +10,6 @@
  */
 
 import {
-  attributeBonus,
   diminishing,
 } from '../../formulas/stats';
 import {
@@ -86,15 +85,13 @@ export function seededAttackRoll(input: {
 }): SeededAttack {
   const { rng, attacker, creatureId, creatureAC, progression, key } = input;
   const attrs = attacker.attrs;
-  const accuracyMod = attributeBonus(
-    (attrs as unknown as Record<string, number>)[input.accuracyStat],
-  );
+  const accuracyMod = (attrs as unknown as Record<string, number>)[input.accuracyStat];
   const accuracyBonus = getAccuracyBonus(accuracyMod);
   // Combat Insight: INT's secondary to-hit contribution. Suppressed for
   // INT-primary actions so INT is never counted twice.
   const insightBonus = getCombatInsightBonus(input.accuracyStat, attrs.int);
   const proficiency = getAccuracyProficiency(attacker.level);
-  const strDmgMod = attributeBonus(attrs.str);
+  const strDmgMod = attrs.str / 2;
   const dcb = getDexCritBonus(attrs.dex);
   const mileCrit = attacker.level >= 28 ? 1 : 0;
   const widened =
@@ -158,7 +155,7 @@ export function seededWeaponAbilityDamage(input: {
     input.attacker.weapon.rarity,
   );
   const dieRoll = input.rng.roll('ability_damage', die, input.attacker.id, ...input.key);
-  return Math.floor(dieRoll + attributeBonus(input.attacker.attrs.str));
+  return Math.floor(dieRoll + input.attacker.attrs.str / 2);
 }
 
 export interface SeededBlock {
@@ -222,7 +219,7 @@ export function seededCreatureDamage(input: {
     input.targetId,
     ...input.key,
   );
-  const base = Math.max(Math.floor(dieRoll + attributeBonus(input.creatureAttrs.str)), 1);
+  const base = Math.max(Math.floor(dieRoll + input.creatureAttrs.str / 2), 1);
   const gap = getCreatureLevelGapMultiplier(input.creatureLevel, input.targetLevel);
   return Math.max(Math.floor(base * gap), 1);
 }

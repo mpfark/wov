@@ -11,7 +11,6 @@ import { useState, useCallback } from 'react';
 import { useExecutionFence } from '@/features/combat2/execution-fence';
 import { Character } from '@/features/character';
 import {
-  attributeBonus,
   getEffectiveMaxHp,
 } from '@/lib/game-data';
 import { CLASS_ABILITIES } from '@/features/combat';
@@ -699,7 +698,7 @@ export function useCombatActions(params: UseCombatActionsParams) {
         ? reactiveCfg.magnitude_stat.trim() : 'wis';
       const statTotal = ((p.character as unknown as Record<string, number>)[magStat] ?? 10)
         + (((p.equipmentBonuses as unknown as Record<string, number>)[magStat]) || 0);
-      const wisMod = Math.max(0, attributeBonus(statTotal));
+      const wisMod = Math.max(0, statTotal * 0.25);
       const durationMs = durationOf();
       p.buffSetters.setHolyShieldBuff({ wisMod, expiresAt: Date.now() + durationMs });
       const reactiveTpl = getAuthoredCombatText(ability.abilityKey).activate_text;
@@ -722,7 +721,7 @@ export function useCombatActions(params: UseCombatActionsParams) {
       const statKey = typeof cfg.magnitude_stat === 'string' ? cfg.magnitude_stat : 'wis';
       const statRaw = (p.character as unknown as Record<string, number>)[statKey] ?? 10;
       const statBonus = (p.equipmentBonuses as unknown as Record<string, number>)[statKey] ?? 0;
-      const magMod = Math.max(0, attributeBonus(statRaw + statBonus));
+      const magMod = Math.max(0, (statRaw + statBonus) * 0.25);
       const durationMs = durationOf();
       p.buffSetters.setConsecrateBuff({
         wisMod: magMod, expiresAt: Date.now() + durationMs, durationMs,

@@ -6,7 +6,7 @@
       "characters": [
         {
           "id": "hero",
-          "hp": 399,
+          "hp": 390,
           "cp": 140,
           "mp": 0,
           "died": false
@@ -17,7 +17,7 @@
           "id": "spawn",
           "creature_id": "creature",
           "spawn_seq": 1,
-          "hp": 295,
+          "hp": 288,
           "is_alive": true,
           "damaged": true,
           "hostile_attempt": true,
@@ -33,7 +33,7 @@
           "target_creature_id": "creature",
           "source_character_id": "hero",
           "stacks": 1,
-          "magnitude": 6,
+          "magnitude": 7,
           "config": {
             "control_mode": "ac_reduction",
             "activated_at_tick": 6,
@@ -47,7 +47,7 @@
             "max_stacks": 1,
             "damage_type": null
           },
-          "expires_at": "2026-09-09T12:00:17.000Z",
+          "expires_at": "2026-09-09T12:00:18.000Z",
           "next_due_at": null,
           "interval_ms": null,
           "is_reservation": false
@@ -108,10 +108,10 @@
             "id": "creature",
             "name": "Golden Wolf"
           },
-          "amount": 6,
+          "amount": 7,
           "meta": {
             "effectKind": "control",
-            "durationMs": 15000,
+            "durationMs": 16000,
             "intervalMs": null
           },
           "seq": 0
@@ -128,8 +128,8 @@
             "id": "creature",
             "name": "Golden Wolf"
           },
-          "hitQuality": "normal",
-          "amount": 5,
+          "hitQuality": "strong",
+          "amount": 12,
           "meta": {
             "basicAttack": true,
             "isCrit": false,
@@ -150,8 +150,8 @@
             "id": "hero",
             "name": "hero"
           },
-          "hitQuality": "glancing",
-          "amount": 1,
+          "hitQuality": "normal",
+          "amount": 10,
           "meta": {
             "isCrit": false,
             "percentMitigated": 0,
@@ -196,7 +196,7 @@
       "characters": [
         {
           "id": "hero",
-          "hp": 391,
+          "hp": 386,
           "cp": 140,
           "mp": 0,
           "died": false
@@ -207,7 +207,7 @@
           "id": "spawn",
           "creature_id": "creature",
           "spawn_seq": 1,
-          "hp": 295,
+          "hp": 288,
           "is_alive": true,
           "damaged": true,
           "hostile_attempt": true,
@@ -223,7 +223,7 @@
           "target_creature_id": "creature",
           "source_character_id": "hero",
           "stacks": 1,
-          "magnitude": 6,
+          "magnitude": 7,
           "config": {
             "control_mode": "ac_reduction",
             "activated_at_tick": 6,
@@ -237,7 +237,7 @@
             "max_stacks": 1,
             "damage_type": null
           },
-          "expires_at": "2026-09-09T12:00:17.000Z",
+          "expires_at": "2026-09-09T12:00:18.000Z",
           "next_due_at": null,
           "interval_ms": null,
           "is_reservation": false
@@ -298,10 +298,10 @@
             "id": "creature",
             "name": "Golden Wolf"
           },
-          "amount": 6,
+          "amount": 7,
           "meta": {
             "effectKind": "control",
-            "durationMs": 15000,
+            "durationMs": 16000,
             "intervalMs": null
           },
           "seq": 0
@@ -318,8 +318,8 @@
             "id": "creature",
             "name": "Golden Wolf"
           },
-          "hitQuality": "normal",
-          "amount": 5,
+          "hitQuality": "strong",
+          "amount": 12,
           "meta": {
             "basicAttack": true,
             "isCrit": false,
@@ -341,7 +341,7 @@
             "name": "hero"
           },
           "hitQuality": "normal",
-          "amount": 9,
+          "amount": 14,
           "meta": {
             "isCrit": false,
             "percentMitigated": 0,
@@ -386,7 +386,7 @@
       "characters": [
         {
           "id": "hero",
-          "hp": 389,
+          "hp": 383,
           "cp": 140,
           "mp": 0,
           "died": false
@@ -397,7 +397,7 @@
           "id": "spawn",
           "creature_id": "creature",
           "spawn_seq": 1,
-          "hp": 293,
+          "hp": 287,
           "is_alive": true,
           "damaged": true,
           "hostile_attempt": true,
@@ -413,7 +413,7 @@
           "target_creature_id": "creature",
           "source_character_id": "hero",
           "stacks": 1,
-          "magnitude": 6,
+          "magnitude": 7,
           "config": {
             "control_mode": "ac_reduction",
             "activated_at_tick": 6,
@@ -427,7 +427,7 @@
             "max_stacks": 1,
             "damage_type": null
           },
-          "expires_at": "2026-09-09T12:00:17.000Z",
+          "expires_at": "2026-09-09T12:00:18.000Z",
           "next_due_at": null,
           "interval_ms": null,
           "is_reservation": false
@@ -488,10 +488,10 @@
             "id": "creature",
             "name": "Golden Wolf"
           },
-          "amount": 6,
+          "amount": 7,
           "meta": {
             "effectKind": "control",
-            "durationMs": 15000,
+            "durationMs": 16000,
             "intervalMs": null
           },
           "seq": 0
@@ -509,7 +509,7 @@
             "name": "Golden Wolf"
           },
           "hitQuality": "strong",
-          "amount": 7,
+          "amount": 13,
           "meta": {
             "basicAttack": true,
             "isCrit": false,
@@ -531,7 +531,7 @@
             "name": "hero"
           },
           "hitQuality": "strong",
-          "amount": 11,
+          "amount": 17,
           "meta": {
             "isCrit": true,
             "percentMitigated": 0,
@@ -576,7 +576,7 @@
       "characters": [
         {
           "id": "hero",
-          "hp": 393,
+          "hp": 388,
           "cp": 140,
           "mp": 0,
           "died": false
@@ -587,7 +587,7 @@
           "id": "spawn",
           "creature_id": "creature",
           "spawn_seq": 1,
-          "hp": 293,
+          "hp": 287,
           "is_alive": true,
           "damaged": true,
           "hostile_attempt": true,
@@ -603,7 +603,7 @@
           "target_creature_id": "creature",
           "source_character_id": "hero",
           "stacks": 1,
-          "magnitude": 6,
+          "magnitude": 7,
           "config": {
             "control_mode": "ac_reduction",
             "activated_at_tick": 6,
@@ -617,7 +617,7 @@
             "max_stacks": 1,
             "damage_type": null
           },
-          "expires_at": "2026-09-09T12:00:17.000Z",
+          "expires_at": "2026-09-09T12:00:18.000Z",
           "next_due_at": null,
           "interval_ms": null,
           "is_reservation": false
@@ -678,10 +678,10 @@
             "id": "creature",
             "name": "Golden Wolf"
           },
-          "amount": 6,
+          "amount": 7,
           "meta": {
             "effectKind": "control",
-            "durationMs": 15000,
+            "durationMs": 16000,
             "intervalMs": null
           },
           "seq": 0
@@ -699,7 +699,7 @@
             "name": "Golden Wolf"
           },
           "hitQuality": "strong",
-          "amount": 7,
+          "amount": 13,
           "meta": {
             "basicAttack": true,
             "isCrit": false,
@@ -721,7 +721,7 @@
             "name": "hero"
           },
           "hitQuality": "normal",
-          "amount": 7,
+          "amount": 12,
           "meta": {
             "isCrit": false,
             "percentMitigated": 0,

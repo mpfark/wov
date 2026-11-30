@@ -41,58 +41,59 @@ import { generateCreatureStats } from '@/shared/formulas/creatures';
 // Barrel (must match canonical)
 import * as gameData from '@/lib/game-data';
 
-describe('Resource caps — fixed snapshots', () => {
-  it('HP', () => {
-    expect(getMaxHp('warrior', 10, 1)).toBe(24);
-    expect(getMaxHp('warrior', 14, 10)).toBe(73); // 24 + 4 (conMod 2 × 2) + 45
-    expect(getMaxHp('wizard', 10, 20)).toBe(111);
-    expect(getMaxHp('assassin', 12, 5)).toBe(38); // 16 + 2 (conMod 1 × 2) + 20
+describe('Resource caps — fixed snapshots (ENG-ATTR-002 raw attributes)', () => {
+  it('HP = class base + CON + 5 per level', () => {
+    expect(getMaxHp('warrior', 10, 1)).toBe(34);
+    expect(getMaxHp('warrior', 14, 10)).toBe(83); // 24 + 14 + 45
+    expect(getMaxHp('wizard', 10, 20)).toBe(121);
+    expect(getMaxHp('assassin', 12, 5)).toBe(48); // 16 + 12 + 20
   });
-  it('CP', () => {
-    expect(getMaxCp(1, 10, 10)).toBe(30);
-    expect(getMaxCp(10, 14, 14)).toBe(69);  // 30 + 27 + (2+2) × 3
-    expect(getMaxCp(20, 16, 16)).toBe(105); // 30 + 57 + (3+3) × 3
-    expect(getMaxCp(1, 14, 10)).toBe(36);
-    expect(getMaxCp(1, 10, 14)).toBe(36);
-    expect(getMaxCp(1, 4, 8)).toBe(30);
+  it('CP = 30 + 3 per level + INT + WIS', () => {
+    expect(getMaxCp(1, 10, 10)).toBe(50);
+    expect(getMaxCp(10, 14, 14)).toBe(85);
+    expect(getMaxCp(20, 16, 16)).toBe(119);
+    expect(getMaxCp(1, 14, 10)).toBe(54);
+    expect(getMaxCp(1, 10, 14)).toBe(54);
+    expect(getMaxCp(1, 4, 8)).toBe(42);
   });
-  it('MP', () => {
-    expect(getMaxMp(1, 10)).toBe(100);
-    expect(getMaxMp(10, 16)).toBe(148);
-    expect(getMaxMp(20, 18)).toBe(178);
+  it('MP = 100 + 5 x DEX + 2 per level', () => {
+    expect(getMaxMp(1, 10)).toBe(150);
+    expect(getMaxMp(10, 16)).toBe(198);
+    expect(getMaxMp(20, 18)).toBe(228);
   });
   it('Gear-effective caps add bonuses', () => {
     expect(getEffectiveMaxHp('warrior', 10, 5, { hp: 5 })).toBe(getMaxHp('warrior', 10, 5) + 5);
-    expect(getEffectiveMaxCp(5, 10, 10, { int: 4, wis: 4 })).toBe(getMaxCp(5, 10, 10) + 12);
+    expect(getEffectiveMaxCp(5, 10, 10, { int: 4, wis: 4 })).toBe(getMaxCp(5, 10, 10) + 8);
     expect(getEffectiveMaxMp(5, 10, { dex: 4 })).toBe(getMaxMp(5, 10) + 20);
   });
 });
 
-describe('AC — fixed snapshots', () => {
+describe('AC — fixed snapshots (class AC + DEX / 2)', () => {
   it('Base', () => {
-    expect(calculateAC('warrior', 10)).toBe(12);
-    expect(calculateAC('wizard', 14)).toBe(11);
-    expect(calculateAC('assassin', 16)).toBe(13);
+    expect(calculateAC('warrior', 10)).toBe(17);
+    expect(calculateAC('wizard', 14)).toBe(16);
+    expect(calculateAC('assassin', 16)).toBe(18);
   });
   it('Effective with shield', () => {
-    expect(getEffectiveAC('warrior', 10, { ac: 2 }, true)).toBe(15); // 12 + 2 + 1
-    expect(getEffectiveAC('wizard', 14, {}, false)).toBe(11);
+    expect(getEffectiveAC('warrior', 10, { ac: 2 }, true)).toBe(20); // 17 + 2 + 1
+    expect(getEffectiveAC('wizard', 14, {}, false)).toBe(16);
   });
 });
 
 describe('Anti-crit & shield block — fixed snapshots', () => {
-  it('Anti-crit caps at 15%', () => {
-    expect(getWisAntiCrit(10)).toBe(0);
-    expect(getWisAntiCrit(20)).toBeCloseTo(0.0671, 3); // sqrt(5)*0.03
-    expect(getWisAntiCrit(999)).toBeCloseTo(0.15, 3);
+  it('Anti-crit = WIS / 2 percent, capped at 15%', () => {
+    expect(getWisAntiCrit(10)).toBeCloseTo(0.05, 6);
+    expect(getWisAntiCrit(20)).toBeCloseTo(0.10, 6);
+    expect(getWisAntiCrit(999)).toBeCloseTo(0.15, 6);
   });
-  it('Shield block chance baseline 5%', () => {
-    expect(getShieldBlockChance(10)).toBe(0.05);
-    expect(getShieldBlockChance(20)).toBeCloseTo(0.1506, 3); // 0.05 + sqrt(5)*0.045
+  it('Shield block chance = 5% + DEX / 2 percent, max 25%', () => {
+    expect(getShieldBlockChance(10)).toBeCloseTo(0.10, 6);
+    expect(getShieldBlockChance(20)).toBeCloseTo(0.15, 6);
+    expect(getShieldBlockChance(80)).toBeCloseTo(0.25, 6);
   });
-  it('Shield block amount', () => {
-    expect(getShieldBlockAmount(10)).toBe(11);
-    expect(getShieldBlockAmount(20)).toBe(17); // round(11 + 2.5*sqrt(5)) = 17
+  it('Shield block amount = 11 + STR / 4', () => {
+    expect(getShieldBlockAmount(10)).toBe(14);
+    expect(getShieldBlockAmount(20)).toBe(16);
   });
   it('Hit quality table', () => {
     expect(getHitQuality(0, false, false)).toBe('weak');

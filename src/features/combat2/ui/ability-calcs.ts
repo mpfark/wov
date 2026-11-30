@@ -28,7 +28,6 @@ import { ABILITY_RESOLVER_MODE } from '@/shared/config/feature-flags';
 import {
   evaluateCalc, type AbilityCalc, type CalcInputs, type CalcStat,
 } from '@/shared/combat2/rules/ability-calc';
-import { attributeBonus } from '@/shared/combat2/rules/stats';
 
 export interface AbilityCalcEntry {
   abilityKey: string;
@@ -216,7 +215,7 @@ export function buildCalcInputs(
   equipmentBonuses?: EquipmentBonusLike,
 ): CalcInputs {
   const mod = (stat: CalcStat) =>
-    attributeBonus((character[stat] ?? 0) + (equipmentBonuses?.[stat] ?? 0));
+    (character[stat] ?? 0) + (equipmentBonuses?.[stat] ?? 0);
   return {
     level: character.level,
     mods: {

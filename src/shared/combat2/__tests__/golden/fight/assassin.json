@@ -16,11 +16,11 @@
           "name": "Golden Wolf"
         },
         "hitQuality": "strong",
-        "amount": 21,
+        "amount": 34,
         "meta": {
-          "isCrit": false,
+          "isCrit": true,
           "roll": 17,
-          "total": 33,
+          "total": 36,
           "damageType": "physical",
           "weaponDie": 3
         },
@@ -39,7 +39,7 @@
           "name": "Golden Wolf"
         },
         "hitQuality": "strong",
-        "amount": 8,
+        "amount": 15,
         "meta": {
           "basicAttack": true,
           "isCrit": false,
@@ -61,7 +61,7 @@
           "name": "hero"
         },
         "hitQuality": "normal",
-        "amount": 15,
+        "amount": 20,
         "meta": {
           "isCrit": false,
           "percentMitigated": 0,
@@ -92,10 +92,10 @@
           "id": "hero",
           "name": "hero"
         },
-        "amount": 0.4519615242270663,
+        "amount": 0.453328,
         "meta": {
           "effectKind": "evasion",
-          "durationMs": 11500,
+          "durationMs": 12000,
           "stance": false
         },
         "seq": 0
@@ -113,7 +113,7 @@
           "name": "Golden Wolf"
         },
         "hitQuality": "strong",
-        "amount": 8,
+        "amount": 15,
         "meta": {
           "basicAttack": true,
           "isCrit": false,
@@ -135,7 +135,7 @@
           "name": "hero"
         },
         "hitQuality": "strong",
-        "amount": 22,
+        "amount": 28,
         "meta": {
           "isCrit": true,
           "percentMitigated": 0,
@@ -181,7 +181,7 @@
           "name": "Golden Wolf"
         },
         "hitQuality": "strong",
-        "amount": 6,
+        "amount": 12,
         "meta": {
           "basicAttack": true,
           "isCrit": false,
@@ -230,12 +230,12 @@
           "id": "creature",
           "name": "Golden Wolf"
         },
-        "hitQuality": "normal",
-        "amount": 17,
+        "hitQuality": "strong",
+        "amount": 23,
         "meta": {
           "isCrit": false,
           "roll": 3,
-          "total": 19,
+          "total": 22,
           "damageType": "physical",
           "weaponDie": 3,
           "stacksConsumed": 0,
@@ -256,7 +256,7 @@
           "name": "Golden Wolf"
         },
         "hitQuality": "strong",
-        "amount": 10,
+        "amount": 19,
         "meta": {
           "basicAttack": true,
           "isCrit": true,
@@ -320,10 +320,10 @@
           "id": "hero",
           "name": "hero"
         },
-        "amount": 2.15,
+        "amount": 2.2,
         "meta": {
           "effectKind": "stealth",
-          "durationMs": 18000,
+          "durationMs": 19000,
           "stance": false
         },
         "seq": 1
@@ -341,7 +341,7 @@
           "name": "Golden Wolf"
         },
         "hitQuality": "strong",
-        "amount": 8,
+        "amount": 15,
         "meta": {
           "basicAttack": true,
           "isCrit": false,
@@ -391,14 +391,14 @@
           "name": "Golden Wolf"
         },
         "hitQuality": "strong",
-        "amount": 45,
+        "amount": 52,
         "meta": {
           "isCrit": false,
           "roll": 6,
-          "total": 22,
+          "total": 25,
           "damageType": "physical",
           "weaponDie": 3,
-          "ambushMultiplier": 2.15
+          "ambushMultiplier": 2.2
         },
         "seq": 0
       },
@@ -415,7 +415,7 @@
           "name": "Golden Wolf"
         },
         "hitQuality": "strong",
-        "amount": 8,
+        "amount": 15,
         "meta": {
           "basicAttack": true,
           "isCrit": false,
@@ -485,7 +485,7 @@
           "name": "Golden Wolf"
         },
         "hitQuality": "strong",
-        "amount": 6,
+        "amount": 12,
         "meta": {
           "basicAttack": true,
           "isCrit": false,
@@ -540,7 +540,7 @@
           "name": "Golden Wolf"
         },
         "hitQuality": "strong",
-        "amount": 6,
+        "amount": 12,
         "meta": {
           "basicAttack": true,
           "isCrit": false,
@@ -562,7 +562,7 @@
           "name": "hero"
         },
         "hitQuality": "normal",
-        "amount": 9,
+        "amount": 14,
         "meta": {
           "isCrit": false,
           "percentMitigated": 0,
@@ -582,7 +582,7 @@
       "fighters": [
         [
           "hero",
-          354,
+          338,
           30
         ],
         [
@@ -591,7 +591,7 @@
           200
         ]
       ],
-      "creature_hp": 1857,
+      "creature_hp": 1776,
       "effects": [
         [
           "autoattack",
@@ -609,13 +609,13 @@
           "evasion",
           "cloak_of_shadows",
           1,
-          0.4519615242270663
+          0.453328
         ],
         [
           "stack_source",
           "poison",
           1,
-          0.3192820323027551
+          0.321104
         ]
       ]
     }
