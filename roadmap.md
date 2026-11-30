@@ -38,3 +38,8 @@ Plan: .lovable/plan/wov-classic-architectural-modernization-plan-2026-11-09.md
 - [x] Engine integration: guarded arena-admin recovery installed, player entry repaired and tested, isolated full fight completed, tester and safe world controls restored. 140 source tests plus eight native trigger cases pass; publication remains Mik's.
 
 - [x] ENG-MODERNIZE-005: alternative combat presentation retired; engine controls tested; real-world Sharp-Tooth Rat fight ended tick12; reconnect respawn repaired and verified16/16HP Hearthvale. World asleep/maintenance/scheduler off.126 tests pass; no publication.
+
+## ENG-ATTR-001 Attributes i stedet for modifiers
+- [x] Fase 1: formeltabel (docs/design/attribute-formulas-eng-attr-001.md)
+- [ ] Venter på Miks godkendelse af tabellen
+- [ ] Fase 2–6: motorregler, ability-data, skærme, tests/balance, udrulning
