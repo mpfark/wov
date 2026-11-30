@@ -6,8 +6,13 @@
 
 ```text
  L5 Grey Wolf              Wounded        [Attack]
- Engaged · Aggressive
 ```
+
+- The "Engaged" and "Aggressive" words are removed. The row's frame shows the state instead:
+  - Engaged: amber edge (the same colour "Engaged" uses today), slightly thicker.
+  - Your active target: red edge; a selected target keeps the gold edge. Order of priority: active > selected > engaged > normal.
+  - Aggressive creature: a faint red background tint. Neutral creatures keep today's background.
+- The short status words that are still useful (Attack preparing, Tanking) stay on a small line, shown only when they apply.
 
 Condition bands (share of max HP):
 
@@ -33,6 +38,7 @@ Condition bands (share of max HP):
 ## Technical details
 - New pure helper `creatureCondition(hp, maxHp)` in `src/features/combat2/ui/` returning label + colour token; test beside it.
 - `EngineCreatureRoster.tsx`: move `L{level}` into the target button before the name, put the condition on the first row, drop the `Progress` row and HP numbers; keep the accessible name "<creature> HP" on the condition text.
+- Border classes already exist in the roster (`border-dwarvish/50` for engaged); make it `border-2`, drop the Engaged/Aggressive spans, and use `bg-destructive/10` instead of `bg-background/50` when `is_aggressive`.
 - `NodeView.tsx` player list: render `L{level}` before the title/name.
 - Check other creature HP displays reachable by players (targeting/spellbook) and apply the same condition text; leave admin/inspector numbers.
 - Presentation only; server and engine untouched (HP still arrives in the browser, so this is a feel choice, not anti-cheat, consistent with the design philosophy memory).
