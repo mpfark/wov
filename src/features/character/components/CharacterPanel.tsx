@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 // Allocation/respec confirmation dialogs removed — handled in TrainerPanel.
 import { Character } from '@/features/character';
 import { InventoryItem } from '@/features/inventory';
-import { RACE_LABELS, CLASS_LABELS, getStatModifier, getCharacterTitle, getCarryCapacity, getBagWeight, getStatRegen, getCpRegen, getMpRegenRate, getAccuracyBonus, getAccuracyProficiency, getCombatInsightBonus, getDexCritBonus, getChaSellMultiplier, getChaBuyDiscount, getStrDamageFloor, CLASS_LEVEL_BONUSES, calculateStats, CLASS_WEAPON_AFFINITY, WEAPON_TAG_LABELS, getEffectiveMaxHp, getEffectiveMaxCp, getEffectiveMaxMp, getEffectiveAC } from '@/lib/game-data';
+import { RACE_LABELS, CLASS_LABELS, attributeBonus, getCharacterTitle, getCarryCapacity, getBagWeight, getStatRegen, getCpRegen, getMpRegenRate, getAccuracyBonus, getAccuracyProficiency, getCombatInsightBonus, getDexCritBonus, getChaSellMultiplier, getChaBuyDiscount, getStrDamageFloor, CLASS_LEVEL_BONUSES, calculateStats, CLASS_WEAPON_AFFINITY, WEAPON_TAG_LABELS, getEffectiveMaxHp, getEffectiveMaxCp, getEffectiveMaxMp, getEffectiveAC } from '@/lib/game-data';
 import { getWisAntiCrit, SHIELD_AC_BONUS, SHIELD_ANTI_CRIT_BONUS, OFFHAND_DAMAGE_MULT, isShield, isOffhandWeapon, getCreatureAttackBonus, getShieldBlockChance, getShieldBlockAmount, getShieldWallChanceBonus, getShieldWallAmountBonus } from '@/shared/formulas';
 import { getWeaponDieForItem } from '@/shared/formulas/combat';
 import { useWeaponProgression } from '@/features/combat/hooks/useWeaponProgression';
@@ -750,7 +750,7 @@ export default function CharacterPanel({
                     const base = (character as any)[stat] as number;
                     const bonus = equipmentBonuses[stat] || 0;
                     const effective = base + bonus;
-                    const mod = getStatModifier(effective);
+                    const mod = attributeBonus(effective);
                     const renown = ((character.bhp_trained || {}) as Record<string, number>)[stat] || 0;
                     const basePoints = base - renown;
                     // Calculate non-manual base: creation stats + class level bonuses
@@ -857,14 +857,14 @@ export default function CharacterPanel({
                   // Autoattack: to-hit uses DEX, damage uses STR.
                   // (Class identity lives in T0 abilities, not in basic-attack stats.)
                   const weaponDie = getWeaponDieForItem(mainHandTag ?? null, isTwoHanded ? 2 : 1, mainHandLevel ?? null, weaponProgression, mainHandRarity ?? null);
-                  const dmgMod = getStatModifier(character.str + (equipmentBonuses.str || 0));   // STR — damage
-                  const hitMod = getAccuracyBonus(getStatModifier(character.dex + (equipmentBonuses.dex || 0))); // DEX — accuracy
+                  const dmgMod = attributeBonus(character.str + (equipmentBonuses.str || 0));   // STR — damage
+                  const hitMod = getAccuracyBonus(attributeBonus(character.dex + (equipmentBonuses.dex || 0))); // DEX — accuracy
                   const proficiency = getAccuracyProficiency(character.level);
                   const insightBonus = getCombatInsightBonus('dex', eInt); // INT Combat Insight
                   const dexCrit = getDexCritBonus(eDex);
                   const baseCritRange = getClassCritRange(character.class) - dexCrit;
-                  const dexModForCrit = getStatModifier(eDex);
-                  const wisModForCrit = getStatModifier(eWis);
+                  const dexModForCrit = attributeBonus(eDex);
+                  const wisModForCrit = attributeBonus(eWis);
                   const eagleEyeBonus = eagleEyeActive
                     ? Math.max(1, Math.min(5, Math.floor((Math.max(0, dexModForCrit) + Math.max(0, wisModForCrit)) / 2)))
                     : 0;

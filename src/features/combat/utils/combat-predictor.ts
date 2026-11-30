@@ -10,7 +10,7 @@
  */
 
 import {
-  getStatModifier,
+  attributeBonus,
   getAccuracyBonus,
   getAccuracyProficiency,
   getCombatInsightBonus,
@@ -53,10 +53,10 @@ export interface PredictionResult {
  * Returns { shouldPredict: false } if hit chance is too uncertain.
  */
 export function predictConservativeDamage(ctx: PredictionContext): PredictionResult {
-  const accuracyBonus = getAccuracyBonus(getStatModifier(ctx.attackerStat)); // DEX
+  const accuracyBonus = getAccuracyBonus(attributeBonus(ctx.attackerStat)); // DEX
   const insightBonus = getCombatInsightBonus('dex', ctx.int); // INT Combat Insight
   const proficiency = getAccuracyProficiency(ctx.level);
-  const strDmgMod = getStatModifier(ctx.str);
+  const strDmgMod = attributeBonus(ctx.str);
   const affinity = getWeaponAffinityBonus(ctx.classKey, ctx.weaponTag);
   const effectiveAC = Math.max(ctx.creatureAC - (ctx.sunderReduction || 0), 0);
   const hands: 1 | 2 = ctx.weaponHands === 2 ? 2 : 1;

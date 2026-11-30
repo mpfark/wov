@@ -15,7 +15,7 @@ import { describe, it, expect } from 'vitest';
 
 import { evaluateCalc, type AbilityCalc, type CalcInputs, describeCalc, validateCalc } from '@/shared/formulas/ability-calc';
 import { ABILITY_SEED } from '@/shared/config/ability-seed';
-import { getStatModifier } from '@/shared/formulas/stats';
+import { attributeBonus } from '@/shared/formulas/stats';
 import { getEffectiveCombatMod } from '@/shared/formulas/effective';
 import { diminishing, diminishingFloat } from '@/shared/formulas/stats';
 
@@ -45,7 +45,7 @@ function byKey(key: string): (typeof ABILITY_SEED)[number] {
 }
 
 function inputs(level: number, raw: number): CalcInputs {
-  const m = getStatModifier(raw);
+  const m = attributeBonus(raw);
   return { level, mods: { str: m, dex: m, con: m, int: m, wis: m, cha: m } };
 }
 
@@ -56,7 +56,7 @@ function sweep(calc: AbilityCalc | null, legacy: (level: number, mod: number) =>
     for (const raw of STATS) {
       const i = inputs(level, raw);
       const got = evaluateCalc(calc!, i);
-      const want = legacy(level, getStatModifier(raw));
+      const want = legacy(level, attributeBonus(raw));
       expect(
         Math.abs(got - want) < 10 ** -precision,
         `${JSON.stringify({ level, raw, got, want })}`,

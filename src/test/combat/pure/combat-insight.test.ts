@@ -17,7 +17,7 @@ import {
   getWisAntiCrit,
   type AccuracyStat,
 } from '@/shared/formulas/combat';
-import { getStatModifier, diminishing } from '@/shared/formulas/stats';
+import { attributeBonus, diminishing } from '@/shared/formulas/stats';
 import { seededAttackRoll } from '@/shared/combat/pure/rolls';
 import type { RngStream, TickRandom } from '@/shared/combat/pure/rng';
 import { predictConservativeDamage } from '@/features/combat/utils/combat-predictor';
@@ -84,9 +84,9 @@ function attack(opts: {
 
 describe('Combat Insight — restored getIntHitBonus', () => {
   it('matches the historical curve and cap exactly', () => {
-    // Historical implementation: diminishing(getStatModifier(int), 5)
+    // Historical implementation: diminishing(attributeBonus(int), 5)
     for (let int = 0; int <= 60; int++) {
-      expect(getIntHitBonus(int)).toBe(diminishing(getStatModifier(int), 5));
+      expect(getIntHitBonus(int)).toBe(diminishing(attributeBonus(int), 5));
     }
     // Spot checks of the shipped curve, including the +5 cap.
     expect(getIntHitBonus(10)).toBe(0);
@@ -127,7 +127,7 @@ describe('Combat Insight — resolver to-hit', () => {
     const high = attack({ accuracyStat: 'int', weaponBased: false, int: 30, creatureAC: 20 });
     // The only INT contribution is the primary accuracy bonus.
     const expected =
-      getAccuracyBonus(getStatModifier(30)) - getAccuracyBonus(getStatModifier(10));
+      getAccuracyBonus(attributeBonus(30)) - getAccuracyBonus(attributeBonus(10));
     expect(high.res.totalAtk - low.res.totalAtk).toBe(expected);
   });
 
@@ -144,7 +144,7 @@ describe('Combat Insight — resolver to-hit', () => {
     const expected =
       7
       + getAccuracyProficiency(12)
-      + getAccuracyBonus(getStatModifier(14)) // DEX
+      + getAccuracyBonus(attributeBonus(14)) // DEX
       + getIntHitBonus(18)
       + 1; // warrior/sword affinity
     expect(res.totalAtk).toBe(expected);
@@ -163,7 +163,7 @@ describe('Combat Insight — resolver to-hit', () => {
     const expected =
       7
       + getAccuracyProficiency(12)
-      + getAccuracyBonus(getStatModifier(14)) // WIS
+      + getAccuracyBonus(attributeBonus(14)) // WIS
       + getIntHitBonus(18); // no affinity term
     expect(spell.res.totalAtk).toBe(expected);
   });
@@ -186,7 +186,7 @@ describe('Combat Insight — resolver to-hit', () => {
     // Client preview bonus (CharacterPanel / StatPlanner / predictor share these terms).
     const previewBonus =
       getAccuracyProficiency(level)
-      + getAccuracyBonus(getStatModifier(dex))
+      + getAccuracyBonus(attributeBonus(dex))
       + getCombatInsightBonus('dex', int)
       + 1; // affinity
     expect(res.totalAtk - 11).toBe(previewBonus);

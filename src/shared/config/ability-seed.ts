@@ -107,7 +107,7 @@ const physicalT0 = (s: 'str' | 'dex'): AbilityCalc => ({
     // `class_ability_assignments.overrides.scaling.primary_attribute`, so the
     // one consolidated base ability can scale on STR for a Warrior and DEX for
     // a Ranger without duplicating the curve.
-    stat(s, 1, { label: 'raw modifier', role: 'primary' }),
+    stat(s, 1, { label: 'attribute bonus', role: 'primary' }),
     stat(s, 1, { clampAtZero: true, role: 'primary', transform: { kind: 'soft', profile: 'damage' }, rounding: 'round' }),
     lvl(1 / 3),
   ],
@@ -498,7 +498,7 @@ export const ABILITY_SEED: AbilitySeed[] = [
       version: 2, base: 2,
       terms: [
         weaponDie(),
-        stat('dex', 1, { label: 'raw modifier' }),
+        stat('dex', 1, { label: 'attribute bonus' }),
         stat('dex', 1, { clampAtZero: true, transform: { kind: 'soft', profile: 'damage' } }),
         lvl(1 / 3),
       ],

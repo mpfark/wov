@@ -11,7 +11,7 @@ import type { GameLogEvent } from '@/features/combat/events/log-event';
 import { useState, useCallback, useEffect, useRef } from 'react';
 import { Character } from '@/features/character';
 import {
-  rollD20, getStatModifier, rollDamage, getMoveCost, getCarryCapacity, getBagWeight,
+  rollD20, attributeBonus, rollDamage, getMoveCost, getCarryCapacity, getBagWeight,
   calculateAC,
 } from '@/lib/game-data';
 import { getNodeDisplayName } from '@/features/world';
@@ -92,9 +92,9 @@ function resolveOpportunityAttacks(params: OpportunityAttackParams): Opportunity
       logs.push(`${namePrefix} dodge${party ? 's' : ''} ${creature.name}'s opportunity attack!`);
       continue;
     }
-    const atkRoll = rollD20() + getStatModifier(creature.stats.str || 10);
+    const atkRoll = Math.floor(rollD20() + attributeBonus(creature.stats.str || 10));
     if (atkRoll >= effectiveAC) {
-      const rawDmg = Math.max(rollDamage(1, 6) + getStatModifier(creature.stats.str || 10), 1);
+      const rawDmg = Math.max(Math.floor(rollDamage(1, 6) + attributeBonus(creature.stats.str || 10)), 1);
 
       let dmgToHp = rawDmg;
       if (currentAbsorb > 0) {
@@ -118,11 +118,11 @@ function resolveOpportunityAttacks(params: OpportunityAttackParams): Opportunity
     );
     for (const member of membersHere) {
       for (const creature of livingCreatures) {
-        const atkRoll = rollD20() + getStatModifier(creature.stats.str || 10);
+        const atkRoll = Math.floor(rollD20() + attributeBonus(creature.stats.str || 10));
         // Note: party members' gear bonuses aren't available here; uses base stats only
         const memberAC = calculateAC(member.character.class, member.character.dex ?? 10);
         if (atkRoll >= memberAC) {
-          const dmg = Math.max(rollDamage(1, 6) + getStatModifier(creature.stats.str || 10), 1);
+          const dmg = Math.max(Math.floor(rollDamage(1, 6) + attributeBonus(creature.stats.str || 10)), 1);
           logs.push(`${creature.name} strikes ${member.character.name} while fleeing — ${dmg} damage!`);
           memberDamages.push({ characterId: member.character_id, damage: dmg, creatureName: creature.name, maxHp: member.character.max_hp });
         } else {

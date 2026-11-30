@@ -7,7 +7,7 @@
  * in PL/pgSQL. If you change the numbers here, also update that RPC.
  */
 
-import { getStatModifier } from './stats.ts';
+import { attributeBonus } from './stats.ts';
 import { CLASS_BASE_HP } from './classes.ts';
 
 /** Max HP = base class HP + 2 × CON modifier + (level-1)*5
@@ -16,20 +16,20 @@ import { CLASS_BASE_HP } from './classes.ts';
  *  Returns the BASE max — gear bonuses are layered on by `getEffectiveMaxHp`. */
 export function getMaxHp(charClass: string, con: number, level: number): number {
   const baseHP = CLASS_BASE_HP[charClass] || 18;
-  return baseHP + getStatModifier(con) * 2 + (level - 1) * 5;
+  return baseHP + attributeBonus(con) * 2 + (level - 1) * 5;
 }
 
 /** Max Concentration Points — INT and WIS contribute equally. */
 export function getMaxCp(level: number, int: number = 10, wis: number = 10): number {
-  const intMod = Math.max(getStatModifier(int), 0);
-  const wisMod = Math.max(getStatModifier(wis), 0);
-  return 30 + (level - 1) * 3 + (intMod + wisMod) * 3;
+  const intMod = Math.max(attributeBonus(int), 0);
+  const wisMod = Math.max(attributeBonus(wis), 0);
+  return 30 + (level - 1) * 3 + Math.floor((intMod + wisMod) * 3);
 }
 
 /** Max Movement Points (stamina) */
 export function getMaxMp(level: number, dex: number = 10): number {
-  const dexMod = Math.max(getStatModifier(dex), 0);
-  return 100 + dexMod * 10 + Math.floor((level - 1) * 2);
+  const dexMod = Math.max(attributeBonus(dex), 0);
+  return 100 + Math.floor(dexMod * 10) + Math.floor((level - 1) * 2);
 }
 
 /** Gear-effective max HP: base HP using (CON + gear CON) plus flat hp gear bonus. */
@@ -69,7 +69,7 @@ export function getCpRegen(wis: number): number {
 }
 
 export function getMpRegenRate(dex: number = 10): number {
-  const dexMod = Math.max(getStatModifier(dex), 0);
+  const dexMod = Math.max(attributeBonus(dex), 0);
   return Math.round((5 + dexMod) * 0.67);
 }
 

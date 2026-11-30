@@ -22,7 +22,7 @@
  *      swap, keeping the previous fully valid registry.
  */
 import { type AbilityCalc, type CalcInputs, type CalcStat } from './formulas/ability-calc.ts';
-import { getStatModifier } from './formulas/stats.ts';
+import { attributeBonus } from './formulas/stats.ts';
 import { ABILITY_SEED, ABILITY_ROLE_SEED } from './config/ability-seed.ts';
 import { validateAbilityForPublish } from './config/mechanic-templates.ts';
 import { normalizeDamageType } from './combat/damage-types.ts';
@@ -580,7 +580,7 @@ export function buildServerCalcInputs(
   level: number,
   stats: Partial<Record<CalcStat, number>>,
 ): CalcInputs {
-  const mod = (stat: CalcStat) => getStatModifier(stats[stat] ?? 10);
+  const mod = (stat: CalcStat) => attributeBonus(stats[stat] ?? 10);
   return {
     level,
     mods: {

@@ -5,29 +5,29 @@
  * carry capacity / bag weight / move cost, teleport CP cost.
  */
 
-import { getStatModifier, diminishingFloat } from './stats.ts';
+import { attributeBonus, diminishingFloat } from './stats.ts';
 
 // ── CHA → vendor & gold ─────────────────────────────────────────
 
 export function getChaSellMultiplier(cha: number): number {
-  const mod = Math.max(0, getStatModifier(cha));
+  const mod = Math.max(0, attributeBonus(cha));
   return Math.min(0.8, 0.5 + Math.sqrt(mod) * 0.03);
 }
 
 export function getChaBuyDiscount(cha: number): number {
-  return diminishingFloat(getStatModifier(cha), 0.02, 0.10);
+  return diminishingFloat(attributeBonus(cha), 0.02, 0.10);
 }
 
 /** CHA → Bonus gold from humanoid kills: sqrt curve, capped at +25% */
 export function getChaGoldMultiplier(cha: number): number {
-  return 1 + diminishingFloat(getStatModifier(cha), 0.05, 0.25);
+  return 1 + diminishingFloat(attributeBonus(cha), 0.05, 0.25);
 }
 
 // ── Encumbrance ──────────────────────────────────────────────────
 
 export function getCarryCapacity(str: number): number {
-  const strMod = getStatModifier(str);
-  return Math.max(12 + strMod, 10);
+  const strMod = attributeBonus(str);
+  return Math.max(Math.floor(12 + strMod), 10);
 }
 
 /** Calculate weighted bag size: equipment = 1 slot, consumables = 1/3 slot */

@@ -41,5 +41,6 @@ Plan: .lovable/plan/wov-classic-architectural-modernization-plan-2026-11-09.md
 
 ## ENG-ATTR-001 Attributes i stedet for modifiers
 - [x] Fase 1: formeltabel (docs/design/attribute-formulas-eng-attr-001.md)
-- [ ] Venter på Miks godkendelse af tabellen
-- [ ] Fase 2–6: motorregler, ability-data, skærme, tests/balance, udrulning
+- [x] Godkendt af Mik
+- [x] Motorregler, skærme og tests (ability-formler beholder koefficienter; stat-led bruger nu attribute-bonus)
+- [ ] Udrul kampserveren (venter på Miks godkendelse) og live testkamp

@@ -15,7 +15,7 @@ import {
   buildCalcInputs, type AbilityCalcConfigRow,
 } from '@/features/combat/utils/ability-calcs';
 import { CLASS_ABILITIES } from '@/features/combat/utils/class-abilities';
-import { getStatModifier } from '@/shared/formulas/stats';
+import { attributeBonus } from '@/shared/formulas/stats';
 
 afterEach(() => resetAbilityCalcRegistry());
 
@@ -40,7 +40,7 @@ describe('ability calc registry coverage', () => {
 
 describe('seeded magnitudes match the legacy inline math', () => {
   const inputs = buildCalcInputs(CHAR);
-  const mod = getStatModifier(18);
+  const mod = attributeBonus(18);
 
   it('Second Wind heal (warrior slot 1) = max(3, CON×3 + level)', () => {
     expect(resolveAmount('warrior', 1, inputs, -1))
@@ -71,9 +71,9 @@ describe('seeded magnitudes match the legacy inline math', () => {
   it('Crescendo (bard slot 3) scales with CHA, Purifying Light with WIS', () => {
     const skewed = buildCalcInputs({ ...CHAR, cha: 20, wis: 10 });
     expect(resolveAmount('bard', 3, skewed, -1))
-      .toBe(Math.max(1, getStatModifier(20) + 2));
+      .toBe(Math.max(1, attributeBonus(20) + 2));
     expect(resolveAmount('healer', 3, skewed, -1))
-      .toBe(Math.max(1, getStatModifier(10) + 2));
+      .toBe(Math.max(1, attributeBonus(10) + 2));
   });
 });
 

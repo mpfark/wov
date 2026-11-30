@@ -10,7 +10,7 @@
  */
 
 import {
-  getStatModifier,
+  attributeBonus,
   diminishing,
 } from '../../formulas/stats.ts';
 import {
@@ -86,7 +86,7 @@ export function seededAttackRoll(input: {
 }): SeededAttack {
   const { rng, attacker, creatureId, creatureAC, progression, key } = input;
   const attrs = attacker.attrs;
-  const accuracyMod = getStatModifier(
+  const accuracyMod = attributeBonus(
     (attrs as unknown as Record<string, number>)[input.accuracyStat],
   );
   const accuracyBonus = getAccuracyBonus(accuracyMod);
@@ -94,7 +94,7 @@ export function seededAttackRoll(input: {
   // INT-primary actions so INT is never counted twice.
   const insightBonus = getCombatInsightBonus(input.accuracyStat, attrs.int);
   const proficiency = getAccuracyProficiency(attacker.level);
-  const strDmgMod = getStatModifier(attrs.str);
+  const strDmgMod = attributeBonus(attrs.str);
   const dcb = getDexCritBonus(attrs.dex);
   const mileCrit = attacker.level >= 28 ? 1 : 0;
   const widened =
@@ -134,7 +134,7 @@ export function seededAttackRoll(input: {
       creatureId,
       ...key,
     );
-    const rawDmg = dieRoll + strDmgMod;
+    const rawDmg = Math.floor(dieRoll + strDmgMod);
     const preBuff = isCrit ? Math.max(Math.floor(rawDmg * 1.5), 1) : Math.max(rawDmg, 1 + sdf);
     baseDamage = Math.max(Math.floor(preBuff * affinity.damageMult), 1);
   }
@@ -158,7 +158,7 @@ export function seededWeaponAbilityDamage(input: {
     input.attacker.weapon.rarity,
   );
   const dieRoll = input.rng.roll('ability_damage', die, input.attacker.id, ...input.key);
-  return dieRoll + getStatModifier(input.attacker.attrs.str);
+  return Math.floor(dieRoll + attributeBonus(input.attacker.attrs.str));
 }
 
 export interface SeededBlock {
@@ -222,7 +222,7 @@ export function seededCreatureDamage(input: {
     input.targetId,
     ...input.key,
   );
-  const base = Math.max(dieRoll + getStatModifier(input.creatureAttrs.str), 1);
+  const base = Math.max(Math.floor(dieRoll + attributeBonus(input.creatureAttrs.str)), 1);
   const gap = getCreatureLevelGapMultiplier(input.creatureLevel, input.targetLevel);
   return Math.max(Math.floor(base * gap), 1);
 }

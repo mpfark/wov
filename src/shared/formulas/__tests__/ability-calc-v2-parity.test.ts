@@ -23,7 +23,7 @@ import {
   validateCalc,
 } from '@/shared/formulas/ability-calc';
 import { ABILITY_SEED } from '@/shared/config/ability-seed';
-import { getStatModifier } from '@/shared/formulas/stats';
+import { attributeBonus } from '@/shared/formulas/stats';
 import { getEffectiveCombatMod } from '@/shared/formulas/effective';
 import { getShieldWallChanceBonus, getShieldWallAmountBonus } from '@/shared/formulas/combat';
 
@@ -55,7 +55,7 @@ function mechanicOf(key: string, param: string): AbilityCalc {
 const fixedRoll = (face: number): RollSource => () => face;
 
 function inputs(level: number, raw: number, extra: Partial<CalcInputs> = {}): CalcInputs {
-  const m = getStatModifier(raw);
+  const m = attributeBonus(raw);
   return {
     level,
     mods: { str: m, dex: m, con: m, int: m, wis: m, cha: m },
@@ -78,7 +78,7 @@ function sweepDice(
       for (const die of DICE) {
         for (const face of facesFor(die)) {
           const got = evaluateCalc(calc, inputs(level, raw, { weaponDie: die, roll: fixedRoll(face) }));
-          const want = legacy(level, getStatModifier(raw), face, die);
+          const want = legacy(level, attributeBonus(raw), face, die);
           expect(
             Math.abs(got - want) < 1e-9,
             `${label} ${JSON.stringify({ level, raw, die, face, got, want })}`,
@@ -97,7 +97,7 @@ function sweepPlain(
   for (const level of LEVELS) {
     for (const raw of STATS) {
       const got = evaluateCalc(calc, inputs(level, raw));
-      const want = legacy(level, getStatModifier(raw));
+      const want = legacy(level, attributeBonus(raw));
       expect(
         Math.abs(got - want) < 1e-9,
         `${label} ${JSON.stringify({ level, raw, got, want })}`,
@@ -158,7 +158,7 @@ describe('dice parity — tier-0 physical identity attacks', () => {
     const calc = amountOf('power_strike');
     for (const face of [1, 2, 4]) {
       const got = evaluateCalc(calc, inputs(10, 16, { weaponDie: null, roll: fixedRoll(face) }));
-      expect(got).toBe(legacyPhysicalT0(10, getStatModifier(16), face));
+      expect(got).toBe(legacyPhysicalT0(10, attributeBonus(16), face));
     }
   });
 
@@ -198,7 +198,7 @@ describe('finisher parity — dice × consumed stacks', () => {
 
     for (const level of LEVELS) {
       for (const raw of STATS) {
-        const mod = getStatModifier(raw);
+        const mod = attributeBonus(raw);
         const effDexDmg = getEffectiveCombatMod(Math.max(0, mod), 'damage');
         const effChaStack = getEffectiveCombatMod(Math.max(0, mod), 'stacking');
         for (const die of DICE) {
@@ -239,7 +239,7 @@ describe('finisher parity — dice × consumed stacks', () => {
     const perStack = mechanicOf('conflagrate', 'per_stack_multiplier');
     for (const level of LEVELS) {
       for (const raw of STATS) {
-        const mod = getStatModifier(raw);
+        const mod = attributeBonus(raw);
         const effIntBurst = getEffectiveCombatMod(Math.max(0, mod), 'burst');
         const gotBase = evaluateCalc(base, inputs(level, raw));
         const wantBase = Math.round(4 + 2 * effIntBurst + Math.floor(level / 3));
@@ -314,7 +314,7 @@ describe('templar mechanic parity', () => {
     );
     // The live call site floors once, after the bond multiplier.
     for (const raw of STATS) {
-      const mod = Math.max(0, getStatModifier(raw));
+      const mod = Math.max(0, attributeBonus(raw));
       const got = evaluateCalc(amountOf('consecrate'), inputs(10, raw));
       expect(Math.max(1, Math.floor(got * 1))).toBe(Math.max(1, Math.floor((2 + mod) * 0.65)));
     }

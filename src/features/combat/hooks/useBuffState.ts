@@ -8,7 +8,7 @@
  * State classification: Local UI state (synced from server but owned locally for rendering)
  */
 import { useState, useCallback } from 'react';
-import { getStatModifier } from '@/lib/game-data';
+import { attributeBonus } from '@/lib/game-data';
 import { LEGACY_AMBUSH_MULT } from '@/shared/config/mechanic-templates';
 import { mapServerEffectsToStacks, type ServerDotState } from '../utils/mapServerEffectsToBuffState';
 import type {
@@ -125,7 +125,7 @@ export function useBuffState(params: UseBuffStateParams) {
 
   // ── Add poison stack from server proc event ──
   const handleAddPoisonStack = useCallback((creatureId: string) => {
-    const dexMod = getStatModifier(characterDex);
+    const dexMod = attributeBonus(characterDex);
     const dmgPerTick = Math.max(1, Math.floor(dexMod * 1.2 * 0.67));
     const creature = creatures.find(c => c.id === creatureId);
     setPoisonStacks(prev => {
@@ -148,7 +148,7 @@ export function useBuffState(params: UseBuffStateParams) {
 
   // ── Add ignite stack from server proc event ──
   const handleAddIgniteStack = useCallback((creatureId: string) => {
-    const intMod = getStatModifier(characterInt);
+    const intMod = attributeBonus(characterInt);
     const dmgPerTick = Math.max(1, Math.floor(intMod * 0.7 * 0.67));
     const creature = creatures.find(c => c.id === creatureId);
     setIgniteStacks(prev => {

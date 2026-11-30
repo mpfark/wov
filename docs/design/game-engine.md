@@ -367,3 +367,6 @@ Detailed volatile facts belong in [project state](../operations/project-state.md
 - Operational evidence: `docs/operations/project-state.json` (canonical) and generated `project-state.md`
 
 ENG-ABILITY-001 follow-up: fresh configured export and eight-stance source-SQL comparison completed locally; installed SQL definitions remain unverified. Battle Cry removes 10 percentage points of incoming enemy crit chance (separate from critical damage softening); Grand Finale has no bonus die; Consecrate keeps eligible hostile living node scope; Rend initial weapon hit awaits balance design. No CP cost/reservation/resource formula or heartbeat change. See [ability publication contract](ability-publication-and-semantics.md).
+
+## Attribute bonus (ENG-ATTR-001, approved 2026-11-30)
+All formulas use `attributeBonus(A) = (A − 10) / 2` with no intermediate rounding; each formula rounds once at its end. Even attributes give the same values as the retired `floor((A−10)/2)` modifier; odd attributes count their half point. Ability calc `stat` terms evaluate the same attribute bonus, so stored ability formulas keep their coefficients. Comparison table: `docs/design/attribute-formulas-eng-attr-001.md`.

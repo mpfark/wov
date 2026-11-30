@@ -20,7 +20,7 @@
  *   → finalAppliedDamage
  */
 
-import { getStatModifier, rollD20, rollDamage, diminishing, diminishingFloat } from './stats';
+import { attributeBonus, rollD20, rollDamage, diminishing, diminishingFloat } from './stats';
 import {
   CLASS_BASE_AC, getWeaponAffinityBonus, getClassCritRange,
 } from './classes';
@@ -154,7 +154,7 @@ export function rollWeaponAttackDamage(
   rarity?: string | null,
 ): number {
   const die = getWeaponDieForItem(weaponTag, hands, itemLevel, cfg, rarity);
-  return rollDamage(1, die) + getStatModifier(str);
+  return Math.floor(rollDamage(1, die) + attributeBonus(str));
 }
 
 // ── Accuracy ─────────────────────────────────────────────────────
@@ -182,7 +182,7 @@ export function getAccuracyProficiency(level: number): number {
  * neglected accuracy attribute still hurts.
  */
 export function getAccuracyBonus(modifier: number): number {
-  if (modifier < 0) return modifier;
+  if (modifier < 0) return Math.floor(modifier);
   return Math.min(8, Math.floor(1.5 * Math.sqrt(modifier)));
 }
 
@@ -190,7 +190,7 @@ export function getAccuracyBonus(modifier: number): number {
 
 /** INT → Hit Bonus: sqrt curve, capped at +5 */
 export function getIntHitBonus(int: number): number {
-  return diminishing(getStatModifier(int), 5);
+  return diminishing(attributeBonus(int), 5);
 }
 
 /**
@@ -208,7 +208,7 @@ export function getCombatInsightBonus(accuracyStat: AccuracyStat, int: number): 
 
 /** DEX → Critical Hit Range reduction: sqrt curve, capped at +4 (16-20 max) */
 export function getDexCritBonus(dex: number): number {
-  return diminishing(getStatModifier(dex), 4);
+  return diminishing(attributeBonus(dex), 4);
 }
 
 /**
@@ -216,12 +216,12 @@ export function getDexCritBonus(dex: number): number {
  * sqrt curve, capped at 15%. Shield adds +5% separately.
  */
 export function getWisAntiCrit(wis: number): number {
-  return diminishingFloat(getStatModifier(wis), 0.03, 0.15);
+  return diminishingFloat(attributeBonus(wis), 0.03, 0.15);
 }
 
 /** STR → Minimum damage floor: sqrt curve, capped at +3 */
 export function getStrDamageFloor(str: number): number {
-  return diminishing(getStatModifier(str), 3);
+  return diminishing(attributeBonus(str), 3);
 }
 
 // ── AC ───────────────────────────────────────────────────────────
@@ -229,7 +229,7 @@ export function getStrDamageFloor(str: number): number {
 /** AC = base class AC + DEX modifier */
 export function calculateAC(charClass: string, dex: number): number {
   const baseAC = CLASS_BASE_AC[charClass] || 10;
-  return baseAC + getStatModifier(dex);
+  return Math.floor(baseAC + attributeBonus(dex));
 }
 
 /** Effective AC with gear bonuses and optional shield. */
@@ -246,12 +246,12 @@ export function getEffectiveAC(
 // ── Shield block ─────────────────────────────────────────────────
 
 export function getShieldBlockChance(dex: number): number {
-  const mod = Math.max(getStatModifier(dex), 0);
+  const mod = Math.max(attributeBonus(dex), 0);
   return 0.05 + Math.sqrt(mod) * 0.045;
 }
 
 export function getShieldBlockAmount(str: number): number {
-  const mod = Math.max(getStatModifier(str), 0);
+  const mod = Math.max(attributeBonus(str), 0);
   return Math.round(11 + 2.5 * Math.sqrt(mod));
 }
 
@@ -274,12 +274,12 @@ export function rollBlock(dex: number, str: number): { blocked: boolean; amount:
 //
 // Mirrored byte-for-byte in supabase/functions/_shared/formulas/combat.ts.
 export function getShieldWallChanceBonus(wis: number): number {
-  const mod = Math.max(getStatModifier(wis), 0);
+  const mod = Math.max(attributeBonus(wis), 0);
   return 0.255 + diminishingFloat(mod, 0.0425, 0.2125);
 }
 
 export function getShieldWallAmountBonus(con: number): number {
-  const mod = Math.max(getStatModifier(con), 0);
+  const mod = Math.max(attributeBonus(con), 0);
   return 4.25 + diminishing(mod, 5.1);
 }
 
@@ -313,7 +313,7 @@ export function rollCreatureDamage(
   playerLevel?: number,
 ): number {
   const dmgDie = getCreatureDamageDie(creatureLevel, creatureRarity);
-  const baseDmg = Math.max(rollDamage(1, dmgDie) + getStatModifier(creatureStr), 1);
+  const baseDmg = Math.max(Math.floor(rollDamage(1, dmgDie) + attributeBonus(creatureStr)), 1);
   if (playerLevel != null) {
     return Math.max(Math.floor(baseDmg * getCreatureLevelGapMultiplier(creatureLevel, playerLevel)), 1);
   }
@@ -411,10 +411,10 @@ export function resolveAttackRoll(
 ): AttackResult {
   // Autoattacks are weapon-based and DEX-driven for every class; INT adds
   // Combat Insight on top of the DEX accuracy bonus.
-  const accuracyBonus = getAccuracyBonus(getStatModifier(ctx.attackerStat));
+  const accuracyBonus = getAccuracyBonus(attributeBonus(ctx.attackerStat));
   const insightBonus = getCombatInsightBonus('dex', ctx.int);
   const proficiency = getAccuracyProficiency(ctx.level);
-  const strDmgMod = getStatModifier(ctx.str);
+  const strDmgMod = attributeBonus(ctx.str);
   const dcb = getDexCritBonus(ctx.dex);
   const mileCrit = ctx.level >= 28 ? 1 : 0;
   const baseCrit = getClassCritRange(ctx.classKey);
@@ -433,7 +433,7 @@ export function resolveAttackRoll(
 
   let baseDamage = 0;
   if (hit) {
-    const rawDmg = rollDamage(1, die) + strDmgMod;
+    const rawDmg = Math.floor(rollDamage(1, die) + strDmgMod);
     const preBuff = isCrit ? Math.max(Math.floor(rawDmg * 1.5), 1) : Math.max(rawDmg, 1 + sdf);
     baseDamage = Math.max(Math.floor(preBuff * affinity.damageMult), 1);
   }

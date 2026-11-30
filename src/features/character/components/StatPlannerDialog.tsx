@@ -4,7 +4,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, Di
 import { Button } from '@/components/ui/button';
 import { Character } from '@/features/character';
 import {
-  getStatModifier, getMpRegenRate,
+  attributeBonus, getMpRegenRate,
   getStatRegen, getCpRegen,
   getAccuracyBonus, getAccuracyProficiency, getCombatInsightBonus, getDexCritBonus, getWisAntiCrit,
   getStrDamageFloor, getChaBuyDiscount, getChaSellMultiplier,
@@ -91,7 +91,7 @@ export function StatPlannerBody({ character, equipmentBonuses, onCommit, onAfter
 
       // Autoattacks are weapon-based for every class: DEX drives to-hit,
       // STR drives damage.
-      const atkMod = getAccuracyBonus(getStatModifier(eDex));
+      const atkMod = getAccuracyBonus(attributeBonus(eDex));
       // INT Combat Insight applies to autoattacks (DEX-primary accuracy).
       const insightBonus = getCombatInsightBonus('dex', eInt);
       const totalHit = getAccuracyProficiency(character.level) + atkMod + insightBonus;
@@ -172,7 +172,7 @@ export function StatPlannerBody({ character, equipmentBonuses, onCommit, onAfter
           const add = planned[stat] || 0;
           const final = current + add;
           const effectiveFinal = final + (equipmentBonuses[stat] || 0);
-          const mod = getStatModifier(effectiveFinal);
+          const mod = attributeBonus(effectiveFinal);
 
           return (
             <div key={stat} className="flex items-center gap-2 py-1 px-2 rounded hover:bg-accent/30">
