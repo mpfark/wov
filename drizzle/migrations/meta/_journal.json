@@ -260,6 +260,13 @@
       "when": 1796039772213,
       "tag": "0036_migration",
       "breakpoints": true
+    },
+    {
+      "idx": 37,
+      "version": "7",
+      "when": 1796040194019,
+      "tag": "0037_lock_down_shutdown_world",
+      "breakpoints": true
     }
   ]
 }
