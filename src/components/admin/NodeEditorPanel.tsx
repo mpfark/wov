@@ -8,7 +8,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
-import { Save, Trash2, Plus, Unlink, Skull, MessageSquare, Shield, Clock, Sparkles, Loader2, Pencil } from 'lucide-react';
+import { Save, Trash2, Plus, Unlink, Skull, MessageSquare, Shield, Clock, Sparkles, Loader2, Pencil, Lock } from 'lucide-react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { type AreaType } from '@/features/world';
 import { useAreaTypes } from '@/features/world';
@@ -350,7 +350,7 @@ Locked (requires key item)
                 {c.label && <span className="text-xs text-muted-foreground italic">{c.label}</span>}
                 {c.hidden && <span className="text-[10px] text-primary/70 font-mono"> Hidden</span>}
                 {c.locked && <span className="text-[10px] text-amber-500/70 font-mono"> {c.lock_key}</span>}
-                {c.locked && c.lock_hint && <span className="text-[10px]" title={c.lock_hint}> </span>}
+                {c.locked && c.lock_hint && <span title={c.lock_hint}><Lock className="h-3 w-3 text-muted-foreground" /></span>}
                 <Button size="sm" variant="ghost" disabled={saving} onClick={() => startEditConnection(c)} className="h-6 px-2 text-[10px]">
                   Edit
                 </Button>

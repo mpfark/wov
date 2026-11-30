@@ -5,7 +5,7 @@ import { Slider } from '@/components/ui/slider';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
 import { ServicePanelShell, ServicePanelEmpty, useMiniLog } from '@/components/ui/ServicePanelShell';
 import { supabase } from '@/integrations/supabase/client';
-import { Coins, Gem } from 'lucide-react';
+import { Coins, Gem, Wrench } from 'lucide-react';
 import { InventoryItem } from '@/features/inventory';
 import { calculateRepairCost } from '@/lib/game-data';
 import { Character } from '@/features/character';
@@ -300,7 +300,7 @@ export default function JewelcrafterPanel({
           <span className="font-display tabular-nums text-primary">{gold}</span>
         </span>
         <span className="inline-flex items-center gap-1">
-          <span> </span>
+          <Wrench className="w-3 h-3 text-dwarvish" />
           <span className="font-display tabular-nums text-dwarvish">{salvage}</span>
         </span>
       </span>

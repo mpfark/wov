@@ -1,7 +1,7 @@
 import { useState, useCallback, useRef } from 'react';
 import { GameNode } from '@/features/world';
 import { type Direction } from '@/features/world';
-import { GripHorizontal } from 'lucide-react';
+import { GripHorizontal, Move } from 'lucide-react';
 
 interface Props {
   currentNode: GameNode | undefined;
@@ -94,7 +94,7 @@ export default function MovementPad({ currentNode, onMove, disabled, unlockedCon
         className="fixed z-40 h-10 w-10 rounded-full ornate-border bg-card/90 shadow-lg flex items-center justify-center"
         style={{ left: pos.x, top: resolvedY }}
       >
-        <span className="text-lg"> </span>
+        <Move className="h-5 w-5 text-primary" />
       </button>
     );
   }

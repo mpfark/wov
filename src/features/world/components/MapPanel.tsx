@@ -9,7 +9,7 @@ import { PlayerPresence } from '@/features/world';
 import { Character } from '@/features/character';
 import PlayerGraphView from '@/features/world/components/PlayerGraphView';
 import PartyPanel from '@/features/party/components/PartyPanel';
-import { Keyboard, RotateCcw, MapIcon, Search, ShoppingCart, Hammer, Globe, Zap, RefreshCw, LogOut, Image as ImageIcon } from 'lucide-react';
+import { Keyboard, RotateCcw, MapIcon, Search, ShoppingCart, Hammer, Globe, Zap, RefreshCw, LogOut, Image as ImageIcon, Gem, Mountain, Sparkles, GraduationCap, Store, BedDouble } from 'lucide-react';
 import PlayerWorldMapDialog from '@/features/world/components/PlayerWorldMapDialog';
 import { HoverCard, HoverCardTrigger, HoverCardContent } from '@/components/ui/hover-card';
 import { Button } from '@/components/ui/button';
@@ -474,7 +474,7 @@ export default function MapPanel({
                         onClick={onOpenJewelcrafter}
                         className="h-5 w-5 flex items-center justify-center rounded bg-elvish/15 border border-elvish/40 shadow-[0_0_6px_hsl(var(--elvish)/0.3)] hover:bg-elvish/25 transition-colors"
                       >
-                        <span className="text-[10px]"> </span>
+                        <Gem className="h-3 w-3 text-elvish" />
                       </button>
                     </TooltipTrigger>
                     <TooltipContent side="top" className="text-xs">Jewelcrafter</TooltipContent>
@@ -487,7 +487,7 @@ export default function MapPanel({
                         onClick={onOpenStonebinder}
                         className="h-5 w-5 flex items-center justify-center rounded bg-primary/15 border border-primary/40 shadow-[0_0_6px_hsl(var(--primary)/0.3)] hover:bg-primary/25 transition-colors"
                       >
-                        <span className="text-[10px]"> </span>
+                        <Mountain className="h-3 w-3 text-primary" />
                       </button>
                     </TooltipTrigger>
                     <TooltipContent side="top" className="text-xs">Stonebinder</TooltipContent>
@@ -500,7 +500,7 @@ export default function MapPanel({
                         onClick={onOpenTeleport}
                         className="h-5 w-5 flex items-center justify-center rounded bg-primary/15 border border-primary/40 shadow-[0_0_6px_hsl(var(--primary)/0.3)] hover:bg-primary/25 transition-colors"
                       >
-                        <span className="text-[10px]"> </span>
+                        <Sparkles className="h-3 w-3 text-primary" />
                       </button>
                     </TooltipTrigger>
                     <TooltipContent side="top" className="text-xs">
@@ -515,7 +515,7 @@ export default function MapPanel({
                         onClick={onOpenTrainer}
                         className="h-5 w-5 flex items-center justify-center rounded bg-elvish/15 border border-elvish/40 shadow-[0_0_6px_hsl(var(--elvish)/0.3)] hover:bg-elvish/25 transition-colors"
                       >
-                        <span className="text-[10px]"> </span>
+                        <GraduationCap className="h-3 w-3 text-elvish" />
                       </button>
                     </TooltipTrigger>
                     <TooltipContent side="top" className="text-xs">Renown Trainer</TooltipContent>
@@ -528,7 +528,7 @@ export default function MapPanel({
                         onClick={onOpenMarketplace}
                         className="h-5 w-5 flex items-center justify-center rounded bg-primary/15 border border-primary/40 shadow-[0_0_6px_hsl(var(--primary)/0.3)] hover:bg-primary/25 transition-colors"
                       >
-                        <span className="text-[10px]"> </span>
+                        <Store className="h-3 w-3 text-primary" />
                       </button>
                     </TooltipTrigger>
                     <TooltipContent side="top" className="text-xs">Marketplace</TooltipContent>
@@ -582,10 +582,10 @@ export default function MapPanel({
                 </div>
                 <h4 className="font-display text-[10px] text-muted-foreground mt-2 mb-1">Services</h4>
                 <div className="grid grid-cols-2 gap-x-3 gap-y-1 text-[10px]">
-                  <div className="flex items-center gap-1.5"><span className="text-[8px]"> </span><span className="text-muted-foreground">Inn</span></div>
-                  <div className="flex items-center gap-1.5"><span className="text-[8px]"> </span><span className="text-muted-foreground">Blacksmith</span></div>
-                  <div className="flex items-center gap-1.5"><span className="text-[8px]"> </span><span className="text-muted-foreground">Vendor</span></div>
-                  <div className="flex items-center gap-1.5"><span className="text-[8px]"> </span><span className="text-muted-foreground">Teleport</span></div>
+                  <div className="flex items-center gap-1.5"><BedDouble className="h-2.5 w-2.5 text-primary" /><span className="text-muted-foreground">Inn</span></div>
+                  <div className="flex items-center gap-1.5"><Hammer className="h-2.5 w-2.5 text-primary" /><span className="text-muted-foreground">Blacksmith</span></div>
+                  <div className="flex items-center gap-1.5"><ShoppingCart className="h-2.5 w-2.5 text-primary" /><span className="text-muted-foreground">Vendor</span></div>
+                  <div className="flex items-center gap-1.5"><Sparkles className="h-2.5 w-2.5 text-primary" /><span className="text-muted-foreground">Teleport</span></div>
                 </div>
                 <h4 className="font-display text-[10px] text-muted-foreground mt-2 mb-1">Area Types</h4>
                 <div className="grid grid-cols-2 gap-x-3 gap-y-1 text-[10px]">

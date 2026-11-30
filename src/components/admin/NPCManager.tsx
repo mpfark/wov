@@ -303,7 +303,7 @@ export default function NPCManager() {
               >
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2">
-                    <span className="text-sm"> </span>
+                    <MessageCircle className="h-3.5 w-3.5 text-primary" />
                     <span className="font-display text-sm text-foreground">{npc.name}</span>
                   </div>
                   <div className="flex items-center gap-3 mt-0.5">

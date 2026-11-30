@@ -10,7 +10,7 @@ import { getClassCritRange } from '@/shared/formulas/classes';
 import { Button } from '@/components/ui/button';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
-import { ArrowDownToLine, ArrowUpDown, Heart, Package, Pin, PinOff, Shield, Trash2 } from 'lucide-react';
+import { ArrowDownToLine, ArrowUpDown, Heart, Package, Pin, PinOff, Shield, Trash2, Map as MapIcon, TriangleAlert } from 'lucide-react';
 import _vitruvianMan from '@/assets/vitruvian-man.png';
 // StatPlannerDialog has moved into the Trainer service panel.
 import ItemTooltipCard from '@/components/items/ItemTooltipCard';
@@ -473,7 +473,7 @@ export default function CharacterPanel({
                             <Tooltip>
                               <TooltipTrigger asChild>
                                 <span className={`font-display truncate flex-1 cursor-help ${getItemColor(inv.item)}`}>
-                                  {inv.is_pinned && <span className="text-primary mr-0.5"> </span>}
+                                  {inv.is_pinned && <Pin className="inline h-3 w-3 text-primary mr-0.5" />}
                                   {inv.item.name}
                                   {all.length > 1 && <span className="text-[9px] text-muted-foreground ml-1">×{all.length}</span>}
                                 </span>
@@ -494,7 +494,7 @@ export default function CharacterPanel({
                                   <TooltipTrigger asChild>
                                     <Button size="sm" variant="ghost" className="h-5 w-5 p-0"
                                       onClick={() => onOpenMap(all[0].id)}>
-                                      <span className="text-xs"> </span>
+                                      <MapIcon className="h-3 w-3" />
                                     </Button>
                                   </TooltipTrigger>
                                   <TooltipContent side="top" className="text-xs">Open map</TooltipContent>
@@ -585,8 +585,8 @@ export default function CharacterPanel({
                         <Tooltip>
                           <TooltipTrigger asChild>
                             <span className={`font-display truncate flex-1 cursor-help ${getItemColor(inv.item)}`}>
-                              {inv.is_pinned && <span className="text-primary mr-0.5"> </span>}
-                              {isBroken && <span className="text-destructive mr-1"> </span>}
+                              {inv.is_pinned && <Pin className="inline h-3 w-3 text-primary mr-0.5" />}
+                              {isBroken && <TriangleAlert className="inline h-3 w-3 text-destructive mr-1" />}
                               {inv.item.name}
                               {all.length > 1 && <span className="text-[9px] text-muted-foreground ml-1">×{all.length}</span>}
                               {inv.item.hands && <span className="text-[9px] text-muted-foreground ml-1">({inv.item.hands}H)</span>}

@@ -1,5 +1,5 @@
 import { useState, useMemo } from 'react';
-import { Check, ChevronsUpDown, Skull } from 'lucide-react';
+import { Check, ChevronsUpDown, Skull, Package } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from '@/components/ui/command';
@@ -95,7 +95,7 @@ export default function CreaturePicker({
                     <span className={RARITY_COLORS[c.rarity] || ''}>{c.name}</span>
                     <span className="text-muted-foreground ml-1">Lv{c.level}</span>
                     {c.node_id && <span className="text-[9px] text-muted-foreground/60 ml-1">(assigned)</span>}
-                    {c.loot_table_id && <span className="text-[9px] ml-1"> </span>}
+                    {c.loot_table_id && <Package className="inline h-3 w-3 ml-1 text-muted-foreground" />}
                   </CommandItem>
                 ))}
               </CommandGroup>

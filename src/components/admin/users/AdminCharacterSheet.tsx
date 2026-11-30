@@ -1,6 +1,6 @@
 import { Button } from '@/components/ui/button';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
-import { Pencil, Save, X } from 'lucide-react';
+import { Pencil, Save, X, TriangleAlert } from 'lucide-react';
 import { CLASS_LABELS, RACE_LABELS, STAT_LABELS, getXpForLevel, getCpRegen, getCharacterTitle } from '@/lib/game-data';
 import AdminEquipSlot from './AdminEquipSlot';
 import ItemIllustration from '@/components/items/ItemIllustration';
@@ -278,7 +278,7 @@ export default function AdminCharacterSheet({ c, isEditing: requestedEditing, ch
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <span className={`font-display truncate flex-1 cursor-help ${RARITY_COLORS[inv.item.rarity]}`}>
-                      {isBroken && <span className="text-destructive mr-1"> </span>}
+                      {isBroken && <TriangleAlert className="inline h-3 w-3 text-destructive mr-1" />}
                       {inv.item.name}
                       {all.length > 1 && <span className="text-[9px] text-muted-foreground ml-1">×{all.length}</span>}
                       {inv.item.hands && <span className="text-[9px] text-muted-foreground ml-1">({inv.item.hands}H)</span>}

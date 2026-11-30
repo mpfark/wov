@@ -7,7 +7,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
-import { Plus, Trash2, Skull } from 'lucide-react';
+import { Plus, Trash2, Skull, Swords } from 'lucide-react';
 import { AdminEditorHeader, AdminFormSection, AdminStickyActions, AdminEmptyState, AdminPageShell, AdminToolSection } from './common';
 import { generateCreatureStats, getCreatureDamageDie, getStatModifier } from '@/lib/game-data';
 import { TICK_RATE_MS } from '@/shared/formulas/combat';
@@ -585,8 +585,8 @@ export default function CreatureManager() {
                     <span className={`font-display text-sm ${RARITY_COLORS[creature.rarity]}`}>{creature.name}</span>
                     <span className="text-[10px] text-muted-foreground capitalize px-1 py-0.5 rounded bg-background/50 border border-border">{creature.rarity}</span>
                     <span className="text-[10px] text-muted-foreground">Lvl {creature.level}</span>
-                    {!creature.is_alive && <span className="text-[10px]"> </span>}
-                    {creature.is_aggressive && <span className="text-[10px]"> </span>}
+                    {!creature.is_alive && <Skull className="h-3 w-3 text-muted-foreground" />}
+                    {creature.is_aggressive && <Swords className="h-3 w-3 text-destructive" />}
                   </div>
                   <div className="flex items-center gap-3 mt-0.5">
                     <span className="text-xs text-muted-foreground"> {getNodeName(creature.node_id)}</span>
@@ -696,7 +696,7 @@ export default function CreatureManager() {
                   <p className="font-display text-xs text-primary">World Emote on Death</p>
                   <p className="text-[10px] text-muted-foreground">
                     An atmospheric line shown to all players when this boss dies. Written as world narration, not the boss speaking.
-                    Broadcast verbatim, prefixed with <span className="font-mono"> </span>. Use <span className="font-mono">%a</span> for the killer's name. Leave empty to disable.
+                    Broadcast verbatim. Use <span className="font-mono">%a</span> for the killer's name. Leave empty to disable.
                   </p>
                   <Textarea
                     value={form.boss_death_cry}

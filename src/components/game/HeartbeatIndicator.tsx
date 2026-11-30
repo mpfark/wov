@@ -1,3 +1,4 @@
+import { Swords } from 'lucide-react';
 import { useState, useEffect, useRef } from 'react';
 
 interface Props {
@@ -59,7 +60,7 @@ export default function HeartbeatIndicator({ lastTickTime, tickInterval = 2000 }
           className="transition-none"
         />
       </svg>
-      <span className="text-[9px] font-display text-destructive/70 tracking-wide"> </span>
+      <Swords className="h-3 w-3 text-destructive/70" />
     </div>
   );
 }
