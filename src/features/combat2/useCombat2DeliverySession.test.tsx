@@ -62,7 +62,8 @@ describe('useCombat2DeliverySession dormant integration', () => {
       readFileSync('src/features/combat2/useCombat2DeliverySession.ts', 'utf8'),
       readFileSync('src/pages/GameRoute.tsx', 'utf8'),
     ].join('\n');
-    expect(source).not.toMatch(/setInterval|setTimeout/);
+    // delivery.ts may hold one read-only sync safety-net interval; nothing may drive ticks.
+    expect(source.replace(/this\.poll = setInterval\(|ReturnType<typeof setInterval>/g, '')).not.toMatch(/setInterval|setTimeout/);
     expect(source).not.toMatch(/\.rpc\(['"](?:combat_enter|combat_intent|combat_flee|node_tick_claim|node_tick_commit)/);
     expect(source).not.toMatch(/\.from\([^)]*\)\.(?:insert|update|delete|upsert)\(/);
     expect(source).not.toContain('combat2-tick-once');

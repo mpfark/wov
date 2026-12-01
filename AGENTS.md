@@ -31,3 +31,4 @@ Combat workers reuse a warm-isolate HTTP connection pool and privileged RPC clie
 Phones (device short side under 768 CSS px) are refused at the app root before login, registries or routing load; no phone layouts are maintained, keeping UI work to tablet and desktop sizes.
 Formulas read raw attributes times their own coefficient and round once; no attribute bonus/modifier helper exists, so authors work with one number per attribute (ENG-ATTR-002).
 Combat rounds are shown through `round-pacer.ts` at the two-second rhythm; pacing never alters round content, so server jitter is hidden without changing authority (ENG-RT-001 step 1).
+Combat2 delivery keeps a read-only `combat2_sync` safety-net poll (2.2 s without a sync) beside realtime notices, so delayed notices cannot pile rounds into bursts; it never drives ticks. Round dividers are added at the visible-log layer, not in the presentation model.

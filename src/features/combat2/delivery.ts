@@ -118,6 +118,9 @@ export class Combat2DeliveryAdapter {
   private syncAgain = false;
   private cursor = 0;
 
+  private poll: ReturnType<typeof setInterval> | null = null;
+  private lastSyncAt = 0;
+
   constructor(private readonly options: Combat2DeliveryOptions) {
     this.pageSize = Math.max(1, Math.min(options.pageSize ?? 25, 50));
   }
@@ -151,6 +154,12 @@ export class Combat2DeliveryAdapter {
         }
       });
     this.options.onStatus?.('syncing');
+    // Safety net: realtime notices can be delayed or dropped, which made rounds
+    // pile up and arrive in bursts. Pull on the round rhythm if nothing arrived.
+    this.lastSyncAt = Date.now();
+    this.poll = setInterval(() => {
+      if (!this.disposed && !this.pendingSync && Date.now() - this.lastSyncAt >= 2200) this.wake('syncing');
+    }, 1000);
     try {
       const result = await this.requestSync();
       if (!this.disposed) this.options.onStatus?.('live');
@@ -174,6 +183,8 @@ export class Combat2DeliveryAdapter {
 
   stop(): void {
     this.disposed = true;
+    if (this.poll) clearInterval(this.poll);
+    this.poll = null;
     this.syncAgain = false;
     if (this.channel) this.options.client.removeChannel(this.channel);
     this.channel = null;
@@ -213,6 +224,7 @@ export class Combat2DeliveryAdapter {
       if (page.has_more && this.cursor === beforePage) throw new Combat2DeliveryError('gap', 'combat2_sync pagination made no progress');
     } while (page.has_more);
 
+    this.lastSyncAt = Date.now();
     const result = { ...page, batches: collected, returned_through_tick: this.cursor };
     if (!this.disposed) this.options.onSync?.(result);
     return result;

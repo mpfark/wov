@@ -13,6 +13,22 @@ function mergeLines(authoritative: readonly GameLogEvent[], local: readonly Game
   return [...lines.values()].slice(-100);
 }
 
+/** Presentation only: a round divider before the first line of each delivered round. */
+export function withRoundDividers(events: readonly GameLogEvent[]): GameLogEvent[] {
+  const out: GameLogEvent[] = [];
+  let lastBatch: string | null = null;
+  for (const event of events) {
+    const sep = event.id.lastIndexOf(':');
+    const batch = sep > 0 && event.effectType !== 'tick_separator' ? event.id.slice(0, sep) : null;
+    if (batch && batch !== lastBatch) {
+      out.push({ v: 1, id: `${batch}:round`, ts: event.ts - 0.5, type: 'system', effectType: 'tick_separator', message: '' } as GameLogEvent);
+      lastBatch = batch;
+    }
+    out.push(event);
+  }
+  return out;
+}
+
 /** Memory-only presentation evidence; it never participates in delivery cursors or batches. */
 export function useCombat2VisibleLog(
   characterId: string,
@@ -44,10 +60,10 @@ export function useCombat2VisibleLog(
   }
 
   if (!reserved && retained.current) retained.current.historical = false;
-  if (active && retained.current?.key === key) return { events: retained.current.events, historical: false };
+  if (active && retained.current?.key === key) return { events: withRoundDividers(retained.current.events), historical: false };
   if (validModel && ['ended', 'completed'].includes(validModel.encounterStatus) && retained.current?.key === key) {
-    return { events: retained.current.events, historical: false };
+    return { events: withRoundDividers(retained.current.events), historical: false };
   }
-  if (retained.current) return { events: retained.current.events, historical: retained.current.historical };
+  if (retained.current) return { events: withRoundDividers(retained.current.events), historical: retained.current.historical };
   return { events: [], historical: false };
 }
