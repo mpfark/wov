@@ -1,5 +1,5 @@
 import { creatureCondition } from './creature-condition';
-import { Crosshair, Swords } from 'lucide-react';
+import { Swords } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import type { Creature } from '@/features/creatures';
 import { Combat2EffectPills } from '../Combat2EffectPills';
@@ -39,7 +39,8 @@ export function EngineCreatureRoster(props: Props) {
       const active = props.activeTargetId === creature.id;
       const telegraph = props.telegraphs?.[life];
             const condition = creatureCondition(hp, creature.max_hp);
-      const border = active ? 'border-2 border-destructive/70' : selected ? 'border-2 border-primary/60' : engaged ? 'border-2 border-dwarvish/70' : 'border border-border';
+      // Selected target: gold edge. In the fight: orange edge. Aggression is shown by the background only.
+      const border = selected ? 'border-2 border-primary/70' : engaged || active ? 'border-2 border-dwarvish/70' : 'border border-border';
       const bg = creature.is_aggressive ? 'bg-destructive/10' : 'bg-background/50';
       return <article key={life} aria-label={creature.name} data-engaged={engaged || undefined} data-aggressive={creature.is_aggressive || undefined} className={`min-w-0 rounded ${bg} px-2 py-1 ${border} ${props.flashingIds?.has(creature.id) ? 'motion-safe:animate-aggro-flash' : ''}`}>
         <div className="flex items-center gap-1.5">
@@ -48,10 +49,9 @@ export function EngineCreatureRoster(props: Props) {
             className="h-6 min-w-0 shrink justify-start gap-1.5 px-0 py-0 text-left">
             <span className="shrink-0 text-[10px] text-muted-foreground">L{creature.level}</span>
             <span className="min-w-0 truncate font-display text-xs">{creature.name}</span>
-            {selected && <Crosshair className="h-3 w-3 shrink-0 text-primary" />}
           </Button>
           <span className="flex min-w-0 flex-1 items-center gap-1 overflow-hidden">
-            <Combat2EffectPills effects={props.effects?.[creature.id] ?? []} />
+            <Combat2EffectPills effects={(props.effects?.[creature.id] ?? []).filter(effect => effect.kind !== 'autoattack')} />
           </span>
           {telegraph && <Combat2TelegraphIndicator telegraph={telegraph} encounterTick={props.encounterTick} />}
           <span aria-label={`${creature.name} HP`} className={`shrink-0 text-[10px] ${hpReady ? condition.tone : 'text-muted-foreground'}`}>
