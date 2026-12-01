@@ -498,3 +498,10 @@ export function buildCombat2Presentation(delivery: Combat2DeliverySessionState, 
     lastAppliedTick: delivery.lastAppliedTick,
   };
 }
+
+/** ENG-RT-001 step 2: format a browser-predicted round exactly like a delivered batch. */
+export function presentPredictedRound(
+  tick: number, events: Combat2TickBatch['events'], characterId: string, classKey?: string,
+): GameLogEvent[] {
+  return presentEvents([{ id: `pred-${tick}`, tick, createdAt: new Date().toISOString(), events }], characterId, classKey);
+}

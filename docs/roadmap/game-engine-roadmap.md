@@ -12,10 +12,10 @@ Current E/F rollout (2026-10-22): owner and published Lovable reports confirm 00
 
 ### ENG-RT-001 — Realtime-first combat play with async server validation
 
-- **Engine area / status:** combat delivery and authority; step 1 `implemented_source`, steps 2–5 `planned`.
+- **Engine area / status:** combat delivery and authority; steps 1–2 `implemented_source` (step 2 workers deployed 2026-12-01), steps 3–5 `planned`.
 - **Outcome:** combat feels like a steady MUD heartbeat regardless of server or network jitter. Owner direction (Mik, 2026-12-01): play in the realtime layer and validate against the server continuously; a lighter trust model is accepted.
 - **Steps:** (1) steady 2-second presentation pacing of committed rounds in the browser (`src/features/combat2/round-pacer.ts`) — done, no authority change; (2) client-side round simulation with `engine.ts` from a client-readable node snapshot; (3) async batched commit RPC with round idempotency keys and sanity bounds; (4) node broadcast of rounds between same-node players with Presence-elected node host for shared creatures; (5) retire the waiting server tick path for display, keep the database snapshot as recovery authority.
-- **Specification sections:** One authoritative world heartbeat. Step 1 preserves it. Steps 2–5 intentionally change it and need the specification rewritten before implementation, plus schema/privilege handoff.
+- **Specification sections:** One authoritative world heartbeat. Step 1 preserves it. Mik authorized changing it on 2026-12-01: step 2 adds browser prediction of the next round from a participant-readable post-commit snapshot (`combat2_prediction_snapshots`, migration 0039, `useCombat2Prediction.ts`); the server heartbeat stays the only writer and replaces each prediction. Steps 3–5 still need their own specification text.
 - **Verification / release:** pacer unit tests and delivery-session test; live feel check pending. Frontend publication remains Mik's manual action.
 
 ### ENG-ABILITY-EDITOR-001 — Simple base-to-specific authoring

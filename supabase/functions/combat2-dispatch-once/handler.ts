@@ -10,6 +10,8 @@ const JSON_HEADERS = { 'Content-Type': 'application/json' };
 interface RpcResult { data: unknown; error: { code?: string; message?: string; details?: string; hint?: string } | null }
 export interface DispatchRpcClient {
   rpc(name: string, args: Record<string, unknown>): PromiseLike<RpcResult>;
+  /** Present on the real client; used only for best-effort prediction snapshots. */
+  from?(table: string): { upsert(row: Record<string, unknown>): PromiseLike<unknown> };
 }
 
 export interface Combat2DispatchHandlerDependencies {
@@ -161,6 +163,11 @@ export function createCombat2DispatchHandler(deps: Combat2DispatchHandlerDepende
               const { data, error } = await client.rpc('node_tick_commit', args as unknown as Record<string, unknown>);
               if (error) throw Object.assign(new Error('database transport failed'), transportDetail(error));
               return data;
+            },
+            async publishPrediction(p) {
+              if (!client.from) return;
+              await client.from('combat2_prediction_snapshots').upsert({ encounter_id: p.encounterId, tick: p.tick,
+                snapshot: p.snapshot, updated_at: new Date().toISOString() });
             },
           },
           });

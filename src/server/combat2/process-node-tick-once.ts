@@ -17,6 +17,8 @@ export interface CommitTickArgs {
 export interface NodeTickTransport {
   claimNode(nodeId: string): Promise<unknown>;
   commitTick(args: CommitTickArgs): Promise<unknown>;
+  /** ENG-RT-001 step 2: best-effort post-commit state for browser prediction. Never gates the round. */
+  publishPrediction?(args: { encounterId: string; tick: number; snapshot: unknown }): Promise<unknown>;
 }
 
 export interface ProcessNodeTickDependencies {
@@ -215,6 +217,13 @@ export async function processNodeTickOnce(
   if (commit.ok === true && (commit.kind === 'committed' || commit.kind === 'already_committed') &&
       typeof commit.tick === 'number') {
     note({event:'commit_completed',nodeId,encounterId,tick:commit.tick,elapsedMs:performance.now()-resolvedAt,outcome:commit.kind});
+    if (commit.kind === 'committed' && dependencies.transport.publishPrediction) {
+      try {
+        const next = engine.applyTick(decoded.snapshot, proposal);
+        void dependencies.transport.publishPrediction({ encounterId, tick: commit.tick,
+          snapshot: { ...next, pending_events: [] } }).catch(() => undefined);
+      } catch { /* prediction is non-authoritative */ }
+    }
     return { ok: true, kind: commit.kind, encounterId, tick: commit.tick };
   }
   if (commit.ok === false && commit.kind === 'stale_claim') {

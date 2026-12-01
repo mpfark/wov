@@ -274,6 +274,13 @@
       "when": 1796053167151,
       "tag": "0038_eng_attr_002_raw_attributes",
       "breakpoints": true
+    },
+    {
+      "idx": 39,
+      "version": "7",
+      "when": 1796153129635,
+      "tag": "0039_combat2_prediction_snapshots",
+      "breakpoints": true
     }
   ]
 }

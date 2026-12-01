@@ -79,6 +79,8 @@ The engine keeps these concepts distinct:
 
 Approved design: the world has one authoritative heartbeat with an intended base cadence of two seconds. Combat does not own an independent wall-clock timer. Active encounters are processed on eligible scheduler opportunities; out-of-combat resource settlement is phase-gated to four-second buckets. Ordinary attacks, queued abilities, AI, periodic effects, combat regeneration and encounter completion resolve through encounter-local claims and commits. Future time-based systems should attach through deterministic divisors/phases, not competing timers. A scheduler opportunity processes only eligible due work, not every node or creature. Maintenance, sleep and scheduler absence halt work.
 
+**Browser prediction (ENG-RT-001 step 2, Mik 2026-12-01):** the documented exception. After each committed round the worker publishes the post-commit state (`combat2_prediction_snapshots`, participant-readable). Two seconds after the last shown round the player's browser resolves the next round with the same pure engine and seeded randomness and shows it immediately. Predictions are display-only: the server heartbeat remains the only writer of HP, effects, rewards and persistence, and each committed round replaces its prediction. New player actions taken since the last commit are not in the prediction; the committed round shows them.
+
 > No gameplay mechanic may introduce an independent wall-clock loop when it can be resolved deterministically on the authoritative world heartbeat. Any exception must be explicit and documented.
 
 ```text

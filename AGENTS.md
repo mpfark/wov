@@ -32,3 +32,4 @@ Phones (device short side under 768 CSS px) are refused at the app root before l
 Formulas read raw attributes times their own coefficient and round once; no attribute bonus/modifier helper exists, so authors work with one number per attribute (ENG-ATTR-002).
 Combat rounds are shown through `round-pacer.ts` at the two-second rhythm; pacing never alters round content, so server jitter is hidden without changing authority (ENG-RT-001 step 1).
 Combat2 delivery keeps a read-only `combat2_sync` safety-net poll (2.2 s without a sync) beside realtime notices, so delayed notices cannot pile rounds into bursts; it never drives ticks. Round dividers are added at the visible-log layer, not in the presentation model.
+Browser round prediction (ENG-RT-001 step 2) is display-only: workers publish post-commit state best-effort after commit, the browser runs `engine.step` on it, and committed rounds always replace predictions; prediction never writes game state.

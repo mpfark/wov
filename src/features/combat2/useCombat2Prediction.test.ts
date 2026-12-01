@@ -1,0 +1,27 @@
+import { describe, expect, it } from 'vitest';
+import inventory from '@/shared/combat/inventory/active-abilities.json';
+import * as engine from '@/shared/combat2/engine';
+import { CLAIM } from '@/shared/combat2/__tests__/roundtrip-contract.test';
+import type { NodeSnapshot } from '@/shared/combat2/types';
+import { predictNextRound } from './useCombat2Prediction';
+
+function state() {
+  const snapshot = structuredClone(CLAIM.snapshot) as NodeSnapshot;
+  snapshot.boss_configurations = snapshot.creatures.map(creature => ({
+    encounter_id: snapshot.encounter.id, node_creature_id: creature.id,
+    creature_id: creature.creature_id, spawn_seq: creature.spawn_seq, boss_cast: null,
+  }));
+  return snapshot;
+}
+
+describe('browser round prediction (ENG-RT-001 step 2)', () => {
+  it('predicts exactly the round the combat server resolves from the same state', () => {
+    const inv = inventory as unknown as { abilities: engine.AuthoredAbilityRecord[]; statuses: engine.AppliedStatusRow[] };
+    const prepared = engine.prepareTick(state(), inv.abilities, inv.statuses);
+    if (prepared.ok === false) throw new Error(prepared.kind);
+    expect(predictNextRound(state())).toEqual(engine.step(prepared.state, prepared.deps));
+  });
+  it('predicts nothing from an unusable state instead of guessing', () => {
+    expect(predictNextRound({} as NodeSnapshot)).toBeNull();
+  });
+});

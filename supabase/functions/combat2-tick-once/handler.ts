@@ -18,6 +18,8 @@ interface RpcResult {
 
 export interface RpcClient {
   rpc(name: string, args: Record<string, unknown>): PromiseLike<RpcResult>;
+  /** Present on the real client; used only for best-effort prediction snapshots. */
+  from?(table: string): { upsert(row: Record<string, unknown>): PromiseLike<unknown> };
 }
 
 export interface Combat2TickHandlerDependencies {
@@ -129,6 +131,11 @@ export function createCombat2TickHandler(deps: Combat2TickHandlerDependencies) {
             if (error) throw Object.assign(new Error("database transport failed"), { code: error.code });
             return data;
           },
+            async publishPrediction(p) {
+              if (!client.from) return;
+              await client.from("combat2_prediction_snapshots").upsert({ encounter_id: p.encounterId, tick: p.tick,
+                snapshot: p.snapshot, updated_at: new Date().toISOString() });
+            },
         },
       });
     } catch {

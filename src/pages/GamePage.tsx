@@ -95,7 +95,8 @@ import { getStanceReserveCost, isStanceActive, resolveStanceForAbility, type Res
 import { selectCombat2Character, selectCombat2Creatures, selectCombat2Events, selectCombat2StatusPresentation } from '@/features/combat2/presentation-selectors';
 import { selectCombat2Reservations } from '@/features/combat2/presentation';
 import { combat2FleeCommandRefusal } from '@/features/combat2/event-message';
-import { useCombat2VisibleLog } from '@/features/combat2/useCombat2VisibleLog';
+import { useCombat2VisibleLog, withRoundDividers } from '@/features/combat2/useCombat2VisibleLog';
+import { useCombat2Prediction } from '@/features/combat2/useCombat2Prediction';
 import { useCombat2StanceSession } from '@/features/combat2/useCombat2StanceSession';
 import type { CharacterResourceDeliveryState } from '@/features/character/hooks/useCharacter';
 import { useCombat2DepartureSession } from '@/features/combat2/useCombat2DepartureSession';
@@ -1411,6 +1412,7 @@ export default function GamePage({ character, updateCharacter: writeCharacter, u
     if (!(isWideScreen && chatPanelOpen)) return eventLog;
     return eventLog.filter(e => e.type !== 'speech' && e.type !== 'whisper');
   }, [eventLog, isWideScreen, chatPanelOpen]);
+  const combat2Prediction = useCombat2Prediction(combat2.presentation.model, character.id, character.class);
   const combat2VisibleLog = useCombat2VisibleLog(
     character.id,
     combat2BlocksLegacy,
@@ -1438,8 +1440,9 @@ export default function GamePage({ character, updateCharacter: writeCharacter, u
     const selected = selectCombat2Events(combat2BlocksLegacy, combat2.presentation.model, filteredEventLog);
     const byId = new Map(selected.map(event => [event.id, event]));
     for (const event of combat2VisibleLog.events) byId.set(event.id, event);
+    if (combat2Prediction) for (const event of withRoundDividers(combat2Prediction.events)) byId.set(event.id, event);
     return [...byId.values()].sort((a, b) => a.ts - b.ts).slice(-100);
-  }, [filteredEventLog, combat2.presentation.model, combat2BlocksLegacy, combat2VisibleLog]);
+  }, [filteredEventLog, combat2.presentation.model, combat2BlocksLegacy, combat2VisibleLog, combat2Prediction]);
 
   // UI history is this mounted character session's bounded in-memory log only.
   // Do not hydrate or mirror the retired browser archive; server delivery is unchanged.
