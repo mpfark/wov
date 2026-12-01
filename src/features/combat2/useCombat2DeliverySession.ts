@@ -141,7 +141,27 @@ export function useCombat2DeliverySession({
           };
         });
     };
-    const pacer = new RoundPacer<Combat2SyncResult>(applySync);
+    // One paced item per round: a sync carrying several rounds is shown round by round.
+    // Earlier rounds add only their log batch; the last one also applies the snapshot.
+    const applyItem = (item: { result: Combat2SyncResult; final: boolean }) => {
+      if (item.final) { applySync(item.result); return; }
+      if (currentKeyRef.current !== key) return;
+      setActive((previous) => {
+        if (previous?.sessionKey !== key) return previous;
+        const byTick = new Map(previous.batches.map((batch) => [batch.tick, batch]));
+        for (const batch of item.result.batches) byTick.set(batch.tick, batch);
+        return { ...previous, batches: [...byTick.values()].sort((a, b) => a.tick - b.tick),
+          lastAppliedTick: Math.max(previous.lastAppliedTick ?? 0, ...item.result.batches.map((batch) => batch.tick)) };
+      });
+    };
+    const splitSync = (result: Combat2SyncResult) => {
+      const sorted = [...result.batches].sort((a, b) => a.tick - b.tick);
+      if (sorted.length <= 1) return [{ result, final: true }];
+      return sorted.map((batch, index) => index === sorted.length - 1
+        ? { result: { ...result, batches: [batch] }, final: true }
+        : { result: { ...result, batches: [batch] }, final: false });
+    };
+    const pacer = new RoundPacer<{ result: Combat2SyncResult; final: boolean }>(applyItem);
 
     const controller = createController({
       client,
@@ -157,7 +177,14 @@ export function useCombat2DeliverySession({
       onError: applyError,
       onSync(result) {
         if (currentKeyRef.current !== key) return;
-        if (firstSync) { firstSync = false; pacer.showImmediately(result); } else pacer.push(result);
+        const items = splitSync(result);
+        if (firstSync) {
+          firstSync = false;
+          // A fresh fight shows its first round now and paces the rest; a long history flushes at once.
+          if (items.length > 3) { pacer.showImmediately({ result, final: true }); return; }
+          pacer.showImmediately(items[0]);
+          for (const item of items.slice(1)) pacer.push(item);
+        } else for (const item of items) pacer.push(item);
       },
     });
     controllerRef.current = controller;

@@ -324,6 +324,7 @@ export default function GamePage({ character, updateCharacter: writeCharacter, u
       ? combat2.presentation.model.character.maxCp : character.max_cp,
   });
   const handleCombat2Respawn = useCallback(async () => {
+    setCombat2RespawnAccepted(null);
     const result=await combat2.respawn.submit();
     if(result.status==='respawned') {
       setCombat2RespawnAccepted(`Respawn accepted: ${result.destinationName??'configured starting node'}, ${result.goldLost} gold lost.`);
@@ -331,6 +332,8 @@ export default function GamePage({ character, updateCharacter: writeCharacter, u
     } else if(result.status==='not_ready') setCombat2Diagnostic(`Respawn is not ready until ${new Date(result.eligibleAt).toLocaleTimeString()}.`);
     else if(result.status!=='stale') setCombat2Diagnostic(result.status==='refused'?`Respawn refused: ${result.classification}`:result.reason);
   },[combat2.respawn,refetchCharacters]);
+  // The respawn notice belongs to one death; clear it once the character is alive again.
+  useEffect(() => { if (character.hp > 0) setCombat2RespawnAccepted(null); }, [character.hp]);
   const activeCombat2Presentation = combat2OwnsSession && combat2.encounterId
     ? combat2.presentation.model
     : null;
