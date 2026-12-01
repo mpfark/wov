@@ -13,6 +13,9 @@ navigator.serviceWorker?.getRegistrations().then(regs =>
   regs.forEach(r => r.unregister())
 );
 
+// The on-device log archive was retired; free the space it used in players' browsers.
+try { indexedDB?.deleteDatabase('wov-log'); } catch { /* storage unavailable */ }
+
 // Silence chatty dev-time logs in production builds so end users don't see
 // internal state in the browser console. We keep `warn` and `error` so real
 // problems (and our ErrorBoundary logs) still surface for debugging.
