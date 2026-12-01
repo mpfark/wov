@@ -383,7 +383,7 @@ export function buildCombat2Presentation(delivery: Combat2DeliverySessionState, 
     throw new Combat2PresentationError('combat2_sync exitState is invalid');
   }
   const ordered = [...delivery.batches].sort((a, b) => a.tick - b.tick);
-  if (ordered.length > 0 && ordered[0].tick !== 1) {
+  if (ordered.length > 0 && ordered[0].tick !== (delivery.historyStartTick ?? 0) + 1) {
     throw new Combat2PresentationError('combat2_sync presentation begins after a tick gap');
   }
   for (let index = 1; index < ordered.length; index += 1) {

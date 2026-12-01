@@ -28,6 +28,8 @@ export interface Combat2DeliverySessionState {
   snapshot: Combat2SyncResult | null;
   batches: readonly Combat2TickBatch[];
   lastAppliedTick: number;
+  /** Batches start right after this tick (recent-history window); 0 means full history. */
+  historyStartTick?: number;
   error: string | null;
 }
 
@@ -69,7 +71,29 @@ const defaultClient: Combat2DeliveryClient = {
   removeChannel: (channel) => supabase.removeChannel(channel as unknown as RealtimeChannel),
 };
 
-const defaultFactory: Combat2DeliveryControllerFactory = (options) => new Combat2DeliveryAdapter(options);
+/** Rounds of earlier history fetched when a fight view starts; older rounds are never shown. */
+export const HISTORY_ROUNDS = 10;
+/** Rounds committed this close together belong to the fight that is happening now. */
+const FRESH_ROUND_GAP_MS = 3000;
+
+const defaultFactory: Combat2DeliveryControllerFactory = (options) =>
+  new Combat2DeliveryAdapter({ historyRounds: HISTORY_ROUNDS, ...options });
+
+/**
+ * First sync: everything before the current fight is history and shows at once.
+ * The current fight is the trailing run of rounds committed about 2 s apart
+ * (at most 3); its first round shows now and the rest keep the round rhythm.
+ */
+export function splitFirstSync(batches: readonly Combat2TickBatch[]): { immediate: Combat2TickBatch[]; paced: Combat2TickBatch[] } {
+  const sorted = [...batches].sort((a, b) => a.tick - b.tick);
+  let start = sorted.length - 1;
+  while (start > 0 && sorted.length - start < 3) {
+    const gap = Date.parse(sorted[start].createdAt) - Date.parse(sorted[start - 1].createdAt);
+    if (!(gap >= 0 && gap < FRESH_ROUND_GAP_MS)) break;
+    start -= 1;
+  }
+  return { immediate: sorted.slice(0, start + 1), paced: sorted.slice(start + 1) };
+}
 
 interface ActiveState extends Combat2DeliverySessionState { sessionKey: string }
 
@@ -137,6 +161,7 @@ export function useCombat2DeliverySession({
             snapshot: result,
             batches: [...byTick.values()].sort((a, b) => a.tick - b.tick),
             lastAppliedTick: result.returned_through_tick,
+            historyStartTick: previous.historyStartTick ?? result.history_start_tick ?? 0,
             error: null,
           };
         });
@@ -150,7 +175,8 @@ export function useCombat2DeliverySession({
         if (previous?.sessionKey !== key) return previous;
         const byTick = new Map(previous.batches.map((batch) => [batch.tick, batch]));
         for (const batch of item.result.batches) byTick.set(batch.tick, batch);
-        return { ...previous, batches: [...byTick.values()].sort((a, b) => a.tick - b.tick),
+        return { ...previous, historyStartTick: previous.historyStartTick ?? item.result.history_start_tick ?? 0,
+          batches: [...byTick.values()].sort((a, b) => a.tick - b.tick),
           lastAppliedTick: Math.max(previous.lastAppliedTick ?? 0, ...item.result.batches.map((batch) => batch.tick)) };
       });
     };
@@ -177,14 +203,17 @@ export function useCombat2DeliverySession({
       onError: applyError,
       onSync(result) {
         if (currentKeyRef.current !== key) return;
-        const items = splitSync(result);
         if (firstSync) {
           firstSync = false;
-          // A fresh fight shows its first round now and paces the rest; a long history flushes at once.
-          if (items.length > 3) { pacer.showImmediately({ result, final: true }); return; }
-          pacer.showImmediately(items[0]);
-          for (const item of items.slice(1)) pacer.push(item);
-        } else for (const item of items) pacer.push(item);
+          // History shows at once; the current fight's first round now, the rest on the round rhythm.
+          const { immediate, paced } = splitFirstSync(result.batches);
+          if (!paced.length) { pacer.showImmediately({ result, final: true }); return; }
+          const through = immediate.at(-1)?.tick ?? result.history_start_tick ?? 0;
+          pacer.showImmediately({ result: { ...result, batches: immediate, returned_through_tick: through }, final: true });
+          paced.forEach((batch, index) => pacer.push({ result: { ...result, batches: [batch] }, final: index === paced.length - 1 }));
+          return;
+        }
+        for (const item of splitSync(result)) pacer.push(item);
       },
     });
     controllerRef.current = controller;

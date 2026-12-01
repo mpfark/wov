@@ -44,6 +44,8 @@ export interface Combat2SyncResult {
   rewardClaims: Array<Record<string, unknown>>;
   autoattack?: Record<string, unknown> | null;
   batches: Combat2TickBatch[];
+  /** Client-side: rounds at or before this tick were intentionally not fetched (recent-history window). */
+  history_start_tick?: number;
 }
 
 interface RpcResponse { data: unknown; error: { message?: string } | null }
@@ -73,6 +75,13 @@ export interface Combat2DeliveryOptions {
   characterId: string;
   encounterId: string;
   pageSize?: number;
+  /**
+   * Fetch only this many recent rounds on start instead of the encounter's whole
+   * history. Long-lived node encounters hold thousands of rounds; paging through
+   * all of them delayed the first visible round by seconds and then dumped the
+   * current fight's rounds at once. Undefined keeps full history.
+   */
+  historyRounds?: number;
   onSync?: (result: Combat2SyncResult) => void;
   onStatus?: (status: 'syncing' | 'live' | 'reconnecting') => void;
   onError?: (error: Combat2DeliveryError) => void;
@@ -109,6 +118,9 @@ function parseSync(value: unknown): Combat2SyncResult {
   return row as unknown as Combat2SyncResult;
 }
 
+/** Larger than any real tick: the server clamps it to the latest tick and returns no batches. */
+const LATEST_PROBE_TICK = 2147483647;
+
 export class Combat2DeliveryAdapter {
   private readonly pageSize: number;
   private channel: Combat2RealtimeChannel | null = null;
@@ -117,6 +129,8 @@ export class Combat2DeliveryAdapter {
   private pendingSync: Promise<Combat2SyncResult> | null = null;
   private syncAgain = false;
   private cursor = 0;
+  private historyStart = 0;
+  private probed = false;
 
   private poll: ReturnType<typeof setInterval> | null = null;
   private lastSyncAt = 0;
@@ -200,7 +214,26 @@ export class Combat2DeliveryAdapter {
     return result!;
   }
 
+  /** One cheap read for the latest tick, then start the cursor a few rounds back. */
+  private async probeRecentWindow(): Promise<void> {
+    this.probed = true;
+    const rounds = this.options.historyRounds;
+    if (rounds === undefined || this.cursor !== 0) return;
+    const { data, error } = await this.options.client.rpc('combat2_sync', {
+      _character_id: this.options.characterId,
+      _encounter_id: this.options.encounterId,
+      _after_tick: LATEST_PROBE_TICK,
+      _limit: 1,
+    });
+    if (error) throw new Combat2DeliveryError('error', error.message ?? 'combat2_sync failed');
+    const latest = parseSync(data).latest_tick;
+    if (this.cursor !== 0) return;
+    this.cursor = Math.max(0, latest - Math.max(0, rounds));
+    this.historyStart = this.cursor;
+  }
+
   private async syncToLatest(): Promise<Combat2SyncResult> {
+    if (!this.probed) await this.probeRecentWindow();
     const collected: Combat2TickBatch[] = [];
     let page: Combat2SyncResult;
     do {
@@ -225,7 +258,7 @@ export class Combat2DeliveryAdapter {
     } while (page.has_more);
 
     this.lastSyncAt = Date.now();
-    const result = { ...page, batches: collected, returned_through_tick: this.cursor };
+    const result = { ...page, batches: collected, returned_through_tick: this.cursor, history_start_tick: this.historyStart };
     if (!this.disposed) this.options.onSync?.(result);
     return result;
   }

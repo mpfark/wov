@@ -115,4 +115,23 @@ describe('Combat2DeliveryAdapter', () => {
     expect(h.rpc.mock.calls.every((call) => call[0] === 'combat2_sync')).toBe(true);
     await expect(adapter.requestSync()).rejects.toThrow('stopped');
   });
+
+  it('starts a long encounter from its last rounds instead of paging its whole history', async () => {
+    const probe = { ...result([], 1732), returned_through_tick: 1732 };
+    const h = harness([probe, result([1723, 1724, 1725, 1726, 1727, 1728, 1729, 1730, 1731, 1732], 1732)]);
+    const adapter = new Combat2DeliveryAdapter({ client: h.client, characterId: CHARACTER, encounterId: ENCOUNTER, historyRounds: 10 });
+    const out = await adapter.start();
+    expect(h.rpc.mock.calls.map((call) => call[1]._after_tick)).toEqual([2147483647, 1722]);
+    expect(out.batches[0].tick).toBe(1723);
+    expect(out.history_start_tick).toBe(1722);
+    expect(adapter.lastAppliedTick).toBe(1732);
+  });
+
+  it('keeps full history for an encounter shorter than the window', async () => {
+    const h = harness([{ ...result([], 3), returned_through_tick: 3 }, result([1, 2, 3], 3)]);
+    const adapter = new Combat2DeliveryAdapter({ client: h.client, characterId: CHARACTER, encounterId: ENCOUNTER, historyRounds: 10 });
+    const out = await adapter.start();
+    expect(h.rpc.mock.calls[1][1]._after_tick).toBe(0);
+    expect(out.batches.map((batch) => batch.tick)).toEqual([1, 2, 3]);
+  });
 });
