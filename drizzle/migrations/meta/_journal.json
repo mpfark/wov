@@ -281,6 +281,13 @@
       "when": 1796153129635,
       "tag": "0039_combat2_prediction_snapshots",
       "breakpoints": true
+    },
+    {
+      "idx": 40,
+      "version": "7",
+      "when": 1796155616292,
+      "tag": "0040_gem_application_accept_empty_gem_list",
+      "breakpoints": true
     }
   ]
 }
