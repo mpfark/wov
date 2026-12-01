@@ -10,6 +10,14 @@ Current E/F rollout (2026-10-22): owner and published Lovable reports confirm 00
 
 ## Now — engine stabilization
 
+### ENG-RT-001 — Realtime-first combat play with async server validation
+
+- **Engine area / status:** combat delivery and authority; step 1 `implemented_source`, steps 2–5 `planned`.
+- **Outcome:** combat feels like a steady MUD heartbeat regardless of server or network jitter. Owner direction (Mik, 2026-12-01): play in the realtime layer and validate against the server continuously; a lighter trust model is accepted.
+- **Steps:** (1) steady 2-second presentation pacing of committed rounds in the browser (`src/features/combat2/round-pacer.ts`) — done, no authority change; (2) client-side round simulation with `engine.ts` from a client-readable node snapshot; (3) async batched commit RPC with round idempotency keys and sanity bounds; (4) node broadcast of rounds between same-node players with Presence-elected node host for shared creatures; (5) retire the waiting server tick path for display, keep the database snapshot as recovery authority.
+- **Specification sections:** One authoritative world heartbeat. Step 1 preserves it. Steps 2–5 intentionally change it and need the specification rewritten before implementation, plus schema/privilege handoff.
+- **Verification / release:** pacer unit tests and delivery-session test; live feel check pending. Frontend publication remains Mik's manual action.
+
 ### ENG-ABILITY-EDITOR-001 — Simple base-to-specific authoring
 
 - **Engine area / status:** admin ability presentation; `implemented_source`.

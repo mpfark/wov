@@ -30,3 +30,4 @@ Character rows arrive by realtime; the browser poll is a 15 s safety net (4 s on
 Combat workers reuse a warm-isolate HTTP connection pool and privileged RPC client; diagnostic lookups and writes never gate claim/resolve/commit or the dispatch response, so observability cannot delay gameplay.
 Phones (device short side under 768 CSS px) are refused at the app root before login, registries or routing load; no phone layouts are maintained, keeping UI work to tablet and desktop sizes.
 Formulas read raw attributes times their own coefficient and round once; no attribute bonus/modifier helper exists, so authors work with one number per attribute (ENG-ATTR-002).
+Combat rounds are shown through `round-pacer.ts` at the two-second rhythm; pacing never alters round content, so server jitter is hidden without changing authority (ENG-RT-001 step 1).

@@ -10,6 +10,7 @@ import {
   type Combat2SyncResult,
   type Combat2TickBatch,
 } from './delivery';
+import { RoundPacer } from './round-pacer';
 import { recordCombat2ClientEvent, recordCombat2ResourceState, diagnosticPlayerResources, diagnosticCreatureResources } from './diagnostics';
 
 export type Combat2DeliverySessionStatus =
@@ -117,19 +118,9 @@ export function useCombat2DeliverySession({
       } : previous);
     };
 
-    const controller = createController({
-      client,
-      characterId,
-      encounterId,
-      onStatus(status) {
-        if (currentKeyRef.current !== key) return;
-        recordCombat2ClientEvent({event:'realtime_status_changed',encounterId,outcome:status});
-        setActive((previous) => previous?.sessionKey === key
-          ? { ...previous, status, error: null }
-          : previous);
-      },
-      onError: applyError,
-      onSync(result) {
+    // Presentation pacing only: committed rounds are shown on a steady 2 s rhythm (ENG-RT-001).
+    let firstSync = true;
+    const applySync = (result: Combat2SyncResult) => {
         if (currentKeyRef.current !== key) return;
         recordCombat2ResourceState(() => ({ characterId, layer: 'client_received', source: 'combat2_sync',
           encounterId, tick: result.encounter.tick, cursor: result.returned_through_tick, stateVersion: result.encounter.stateVersion,
@@ -149,6 +140,24 @@ export function useCombat2DeliverySession({
             error: null,
           };
         });
+    };
+    const pacer = new RoundPacer<Combat2SyncResult>(applySync);
+
+    const controller = createController({
+      client,
+      characterId,
+      encounterId,
+      onStatus(status) {
+        if (currentKeyRef.current !== key) return;
+        recordCombat2ClientEvent({event:'realtime_status_changed',encounterId,outcome:status});
+        setActive((previous) => previous?.sessionKey === key
+          ? { ...previous, status, error: null }
+          : previous);
+      },
+      onError: applyError,
+      onSync(result) {
+        if (currentKeyRef.current !== key) return;
+        if (firstSync) { firstSync = false; pacer.showImmediately(result); } else pacer.push(result);
       },
     });
     controllerRef.current = controller;
@@ -156,6 +165,7 @@ export function useCombat2DeliverySession({
     void controller.start().catch(applyError);
 
     return () => {
+      pacer.stop();
       controller.stop();
       if (controllerRef.current === controller) controllerRef.current = null;
     };

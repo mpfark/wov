@@ -76,7 +76,13 @@ describe('useCombat2DeliverySession active lifecycle', () => {
     const { result } = renderHook(() => useCombat2DeliverySession({ enabled: true, characterId: CHARACTER, encounterId: ENCOUNTER, client: unusedClient, createController: c.factory }));
     await waitFor(() => expect(c.options).toHaveLength(1));
     act(() => c.options[0].onSync?.(sync([1, 2])));
-    act(() => c.options[0].onSync?.(sync([2, 3])));
+    vi.useFakeTimers();
+    try {
+      act(() => c.options[0].onSync?.(sync([2, 3])));
+      // A round arriving right after the previous one waits for the 2 s rhythm.
+      expect(result.current.lastAppliedTick).toBe(2);
+      act(() => { vi.advanceTimersByTime(2000); });
+    } finally { vi.useRealTimers(); }
     expect(result.current.status).toBe('live');
     expect(result.current.lastAppliedTick).toBe(3);
     expect(result.current.batches.map((batch) => batch.tick)).toEqual([1, 2, 3]);
