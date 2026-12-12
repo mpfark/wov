@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-12T23:43:32.323062Z",
+  "updated_at": "2026-12-12T23:57:12Z",
   "based_on_source_sha": "e1faa06b4fbf59d723636bde74af6abd503609a2",
   "status_vocabulary": [
     "authored",
@@ -3889,15 +3889,15 @@
   ],
   "product_backlog": [
     {
-      "identity": "WOV-DIR-ATTR-001-stage-1-naming-revision-2",
+      "identity": "WOV-DIR-ATTR-001-stage-1-naming-revision-3",
       "status": "authored",
-      "sha": "a94d7dc2de82fdae039706789b38c1b5e36fd4fa",
-      "timestamp": "2026-12-12T23:43:32.323062Z",
+      "sha": "f9eb23ba256bc8f1110922cea2c1f6ccdd9c57aa",
+      "timestamp": "2026-12-12T23:57:12Z",
       "evidence_type": "repository",
-      "reporting_actor": "Lovable; Mik documentation-only naming revision",
+      "reporting_actor": "Lovable; Mik targeted documentation-only naming feedback",
       "directly_verified": true,
       "artifact": "docs/design/creature-identity-naming.md; docs/design/creature-species-map.md; docs/design/creature-species-map.csv",
-      "evidence": "Revised proposal only. Fresh read-only catalogue 2026-12-12T23:39:41Z:459 creature rows/435 distinct names/437 name-rank-marker groups. Names reviewed with descriptions;17 proposed families/82 distinct proposed species,83 family/species pairs;144 unresolved species groups;6 test groups excluded. Full boss/special/test names preserved, no variants assigned. No game/schema/attribute/combat/item/bond/Edge/frontend/publication change. Starting source a94d7dc2de82fdae039706789b38c1b5e36fd4fa; cached origin/main f36fad98a7e37f262806421120cb24f1fa1767c8 and recorded baseline both verified ancestors; no fetch available/remote freshness unknown. Next step owner proposal review, not installation authorization. Documentation checks PASS:437 groups/435 names/459 rows; full descriptions unchanged; exact boss/special/test names; empty variants; owner examples;17 families/82 proposed species/83 pairs/144 unresolved; Markdown-CSV coverage and local links valid. project-state:check PASS. Artifact SHA256 map d878935054ae9a82c2f74d99ab7c34d02126abc03834c7e33668ef5d5620d473; CSV 95a91ae4107b5b8d3bd93f4020abd6d8e26d6b9b297b3fb009345f29682333e3."
+      "evidence": "Targeted revision-3 proposal only, incorporating Mik's uploaded review. Existing catalogue evidence remains 2026-12-12T23:39:41Z:459 creature rows/435 distinct names/437 name-rank-marker groups; no new hosted read. Ordinary animals preserved except documented extraordinary anatomy. Humanoid faction/race/role and meaningful fantasy display identities restored;191 display proposals changed. Giantkin merged into Humanoid and Fungus into Plant for gameplay taxonomy;15 proposed families/82 distinct Species/83 family-species pairs. Hound remains shared across Beast/Undead.144 world groups have genuinely empty Species, never Unknown/Afklares;6 test groups excluded and unchanged. Full boss/special names and all variants empty. No game/data/schema/attribute/combat/item/bond/Edge/frontend/publication change. Starting source f9eb23ba256bc8f1110922cea2c1f6ccdd9c57aa; cached origin/main f36fad98a7e37f262806421120cb24f1fa1767c8 and recorded baseline both verified ancestors; no fetch available/remote freshness unknown. Documentation checks PASS: full coverage and descriptions unchanged; ordinary-animal preservation; exact boss/test names; owner humanoid/fantasy examples; empty unknown Species; counts and Markdown/CSV links valid; git diff --check PASS. Artifact SHA256 design 83801fceae96d031464ec6827a082d20cbf373c246e037d6b7149b169fc7e53f; map ad8260eff1aaaf3cb2eb6ec83667c223d81e367005dbf21feab6426fbaa8c5e0; CSV 06507ec07e3273aa85cbb848305aae945264652d035aa0530c71e0d48c0ac9e2. Next step owner review, not implementation authorization."
     },
     {
       "identity": "max-level-xp-award-verification",

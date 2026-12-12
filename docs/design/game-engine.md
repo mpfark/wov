@@ -219,7 +219,7 @@ No intentional dual XP authority during cutover: preparation can be split, activ
 
 ## Creatures, targeting and initiation
 
-Creature Identity & Naming (WOV-DIR-ATTR-001 stage 1) has a [revised generic-name and family/species proposal](creature-identity-naming.md) for owner review. It changes no installed names, identities, targeting, stats or Familiarity rules; implementation requires a separate decision.
+Creature Identity & Naming (WOV-DIR-ATTR-001 stage 1) has [naming/taxonomy revision 3](creature-identity-naming.md) for owner review. It changes no installed names, identities, targeting, stats or Familiarity rules; implementation requires a separate decision.
 
 Source correction (ENG-COMBAT-002): [healthy idle hostile-ability readiness](../operations/templar-ability-and-admin-test-teleport.md) permits submission to the existing authoritative initiation RPC before the first snapshot, including peaceful no_engagement. It does not make ordinary encounter actions ready or bypass synchronization, movement, level/CP/target/stance checks. Rules unchanged; local frontend correction, not live acceptance.
 
