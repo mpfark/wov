@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-30T16:00:00Z",
+  "updated_at": "2026-12-12T23:43:32.323062Z",
   "based_on_source_sha": "e1faa06b4fbf59d723636bde74af6abd503609a2",
   "status_vocabulary": [
     "authored",
@@ -3888,6 +3888,17 @@
     }
   ],
   "product_backlog": [
+    {
+      "identity": "WOV-DIR-ATTR-001-stage-1-naming-revision-2",
+      "status": "authored",
+      "sha": "a94d7dc2de82fdae039706789b38c1b5e36fd4fa",
+      "timestamp": "2026-12-12T23:43:32.323062Z",
+      "evidence_type": "repository",
+      "reporting_actor": "Lovable; Mik documentation-only naming revision",
+      "directly_verified": true,
+      "artifact": "docs/design/creature-identity-naming.md; docs/design/creature-species-map.md; docs/design/creature-species-map.csv",
+      "evidence": "Revised proposal only. Fresh read-only catalogue 2026-12-12T23:39:41Z:459 creature rows/435 distinct names/437 name-rank-marker groups. Names reviewed with descriptions;17 proposed families/82 distinct proposed species,83 family/species pairs;144 unresolved species groups;6 test groups excluded. Full boss/special/test names preserved, no variants assigned. No game/schema/attribute/combat/item/bond/Edge/frontend/publication change. Starting source a94d7dc2de82fdae039706789b38c1b5e36fd4fa; cached origin/main f36fad98a7e37f262806421120cb24f1fa1767c8 and recorded baseline both verified ancestors; no fetch available/remote freshness unknown. Next step owner proposal review, not installation authorization. Documentation checks PASS:437 groups/435 names/459 rows; full descriptions unchanged; exact boss/special/test names; empty variants; owner examples;17 families/82 proposed species/83 pairs/144 unresolved; Markdown-CSV coverage and local links valid. project-state:check PASS. Artifact SHA256 map d878935054ae9a82c2f74d99ab7c34d02126abc03834c7e33668ef5d5620d473; CSV 95a91ae4107b5b8d3bd93f4020abd6d8e26d6b9b297b3fb009345f29682333e3."
+    },
     {
       "identity": "max-level-xp-award-verification",
       "status": "authored",

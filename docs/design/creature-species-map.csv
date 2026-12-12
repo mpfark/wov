@@ -1,0 +1,519 @@
+﻿Nuværende navn,Antal,Rank,Min level,Max level,Humanoid-markør,Foreslået familie,Foreslået species,Variant,Foreslået navn,Vurdering,Begrundelse,Aktuel beskrivelse
+Abyssal Arcanist,1,rare,32,32,true,Humanoid,Afklares,—,Mage,Art afklares,"Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu.","An elite sorcerer of the Mourn-Woods, wreathed in violet flames."
+Abyssal Remnant,1,regular,45,45,false,Aberration,Eye Horror,—,Eye Horror,Forslag,"Svævende masse af øjne og tænder: forslag Eye Horror, ikke Ghoul uden tegn på udødhed.",A mass of floating eyes and teeth that ripples through the air like a school of piranhas in water.
+Aelthir the Rootbound Seer,1,boss,35,35,true,Fey,Dryad,—,Aelthir the Rootbound Seer,Bevar navn; identitet foreslået,"Hele individuelle navn bevares. Træbundet tidligere stifinder; Dryad er foreløbig fortolkning, ikke bekræftet race.","She does not walk the forest — she is held within it.
+Once, Aelthir was a keeper of paths, a voice that guided travelers safely through the elder woods. Now the paths have turned, and she with them. Roots have claimed her limbs, bark has sealed her skin, and her eyes glow faintly from within a hollowed crown of living wood.
+She still speaks, they say. Softly. Kindly.
+
+But the forest listens first."
+Alpha Veldt-Cat,1,rare,3,3,false,Beast,Cat,—,Cat,Forslag,"Fælles Cat-art; pels, miljø og magiske særtræk opretter ikke en variant i denne revision.","A champion predator of the plains, fast and deadly."
+Amber Wind-Serpent,1,regular,30,30,false,Reptile,Snake,—,Snake,Forslag,,"Moves with the speed of a gale, its scales shimmering like heat haze against the amber stalks."
+Amber-Coil Viper,1,regular,33,33,false,Reptile,Snake,—,Snake,Forslag,,"A large, venomous snake that hides beneath the dry grasses."
+Amber-Pelt Ravager,1,regular,34,34,false,Beast,Afklares,—,Amber-Pelt Ravager,Afklares,"Pattedyr med pels, men grundart ikke beskrevet.","A massive, hunched predator with fur the color of sun-bleached grass."
+Amber-Tail Cougar,1,regular,35,35,false,Beast,Cat,—,Cat,Forslag,"Fælles Cat-art; pels, miljø og magiske særtræk opretter ikke en variant i denne revision.","A swift, light-footed predator that hunts in the early dawn."
+Ancient Peak-Wisp,1,rare,15,15,false,Spirit,Wisp,—,Wisp,Forslag,,A spirit of the mountain that manifests near the peaks. It ignores most mortals.
+Ancient Plains-Crag,1,rare,34,34,false,Elemental,Earth Elemental,—,Earth Elemental,Afklares,"Levende sten/krystal eller naturånd, ikke automatisk konstrueret Golem. Foreløbig naturfortolkning for Plains-Crag.","A massive, boulder-like creature that remains motionless for days, disguised as a rock."
+Ancient Tusker-Gorgit,1,rare,18,18,false,Beast,Afklares,—,Ancient Tusker-Gorgit,Afklares,Forhistorisk dyr med stødtænder; Boar kan ikke bekræftes.,"A massive, prehistoric wanderer with tusks made of sun-bleached bone."
+Ancient Vault Sentry,1,regular,40,40,false,Construct,Automaton,—,Automaton,Forslag,,A clockwork guardian whose internal gears scream with metallic fatigue.
+Ancient Verge Buck,1,regular,5,5,false,Beast,Deer,—,Deer,Forslag,,"A noble stag with massive, moss-laden antlers, the guardian of this stretch of wood."
+Animated Comic Mask,1,regular,31,31,false,Construct,Animated Mask,—,Animated Mask,Forslag,Masken er grundformen; Comic/Tragic skaber ikke artsopdeling.,A levitating mask that laughs hysterically while blasting sonic waves.
+Animated Tragic Mask,1,regular,32,32,false,Construct,Animated Mask,—,Animated Mask,Forslag,Masken er grundformen; Comic/Tragic skaber ikke artsopdeling.,"A porcelain mask that floats in the air, reciting lines of a forgotten tragedy."
+Apex Shard-Cat,1,rare,39,39,false,Beast,Cat,—,Cat,Forslag,"Fælles Cat-art; pels, miljø og magiske særtræk opretter ikke en variant i denne revision.","A massive, sapphire-eyed panther that controls the local peaks."
+Ash-Feather Vulture,1,regular,15,15,false,Bird,Vulture,—,Vulture,Forslag,,"Vultures with feathers like singed parchment, circling for the weak."
+Ash-Walker Scavenger,1,regular,39,39,true,Humanoid,Afklares,—,Scavenger,Art afklares,"Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu.",A nomadic scavenger searching the ash for remnants of ancient magic.
+Ashbound Gaoler,2,regular,32,33,true,Humanoid,Afklares,—,Guard,Art afklares,"Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu.","A hulking, armor-clad jailer forged from soot and obsidian, bound to the duty of guarding the dead.
+---
+Heavy armor clanks with every step of this relentless obsidian enforcer."
+Ashen-Mist Stag,1,regular,10,10,false,Beast,Deer,—,Deer,Forslag,,"A majestic stag with shimmering, ash-colored fur that blends into the mountain mists."
+Ashen-Rise Scavenger,1,regular,15,15,true,Humanoid,Afklares,—,Scavenger,Art afklares,"Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu.","A heavily robed figure seeking ancient artifacts, defensive of their findings."
+"Aureth, the Returning Flame",1,boss,42,42,false,Elemental,Fire Elemental,—,"Aureth, the Returning Flame",Bevar navn; identitet foreslået,"Hele individuelle navn bevares. Levende ild med genfødsel; Phoenix er muligt, men ikke sikkert nok til separat art.","Wings unfold from living fire and molten light, scattering sparks with every motion. The creature never seems fully solid — its shape constantly shedding ash and reforming anew, as though it is burning and being reborn in the same breath
+Around it drift several pale stones, circling slowly through the heated air. They move independently of the creature, adjusting their paths with unnatural precision.
+The flame dies.
+The flame returns."
+Azure-Tipped Hare,1,regular,4,4,false,Beast,Hare,—,Hare,Forslag,,"A large hare with ears tipped in bright azure fur, capable of incredible bursts of speed."
+Basalt-Scale Crawler,1,regular,14,14,false,Reptile,Lizard,—,Lizard,Forslag,,A slow-moving lizard that feeds on high-altitude mosses. Its scales are warm to the touch.
+Blackstone Captain,1,rare,28,28,true,Undead,Skeleton,—,Skeleton,Forslag,,An undead officer who still commands the ghosts of his squad with voiceless gestures.
+Blade-Carrying Usher,1,regular,33,33,true,Humanoid,Afklares,—,Usher,Art afklares,"Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu.","A tall, slender figure in a tattered uniform, holding a gleaming rapier."
+Blazing Hermit,1,regular,40,40,true,Humanoid,Afklares,—,Mage,Art afklares,"Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu.",A rogue pyromancer drawn to the intense heat of the Scarlands.
+Blight-Bound Reaver captive,1,regular,29,29,true,Plant,Blight,—,Blight,Forslag,"Planteomdannet humanoid; Blight er forslag til genkendelig fantasy-grundform, ikke en påstand om eksisterende art.","A twisted, bipedal creature made of woven briars and dark magic."
+Blighted Bark-Shell,1,regular,4,4,false,Spirit,Afklares,—,Spirit,Afklares,"Skov-/jordbundet ånd; præcis grundform afklares, ikke automatisk Turtle eller særskilt områdeart.",A corrupted forest spirit bound to a rotting stump.
+Blighted Silk-Weaver,1,rare,30,30,true,Fey,Dryad,—,Dryad,Forslag,Beskrivelsen siger dryad; ikke Spider trods Silk-Weaver i navnet.,A corrupted dryad whose skin has turned to grey bark and whose hair is tangled silk.
+Blighting Hermit,1,rare,5,5,true,Humanoid,Afklares,—,Druid,Art afklares,"Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu.",A rogue druid who has turned against all civilization.
+Bloated Castle Rat,3,regular,29,30,false,Beast,Rat,—,Rat,Forslag,,"A massive, mangy rodent with glowing red eyes, feasting on the decay of the keep."
+Blooted Broodmother,1,rare,31,31,false,Arthropod,Spider,—,Spider,Forslag,,"A massive, distended spider-thing that has claimed a corner of the pit."
+Blue-Winged Jay,1,regular,5,5,false,Bird,Jay,—,Jay,Forslag,,Common woodland birds that occasionally peck at travelers.
+Bog-Trotter Scavenger,1,regular,12,12,true,Humanoid,Afklares,—,Scavenger,Art afklares,"Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu.",A hunched humanoid covered in swamp detritus.
+Bramble-Back Weaver,1,regular,26,26,false,Arthropod,Spider,—,Spider,Forslag,,"A spider the size of a dog, its abdomen covered in sharp, thorn-like protrusions."
+Briar-Heart Behemoth,1,rare,29,29,false,Plant,Treant,—,Treant,Forslag,"Animeret træ/rodfysik; foreslået fælles Treant-art, ikke Golem alene på grund af størrelse.",A hulking mass of rotten wood and thorns brought to life by malice.
+Brier-Sprite Skirmisher,1,regular,27,27,false,Fey,Sprite,—,Sprite,Forslag,,"Small, mischievous forest spirits that throw jagged thorns at travelers before disappearing into the brush."
+Brine-Scarred Marauder,1,regular,27,27,true,Humanoid,Afklares,—,Bandit,Art afklares,"Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu.","A heavy-set warrior from the local raiding party, looting what remains of the keep."
+Brine-Shell Pincher,1,regular,5,5,false,Arthropod,Crab,—,Crab,Forslag,,"A large, territorial crustacean with salt-encrusted pincers."
+Bristle-Back Grouse,1,regular,3,3,false,Bird,Grouse,—,Grouse,Forslag,,"A heavy, territorial bird with sharp spurs."
+Bristleback Shoat,2,regular,5,5,false,Beast,Boar,—,Boar,Forslag,,"A thick-hided boar that charges at anything entering its territory.
+---
+An agitated boar ready to defend its foraging spot."
+Camp Mastiff,1,regular,8,8,false,Beast,Hound,—,Hound,Forslag,,A loyal hound protecting the camp arrivals.
+Canopy Striker,1,regular,4,4,true,Humanoid,Afklares,—,Scout,Art afklares,"Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu.","A thief hiding in the canopy, waiting to drop on travelers."
+Canyon Marauder,1,regular,17,17,true,Humanoid,Afklares,—,Bandit,Art afklares,"Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu.",Hardened outlaws who use the red rocks as a natural fortress.
+Canyon Prowler,1,regular,15,15,false,Beast,Afklares,—,Canyon Prowler,Afklares,"Rovdyr, men ingen faktisk art.",A sun-bleached predator that blends perfectly with the crimson stones.
+Canyon Ravager Scout,1,regular,20,20,true,Humanoid,Afklares,—,Scout,Art afklares,"Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu.",A veteran fighter draped in sun-bleached furs.
+Carrion Vulture,1,regular,23,23,false,Bird,Vulture,—,Vulture,Forslag,,A scavenger bird that feeds on the remains of those who fall from the Granite Stair.
+Catchpit Tormentor,1,regular,31,31,true,Humanoid,Goblin,—,Goblin,Forslag,"Goblins udtrykkeligt beskrevet; Tormentor er rolle, ikke art.","Goblins armed with jagged hooks, laughing as they look down into the pit."
+Cavern Scavenger,1,regular,30,30,true,Humanoid,Goblin,—,Scavenger,Forslag,"Rolle er visningsnavn, ikke Species. Arten fremgår af beskrivelsen.",A hunched goblin with a nose for scrap and eyes that glow in the dark.
+Cedar-Singe Fox,1,regular,12,12,false,Beast,Fox,—,Fox,Forslag,,"A small, curious fox with fur like singed cedar. It watches travelers with intelligent eyes."
+Chained Prisoner,2,regular,32,33,true,Humanoid,Afklares,—,Prisoner,Art afklares,"Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu.","A gaunt, shivering figure dragging heavy obsidian shackles that never truly touch the ground.
+---
+A prisoner who has spent centuries in the soot, now little more than a shadow of grief."
+Cinder-Crest Python,1,regular,40,40,false,Reptile,Snake,—,Snake,Forslag,,A massive desert serpent that swims through the ash as if it were water.
+Cinder-Scale Serpent,1,regular,32,32,false,Reptile,Snake,—,Snake,Forslag,,"A serpent that has gorged itself on the spiritual energy of the Steppe, glowing with a dim orange light."
+Cinder-Shell Beetle,1,regular,19,19,false,Arthropod,Beetle,—,Beetle,Forslag,,Armored desert beetles that congregate around rare moisture.
+Cinder-Shell Scorpid,1,regular,38,38,false,Arthropod,Scorpion,—,Scorpion,Forslag,,A massive scorpion with a shell of hardened volcanic glass.
+Cinder-Swift Bird,1,regular,10,10,false,Bird,Afklares,—,Bird,Afklares,"Fugl bekræftet, præcis art mangler. Bird er midlertidigt visningsforslag, ikke en ny art.","A tiny, glowing bird that feeds on the residual heat of the mountain."
+Cloud-Leopard of the Rise,1,rare,14,14,false,Beast,Cat,—,Cat,Forslag,"Fælles Cat-art; pels, miljø og magiske særtræk opretter ikke en variant i denne revision.","An elusive feline with a coat of swirling greys, nearly invisible against the rock."
+Coast Guard Renegade,1,regular,10,10,true,Humanoid,Afklares,—,Bandit,Art afklares,"Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu.",A hostile lookout protecting a hidden stash.
+Coast Gull,1,regular,6,6,false,Bird,Gull,—,Gull,Forslag,,A common white-feathered bird scavenging for silverfish in the tide pools.
+Coastline Scavenger,1,regular,28,28,true,Humanoid,Afklares,—,Scavenger,Art afklares,"Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu.",A swift cutthroat searching the ruins for forgotten jewelry.
+Copper-Feather Hawk,1,regular,20,20,false,Bird,Hawk,—,Hawk,Forslag,,A massive bird of prey with wings like tattered copper.
+Copper-Fur Vole,1,regular,4,4,false,Beast,Vole,—,Vole,Forslag,,A large rodent with copper-colored fur that scurries between holes.
+Corrupted Royal Guard,2,rare,30,30,true,Humanoid,Afklares,—,Guard,Art afklares,"Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu.","A towering figure in jagged obsidian mail, its eyes burning with a hateful blue flame."
+"Corvane, the Silenced Maestro",1,boss,25,25,true,Humanoid,Afklares,—,"Corvane, the Silenced Maestro",Bevar navn; identitet afklares,Hele individuelle navn bevares. Dirigentens race og levende/udød-status er uklare.,"A slender conductor stands before an orchestra of empty chairs. His elaborate coat hangs in scorched ribbons, and a narrow blade moves in his hand like a baton keeping time with music no living ear can hear."
+Crag-Hoof Grazer,1,regular,35,35,false,Beast,Goat,—,Goat,Forslag,,"A massive, shaggy-furred mountain goat with horns as hard as granite."
+Crag-Hopper Goat,1,regular,17,17,false,Beast,Goat,—,Goat,Forslag,,Thick-skinned and ill-tempered mountain goats native to the canyons.
+Crag-Shadow Wolf,1,regular,13,13,false,Beast,Wolf,—,Wolf,Forslag,,Highland wolves that hunt in the shadows of the crags. Aggressive when hungry.
+Crag-Stalker Bear,1,regular,38,38,false,Beast,Bear,—,Bear,Forslag,,A thick-furred carnivore with icy breath and claws that can rend stone.
+Crag-Troll Wanderer,1,rare,33,33,false,Giantkin,Troll,—,Troll,Forslag,,"A massive, hulking beast with skin like wet stone and a bad temper."
+Crazed Castaway,1,regular,8,8,true,Humanoid,Afklares,—,Castaway,Art afklares,"Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu.","A desperate survivor of a recent wreck, lashing out at anyone who approaches."
+Crazed Relic-Hunter,1,regular,27,27,true,Humanoid,Afklares,—,Mage,Art afklares,"Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu.","A wizard gone mad, obsessed with the salt-crusted secrets of the keep."
+Crimson-Feathered Strigid,1,regular,30,30,false,Bird,Owl,—,Owl,Forslag,"Owl som grundart; den spektrale Glass-Feather Owl kræver senere miljøreview, ikke automatisk ny art.","A large, nocturnal owl with feathers the color of dried blood."
+Crystal-Back Weaver,1,regular,41,41,false,Arthropod,Spider,—,Spider,Forslag,,"A spider the size of a wagon, its back encrusted with raw gemstones."
+Curious Acolyte,1,regular,44,44,true,Humanoid,Afklares,—,Scholar,Art afklares,"Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu.","A student of the Turning Stones, carrying a heavy satchel of notes."
+Dead Sentry,3,regular,28,36,false,Undead,Skeleton,—,Skeleton,Forslag,,"A skeletal soldier standing vigil at the ruined gates.
+---
+A skeletal warrior clutching a rusted spear, forever watching the horizon.
+---
+A skeleton standing motionless in its post, its eyes glowing with a faint blue light."
+Deep-Chitin Stalker,1,regular,40,40,false,Arthropod,Spider,—,Spider,Forslag,,"A massive arachnid with a shell like polished obsidian, clicking its mandibles in the dark."
+Deep-Iron Sentinel,1,regular,36,36,true,Humanoid,Dwarf,—,Guard,Forslag,"Rolle er visningsnavn, ikke Species. Arten fremgår af beskrivelsen.","A heavy-set dwarf clad in plates of obsidian, guarding the higher passes."
+Delirious Hermit,1,regular,25,25,true,Humanoid,Afklares,—,Hermit,Art afklares,"Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu.","A ragged traveler who has lost their mind to the woods, clutching a rusted blade and babbling in tongues."
+Desperate Peasant,1,regular,2,2,true,Humanoid,Afklares,—,Bandit,Art afklares,"Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu.",A simple farmhand who has turned to thievery to survive.
+Disgraced Standard-Bearer,2,regular,26,37,true,Spirit,Ghost,—,Ghost,Forslag,,"A hunched figure clutching a tattered banner, weeping for a lost kingdom.
+---
+A phantom clutching a shredded banner of a forgotten house."
+Distant Memory Flicker,1,regular,45,45,false,Spirit,Wisp,—,Wisp,Forslag,,"A small, flickering light that hums with the sound of a thousand lost voices. Whispers insanity to the weak."
+Drowned Shambler,1,regular,10,10,true,Undead,Zombie,—,Zombie,Forslag,"Gående genoplivet lig; Ghoul/Zombie bør afklares ved senere lore-review, her foreslås Zombie efter beskrivelsen.","A pale, bloated corpse that wanders the shallow waters of the fen."
+Dry-Hoof Goat,1,regular,18,18,false,Beast,Goat,—,Goat,Forslag,,"Stunted, sun-touched goats that jump across the canyon edges."
+Dune-Stalker Scorpion,1,regular,16,16,false,Arthropod,Scorpion,—,Scorpion,Forslag,,"A massive, predatory insect with chitin as hard as stone, blending into the dunes."
+Dusk-Fur Hyena,1,regular,4,4,false,Beast,Hyena,—,Hyena,Forslag,,A scavenger with dark fur looking for an easy meal.
+Dust Elemental,1,regular,18,18,false,Elemental,Air Elemental,—,Air Elemental,Forslag,"Luft/støv/vind er substans, ikke område eller rank. Air Elemental er grundformen; ingen Dust/Sand-variant oprettet.","A creature of living dust and wind, lashing out at any who disturb the silence."
+Dust-Adder,1,regular,4,4,false,Reptile,Snake,—,Snake,Forslag,,A thick-bodied serpent camouflaged by the earth.
+Dust-Choked Wraith outdoor,1,regular,32,32,false,Spirit,Wraith,—,Wraith,Forslag,Malevolent spirit er beskrevet; outdoor og Dust er ikke art eller variant.,"A malevolent spirit bound to the dry earth, appearing as a flurry of dead leaves and dust."
+Dust-Coated Automaton,1,regular,42,42,false,Construct,Automaton,—,Automaton,Forslag,,"A sentinel that has stood perfectly still for eons, waiting for a command."
+Dust-Devil Elemental Rose,1,regular,33,33,false,Elemental,Air Elemental,—,Air Elemental,Forslag,"Luft/støv/vind er substans, ikke område eller rank. Air Elemental er grundformen; ingen Dust/Sand-variant oprettet.",A swirling vortex of wind and dust that lashes out at anything nearby.
+Dust-Eater Beetle,1,regular,38,38,false,Arthropod,Beetle,—,Beetle,Forslag,,"A simple insect crawling through the dunes, harmless unless provoked."
+Dust-Hopper,1,regular,16,16,false,Beast,Afklares,—,Dust-Hopper,Afklares,"Gnaver, men præcis art mangler.","Small, nimble rodents that scurry between the dust clouds."
+Dust-Walker Scout,1,regular,35,35,true,Humanoid,Afklares,—,Scout,Art afklares,"Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu.",A nomadic warrior who views the Sea of Amber as their sacred hunting ground.
+Dust-Wing Vulture,1,regular,16,16,false,Bird,Vulture,—,Vulture,Forslag,,A hardy scavenger circling the thermals of the canyon.
+Ebon-Thorn Acolyte,1,regular,30,30,true,Humanoid,Afklares,—,Cultist,Art afklares,"Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu.","A cultist devoted to the darkness of the Mourn-Woods, wielding a staff of twisted ebony."
+Echo-Bound Crusader,1,regular,45,45,true,Afklares,Afklares,—,Echo-Bound Crusader,Afklares,"Knight med stenfuseret rustning; levende, undead eller construct er uklart.","A distorted, jagged version of a knight, its armor fused with the very stone of the vaults."
+Echo-Hollow Creeper,1,regular,41,41,false,Afklares,Afklares,—,Echo-Hollow Creeper,Afklares,Blind beast; navnet Creeper er ikke evidens for en plante.,An eyeless beast that navigates the silence by feeling the vibrations of your breath.
+Echo-Pulse Warden,1,rare,41,41,false,Construct,Automaton,—,Automaton,Forslag,,"A rare, shimmering automaton that emits a low, haunting drone."
+Echo-Wraith,1,regular,31,31,false,Spirit,Ghost,—,Ghost,Forslag,,A shimmering entity that mimics the sound of voices on the wind.
+Echoing Flutist,1,regular,32,32,false,Spirit,Ghost,—,Ghost,Forslag,,A haunting melody that lingers long after the piper has vanished.
+Echoing Lutenist,1,regular,34,34,true,Spirit,Ghost,—,Ghost,Forslag,,A spectral musician whose mournful tune drains the life from listeners.
+Edge-Wood Fox,1,regular,3,3,false,Beast,Fox,—,Fox,Forslag,,"A lean, hungry predator often found near the forest verges."
+Elder Flame-Guard,1,rare,41,41,true,Humanoid,Afklares,—,Guard,Art afklares,"Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu.",A fanatical protector of the Cinder Nest's molten core.
+Elderwood Stag,1,regular,4,4,false,Beast,Deer,—,Deer,Forslag,,A deer with antlers that resemble blooming branches.
+Ember-Feather Owl,1,regular,11,11,false,Bird,Owl,—,Owl,Forslag,"Owl som grundart; den spektrale Glass-Feather Owl kræver senere miljøreview, ikke automatisk ny art.","A large, silent owl with feathers the color of cooling embers."
+Ember-Maned Stalker,1,regular,41,41,false,Beast,Afklares,—,Ember-Maned Stalker,Afklares,"Pelsklædt rovdyr er beskrevet, men ingen sikker grundart; nuværende navn beholdes.",A desert predator with fur that glows like cooling embers.
+Emberspark Wisp,1,regular,39,39,false,Elemental,Fire Elemental,—,Fire Elemental,Forslag,,An elemental spirit born from the eternal heat of the Cinder Nest.
+Enraged Sun-Gazer,1,rare,19,19,false,Afklares,Afklares,—,Enraged Sun-Gazer,Afklares,Sun-Gazer uden grundart i beskrivelsen.,The searing sun has driven this beast into a homicidal frenzy.
+Enthralled Dervish,1,regular,35,35,true,Humanoid,Afklares,—,Dancer,Art afklares,"Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu.","A performer trapped in a loop of a violent dance, unaware of their surroundings."
+Enthralled Soprano,1,regular,34,34,true,Humanoid,Afklares,—,Singer,Art afklares,"Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu.",A singer whose voice has become a physical force of despair.
+Extinguished Soul,1,regular,30,30,false,Spirit,Ghost,—,Ghost,Forslag,,"A spirit that lingers near the boss, wailing in eternal sorrow."
+Faceless Woodsman,1,regular,26,26,false,Plant,Blight,—,Blight,Forslag,"Planteomdannet humanoid; Blight er forslag til genkendelig fantasy-grundform, ikke en påstand om eksisterende art.","A tall, slender humanoid creature with elongated limbs and skin like grey birch bark. It has no face."
+Fallen Blackstone Knight,6,regular,28,30,true,Undead,Skeleton,—,Skeleton,Forslag,,"A skeletal warrior clad in rusted, blackened plate armor, wandering the halls it once protected."
+Fen-Cutter Mudcrab,1,regular,11,11,false,Arthropod,Crab,—,Crab,Forslag,,A thick-shelled crustacean with pincers strong enough to snap bone.
+Fen-Dweller Scavenger,1,regular,14,14,true,Humanoid,Afklares,—,Scavenger,Art afklares,"Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu.","A hunched humanoid covered in tattered rags and mud, clutching a rusted blade."
+Feral Brass Scuttler,1,regular,40,40,false,Construct,Automaton,—,Automaton,Forslag,,"A rusted mechanical sentry that lunges with jagged, hydraulic limbs."
+Feral Mourn-Boar,1,regular,30,30,false,Beast,Boar,—,Boar,Forslag,,A scavenger that has grown aggressive and large due to the forest's dark influence.
+Feral Sheep-Dog,1,regular,2,2,false,Beast,Hound,—,Hound,Forslag,,A hungry stray dog that has grown wild and lean.
+Fern-Crested Skink,1,regular,4,4,false,Reptile,Lizard,—,Lizard,Forslag,,A colorful lizard that blends perfectly into the ferns.
+Field Rat,1,regular,4,4,false,Beast,Rat,—,Rat,Forslag,,A common pest that thrives on the pasture fringes.
+Flicker-Wing Midge Swarm,1,regular,12,12,false,Arthropod,Midge,—,Midge Swarm,Forslag,"En sværm er en visnings-/mødeform; grundarten er Midge, ikke Swarm.",A swarm of glowing gnats that feed on magical essence.
+Flurry-Pounce Lynx,1,regular,39,39,false,Beast,Cat,—,Cat,Forslag,"Fælles Cat-art; pels, miljø og magiske særtræk opretter ikke en variant i denne revision.",An elusive mountain cat with fur that shifts like falling snow.
+Forest Lurker,1,regular,5,5,true,Humanoid,Afklares,—,Deserter,Art afklares,"Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu.","A deserter from the local militia, now preying on travelers."
+Forsworn Guard,1,regular,35,35,true,Spirit,Ghost,—,Ghost,Forslag,,A spectral warrior haunting the perimeter of the bastion.
+Frost-Bound Eyrie-Guard,1,regular,37,37,false,Bird,Eagle,—,Eagle,Forslag,,"A large, white-plumed eagle that dives from the peaks with terrifying speed."
+Frost-Peak Howler,1,regular,24,24,false,Beast,Wolf,—,Wolf,Forslag,,"A lean wolf with a pelt like blue ice, hunting in the high altitude."
+Frost-Peak Owl,2,regular,20,25,false,Bird,Owl,—,Owl,Forslag,"Owl som grundart; den spektrale Glass-Feather Owl kræver senere miljøreview, ikke automatisk ny art.","A huge white owl circles close to the mountainside, its broad wings moving almost silently through the wind. Ice has formed along its hooked talons, while dark, unblinking eyes search the trail below.
+---
+A majestic white owl that hunts by the light of the moon over the snowy peaks."
+Frost-Stair Sentry,1,regular,21,21,true,Humanoid,Afklares,—,Scout,Art afklares,"Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu.","A bandit scout clad in scavenged fur and leather, keeping watch over the high passes."
+Frost-Wool Ram,1,regular,23,23,false,Beast,Sheep,—,Ram,Forslag,Ram er visningsnavn; grundarten Sheep samler væddere og øvrige får i samme fremtidige Familiarity.,"Hardy sheep native to the high peaks, known for their thick, valuable wool."
+Fungal Gatherer,1,regular,30,30,true,Humanoid,Afklares,—,Gatherer,Art afklares,"Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu.","Carrying a basket of glowing, bioluminescent mushrooms."
+Gale-Crested Serpent,1,regular,32,32,false,Reptile,Snake,—,Snake,Forslag,,Its rattle sounds exactly like the dry wind through the grasses. Only its emerald eyes give it away.
+Gallows Alpha,1,rare,33,33,false,Beast,Hound,—,Hound,Forslag,"Fire hoveder er beskrevet; Hound som fælles grundart, ikke en rank-bestemt ny art.","A massive, four-headed hound that serves as the executioner's pet in this dark place."
+Gallows Hound,2,regular,33,33,false,Undead,Hound,—,Undead Hound,Forslag,Mindst én beskrivelse siger skelet-hund. Samme Hound-grundidentitet som levende hunde; oprindelse må ikke alene kræve ny arts-Familiarity. Beskrivelserne varierer; afklar ved område-review.,"A beast that hunts the living, mistake them for escaped convicts of the glass crags.
+---
+A skeletal canine with eyes of flickering blue flame, sniffing out those who attempt to flee the gallows."
+Gargantuan Keystone Mask,1,regular,33,33,false,Construct,Animated Mask,—,Animated Mask,Forslag,Masken er grundformen; Comic/Tragic skaber ikke artsopdeling.,A massive stone mask that once adorned the amphitheatre's archway.
+Ghost-Tail Eel,1,regular,14,14,false,Fish,Eel,—,Eel,Forslag,,"A pale, translucent eel that slithers through the shallow pools."
+Ghost-Tail Fox,1,regular,4,4,false,Beast,Fox,—,Fox,Forslag,,"A silent, white-furred fox known for stealing shiny objects."
+Giant Moss-Back Toad,1,rare,12,12,false,Amphibian,Toad,—,Toad,Forslag,,"A massive, moss-covered toad that blends into the swamp greenery."
+Gilded Hart,1,rare,5,5,false,Beast,Deer,—,Deer,Forslag,,A majestic stag with shimmering antlers.
+Gilded Meadow Stag,1,regular,1,1,false,Beast,Deer,—,Deer,Forslag,,"A gentle, long-horned grazer typical of these royal lands."
+Gilded Pheasant,1,regular,3,3,false,Bird,Pheasant,—,Pheasant,Forslag,,A brightly colored pheasant that calls loudly when startled.
+Gilded Sky-Sovereign,1,rare,20,20,false,Bird,Afklares,—,Bird,Afklares,"Fugl bekræftet, præcis art mangler. Bird er midlertidigt visningsforslag, ikke en ny art.","An apex predator of the skies, its wingspan casts a shadow like a storm cloud."
+Girdle-Stone Behemoth,1,rare,40,40,false,Construct,Golem,—,Golem,Forslag,,A massive golem constructed from the ridge's core stones.
+Glacial Monolith,1,rare,39,39,false,Elemental,Ice Elemental,—,Ice Elemental,Forslag,"Is/rim er beskrevet som selve substansen; Ice Elemental er tematisk grundform, ikke level-variant.","A creature of pure rime and frozen geode, glowing with a cold blue light."
+Glass-Eater Skitterer,1,regular,40,40,false,Reptile,Lizard,—,Lizard,Forslag,,"A small, lizard-like creature that eats obsidian chips."
+Glass-Feather Owl,1,regular,30,30,false,Bird,Owl,—,Owl,Forslag,"Owl som grundart; den spektrale Glass-Feather Owl kræver senere miljøreview, ikke automatisk ny art.","A large, spectral owl with feathers like jagged glass."
+Glass-Shard Weaver,1,regular,36,36,false,Elemental,Earth Elemental,—,Earth Elemental,Forslag,"Levende sten/krystal eller naturånd, ikke automatisk konstrueret Golem. Foreløbig naturfortolkning for Plains-Crag.",An elemental of jagged quartz and obsidian that blends into the mountain face.
+Glass-Step Marauder,1,regular,40,40,true,Humanoid,Afklares,—,Bandit,Art afklares,"Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu.",A nomadic scavenger who raids travelers for their warm gear and metal.
+Glass-Step Nanny,1,regular,35,35,false,Beast,Goat,—,Goat,Forslag,,Hardy goats with hooves designed for vertical glass surfaces.
+Glass-Wing Diver,1,regular,38,38,false,Bird,Eagle,—,Eagle,Forslag,,An eagle with wings made of razor-sharp volcanic glass.
+Glimmer-Seed Squirrel,1,regular,3,3,false,Beast,Squirrel,—,Squirrel,Forslag,,"A small, bushy-tailed rodent that hoards glowing seeds found only in the Verge."
+Glinting Jackal,1,regular,34,34,false,Beast,Jackal,—,Jackal,Forslag,,"A scavenger that roams the plains in small packs, its eyes glowing with a faint yellowish light."
+Gloom-Stalk Panther Bird,1,regular,26,26,false,Beast,Cat,—,Cat,Forslag,"Fælles Cat-art; pels, miljø og magiske særtræk opretter ikke en variant i denne revision.","A massive, six-legged feline with fur as black as pitch and claws that drip with shadow."
+Gloom-Stalker Scout,1,regular,32,32,true,Humanoid,Elf,—,Scout,Forslag,"Rolle er visningsnavn, ikke Species. Arten fremgår af beskrivelsen.","A lithe dark elf scout, blending into the purple shadows of the Mourn-Woods."
+Gloom-Stalker Widow,1,regular,30,30,false,Arthropod,Spider,—,Spider,Forslag,,"A massive, bloated arachnid with legs like blackened timber, dripping with corrosive ichor."
+Gnarl-Root Horror,1,rare,27,27,false,Plant,Treant,—,Treant,Forslag,"Animeret træ/rodfysik; foreslået fælles Treant-art, ikke Golem alene på grund af størrelse.","An ancient, twisted tree spirit that has been corrupted by the Mourn-Woods' touch. It stands twice the height of a man."
+Golden Mirage Spirit,1,rare,35,35,false,Spirit,Ghost,—,Ghost,Forslag,,"A shimmering, spectral figure that appears like a heat mirage given form."
+Gossamer Drake,1,regular,2,2,false,Dragon,Dragon,—,Dragon,Forslag,Dragonet/Drake er her samme dragegrundart; størrelse alene skaber ikke arts-Familiarity.,"A small, agile dragonet that feeds on magical insects."
+Gossamer Hare,1,rare,2,2,false,Beast,Hare,—,Hare,Forslag,,"A shimmering, translucent rabbit that vanishes if startled."
+Grain-Thief Rodent,1,regular,4,4,false,Beast,Rat,—,Rat,Forslag,,"A larger, more aggressive version of the common field rat."
+Grand Stage-Warden,1,regular,35,35,true,Humanoid,Afklares,—,Usher,Art afklares,"Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu.",An usher serving the Maestro with fanatical devotion.
+Granite Crag-Leaper,1,regular,20,20,false,Beast,Goat,—,Goat,Forslag,,"A hardy mountain goat with thick, granite-grey fur and wickedly curved horns."
+Granite Marmot,1,regular,25,25,false,Beast,Marmot,—,Marmot,Forslag,,"A small, burrowing mammal with fur like steel wool, native to the granite cracks."
+Granite Outlaw,1,regular,25,25,true,Humanoid,Afklares,—,Scout,Art afklares,"Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu.",A rogue scout who specializes in ambushing travelers on the narrow stairs.
+Granite Scalers,1,regular,22,22,false,Reptile,Lizard,—,Lizard,Forslag,,"A large, aggressive lizard that clings to the vertical granite walls with adhesive pads."
+Grass Viper,1,regular,4,4,false,Reptile,Snake,—,Snake,Forslag,,A bright green snake that blends into the pasture foliage.
+Grass-Weaver Spider,1,regular,3,3,false,Arthropod,Spider,—,Spider,Forslag,,"A large, fuzzy-legged spider that hides in the tall grasses to ambush small prey."
+Grass-Whistle Raptor,1,regular,3,3,false,Bird,Afklares,—,Raptor,Afklares,"Rovfugl er bekræftet, men ingen mere præcis art; Raptor er et midlertidigt samlenavn, ikke en endelig Familiarity-art.",Broad-winged birds that dive from the sky to snatch rodents.
+Grassland Barker Mammal,1,regular,4,4,false,Beast,Coyote,—,Coyote,Forslag,,"A lean coyote with a patched coat, scavenging for small rodents."
+Gravel-Skin Toad,1,rare,15,15,false,Amphibian,Toad,—,Toad,Forslag,,"A massive, ancient amphibian with skin like rough stone."
+Great Mottled Strigid,1,rare,5,5,false,Bird,Owl,—,Owl,Forslag,"Owl som grundart; den spektrale Glass-Feather Owl kræver senere miljøreview, ikke automatisk ny art.",A massive owl that hunts from the canopy with silent wings.
+Great Skerry Turtle,1,regular,10,10,false,Reptile,Turtle,—,Turtle,Forslag,,"A heavy, slow-moving turtle with a jagged shell."
+Great Sun-Basker,1,rare,17,17,false,Reptile,Lizard,—,Lizard,Forslag,,"An ancient, sun-baked lizard that feeds on desert scrub. Generally peaceful."
+Great-Horn Oxen,1,regular,3,3,false,Beast,Cattle,—,Ox,Forslag,"Ox er visningsnavn; fælles Cattle-art, ikke opdelt efter køn eller arbejdsrolle.",A massive bovine that generally ignores travelers unless provoked.
+Great-Horn ram,1,regular,3,3,false,Beast,Sheep,—,Ram,Forslag,Ram er visningsnavn; grundarten Sheep samler væddere og øvrige får i samme fremtidige Familiarity.,"A heavy, bad-tempered sheep with spiraling horns."
+Great-Horned Grazer,1,regular,35,35,false,Beast,Afklares,—,Great-Horned Grazer,Afklares,Hornet planteæder; Cattle/Sheep/Goat kan ikke skelnes.,"A massive herbivore with curved horns, usually peaceful until provoked."
+Greater Soot-Ostrich,1,rare,39,39,false,Bird,Ostrich,—,Ostrich,Forslag,,"A large, flightless bird with soot-colored feathers that camouflages in the ash."
+Grey-Tuft Brawler,1,regular,35,35,false,Beast,Sheep,—,Sheep,Forslag,,A sturdy mountain sheep with a coat of reinforced wool.
+Greywatch Huntmaster,1,rare,38,38,true,Humanoid,Afklares,—,Officer,Art afklares,"Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu.","A seasoned officer of the Greywatch, adorned with trophies from the most dangerous forest beasts."
+Greywatch Scout,1,regular,37,37,true,Humanoid,Afklares,—,Scout,Art afklares,"Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu.",A woodcutter-turned-survivalist who patrols the outskirts of the thicket.
+Greywatch Tracker,1,regular,37,37,true,Humanoid,Afklares,—,Scout,Art afklares,"Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu.","A silent stalker of the Greywatch, blending into the ash-colored trunks with mottled cloaks."
+"Grothrik, King Beneath the Crags",1,boss,34,34,true,Humanoid,Goblin,—,"Grothrik, King Beneath the Crags",Bevar navn; identitet foreslået,Hele individuelle navn bevares. Goblin udtrykkeligt beskrevet.,"An enormous, broad-backed goblin slouches upon a throne assembled from shields, mining tools and stolen signposts. Crude plates of mismatched armour cover his body, while a crooked crown of black iron has been hammered directly around his heavy helmet. His small eyes follow every movement with calculating malice."
+Haze-Scale Basilisk Vitriol,1,regular,41,41,false,Reptile,Afklares,—,Haze-Scale Basilisk Vitriol,Bevar særnavn; forslag,"Vitriol kan være særnavn og bevares. Basilisk i navnet, men beskrivelsen siger kun øgle; afklar grundarten.",A territorial lizard with scales that radiate a shimmering heat haze.
+Hearthvale Ox,1,regular,1,1,false,Beast,Cattle,—,Ox,Forslag,"Ox er visningsnavn; fælles Cattle-art, ikke opdelt efter køn eller arbejdsrolle.","Docile cattle with heavy coats, grazing peacefully."
+Heath-Hound Pup,1,regular,2,2,false,Beast,Hound,—,Hound,Forslag,,"A small, yapping canine that stalks the tall grasses."
+High Warden of the Bastion,1,rare,37,37,true,Humanoid,Afklares,—,Guard,Art afklares,"Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu.",A master of the guard whose shame keeps him bound to the hall.
+High-Ledge Scavenger,1,regular,40,40,true,Humanoid,Afklares,—,Scavenger,Art afklares,"Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu.",An exile scavenging for lost artifacts in the crags.
+Highland Caprine,1,regular,25,25,false,Beast,Goat,—,Goat,Forslag,,A mountain goat that seems remarkably calm despite the hazards of the trail.
+Highland Marauder,1,regular,25,25,true,Humanoid,Afklares,—,Bandit,Art afklares,"Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu.",A hardy survivor of the Frostpeaks who has resorted to raiding caravans.
+Highland Moss-Creeper Larry,1,regular,5,5,false,Beast,Afklares,—,Highland Moss-Creeper Larry,Bevar særnavn; afklares,"Hele individuelle navn bevares. Mospåklædt pattedyr, ikke en plante; Larry kan være individuelt navn.","A slow-moving, moss-covered mammal that lives high in the ancient oaks."
+Highland Ram,1,regular,3,3,false,Beast,Sheep,—,Ram,Forslag,Ram er visningsnavn; grundarten Sheep samler væddere og øvrige får i samme fremtidige Familiarity.,"A territorial ram with thick, spiraling horns."
+Highway Reaver,1,regular,3,3,true,Humanoid,Afklares,—,Bandit,Art afklares,"Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu.",A scarred bandit who targets lone messengers.
+Hollow-Guard Veteran,1,rare,14,14,true,Humanoid,Afklares,—,Guard,Art afklares,"Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu.","An elite guardian of the marsh, heavily armored in bone."
+Hospice Acolyte,1,regular,25,25,true,Humanoid,Afklares,—,Monk,Art afklares,"Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu.","A solemn monk scrubbing the stone floors, eyes downcast in prayer."
+Hospice Elder,1,regular,28,28,true,Humanoid,Afklares,—,Priest,Art afklares,"Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu.","A high priest of the drowning light, meditating amidst the ruins."
+Ignis Colossus,1,boss,42,42,false,Construct,Golem,—,Ignis Colossus,Bevar navn; identitet foreslået,"Hele individuelle navn bevares. Bundet panserskal og smeltet kerne; Golem er foreløbig, elemental er mulig.","The Ignis Colossus stands like a furnace given limbs, its blackened shell split by seams of white-hot fire.
+
+Chains and ancient binding plates still cling to its body, though many have melted into the armour they once restrained. Each movement sends sparks spilling across the vault floor, while the molten core inside its chest pulses with a slow and terrible rhythm.
+
+It does not roar. The pressure building within it speaks instead—a deep metallic groan followed by the hiss of stone turning liquid beneath its feet."
+Iron-Cursed Banshee,1,regular,42,42,true,Spirit,Banshee,—,Banshee,Forslag,,A spirit that wails with the sound of grinding metal.
+Iron-Shell Monarch,1,rare,9,9,false,Arthropod,Crab,—,Crab,Forslag,,"A hulking, mutated crab with a shell as hard as iron."
+"Ithrak Vaal, the Ashen Arcanist",1,boss,28,28,true,Humanoid,Afklares,—,"Ithrak Vaal, the Ashen Arcanist",Bevar navn; identitet afklares,"Hele individuelle navn bevares. Troldmand, ingen sikker race.","The heat in the Dust-Bowl does not waver. It presses down without wind, without relief.
+At its center stands a lone figure, cloaked in ash-stained robes that hang unmoving despite the rising heat. The ground around him is scorched smooth, glassed over in places where something far hotter than the sun has touched it.
+Ithrak Vaal does not wander. He does not search.
+He studies.
+The wastes have stripped him of all but purpose, and in return, he has learned to bend the heat itself to his will."
+"Ithram, the Unbound Scholar",1,boss,24,24,true,Spirit,Ghost,—,"Ithram, the Unbound Scholar",Bevar navn; identitet foreslået,Hele individuelle navn bevares. Spektral scholar er foreslået; afklar om han faktisk er død.,"A gaunt scholar hangs weightlessly above the floor, surrounded by loose pages and splinters of violet light. Arcane script crawls beneath his translucent skin, repeatedly writing and erasing the final moments of his failed experiment."
+Keep Deserter,1,regular,25,25,true,Humanoid,Afklares,—,Deserter,Art afklares,"Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu.",A deserter finding shelter among the stone rubble.
+Kelp-Strangle Viper,1,regular,9,9,false,Reptile,Snake,—,Snake,Forslag,,"Lithe, shimmering serpents that hide under the kelp."
+Khar-Zul the Unmoving,1,boss,35,35,false,Beast,Afklares,—,Khar-Zul the Unmoving,Bevar navn; identitet afklares,Hele individuelle navn bevares. Pansret titandyr; skallen beviser ikke Turtle.,"A legendary titan of the plains, Khar-Zul is a massive armoured beast that moves like a mountain across the sea of grass.
+
+Layers of earth, old spearheads and sun-bleached bones have gathered between the plates of its shell. Entire generations of steppe hunters have tested their weapons against that armour, leaving little more than scratches upon its dark, weathered surface.
+
+For long hours it can remain perfectly still, mistaken for an outcrop on the horizon. Then the grass bends, the ground begins to tremble, and the horizon itself appears to advance."
+"King Aldric Vael, the Unbroken",1,boss,52,52,true,Humanoid,Human,—,"King Aldric Vael, the Unbroken",Bevar navn; identitet foreslået,Hele individuelle navn bevares. Mand/konge beskrevet; Human er foreslået grundart.,"Age has silvered the king’s hair, but not diminished him.
+King Aldric Vael stands with the ease of a man who has spent more of his life in armor than out of it. No crown rests upon his head when he walks among the people of Hearthvale — only a weathered cloak and the weight of a presence that causes even seasoned warriors to lower their voices.
+His hands bear old scars. His armor bears older ones.
+Nothing about him suggests spectacle."
+King Pasture Goose,1,regular,3,3,false,Bird,Goose,—,Goose,Forslag,,"Large, territorial birds that peck at the heels of those who wander near their nests."
+Leaf-Lurker Stalker,1,regular,5,5,false,Beast,Afklares,—,Leaf-Lurker Stalker,Afklares,Camoufleret rovdyr; ikke nok til Cat.,A predator with camouflage that makes it look like a pile of leaves.
+Ledge Ghoul,1,regular,39,39,false,Undead,Ghoul,—,Ghoul,Forslag,,Stitched together from the bodies of those who fell from the heights.
+Ledge Grazer,1,regular,38,38,false,Afklares,Afklares,—,Ledge Grazer,Afklares,"Stenskal, men biologisk art versus elemental er uklart.","A heavy, slow-moving creature with a shell of solid stone."
+Lesser Field Sprite,1,regular,2,2,false,Fey,Sprite,—,Sprite,Forslag,,"A rogue spirit of the fields that has taken a small, biting form."
+Lingering Ash-Smith,1,regular,42,42,true,Spirit,Ghost,—,Ghost,Forslag,,A ghost that tries to reignite the dead forges with spectral fire.
+Lorebound Pilgrim,1,regular,42,42,true,Humanoid,Afklares,—,Pilgrim,Art afklares,"Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu.","A weary traveler from distant lands, seeking wisdom from the ancient scrolls."
+Lost Amber Camel,1,regular,34,34,false,Beast,Camel,—,Camel,Forslag,,"A sturdy pack animal used by the nomads, often wandering after becoming separated from caravans."
+Lost Herder,1,regular,2,2,true,Humanoid,Afklares,—,Herder,Art afklares,"Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu.",A worker from the nearby valleys looking for lost livestock.
+Lost Mariner Ghoul,1,rare,11,11,true,Undead,Skeleton,—,Skeleton,Forslag,,"A tall, skeletal figure wielding a rusted anchor."
+Lost Sentinel of the Thorn-Wall,1,rare,30,30,true,Spirit,Ghost,—,Ghost,Forslag,,An ancient spirit trapped within the vines of the Wall.
+Lost Sentry of the Wall,1,regular,25,25,true,Undead,Skeleton,—,Skeleton,Forslag,,"A skeletal figure draped in the shredded remains of a scout's uniform, its eyes glowing with a faint blue light."
+Lost Steppe-Shadow,1,regular,30,30,true,Spirit,Ghost,—,Ghost,Forslag,,Haunted remains of those who lost their way in the endless grasslands.
+"Maelor Ashvein, the Far-Stalker",1,boss,38,38,true,Humanoid,Afklares,—,"Maelor Ashvein, the Far-Stalker",Bevar navn; identitet afklares,"Hele individuelle navn bevares. Huntmaster/archer, ikke et dyr; race ukendt.","Travelers speak instead of arrows appearing from impossible distances, of campfires going dark in the night, and of footsteps found circling their camps by morning.
+The Far-Stalker does not hunt for sport. He hunts because the wild places no longer belong to men."
+Marsh Skitterer,1,regular,14,14,false,Arthropod,Afklares,—,Insect,Afklares,"Insekt bekræftet, men art ikke beskrevet. Larve/sværm/livsstadie må ikke skabe egen Familiarity-art.","A massive, multi-eyed insect with dripping mandibles."
+Marsh-Stalker Outlaw,1,regular,11,11,true,Humanoid,Afklares,—,Bandit,Art afklares,"Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu.",A desperate thief hiding out in the thick mists of the crossing.
+Master of Chronologies,1,regular,45,45,true,Humanoid,Afklares,—,Scholar,Art afklares,"Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu.","A high-ranking member of the historical society, investigating the Turning Stones."
+Master of the Silent Forge,1,rare,42,42,false,Construct,Automaton,—,Automaton,Forslag,,"A massive, pulsating construct that oversees the silent assembly lines."
+Meadow Finch,1,regular,3,3,false,Bird,Finch,—,Finch,Forslag,,"A small, round bird that flutters between the low shrubs."
+Meadow Grazer,1,regular,5,5,false,Beast,Afklares,—,Meadow Grazer,Afklares,Lille planteæder uden præcis art.,"A small, non-threatening herbivore grazing on the tall grass."
+Meadow Hummer,1,regular,3,3,false,Arthropod,Afklares,—,Insect,Afklares,"Insekt bekræftet, men art ikke beskrevet. Larve/sværm/livsstadie må ikke skabe egen Familiarity-art.","A large, colorful insect that vibrates its wings with a melodic hum."
+Meadow Marauder,1,regular,3,3,true,Humanoid,Afklares,—,Bandit,Art afklares,"Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu.",A rogue soldier who has turned to banditry in the pastures.
+Mimic-Spore Miffid,1,regular,26,26,false,Fungus,Fungus,—,Fungus,Forslag,Svampevæsen er ikke en plante. Fælles grundform; ingen art oprettet alene fra det opfundne ord Miffid.,A massive fungal growth that mimics the shape of a resting man to lure in prey before releasing toxic spores.
+Minor Gale-Drake,1,regular,31,31,false,Elemental,Air Elemental,—,Air Elemental,Forslag,"Luft/støv/vind er substans, ikke område eller rank. Air Elemental er grundformen; ingen Dust/Sand-variant oprettet.",The wind itself seems to take a draconic shape to defend these grasses.
+Mirage Fox,1,rare,16,16,false,Beast,Fox,—,Fox,Forslag,,"A shimmering, ethereal desert fox, rarely seen and highly prized for its luck."
+Mire-Adder,1,regular,11,11,false,Reptile,Snake,—,Snake,Forslag,,A large serpent with undulating black and green scales.
+Mire-Shell Crab,1,regular,14,14,false,Arthropod,Crab,—,Crab,Forslag,,"A giant, armored crustacean that blends into the muddy banks."
+Mist-Pelt Alpha,1,regular,37,37,false,Beast,Wolf,—,Wolf,Forslag,,"A large, pale wolf that hunts in perfect silence alongside the grey-clad rangers."
+Mist-Stalker Prowler,1,rare,24,24,false,Beast,Cat,—,Cat,Forslag,"Fælles Cat-art; pels, miljø og magiske særtræk opretter ikke en variant i denne revision.","A rare snow leopard with mystical, glowing eyes that can see through blizzards."
+Mocking-Thrush,1,regular,2,2,false,Bird,Thrush,—,Thrush,Forslag,,A brightly feathered bird that mimics the voices of travellers.
+Moon-Stalking Prowler,1,rare,28,28,false,Beast,Cat,—,Cat,Forslag,"Fælles Cat-art; pels, miljø og magiske særtræk opretter ikke en variant i denne revision.","A shimmering, predatory cat with fur that shifts like moonlight."
+Moss-Back Panther,1,regular,15,15,false,Beast,Cat,—,Cat,Forslag,"Fælles Cat-art; pels, miljø og magiske særtræk opretter ikke en variant i denne revision.","A shimmering, predatory cat with fur like wet moss."
+Moss-Back Strider,1,regular,4,4,false,Bird,Afklares,—,Bird,Afklares,"Fugl bekræftet, præcis art mangler. Bird er midlertidigt visningsforslag, ikke en ny art.","A large, inquisitive bird with feathers the color of dried moss."
+Mourn-Wood Apparition,1,regular,30,30,false,Spirit,Ghost,—,Ghost,Forslag,,A spectral presence made of swirling mist that whispers of old sorrows.
+Mourn-Wood Carrion Crow,1,regular,27,27,false,Bird,Crow,—,Crow,Forslag,,"A scavenger bird with greasy, grey feathers that feeds on the remains left by larger predators."
+Mourn-Wood Deserter,1,regular,30,30,true,Humanoid,Afklares,—,Scavenger,Art afklares,"Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu.","A scavenger draped in tattered grey robes, its face hidden behind a mask of chitin."
+Mourn-Wood Hermit,1,regular,30,30,true,Humanoid,Afklares,—,Druid,Art afklares,"Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu.","A gaunt figure in tattered robes, its skin hardened like tree bark."
+Mourn-Wood Sentinel,1,regular,32,32,true,Humanoid,Elf,—,Guard,Forslag,"Rolle er visningsnavn, ikke Species. Arten fremgår af beskrivelsen.","A silent watcher of the dark elf enclave, keeping a keen eye on the clearing."
+Mourning Healer,1,regular,26,26,true,Humanoid,Afklares,—,Healer,Art afklares,"Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu.","A silent sister in grey robes, stitching bandages for the wounded."
+Needle-Hair Spider,1,regular,4,4,false,Arthropod,Spider,—,Spider,Forslag,,A massive arachnid with needle-like hairs covering its legs.
+Nomad Feather-Stalker,1,regular,34,34,true,Humanoid,Afklares,—,Scout,Art afklares,"Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu.",A specialized nomad archer guarding the outer reaches of the steppe.
+Oak-Spinner Spider,1,regular,5,5,false,Arthropod,Spider,—,Spider,Forslag,,Large spiders that weave sticky traps between the ancient oaks.
+Oathbound Knight,3,regular,28,37,true,Undead,Afklares,—,Undead Knight,Afklares,"Beskrivelser spænder fra hul rustning til undead knight. Knight er rolle, ikke biologisk art: afklares inden arts-ID tildeles.","A hollowed suit of plate armor driven by an ancient, broken vow.
+---
+An undead knight clad in rusted plate, still bound by a vow to protect the monastery.
+---
+An undead knight that refused to leave his post even after death."
+Oathbound Knight-Captain,1,regular,30,30,true,Afklares,Afklares,—,Oathbound Knight-Captain,Afklares,Knight med stenfuseret rustning; oprindelse uklar.,A knight whose armor has fused with the stone of the monastery walls.
+Obsidian Forge Guardian,1,regular,42,42,false,Construct,Golem,—,Golem,Forslag,,A hulking statue of volcanic glass that animates when warmth is sensed.
+Obsidian Golem Mote,1,regular,39,39,false,Construct,Golem,—,Golem,Forslag,,A silent sentinel constructed from obsidian and fire.
+Obsidian Hexer,1,rare,32,32,true,Humanoid,Goblin,—,Shaman,Forslag,"Rolle er visningsnavn, ikke Species. Arten fremgår af beskrivelsen.","A goblin chanting in a guttural tongue, eyes swirling with dark energy."
+Obsidian Initiate,1,regular,32,32,true,Humanoid,Elf,—,Initiate,Forslag,"Rolle er visningsnavn, ikke Species. Arten fremgår af beskrivelsen.","Training among the roots, this dark elf practices the art of the blade."
+Obsidian Stalker,1,regular,38,38,false,Beast,Cat,—,Cat,Forslag,"Fælles Cat-art; pels, miljø og magiske særtræk opretter ikke en variant i denne revision.",A crystalline predatory cat that blends into the shimmering heat haze of the ledge.
+Obsidian-Horn Rammax,1,regular,13,13,false,Beast,Goat,—,Goat,Forslag,,A territorial goat with horns that look like jagged obsidian. It is wary of intruders.
+Old Scar-Hide,1,rare,5,5,false,Beast,Bear,—,Bear,Forslag,,A massive bear with scars covering its muzzle. Extremely dangerous.
+Onyx-Stinger Alpha,1,rare,20,20,false,Arthropod,Scorpion,—,Scorpion,Forslag,,A terrifyingly large scorpion with chitin as hard as the canyon walls.
+Ooze-Tongue Newt,1,regular,11,11,false,Amphibian,Salamander,—,Salamander,Forslag,,"A sluggish salamander with a toxic, slimy coating."
+"Orath Veyl, Keeper of the Turning Mind",1,boss,42,42,true,Humanoid,Afklares,—,"Orath Veyl, Keeper of the Turning Mind",Bevar navn; identitet afklares,"Hele individuelle navn bevares. Menneskelignende skikkelse, race ukendt.","He stands where the world seems to hesitate.
+Orath Veyl does not move as others do. His posture is still, almost statuesque — yet something around him is always in motion. Small, pale stones drift slowly through the air, circling him in uneven paths.
+They do not orbit cleanly. They adjust. React. Watch."
+Pack Alpha Shadow-Fur,1,rare,5,5,false,Beast,Wolf,—,Wolf,Forslag,,"A larger, more aggressive wolf that leads a small pack."
+Pale Deep-Wraith,1,regular,42,42,true,Spirit,Ghost,—,Ghost,Forslag,,"A flickering spirit of a long-dead smith, bound to the cold anvils."
+Pale Dusk-Wing,1,regular,26,26,false,Arthropod,Moth,—,Moth,Forslag,,"A large, pale moth with a wingspan of four feet. Its fluttering wings release a sleep-inducing dust."
+Pale Will-O-Wisp Flare,1,rare,10,10,false,Spirit,Wisp,—,Wisp,Forslag,,"An eerie, floating light that lures travelers into deep pools."
+Pasture Crane,1,regular,5,5,false,Bird,Crane,—,Crane,Forslag,,"A tall, majestic bird with a sharp beak for catching snakes."
+Pasture Hare,2,regular,2,3,false,Beast,Hare,—,Hare,Forslag,,"A small, hopping creature that is surprisingly fast.
+---
+A small, long-eared herbivore with a twitching nose, blending into the tall grass."
+Pasture Poacher,1,regular,5,5,true,Humanoid,Afklares,—,Bandit,Art afklares,"Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu.",A wayward bandit looking for easy marks in the pastures.
+Pasture Prowler,1,regular,2,2,true,Humanoid,Afklares,—,Bandit,Art afklares,"Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu.",A local cutpurse hiding in the swaying stalks of grain.
+Pasture Skulker,1,regular,4,4,true,Humanoid,Afklares,—,Bandit,Art afklares,"Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu.",A desperate highwayman hiding in the tall grass.
+Pasture Vole,1,regular,2,2,false,Beast,Vole,—,Vole,Forslag,,A large rodent that tunnels through the rich soil of the pastures.
+Pasture Wolf,1,regular,3,3,false,Beast,Wolf,—,Wolf,Forslag,,A wild canine that stalks the edges of the King's territory.
+Pasture Wolfbolt,1,regular,3,3,false,Beast,Wolf,—,Wolf,Forslag,,A lean canine that roams the pastures in small family groups.
+Peak-Crush Ancient,1,rare,22,22,false,Elemental,Earth Elemental,—,Earth Elemental,Forslag,"Levende sten/krystal eller naturånd, ikke automatisk konstrueret Golem. Foreløbig naturfortolkning for Plains-Crag.","A massive elemental spirit of moving rock and frost, guarding the heights."
+Pensive Wanderer Mazara,1,regular,42,42,true,Humanoid,Afklares,—,Pensive Wanderer Mazara,Bevar særnavn; art afklares,"Individuelt navn bevares; Pilgrim er rolle, ikke art. Race mangler.","This pilgrim seems lost in thought, staring into the depths of the cove."
+Plains Doe,1,regular,5,5,false,Beast,Deer,—,Deer,Forslag,,A gentle herbivore with a coat the color of dried wheat.
+Plains Gopher,1,regular,1,1,false,Beast,Gopher,—,Gopher,Forslag,,Busy rodents that ignore anything larger than a beetle.
+Plains Hummer,1,regular,4,4,false,Arthropod,Bee,—,Bee,Forslag,,"A large, fuzzy bumblebee drifting between wildflowers."
+Prism-Back Skink,1,rare,37,37,false,Reptile,Lizard,—,Lizard,Forslag,,"A rare, shimmering lizard that eats the volcanic glass found in the rock."
+Puff-Ball Beetle,1,regular,4,4,false,Arthropod,Beetle,—,Beetle,Forslag,,A slow-moving insectoid that sprays irritating spores.
+Rare Magma Apparition,1,rare,38,38,false,Elemental,Fire Elemental,—,Fire Elemental,Forslag,,A creature of pure heat that flickers in and out of existence.
+Red-Crag Centipede,1,regular,18,18,false,Arthropod,Centipede,—,Centipede,Forslag,,"A massive, many-legged horror hiding in the narrow crevices."
+Red-Crested Vulture,1,regular,1,1,false,Bird,Vulture,—,Vulture,Forslag,,A brightly hued scavenger that picks at leftovers.
+Red-Rock Stalker,1,regular,18,18,false,Beast,Afklares,—,Red-Rock Stalker,Afklares,Flokjæger uden artsbeskrivelse.,A pack hunter that navigates the cliffs with terrifying ease.
+"Rell Vane, the Third Cut",1,boss,20,20,true,Humanoid,Afklares,—,"Rell Vane, the Third Cut",Bevar navn; identitet afklares,"Hele individuelle navn bevares. Navngiven snigmorder, race ukendt.","You never see him arrive.
+Rell Vane was not the first blade, nor the second — but the third. The one that finishes what others begin. The one no one prepares for.
+He does not stalk the roads. He walks them. Watches. Waits.
+And when the moment comes, he is already behind you."
+Resonant Pebble-Sprite,1,regular,38,38,false,Elemental,Air Elemental,—,Air Elemental,Forslag,"Luft/støv/vind er substans, ikke område eller rank. Air Elemental er grundformen; ingen Dust/Sand-variant oprettet.","Small, mischievous elementals that vibrate at frequencies that shatter stone."
+Restless Condemned Spirit,3,regular,32,33,false,Spirit,Ghost,—,Ghost,Forslag,,"A shimmering, translucent entity that wails against the injustice of its eternal sentence.
+---
+A spirit that has forgotten its name, only remembering the cold iron of the noose.
+---
+It drifts through the black glass, its silent screams echoing in the minds of travelers."
+Rift-Scale Serpent,1,regular,45,45,false,Reptile,Snake,—,Snake,Forslag,,"A shadowy serpent that slithers through the air, leaving trails of freezing frost behind it."
+Rock-Back Tortoise,1,regular,15,15,false,Reptile,Turtle,—,Turtle,Forslag,,A heavy-shelled reptile seeking shade under the overhangs.
+Rock-Hopper Goat,1,regular,40,40,false,Beast,Goat,—,Goat,Forslag,,A mountain goat with basalt horns. Passive unless provoked.
+Root-Bound Bandit,1,regular,25,25,true,Plant,Blight,—,Blight,Forslag,"Planteomdannet humanoid; Blight er forslag til genkendelig fantasy-grundform, ikke en påstand om eksisterende art.","A thief who sought refuge in the Thorn-Wall and found only a slow, painful transformation. Clothing is fused with bark."
+Root-Gatherer Elf,1,regular,32,32,true,Humanoid,Elf,—,Gatherer,Forslag,"Rolle er visningsnavn, ikke Species. Arten fremgår af beskrivelsen.",A dark elf commoner gathering spectral fungi from the massive roots.
+Root-Wight Shade,1,regular,5,5,false,Spirit,Ghost,—,Ghost,Forslag,,"A dark, vaporous figure that clings to the shadows of the ancient trees."
+Royal Crypt Warden,1,rare,37,37,true,Humanoid,Afklares,—,Guard,Art afklares,"Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu.","A tall, gaunt figure in ceremonial armor guarding the inner sanctum."
+Royal Crypt Warden,1,regular,27,27,true,Humanoid,Afklares,—,Guard,Art afklares,"Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu.",A sturdy undead guardian patrolling the lower halls with a heavy halberd.
+Ruin Scribe,1,regular,27,27,true,Humanoid,Afklares,—,Scholar,Art afklares,"Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu.","A scholar of ancient rites, recording the history of the fens."
+Rusted Sentry-Golem,1,rare,15,15,false,Construct,Golem,—,Golem,Forslag,,"Ancient machines left by a forgotten culture, still patrolling the cliffs."
+Salt-Wing Osprey,1,regular,8,8,false,Bird,Osprey,—,Osprey,Forslag,,"A large, predatory bird with a wingspan of six feet."
+Saltwake Assassin,1,regular,28,28,true,Humanoid,Afklares,—,Assassin,Art afklares,"Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu.",A rogue shadow lurking in the corridors.
+Saltwake Gate-Warden,1,regular,25,25,true,Undead,Skeleton,—,Skeleton,Forslag,,"A skeletal guardian clad in rusted plate, sworn to protect the gate for eternity."
+Saltwake Lieutenant,1,rare,30,30,true,Humanoid,Afklares,—,Officer,Art afklares,"Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu.","An officer of the marauders, coordinating the pillaging of the lower halls."
+Sand-Gale Wisp,1,regular,19,19,false,Elemental,Air Elemental,—,Air Elemental,Forslag,"Luft/støv/vind er substans, ikke område eller rank. Air Elemental er grundformen; ingen Dust/Sand-variant oprettet.",An elemental spirit coalesced from the swirling grit and heat.
+Sand-Skin Python,1,regular,17,17,false,Reptile,Snake,—,Snake,Forslag,,A serpent that swims through the sand as if it were water.
+Sand-Spitter Skink,1,regular,16,16,false,Reptile,Lizard,—,Lizard,Forslag,,A large lizard that spits blinding sand when threatened.
+Scarland Marksman,1,regular,40,40,true,Humanoid,Afklares,—,Scout,Art afklares,"Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu.",Armed with a heavy arbalest to snipe at those below.
+Scarland Ravager,1,regular,39,39,true,Humanoid,Afklares,—,Bandit,Art afklares,"Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu.",A bandit specialized in luring travelers off the narrow ledges.
+Scarland Sharpshooter,1,regular,32,32,true,Humanoid,Goblin,—,Scout,Forslag,"Rolle er visningsnavn, ikke Species. Arten fremgår af beskrivelsen.","Perched on a ledge, this goblin draws a bow strung with spider silk."
+Scarred Brush-Mauler Savage,1,regular,4,4,false,Beast,Bear,—,Bear,Forslag,,A feral black bear with scars across its snout.
+Scarred Steppe Sentinel Rose,1,rare,33,33,true,Humanoid,Afklares,—,Scarred Steppe Sentinel Rose,Bevar særnavn; afklares,"Hele individuelle navn bevares. Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu.","A lone, veteran warrior of the Amber Sea who seeks worthy opponents."
+Scarred Tribesman,1,regular,40,40,true,Humanoid,Afklares,—,Warrior,Art afklares,"Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu.",One of the mutated remnants of an old mountain tribe.
+Scorch-Runner Packling,1,regular,41,41,false,Reptile,Lizard,—,Lizard,Forslag,,"Small, quick lizards that move in packs through the hot sands."
+Scrap-Chitin Hunter,1,regular,40,40,false,Arthropod,Spider,—,Spider,Forslag,,"A spider fused with scraps of ancient armor, clicking rhythmically."
+Scroll-Seeker Vade,1,rare,45,45,true,Humanoid,Afklares,—,Scroll-Seeker Vade,Bevar særnavn; art afklares,"Individuelt navn bevares; Scholar er rolle, ikke art. Race mangler.",A scholarly traveler whose clothes are caked in sea salt and ink.
+Sentinel Mirage,1,rare,40,40,false,Afklares,Afklares,—,Sentinel Mirage,Afklares,Fysisk rovdyrs-mirage; ophav og grundart uklare.,"A shimmering mirage that has taken physical, predatory form."
+"Ser Caldris, the Drowned Blade",1,boss,30,30,true,Undead,Afklares,—,"Ser Caldris, the Drowned Blade",Bevar navn; identitet afklares,Hele individuelle navn bevares. Død druknet ridder; præcis undead-grundform afklares.,"Once a knight of renown, he swore to defend the coast against all who would threaten it. When the tides rose and the court fled, he did not. Whether by oath, pride, or something darker, he remained… and the sea took him.
+Now he wanders the flooded halls, armor corroded, movements slow but precise. Water drips from his blade with every step, though no tide has touched it in years."
+Shadow of the Stillpoint,1,rare,39,39,true,Spirit,Ghost,—,Ghost,Forslag,,"An ancient warrior who died standing still, now a vengeful ghost."
+Shadow-Bound Mastiff,1,regular,30,30,false,Beast,Hound,—,Hound,Forslag,,"A hound with matted fur and glowing violet eyes, bred for tracking in the dark."
+Shadow-Mane Doe,1,regular,3,3,false,Beast,Deer,—,Deer,Forslag,,A graceful doe with a coat that mimics the shifting shadows of the forest canopy.
+Shadow-Pelt Ravager,1,regular,29,29,false,Beast,Wolf,—,Wolf,Forslag,,"A lithe, black wolf with glowing amber eyes."
+Shadow-Weaver Acolyte,1,regular,32,32,true,Humanoid,Afklares,—,Cultist,Art afklares,"Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu.",A mystic manipulating the dark energies that seep from the forest floor.
+Shale-Viper Group,1,regular,17,17,false,Reptile,Snake,—,Snake,Forslag,,Small but venomous snakes that hide beneath loose shale.
+Shard-Bound Sentinel,1,regular,42,42,false,Construct,Golem,—,Golem,Forslag,,A construct made of jagged obsidian shards held together by a dark core.
+Sharp-Tooth Rat,1,regular,1,1,false,Beast,Rat,—,Rat,Forslag,,"A small, aggressive rodent with sharp teeth and a nasty temper."
+Shimmer-Skin Toad,1,regular,4,4,false,Amphibian,Toad,—,Toad,Forslag,,"A large toad with toxic, shimmering skin."
+Silent Row-Warden,1,regular,33,33,true,Humanoid,Afklares,—,Usher,Art afklares,"Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu.","An usher that demands silence with a sharp, blood-stained blade."
+Silken Larva,1,regular,30,30,false,Arthropod,Afklares,—,Insect,Afklares,"Insekt bekræftet, men art ikke beskrevet. Larve/sværm/livsstadie må ikke skabe egen Familiarity-art.","A pale, multi-legged insect that feeds on the essence of those lost in the woods."
+Silt-Sucker Lamprey,1,regular,12,12,false,Fish,Lamprey,—,Lamprey,Forslag,Lamprey er ikke en ål; navnet og den leech-lignende beskrivelse understøtter særskilt art.,A large leech-like creature that waits in the silt.
+Silver-Dappled Stag,1,regular,5,5,false,Beast,Deer,—,Deer,Forslag,,"A large, thick-furred deer with shimmering silver spots that seem to catch the forest light."
+Silver-Dust Wisp,1,regular,3,3,false,Spirit,Wisp,—,Wisp,Forslag,,"A tiny, magical entity that leaves trails of silver dust."
+Silver-Gaze Owl,1,regular,5,5,false,Bird,Owl,—,Owl,Forslag,"Owl som grundart; den spektrale Glass-Feather Owl kræver senere miljøreview, ikke automatisk ny art.","A massive, ancient owl with glowing silver eyes."
+Silver-Horn Hart captive,1,regular,5,5,false,Beast,Deer,—,Deer,Forslag,,A graceful deer with antlers that seem to shimmer like polished silver.
+Silver-Pelt Stalker,1,regular,27,27,false,Beast,Wolf,—,Wolf,Forslag,,"Large, nocturnal wolves with silver fur that allows them to blend into the moonlight filtered through the canopy."
+Silver-Tail Marmot,1,regular,11,11,false,Beast,Marmot,—,Marmot,Forslag,,"A sleek, high-altitude rodent with silver fur. Very skittish."
+Silverback Stalker,1,rare,5,5,false,Beast,Wolf,—,Wolf,Forslag,,"A massive, silvery wolf that leads a pack across the plains. Exceptionally cunning."
+Siren of the Peaks,1,regular,40,40,false,Elemental,Air Elemental,—,Air Elemental,Forslag,"Luft/støv/vind er substans, ikke område eller rank. Air Elemental er grundformen; ingen Dust/Sand-variant oprettet.",A floating elemental of condensed mountain air and dust.
+"Sister Veyra, the Drowned Saint",1,boss,28,28,true,Humanoid,Afklares,—,"Sister Veyra, the Drowned Saint",Bevar navn; identitet afklares,Hele individuelle navn bevares. Healer og historie er kendt; race og undead-status ikke sikre.,"Veyra was once a healer who entered the Weeping Fens to tend the sick. Unable to accept those she could not save, she began preserving the dying in stagnant water—convinced that suspending death was the same as granting life."
+"Skeldrath, the Shattered Peak",1,boss,37,37,false,Elemental,Earth Elemental,—,"Skeldrath, the Shattered Peak",Bevar navn; identitet foreslået,"Hele individuelle navn bevares. Bjerget selv bevæger sig; naturform, ikke en bygget maskine.","At first, it appears to be just another jagged outcrop of obsidian, half-buried in snow and rimed with frost. The wind howls through the broken spires, producing a low, mournful resonance.
+
+Then the mountain shifts.
+
+Skeldrath is not a creature that came to the Skerries—it is what remains when the peaks themselves decide to move. Formed of fractured glass, frozen stone, and ancient geode, it rises only when the balance of the high passes is disturbed.
+
+Each step sends shards skittering down the"
+Skerry Scavenger,1,regular,10,10,true,Humanoid,Afklares,—,Scavenger,Art afklares,"Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu.",A scavenger collecting remnants of lost cargo.
+Skerry Snow-Hunter,1,regular,37,37,true,Humanoid,Afklares,—,Scout,Art afklares,"Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu.",Desperate outcasts wearing thick furs and serrated iron cleats to navigate the steps.
+Slate-Wing Raptor,1,regular,21,21,false,Bird,Afklares,—,Raptor,Afklares,"Rovfugl er bekræftet, men ingen mere præcis art; Raptor er et midlertidigt samlenavn, ikke en endelig Familiarity-art.","A lean mountain raptor clings to the cliff with hooked claws. Its layered grey feathers resemble splintered slate, making it almost indistinguishable from the surrounding rock until it moves."
+Slate-Wing RaptorCode,1,regular,21,21,false,Bird,Eagle,—,Eagle,Forslag,,"An eagle with a wingspan of ten feet, its feathers shimmering like polished slate."
+Snarling Stray,1,regular,2,2,false,Beast,Hound,—,Hound,Forslag,,An escaped hound that now hunts for sport.
+Snow-Grizzly,1,regular,22,22,false,Beast,Bear,—,Bear,Forslag,,A massive bear with white-streaked fur that blends perfectly with the mountain snows.
+Snow-Leopard of the Glass-Step,1,regular,39,39,false,Beast,Cat,—,Cat,Forslag,"Fælles Cat-art; pels, miljø og magiske særtræk opretter ikke en variant i denne revision.",High-altitude cats that hunt in the blinding flurries of the crags.
+Sodden Drowner,1,regular,6,6,true,Undead,Zombie,—,Zombie,Forslag,"Gående genoplivet lig; Ghoul/Zombie bør afklares ved senere lore-review, her foreslås Zombie efter beskrivelsen.","A bloated, water-logged corpse that has washed up among the rocks."
+Sodden Ghoul,1,regular,13,13,true,Undead,Zombie,—,Zombie,Forslag,"Gående genoplivet lig; Ghoul/Zombie bør afklares ved senere lore-review, her foreslås Zombie efter beskrivelsen.","A bloated, water-logged corpse reanimated by the foul necromancy of the marsh."
+"Solenne, the Last Lamplighter",1,boss,39,39,true,Spirit,Ghost,—,"Solenne, the Last Lamplighter",Bevar navn; identitet foreslået,Hele individuelle navn bevares. Translucent kvinde med stjålet lys; spektral fortolkning foreslået.,"A tall, gaunt woman moves between the dead with the solemn care of a priest tending her congregation. Layers of soot-darkened ceremonial robes hang from her frame, illuminated by the tarnished lantern clutched against her chest. Beneath her lowered hood, her skin is pale and translucent, and the warm light stolen from countless travellers flickers behind her hollow eyes."
+Soot-Feather Crane,1,regular,10,10,false,Bird,Crane,—,Crane,Forslag,,A predatory bird with oil-slicked feathers and a piercing cry.
+Soot-Feathered Crow,1,regular,2,2,false,Bird,Crow,—,Crow,Forslag,,A scavenger bird with soot-colored feathers looking for scraps in the grass.
+Speckled Badger,1,regular,5,5,false,Beast,Badger,—,Badger,Forslag,,A scavenger that feeds on the remains of the wolves' kills.
+Stair-Runner Thug,1,regular,24,24,true,Humanoid,Afklares,—,Bandit,Art afklares,"Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu.",A sturdy mountaineer who has turned to brigandage on the Stair.
+Star-Bound Thespian,1,rare,35,35,true,Humanoid,Afklares,—,Performer,Art afklares,Performer er rolle; art og levende/spektral oprindelse afklares.,"The lead performer, bound by invisible strings and madness."
+Static Lynx,1,regular,3,3,false,Beast,Cat,—,Cat,Forslag,"Fælles Cat-art; pels, miljø og magiske særtræk opretter ikke en variant i denne revision.",A wild cat with stripes that hum with low magic.
+Steppe Scavenger,1,regular,36,36,false,Humanoid,Afklares,—,Scavenger,Art afklares,"Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu.",A hunched creature picking through the rubble for silver and bone.
+Steppe Scavenger,1,regular,29,29,true,Humanoid,Afklares,—,Scavenger,Art afklares,"Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu.","A desperate looter from the Great Steppe, picking through the ruins for scraps."
+Steppe Scythe-Claw,1,regular,35,35,false,Arthropod,Afklares,—,Insect,Afklares,"Insekt bekræftet, men art ikke beskrevet. Larve/sværm/livsstadie må ikke skabe egen Familiarity-art.",An elongated insectoid creature that skitters through the tall grass with terrifying speed.
+Steppe Sky-Slider,1,regular,31,31,false,Reptile,Snake,—,Feathered Snake,Forslag,"Fjer og svævebevægelse er en konkret anatomisk forskel, ikke et områdesuffiks; fælles Snake-art, ingen separat Familiarity.","Large, feathered serpents that glide just above the grass tops, hunting for unsuspecting travelers."
+Steppe Strider,1,regular,33,33,false,Humanoid,Afklares,—,Scout,Art afklares,"Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu.","A large, flightless bird with powerful legs and a sharp, curved beak."
+Steppe-Watcher Nomad,1,regular,34,34,true,Bird,Afklares,—,Bird,Afklares,"Fugl bekræftet, præcis art mangler. Bird er midlertidigt visningsforslag, ikke en ny art.",A scout from the nomadic tribes who shadows travelers from a distance.
+Stillpoint Sentry,1,regular,38,38,true,Humanoid,Afklares,—,Guard,Art afklares,"Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu.",A stoic guardian clad in jagged obsidian plate.
+Stilt-Walker Heron,1,regular,15,15,false,Bird,Heron,—,Heron,Forslag,,"A silent hunter with long, spindly limbs."
+Stone-Reader Elder,1,regular,43,43,true,Humanoid,Afklares,—,Scholar,Art afklares,"Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu.",An elder pilgrim tracing the etchings on the coastal ruins.
+Stray Bull,1,regular,3,3,false,Beast,Cattle,—,Bull,Forslag,Samme Cattle-art som Ox; køn skaber ikke separat Familiarity.,A sturdy bovine that has grown temperamental from the heat.
+Sulfur-Back Tanker,1,regular,39,39,false,Arthropod,Beetle,—,Beetle,Forslag,,An armored beetle that feeds on the sulfurous vents.
+Sun-Basker Skink,1,regular,1,1,false,Reptile,Lizard,—,Lizard,Forslag,,A harmless lizard that suns itself on warm stones.
+Sun-Basking Skink,1,regular,2,2,false,Reptile,Lizard,—,Lizard,Forslag,,"A small, green lizard that darts between the stones of the pasture."
+Swift-Strike Viper,1,regular,30,30,false,Reptile,Snake,—,Snake,Forslag,,A predatory snake that strikes with the precision of a master duelist.
+The Bell-Shell Matriarch,1,boss,10,10,false,Arthropod,Crab,—,The Bell-Shell Matriarch,Bevar navn; identitet foreslået,"Hele individuelle navn bevares. Crustacean beskrevet; Crab foreslået, ikke Turtle.","An immense crustacean crouches amid the tide-worn wreckage. The fractured remains of a bronze ship’s bell form its shell, bound to its body by coral, rope and pale clusters of barnacles. Each dragging step draws a hollow toll from the bell—a sound felt through the stone before it reaches the ear."
+The Great White Hart,1,rare,2,2,false,Beast,Deer,—,The Great White Hart,Bevar særnavn; forslag,"Legendarisk individuelt tilnavn bevares, selv om rank er rare; samme Deer-art.","A massive, legendary stag with horns like polished driftwood."
+The Hollowroot Warden,1,boss,5,5,false,Plant,Treant,—,The Hollowroot Warden,Bevar navn; identitet foreslået,"Hele individuelle navn bevares. Rod-/trækrop med gammel maske; Treant foreslået, ikke Humanoid Soldier.","An ancient guardian whose purpose has rotted alongside the forest it once protected. Gnarled roots twist through its splintered wooden body, binding fragments of bark, stone and rusted iron into a towering form. An old warding mask remains fused to its face, hiding whatever awareness still lingers behind it."
+The Kings Treasurer,1,regular,1,1,false,Afklares,Afklares,—,The Kings Treasurer,Bevar særnavn; afklares,Hele individuelle navn bevares. Tom beskrivelse; bevar særlig titel.,
+The Mirelight Devourer,1,boss,12,12,false,Afklares,Afklares,—,The Mirelight Devourer,Bevar navn; identitet afklares,Hele individuelle navn bevares. Vandlevende rovdyr med lyslokkemad; hverken fisk eller padde kan fastslås.,"Sickly lights drift above the black water, glowing like lanterns carried by travellers just beyond the reeds. Beneath them, an enormous pale creature lies almost entirely submerged. Its broad back resembles a moss-covered island, while translucent growths hang from its jaws and pulse with cold green light. As it opens its mouth, the false lanterns draw inward—revealing rows of hooked teeth below."
+The Penitent King,1,boss,38,38,true,Afklares,Afklares,—,The Penitent King,Bevar navn; identitet afklares,Hele individuelle navn bevares. Tom beskrivelse; hverken titel eller humanoid-markør er nok.,
+The Rot-King of Hollow-Rib,1,boss,15,15,true,Undead,Giant,—,The Rot-King of Hollow-Rib,Bevar navn; identitet foreslået,"Hele individuelle navn bevares. Udød giant står udtrykkeligt i beskrivelsen; Giant er grundidentitet, ikke rank.","A massive, rotting undead giant, the source of the corruption seeping through Hollow-Rib.
+
+Its swollen frame is wrapped in remnants of burial cloth, bog-roots and rusted offerings left by people who once tried to appease it. With every laboured breath, spores drift from the cavities between its ribs and settle over the marsh like grey pollen.
+
+Where the Rot-King lingers, reeds soften into slime, insects fall silent, and even the stagnant water seems unwilling to touch it."
+Thicket Kobold Scout,1,regular,4,4,false,Humanoid,Kobold,—,Kobold Scout,Forslag,"Kobold er art, Scout er rolle; samme fremtidige arts-Familiarity som øvrige kobolds.","A small, territorial creature that hurls sharpened stones."
+Thicket Prowler,1,regular,4,4,true,Humanoid,Afklares,—,Scout,Art afklares,"Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu.","A rogue scout wearing mottled green leathers, hidden among the trees."
+Thicket Sentry,1,regular,4,4,true,Humanoid,Afklares,—,Guard,Art afklares,"Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu.",A heavy set warrior guarding a hidden camp.
+Thicket Sharpshooter,1,regular,38,38,true,Humanoid,Afklares,—,Scout,Art afklares,"Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu.",An expert marksman whose arrows find their mark even through the thickest fog.
+Thicket Trapper,1,regular,37,37,true,Humanoid,Afklares,—,Trapper,Art afklares,"Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu.",Setting iron-toothed traps to hinder any progress into the deeper woods.
+Thicket Wolf,1,regular,4,4,false,Beast,Wolf,—,Wolf,Forslag,,A thick-furred canine that stalks the undergrowth in silence.
+Thorn-Knit Blightgateman,1,regular,30,30,false,Plant,Vine,—,Vine,Forslag,,"A tall, spindly figure composed of animated vines and sharp thorns."
+Thorn-Stalker Widow,1,regular,28,28,false,Arthropod,Spider,—,Spider,Forslag,,"A massive, pale arachnid that blends into the thick, white thorns of the wall."
+Thorn-Wall Constrictor,1,regular,25,25,false,Plant,Vine,—,Vine,Forslag,,"Thick, sentient vines that whip out from the undergrowth, seeking to ensnare the living."
+Threshold Sentinel,1,regular,45,45,true,Afklares,Afklares,—,Threshold Sentinel,Afklares,"Røg-/silkeskikkelse, ingen bekræftet art.","A tall, hooded figure whose body is composed of shifting purple smoke and tattered silk."
+Thrum the Stone-King,1,boss,25,25,false,Giantkin,Troll,—,Thrum the Stone-King,Bevar navn; identitet foreslået,Hele individuelle navn bevares. Troll udtrykkeligt beskrevet.,"The legendary king of the Frostpeak trolls sits atop a throne of jagged granite, watching the foothills with the patience of the mountains themselves.
+
+Thrum's hide has hardened into cracked grey plates, and veins of pale mineral run across his shoulders and arms. An enormous stone maul rests beside the throne, its head worn smooth by battles older than the paths through the peaks.
+
+When he rises, loose stones tremble down the slopes and the ground answers each step with a low, distant rumble."
+Tidal Scribe,1,regular,40,40,true,Humanoid,Afklares,—,Scholar,Art afklares,"Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu.",A scribe recording the movements of the tides and their resonance with the stones.
+Tide-Hunter Moray,1,rare,7,7,false,Fish,Eel,—,Eel,Forslag,,"A massive, predatory eel that slithers between the sharp rocks."
+Toll-Keeper Thug,1,regular,40,40,true,Humanoid,Afklares,—,Bandit,Art afklares,"Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu.",A mercenary enforcing a high-pass toll.
+Trench-Digger Badger,1,regular,5,5,false,Beast,Badger,—,Badger,Forslag,,"A bright-eyed badger with sharp claws, protective of its burrow."
+Tunnel Champion,1,rare,33,33,true,Humanoid,Goblin,—,Warrior,Forslag,"Rolle er visningsnavn, ikke Species. Arten fremgår af beskrivelsen.","A scarred, veteran goblin warrior who has survived a hundred tunnel collapses."
+Twilight Owl,1,regular,3,3,false,Bird,Owl,—,Owl,Forslag,"Owl som grundart; den spektrale Glass-Feather Owl kræver senere miljøreview, ikke automatisk ny art.",An owl that hunts during the twilight hours over the open plains.
+"Tyz'Balabalaax, the Black Wyrm",1,boss,31,31,false,Dragon,Dragon,—,"Tyz'Balabalaax, the Black Wyrm",Bevar navn; identitet foreslået,Hele individuelle navn bevares. Black dragon udtrykkeligt beskrevet.,An ancient black dragon whose poisonous breath has transformed Blackstone Keep into a festering ruin. Every stone bears the scars of centuries of acid and venom.
+Undercrag Miner,1,regular,31,31,true,Humanoid,Goblin,—,Miner,Forslag,"Rolle er visningsnavn, ikke Species. Arten fremgår af beskrivelsen.",A wiry goblin clutching a chipped pickaxe and a sack of dull ore.
+Undercrag Smith,1,regular,31,31,true,Humanoid,Goblin,—,Smith,Forslag,"Rolle er visningsnavn, ikke Species. Arten fremgår af beskrivelsen.","Coated in soot, this goblin hammers rhythmically at a glowing piece of iron."
+Undercrag Wolf-Handler,1,regular,32,32,true,Humanoid,Goblin,—,Wolf Handler,Forslag,"Rolle er visningsnavn, ikke Species. Arten fremgår af beskrivelsen.",A lean goblin holding a leash made of rusted chain.
+Unmade Singularity,1,regular,45,45,false,Aberration,Afklares,—,Unmade Singularity,Bevar særnavn; afklares,"Særlig entitetsidentitet bevares; raw unmaking energy, ikke nok til bestemt art.","A swirling vortex of raw, unmaking energy that lashes out at any physical presence."
+"Vaeroth, the Sleeping Hoard",1,boss,45,45,false,Dragon,Dragon,—,"Vaeroth, the Sleeping Hoard",Bevar navn; identitet foreslået,"Hele individuelle navn bevares. Skæl, vinger og hoard understøtter Dragon.","The scales are cold. Not dead. Not warm. Just… waiting.
+
+Vaeroth lies curled beneath centuries of tribute, half-buried by tarnished crowns, split shields and coins pressed flat beneath his weight. His wings resemble collapsed halls of dark leather and bone, while each claw rests upon treasures taken from kingdoms whose names no longer survive.
+
+No breath stirs the chamber, yet faint embers sometimes glow beneath the scales along his throat. Those who draw close enough can hear something beneath the silence: one impossibly slow heartbeat, followed by another.
+
+The hoard is not his resting place. It is the armour he has chosen to sleep beneath."
+Vanguard of the Nightfall,1,rare,32,32,true,Humanoid,Elf,—,Guard,Forslag,"Rolle er visningsnavn, ikke Species. Arten fremgår af beskrivelsen.",A high-ranking dark elf warrior clad in ornate obsidian mail.
+"Varkhul, the Ashen Headsman",1,boss,33,33,true,Humanoid,Afklares,—,"Varkhul, the Ashen Headsman",Bevar navn; identitet afklares,Hele individuelle navn bevares. Executioner med rustning; ingen sikker race.,"An enormous executioner towers beside the block, encased in armour fused together by ash and ancient heat. His face is hidden beneath a featureless iron hood. Both hands rest upon the haft of a broad axe whose chipped edge has been repaired with a jagged seam of volcanic glass."
+Varneth Historian,1,regular,40,40,true,Humanoid,Afklares,—,Scholar,Art afklares,"Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu.","A quiet figure kneeling by the tide, murmuring historical verses."
+Vault Shadow-Stalker,1,regular,42,42,true,Afklares,Afklares,—,Vault Shadow-Stalker,Afklares,Skygge på loftet; humanoid-markør er ikke artsbevis.,"A shadow that clings to the ceiling, waiting to drop on unwary travelers."
+"Vel’kaar, the Unbound Executioner",1,boss,45,45,true,Spirit,Wraith,—,"Vel’kaar, the Unbound Executioner",Bevar navn; identitet foreslået,"Hele individuelle navn bevares. Fleshless, drivende skikkelse; Wraith er foreløbig fortolkning.","It does not walk — it drifts, slightly out of place, as though the world has failed to fully claim it.
+Vel’kaar bears no armor, no flesh in the way it once might have. Its form flickers at the edges, incomplete, like something remembered imperfectly.
+In its grasp is a blade that does not reflect light.
+Those struck by it do not always bleed.
+Sometimes… something else is taken instead."
+Verbalis Warbler,1,regular,5,5,false,Bird,Warbler,—,Warbler,Forslag,,"A plump, multi-colored bird known for its melodic but distracting song."
+Verge Ember-Fox,1,regular,5,5,false,Beast,Fox,—,Fox,Forslag,,A fox with a bright orange coat and a white-tipped tail that glows faintly at dusk.
+Verge Scavenger,1,regular,5,5,true,Humanoid,Afklares,—,Scavenger,Art afklares,"Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu.","Small, mischievous creatures that steal shiny objects from travelers."
+Verge Timberwolf,2,regular,5,5,false,Beast,Wolf,—,Wolf,Forslag,,"A large, grey-furred predator with unnerving intelligence in its eyes.
+---
+A pack-hunter that uses the dense brush to ambush its prey."
+Veteran of the Salt-Guard,1,rare,28,28,true,Humanoid,Afklares,—,Guard,Art afklares,"Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu.",A seasoned soldier who refuses to believe the keep has fallen.
+Vile-Vine Creeper Savage,1,regular,10,10,false,Plant,Vine,—,Vine,Forslag,,Plants that have been twisted into a predatory shape by the rot.
+Void-Slasher Hound,1,regular,32,32,false,Beast,Hound,—,Hound,Forslag,,"A large, tamed beast used by the dark elves for guarding their clearings."
+Void-Stitched Weaver,1,regular,45,45,false,Arthropod,Spider,—,Spider,Forslag,,"Large, crystalline arachnids that feed on the essence of the void itself."
+Votive Caretaker,1,regular,27,27,true,Humanoid,Afklares,—,Caretaker,Art afklares,"Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu.","A keeper of the hospice flame, tending to the flickering candles."
+Wailing Grass-Wraith,1,regular,30,30,false,Elemental,Air Elemental,—,Air Elemental,Forslag,"Luft/støv/vind er substans, ikke område eller rank. Air Elemental er grundformen; ingen Dust/Sand-variant oprettet.",A swirling vortex of dry grass and translucent spiritual energy that lashes out at anything that breaks its rhythm.
+Wall-Grip Creeper,1,regular,29,29,false,Plant,Vine,—,Vine,Forslag,,Thick vines that lash out at anything that breathes nearby.
+Wandering Ascetic,1,regular,38,38,true,Humanoid,Afklares,—,Nomad,Art afklares,"Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu.",A nomad seeking the 'resonance' of the mountain.
+Wandering Ash-Priest,1,regular,38,38,true,Humanoid,Afklares,—,Priest,Art afklares,"Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu.","An outcast from the desert tribes, surviving on his own."
+Warren Sentry,1,regular,31,31,true,Humanoid,Goblin,—,Guard,Forslag,"Rolle er visningsnavn, ikke Species. Arten fremgår af beskrivelsen.","Heavily armored for a goblin, standing watch over the deeper tunnels."
+Waste-Spitter Frill-Lizard,1,regular,19,19,false,Reptile,Lizard,—,Lizard,Forslag,,A thick-skinned reptile that spits a mild venom when threatened.
+Wastes Coyote,1,regular,20,20,false,Beast,Coyote,—,Coyote,Forslag,,"Wild canines that travel in packs, their coats the color of parched earth."
+Wastes Drifter,1,regular,17,17,true,Humanoid,Afklares,—,Outcast,Art afklares,"Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu.",Outcasts who wander the canyons in search of water and blood.
+Wastes LookoutLocal Bandits,1,regular,15,15,true,Humanoid,Afklares,—,Bandit,Art afklares,"Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu.",A bandit scout keeping watch over the narrow passes.
+Wayfaring Scholar,1,regular,41,41,true,Humanoid,Afklares,—,Scholar,Art afklares,"Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu.",A traveler resting their feet while studying an old map of the Tideless Cove.
+Waylaid Deserter,1,regular,4,4,true,Humanoid,Afklares,—,Bandit,Art afklares,"Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu.",A broad-shouldered bandit looking for easy marks.
+Waylaid Scoundrel,1,regular,2,2,true,Humanoid,Afklares,—,Bandit,Art afklares,"Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu.","A low-ranking scout from a nearby bandit camp, looking for easy marks."
+Weary Pilgrim,1,regular,26,26,true,Humanoid,Afklares,—,Pilgrim,Art afklares,"Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu.",An elderly pilgrim seeking shelter from the marsh vapors.
+Weaver-in-the-Wind,1,regular,32,32,false,Spirit,Ghost,—,Ghost,Forslag,,A spectral form that weaves through the tall stalks with disturbing grace.
+Web-Cloaked Ravager,1,regular,30,30,false,Beast,Wolf,—,Wolf,Forslag,,"A massive wolf whose fur is perpetually covered in shifting, shadowy cobwebs."
+Weeping Apparition,1,rare,26,26,false,Spirit,Ghost,—,Ghost,Forslag,,"A shimmering, translucent shape that resembles a woman in a tattered gown. Her wail chills the marrow."
+Whispering Midge Swarm,1,regular,28,28,false,Arthropod,Midge,—,Midge Swarm,Forslag,"En sværm er en visnings-/mødeform; grundarten er Midge, ikke Swarm.","Small, blue-glowing insects that swarm around travelers."
+Whispering Outcast,1,regular,5,5,true,Humanoid,Afklares,—,Mage,Art afklares,"Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu.",A bandit mage practicing forbidden sorcery in the woods.
+Whispering Stalker,1,regular,31,31,false,Elemental,Air Elemental,—,Air Elemental,Forslag,"Luft/støv/vind er substans, ikke område eller rank. Air Elemental er grundformen; ingen Dust/Sand-variant oprettet.","A taller, more solid shape within the shifting wind, eyes glowing with a faint, hollow light."
+Wind-Sear Hermit,1,regular,40,40,true,Humanoid,Afklares,—,Mage,Art afklares,"Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu.","A tall, gaunt figure in tattered robes who channels the mountain's scream."
+Wooly Hill-Grazer,1,regular,12,12,false,Beast,Afklares,—,Wooly Hill-Grazer,Afklares,Stor græsæder; ikke nok til Goat/Sheep.,"A gentle giant of the slopes, eating tufts of mountain grass."
+"Yrsa Rimefeather, the Gale-Huntress",1,boss,22,22,true,Humanoid,Afklares,—,"Yrsa Rimefeather, the Gale-Huntress",Bevar navn; identitet afklares,Hele individuelle navn bevares. Navngiven huntress; race ikke angivet.,"A tall huntress stands motionless against the driving snow, wrapped in overlapping feathers and pale mountain hides. Frost clings to the string of the dark bow in her hands, yet it bends without sound. Behind her carved mask, two cold eyes follow every movement across the ledge."
+"Zhar’gorath, the Chain of Cinders",1,boss,45,45,false,Elemental,Fire Elemental,—,"Zhar’gorath, the Chain of Cinders",Bevar navn; identitet foreslået,"Hele individuelle navn bevares. Levende ild og skygge; demon er muligt, men ikke fastslået.","A towering figure of living flame and shadow rises from the depths of the silent forge. Chains of molten iron hang from its limbs, glowing with a dull, infernal heat. Where flesh might once have been, there is only smoldering darkness, cracked by veins of searing light."
+ZZ_COMBAT2_TEST_BOSS_SENTINEL,1,boss,25,25,false,—,—,—,ZZ_COMBAT2_TEST_BOSS_SENTINEL,Test; uændret,Testfixture helt uændret; ikke en verdensfamilie/art.,Permanent supported telegraph boss.
+ZZ_COMBAT2_TEST_EQUAL_AGGRESSOR,1,regular,20,20,false,—,—,—,ZZ_COMBAT2_TEST_EQUAL_AGGRESSOR,Test; uændret,Testfixture helt uændret; ikke en verdensfamilie/art.,Permanent level-20 target.
+ZZ_COMBAT2_TEST_HIGH_BRUTE,1,rare,28,28,false,—,—,—,ZZ_COMBAT2_TEST_HIGH_BRUTE,Test; uændret,Testfixture helt uændret; ikke en verdensfamilie/art.,Permanent high-damage target.
+ZZ_COMBAT2_TEST_HIGH_SKIRMISHER,1,regular,24,24,false,—,—,—,ZZ_COMBAT2_TEST_HIGH_SKIRMISHER,Test; uændret,Testfixture helt uændret; ikke en verdensfamilie/art.,Second controlled high-damage target.
+ZZ_COMBAT2_TEST_LOW_AGGRESSOR,1,regular,5,5,false,—,—,—,ZZ_COMBAT2_TEST_LOW_AGGRESSOR,Test; uændret,Testfixture helt uændret; ikke en verdensfamilie/art.,Permanent low-level aggressive target.
+ZZ_COMBAT2_TEST_LOW_PASSIVE,1,regular,5,5,false,—,—,—,ZZ_COMBAT2_TEST_LOW_PASSIVE,Test; uændret,Testfixture helt uændret; ikke en verdensfamilie/art.,Permanent non-aggressive engagement target.

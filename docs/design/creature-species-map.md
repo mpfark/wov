@@ -1,472 +1,490 @@
-# Creature species map — proposal for review
+# Creature Identity & Naming — revideret navneliste
 
-Status: **draft for owner review. Nothing applied.** Auto-suggested from current names; every row is a suggestion. See [creature-identity-naming.md](creature-identity-naming.md).
+Status: **forslag til Miks gennemgang; intet anvendt i spillet.** Revision 2, 2026-12-12. Denne liste erstatter den tidligere automatiske navneliste som forslag, ikke som installeret regel.
 
-Rank = current `rarity`; no power words in the proposed name. "Afklares" = I could not place it safely.
+Se [design og taksonomigennemgang](creature-identity-naming.md). Navne beholdes på engelsk som i spillet.
 
-## Summary
+## Grundlag og læsevejledning
 
-- Current distinct names: 437
-- Proposed distinct species: 54
-- Proposed distinct display names (non-boss): 360
+Frisk læsning af `public.creatures` den 2026-12-12 kl. 23:39:41 UTC: **459 creature-rækker, 435 forskellige navne og 437 kombinationer af navn/rank/humanoid-markør**. De tidligere “437 navne” var altså 437 kataloggrupper, ikke 437 forskellige navne. Samme navn kan forekomme med flere ranks eller markører; disse grupper beholdes separat i listen. Kolonnen Antal summerer til 459 og medtager spawnkopier.
 
-| Family | Species (count) |
+Familie/art er **forslag**, ikke eksisterende katalogfelter. De er gennemgået ud fra både navnet og de aktuelle beskrivelser. Den gamle automatiske klassifikation er ikke brugt som bevis. `is_humanoid` er heller ikke et artsbevis. Ingen af de foreslåede identiteter er anvendt på live-rækker.
+
+- Almindelige navne tager udgangspunkt i grundformen: Cat, Wolf, Ram, Spider.
+- **Variant er tom i hele denne revision.** Pelsfarve, område, level og rank opretter ikke variationer.
+- En konkret anderledes anatomi kan beskrives uden en variant: Feathered Snake er stadig Snake. Midge Swarm er stadig Midge. Undead Hound har Hound som grundidentitet.
+- **Ram → Sheep** og **Ox/Bull → Cattle** skelner mellem visningsnavn og grundart. Køn/livsstadie/arbejdsrolle opretter ikke egen artsprogression.
+- Humanoiders navne som Guard, Bandit og Scholar er **roller, ikke arter**. Race/art sættes kun, hvor beskrivelsen giver belæg; ellers står der Afklares.
+- Hele bossnavnet og særlige individuelle navne beholdes, inklusive tilnavne. En usikker navneendelse som Larry, Rose eller Vitriol beholdes, indtil vi ved, om den er et personnavn eller en fejl.
+- Testcreatures beholdes præcis og indgår ikke som familien Test i verdens taksonomi.
+- Når grundformen er ukendt, beholdes det nuværende navn, eller der gives et tydeligt midlertidigt navn. **Afklares er ikke en art, som må oprettes.**
+
+## Resultat af gennemgangen
+
+**17 foreslåede familier og 82 forskellige artsforslag** (83 familie/art-kombinationer, fordi Hound optræder under både Beast og Undead). Tallet er ikke et reduktionsmål. Flere naturlige grundformer er nu adskilt, mens kunstige kategorier er fjernet. Artsforslagene inkluderer foreløbige fantasy-fortolkninger; tællingen er ikke en påstand om 82 godkendte arter.
+
+**144 kataloggrupper har endnu ingen sikker art**, hovedsagelig humanoider med kendt rolle, men uden beskrevet race, samt uklare fantasy-væsener. Det blokerer ikke gennemgang af deres navne, men de må ikke få et opdigtet arts-ID. De seks testgrupper er udeladt fra taksonomitællingerne.
+
+| Familie | Foreslåede grundarter |
 |---|---|
-| ? | ? (29) |
-| Aquatic | Crab (3), Eel (3) |
-| Beast | Badger (2), Bear (2), Boar (3), Camel (1), Cat (9), Deer (10), Fox (5), Goat (8), Grazer (8), Hare (3), Hound (8), Ox (2), Prowler (31), Rodent (12), Wolf (9) |
-| Bird | Crow (2), Fowl (5), Owl (7), Raptor (7), Songbird (10), Vulture (4), Wader (3) |
-| Construct | Golem (14) |
-| Dragon | Drake (3) |
-| Elemental | Dust Elemental (2) |
-| Fey | Sprite (3) |
-| Giantkin | Troll (1) |
-| Humanoid | Bandit (17), Cultist (13), Deserter (3), Kobold (1), Laborer (6), Performer (7), Scavenger (13), Scholar (9), Scout (12), Soldier (34), Wanderer (17) |
-| Plant | Creeper (7) |
-| Reptile | Lizard (10), Serpent (15), Toad (3), Turtle (4) |
-| Spirit | Wisp (5), Wraith (14) |
-| Test | Test (6) |
-| Undead | Ghoul (7) |
-| Vermin | Beetle (11), Scorpion (2), Spider (10), Swarm (2) |
+| Aberration | Eye Horror |
+| Amphibian | Salamander, Toad |
+| Arthropod | Bee, Beetle, Centipede, Crab, Midge, Moth, Scorpion, Spider |
+| Beast | Badger, Bear, Boar, Camel, Cat, Cattle, Coyote, Deer, Fox, Goat, Gopher, Hare, Hound, Hyena, Jackal, Marmot, Rat, Sheep, Squirrel, Vole, Wolf |
+| Bird | Crane, Crow, Eagle, Finch, Goose, Grouse, Gull, Hawk, Heron, Jay, Osprey, Ostrich, Owl, Pheasant, Thrush, Vulture, Warbler |
+| Construct | Animated Mask, Automaton, Golem |
+| Dragon | Dragon |
+| Elemental | Air Elemental, Earth Elemental, Fire Elemental, Ice Elemental |
+| Fey | Dryad, Sprite |
+| Fish | Eel, Lamprey |
+| Fungus | Fungus |
+| Giantkin | Troll |
+| Humanoid | Dwarf, Elf, Goblin, Human, Kobold |
+| Plant | Blight, Treant, Vine |
+| Reptile | Lizard, Snake, Turtle |
+| Spirit | Banshee, Ghost, Wisp, Wraith |
+| Undead | Ghoul, Giant, Hound, Skeleton, Zombie |
 
-## Full list
+## Fuld navneliste
 
-| Current name | Rank | Family | Species | Variant | Proposed name | Note |
-|---|---|---|---|---|---|---|
-| Abyssal Arcanist | rare | Humanoid | Scholar | Abyssal | Abyssal Scholar |  |
-| Abyssal Remnant | regular | Undead | Ghoul | Abyssal | Abyssal Ghoul |  |
-| Aelthir the Rootbound Seer | boss | Humanoid | Cultist | Aelthir | Aelthir the Rootbound Seer | Boss: beholder eget navn |
-| Alpha Veldt-Cat | rare | Beast | Cat | Veldt | Veldt Cat |  |
-| Amber Wind-Serpent | regular | Reptile | Serpent | Amber | Amber Serpent |  |
-| Amber-Coil Viper | regular | Reptile | Serpent | Amber | Amber Serpent |  |
-| Amber-Pelt Ravager | regular | Beast | Prowler | Amber | Amber Prowler |  |
-| Amber-Tail Cougar | regular | Beast | Cat | Amber | Amber Cat |  |
-| Ancient Peak-Wisp | rare | Spirit | Wisp | Peak | Peak Wisp |  |
-| Ancient Plains-Crag | rare | Construct | Golem | Plains | Plains Golem |  |
-| Ancient Tusker-Gorgit | rare | Beast | Boar | Tusker | Tusker Boar |  |
-| Ancient Vault Sentry | regular | Construct | Golem | Vault | Vault Golem |  |
-| Ancient Verge Buck | regular | Beast | Deer | Verge | Verge Deer |  |
-| Animated Comic Mask | regular | Construct | Golem | Animated | Animated Golem |  |
-| Animated Tragic Mask | regular | Construct | Golem | Animated | Animated Golem |  |
-| Apex Shard-Cat | rare | Beast | Cat | Shard | Shard Cat |  |
-| Ash-Feather Vulture | regular | Bird | Vulture | Ash | Ash Vulture |  |
-| Ash-Walker Scavenger | regular | Humanoid | Scavenger | Ash | Ash Scavenger |  |
-| Ashbound Gaoler | regular | Humanoid | Soldier | Ashbound | Ashbound Soldier |  |
-| Ashen-Mist Stag | regular | Beast | Deer | Ashen | Ashen Deer |  |
-| Ashen-Rise Scavenger | regular | Humanoid | Scavenger | Ashen | Ashen Scavenger |  |
-| Aureth, the Returning Flame | boss | ? | ? |  | Aureth | Afklares |
-| Azure-Tipped Hare | regular | Beast | Hare | Azure | Azure Hare |  |
-| Basalt-Scale Crawler | regular | Reptile | Lizard | Basalt | Basalt Lizard |  |
-| Blackstone Captain | rare | Humanoid | Soldier | Blackstone | Blackstone Soldier |  |
-| Blade-Carrying Usher | regular | Humanoid | Performer | Blade | Blade Performer |  |
-| Blazing Hermit | regular | Humanoid | Wanderer | Blazing | Blazing Wanderer |  |
-| Blight-Bound Reaver captive | regular | Humanoid | Bandit | Blight | Blight Bandit |  |
-| Blighted Bark-Shell | regular | Reptile | Turtle | Blighted | Blighted Turtle |  |
-| Blighted Silk-Weaver | rare | Vermin | Spider | Blighted | Blighted Spider |  |
-| Blighting Hermit | rare | Humanoid | Wanderer | Blighting | Blighting Wanderer |  |
-| Bloated Castle Rat | regular | Beast | Rodent | Castle | Castle Rodent |  |
-| Blooted Broodmother | rare | Vermin | Spider | Bloated | Bloated Spider | Stavefejl i nuværende navn |
-| Blue-Winged Jay | regular | Bird | Songbird | Blue | Blue Songbird |  |
-| Bog-Trotter Scavenger | regular | Humanoid | Scavenger | Bog | Bog Scavenger |  |
-| Bramble-Back Weaver | regular | Vermin | Spider | Bramble | Bramble Spider |  |
-| Briar-Heart Behemoth | rare | Construct | Golem | Briar | Briar Golem |  |
-| Brier-Sprite Skirmisher | regular | Fey | Sprite | Brier | Brier Sprite |  |
-| Brine-Scarred Marauder | regular | Humanoid | Bandit | Brine | Brine Bandit |  |
-| Brine-Shell Pincher | regular | Aquatic | Crab | Brine | Brine Crab |  |
-| Bristle-Back Grouse | regular | Bird | Fowl | Bristle | Bristle Fowl |  |
-| Bristleback Shoat | regular | Beast | Boar | Bristleback | Bristleback Boar |  |
-| Camp Mastiff | regular | Beast | Hound | Camp | Camp Hound |  |
-| Canopy Striker | regular | Humanoid | Scout | Canopy | Canopy Scout |  |
-| Canyon Marauder | regular | Humanoid | Bandit | Canyon | Canyon Bandit |  |
-| Canyon Prowler | regular | Beast | Prowler | Canyon | Canyon Prowler |  |
-| Canyon Ravager Scout | regular | Humanoid | Scout | Canyon | Canyon Scout |  |
-| Carrion Vulture | regular | Bird | Vulture | Carrion | Carrion Vulture |  |
-| Catchpit Tormentor | regular | ? | ? |  | ? | Afklares |
-| Cavern Scavenger | regular | Humanoid | Scavenger | Cavern | Cavern Scavenger |  |
-| Cedar-Singe Fox | regular | Beast | Fox | Cedar | Cedar Fox |  |
-| Chained Prisoner | regular | Humanoid | Wanderer | Chained | Chained Wanderer |  |
-| Cinder-Crest Python | regular | Reptile | Serpent | Cinder | Cinder Serpent |  |
-| Cinder-Scale Serpent | regular | Reptile | Serpent | Cinder | Cinder Serpent |  |
-| Cinder-Shell Beetle | regular | Vermin | Beetle | Cinder | Cinder Beetle |  |
-| Cinder-Shell Scorpid | regular | Vermin | Scorpion | Cinder | Cinder Scorpion |  |
-| Cinder-Swift Bird | regular | Bird | Songbird | Cinder | Cinder Songbird |  |
-| Cloud-Leopard of the Rise | rare | Beast | Cat | Cloud | Cloud Cat |  |
-| Coast Guard Renegade | regular | Humanoid | Bandit | Coast | Coast Bandit |  |
-| Coast Gull | regular | Bird | Fowl | Coast | Coast Fowl |  |
-| Coastline Scavenger | regular | Humanoid | Scavenger | Coastline | Coastline Scavenger |  |
-| Copper-Feather Hawk | regular | Bird | Raptor | Copper | Copper Raptor |  |
-| Copper-Fur Vole | regular | Beast | Rodent | Copper | Copper Rodent |  |
-| Corrupted Royal Guard | rare | Humanoid | Soldier | Corrupted | Corrupted Soldier |  |
-| Corvane, the Silenced Maestro | boss | Humanoid | Performer | Corvane | Corvane | Boss: beholder eget navn |
-| Crag-Hoof Grazer | regular | Beast | Grazer | Crag | Crag Grazer |  |
-| Crag-Hopper Goat | regular | Beast | Goat | Crag | Crag Goat |  |
-| Crag-Shadow Wolf | regular | Beast | Wolf | Crag | Crag Wolf |  |
-| Crag-Stalker Bear | regular | Beast | Bear | Crag | Crag Bear |  |
-| Crag-Troll Wanderer | rare | Giantkin | Troll | Crag | Crag Troll |  |
-| Crazed Castaway | regular | Humanoid | Scavenger | Crazed | Crazed Scavenger |  |
-| Crazed Relic-Hunter | regular | Humanoid | Scavenger | Crazed | Crazed Scavenger |  |
-| Crimson-Feathered Strigid | regular | Bird | Owl | Crimson | Crimson Owl |  |
-| Crystal-Back Weaver | regular | Vermin | Spider | Crystal | Crystal Spider |  |
-| Curious Acolyte | regular | Humanoid | Cultist | Curious | Curious Cultist |  |
-| Dead Sentry | regular | Undead | Ghoul | Dead | Dead Ghoul |  |
-| Deep-Chitin Stalker | regular | Beast | Prowler | Deep | Deep Prowler |  |
-| Deep-Iron Sentinel | regular | Humanoid | Soldier | Deep | Deep Soldier |  |
-| Delirious Hermit | regular | Humanoid | Wanderer | Delirious | Delirious Wanderer |  |
-| Desperate Peasant | regular | Humanoid | Wanderer | Desperate | Desperate Wanderer |  |
-| Disgraced Standard-Bearer | regular | Humanoid | Soldier | Disgraced | Disgraced Soldier |  |
-| Distant Memory Flicker | regular | Spirit | Wraith | Distant | Distant Wraith |  |
-| Drowned Shambler | regular | Undead | Ghoul | Drowned | Drowned Ghoul |  |
-| Dry-Hoof Goat | regular | Beast | Goat | Dry | Dry Goat |  |
-| Dune-Stalker Scorpion | regular | Beast | Prowler | Dune | Dune Prowler |  |
-| Dusk-Fur Hyena | regular | Beast | Wolf | Dusk | Dusk Wolf |  |
-| Dust Elemental | regular | Elemental | Dust Elemental |  | Dust Elemental |  |
-| Dust-Adder | regular | Reptile | Serpent | Dust | Dust Serpent |  |
-| Dust-Choked Wraith outdoor | regular | Spirit | Wraith | Dust | Dust Wraith |  |
-| Dust-Coated Automaton | regular | Construct | Golem | Dust | Dust Golem |  |
-| Dust-Devil Elemental Rose | regular | Elemental | Dust Elemental |  | Dust Elemental |  |
-| Dust-Eater Beetle | regular | Vermin | Beetle | Dust | Dust Beetle |  |
-| Dust-Hopper | regular | Beast | Rodent | Dust | Dust Rodent |  |
-| Dust-Walker Scout | regular | Humanoid | Scout | Dust | Dust Scout |  |
-| Dust-Wing Vulture | regular | Bird | Vulture | Dust | Dust Vulture |  |
-| Ebon-Thorn Acolyte | regular | Humanoid | Cultist | Ebon | Ebon Cultist |  |
-| Echo-Bound Crusader | regular | ? | ? |  | ? | Afklares |
-| Echo-Hollow Creeper | regular | Plant | Creeper | Echo | Echo Creeper |  |
-| Echo-Pulse Warden | rare | Construct | Golem | Echo | Echo Golem |  |
-| Echo-Wraith | regular | Spirit | Wraith | Echo | Echo Wraith |  |
-| Echoing Flutist | regular | Humanoid | Performer | Echoing | Echoing Performer |  |
-| Echoing Lutenist | regular | Humanoid | Performer | Echoing | Echoing Performer |  |
-| Edge-Wood Fox | regular | Beast | Fox | Edge | Edge Fox |  |
-| Elder Flame-Guard | rare | Humanoid | Soldier | Flame | Flame Soldier |  |
-| Elderwood Stag | regular | Beast | Deer | Elderwood | Elderwood Deer |  |
-| Ember-Feather Owl | regular | Bird | Owl | Ember | Ember Owl |  |
-| Ember-Maned Stalker | regular | Beast | Prowler | Ember | Ember Prowler |  |
-| Emberspark Wisp | regular | Spirit | Wisp | Emberspark | Emberspark Wisp |  |
-| Enraged Sun-Gazer | rare | Reptile | Lizard | Sun | Sun Lizard |  |
-| Enthralled Dervish | regular | Humanoid | Performer | Enthralled | Enthralled Performer |  |
-| Enthralled Soprano | regular | Humanoid | Performer | Enthralled | Enthralled Performer |  |
-| Extinguished Soul | regular | Spirit | Wraith | Extinguished | Extinguished Wraith |  |
-| Faceless Woodsman | regular | Plant | Creeper | Faceless | Faceless Creeper |  |
-| Fallen Blackstone Knight | regular | Humanoid | Soldier | Fallen | Fallen Soldier |  |
-| Fen-Cutter Mudcrab | regular | Aquatic | Crab | Fen | Fen Crab |  |
-| Fen-Dweller Scavenger | regular | Humanoid | Scavenger | Fen | Fen Scavenger |  |
-| Feral Brass Scuttler | regular | Vermin | Beetle | Brass | Brass Beetle |  |
-| Feral Mourn-Boar | regular | Beast | Boar | Mourn | Mourn Boar |  |
-| Feral Sheep-Dog | regular | Beast | Hound | Sheep | Sheep Hound |  |
-| Fern-Crested Skink | regular | Reptile | Lizard | Fern | Fern Lizard |  |
-| Field Rat | regular | Beast | Rodent | Field | Field Rodent |  |
-| Flicker-Wing Midge Swarm | regular | Vermin | Swarm | Flicker | Flicker Swarm |  |
-| Flurry-Pounce Lynx | regular | Beast | Cat | Flurry | Flurry Cat |  |
-| Forest Lurker | regular | Plant | Creeper | Forest | Forest Creeper |  |
-| Forsworn Guard | regular | Humanoid | Soldier | Forsworn | Forsworn Soldier |  |
-| Frost-Bound Eyrie-Guard | regular | Bird | Raptor | Frost | Frost Raptor |  |
-| Frost-Peak Howler | regular | Beast | Wolf | Frost | Frost Wolf |  |
-| Frost-Peak Owl | regular | Bird | Owl | Frost | Frost Owl |  |
-| Frost-Stair Sentry | regular | Humanoid | Soldier | Frost | Frost Soldier |  |
-| Frost-Wool Ram | regular | Beast | Goat | Frost | Frost Goat |  |
-| Fungal Gatherer | regular | Humanoid | Laborer | Fungal | Fungal Laborer |  |
-| Gale-Crested Serpent | regular | Reptile | Serpent | Gale | Gale Serpent |  |
-| Gallows Alpha | rare | Beast | Prowler | Gallows | Gallows Prowler |  |
-| Gallows Hound | regular | Beast | Hound | Gallows | Gallows Hound |  |
-| Gargantuan Keystone Mask | regular | Construct | Golem | Keystone | Keystone Golem |  |
-| Ghost-Tail Eel | regular | Aquatic | Eel | Ghost | Ghost Eel |  |
-| Ghost-Tail Fox | regular | Beast | Fox | Ghost | Ghost Fox |  |
-| Giant Moss-Back Toad | rare | Reptile | Toad | Moss | Moss Toad |  |
-| Gilded Hart | rare | Beast | Deer | Gilded | Gilded Deer |  |
-| Gilded Meadow Stag | regular | Beast | Deer | Gilded | Gilded Deer |  |
-| Gilded Pheasant | regular | Bird | Fowl | Gilded | Gilded Fowl |  |
-| Gilded Sky-Sovereign | rare | Bird | Raptor | Gilded | Gilded Raptor |  |
-| Girdle-Stone Behemoth | rare | Construct | Golem | Girdle | Girdle Golem |  |
-| Glacial Monolith | rare | Construct | Golem | Glacial | Glacial Golem |  |
-| Glass-Eater Skitterer | regular | Vermin | Beetle | Glass | Glass Beetle |  |
-| Glass-Feather Owl | regular | Bird | Owl | Glass | Glass Owl |  |
-| Glass-Shard Weaver | regular | Vermin | Spider | Glass | Glass Spider |  |
-| Glass-Step Marauder | regular | Humanoid | Bandit | Glass | Glass Bandit |  |
-| Glass-Step Nanny | regular | ? | ? |  | ? | Afklares |
-| Glass-Wing Diver | regular | Bird | Songbird | Glass | Glass Songbird |  |
-| Glimmer-Seed Squirrel | regular | Beast | Rodent | Glimmer | Glimmer Rodent |  |
-| Glinting Jackal | regular | Beast | Wolf | Glinting | Glinting Wolf |  |
-| Gloom-Stalk Panther Bird | regular | Beast | Cat | Gloom | Gloom Cat |  |
-| Gloom-Stalker Scout | regular | Humanoid | Scout | Gloom | Gloom Scout |  |
-| Gloom-Stalker Widow | regular | Beast | Prowler | Gloom | Gloom Prowler |  |
-| Gnarl-Root Horror | rare | ? | ? |  | ? | Afklares |
-| Golden Mirage Spirit | rare | Spirit | Wraith | Golden | Golden Wraith |  |
-| Gossamer Drake | regular | Dragon | Drake | Gossamer | Gossamer Drake |  |
-| Gossamer Hare | rare | Beast | Hare | Gossamer | Gossamer Hare |  |
-| Grain-Thief Rodent | regular | Beast | Rodent | Grain | Grain Rodent |  |
-| Grand Stage-Warden | regular | Humanoid | Soldier | Stage | Stage Soldier |  |
-| Granite Crag-Leaper | regular | Beast | Grazer | Granite | Granite Grazer |  |
-| Granite Marmot | regular | Beast | Rodent | Granite | Granite Rodent |  |
-| Granite Outlaw | regular | Humanoid | Bandit | Granite | Granite Bandit |  |
-| Granite Scalers | regular | ? | ? |  | ? | Afklares |
-| Grass Viper | regular | Reptile | Serpent | Grass | Grass Serpent |  |
-| Grass-Weaver Spider | regular | Vermin | Spider | Grass | Grass Spider |  |
-| Grass-Whistle Raptor | regular | Bird | Raptor | Grass | Grass Raptor |  |
-| Grassland Barker Mammal | regular | Beast | Rodent | Grassland | Grassland Rodent |  |
-| Gravel-Skin Toad | rare | Reptile | Toad | Gravel | Gravel Toad |  |
-| Great Mottled Strigid | rare | Bird | Owl | Mottled | Mottled Owl |  |
-| Great Skerry Turtle | regular | Reptile | Turtle | Skerry | Skerry Turtle |  |
-| Great Sun-Basker | rare | Reptile | Lizard | Sun | Sun Lizard |  |
-| Great-Horn Oxen | regular | Beast | Ox |  | Ox |  |
-| Great-Horn ram | regular | Beast | Goat |  | Goat |  |
-| Great-Horned Grazer | regular | Beast | Grazer |  | Grazer |  |
-| Greater Soot-Ostrich | rare | Bird | Fowl | Soot | Soot Fowl |  |
-| Grey-Tuft Brawler | regular | Beast | Prowler | Grey | Grey Prowler |  |
-| Greywatch Huntmaster | rare | Humanoid | Scout | Greywatch | Greywatch Scout |  |
-| Greywatch Scout | regular | Humanoid | Scout | Greywatch | Greywatch Scout |  |
-| Greywatch Tracker | regular | Humanoid | Scout | Greywatch | Greywatch Scout |  |
-| Grothrik, King Beneath the Crags | boss | ? | ? |  | Grothrik | Afklares |
-| Haze-Scale Basilisk Vitriol | regular | Reptile | Serpent | Haze | Haze Serpent |  |
-| Hearthvale Ox | regular | Beast | Ox | Hearthvale | Hearthvale Ox |  |
-| Heath-Hound Pup | regular | Beast | Hound | Heath | Heath Hound |  |
-| High Warden of the Bastion | rare | Humanoid | Soldier | Warden | Warden Soldier |  |
-| High-Ledge Scavenger | regular | Humanoid | Scavenger |  | Scavenger |  |
-| Highland Caprine | regular | Beast | Goat | Highland | Highland Goat |  |
-| Highland Marauder | regular | Humanoid | Bandit | Highland | Highland Bandit |  |
-| Highland Moss-Creeper Larry | regular | Plant | Creeper | Highland | Highland Creeper |  |
-| Highland Ram | regular | Beast | Goat | Highland | Highland Goat |  |
-| Highway Reaver | regular | Humanoid | Bandit | Highway | Highway Bandit |  |
-| Hollow-Guard Veteran | rare | Humanoid | Soldier | Hollow | Hollow Soldier |  |
-| Hospice Acolyte | regular | Humanoid | Cultist | Hospice | Hospice Cultist |  |
-| Hospice Elder | regular | Humanoid | Cultist | Hospice | Hospice Cultist |  |
-| Ignis Colossus | boss | Construct | Golem | Ignis | Ignis Colossus | Boss: beholder eget navn |
-| Iron-Cursed Banshee | regular | Spirit | Wraith | Iron | Iron Wraith |  |
-| Iron-Shell Monarch | rare | Vermin | Beetle | Iron | Iron Beetle |  |
-| Ithrak Vaal, the Ashen Arcanist | boss | Humanoid | Scholar | Ithrak | Ithrak Vaal | Boss: beholder eget navn |
-| Ithram, the Unbound Scholar | boss | Humanoid | Scholar | Ithram | Ithram | Boss: beholder eget navn |
-| Keep Deserter | regular | Humanoid | Deserter | Keep | Keep Deserter |  |
-| Kelp-Strangle Viper | regular | Reptile | Serpent | Kelp | Kelp Serpent |  |
-| Khar-Zul the Unmoving | boss | ? | ? |  | Khar-Zul the Unmoving | Afklares |
-| King Aldric Vael, the Unbroken | boss | ? | ? |  | King Aldric Vael | Afklares |
-| King Pasture Goose | regular | Bird | Fowl | King | King Fowl |  |
-| Leaf-Lurker Stalker | regular | Beast | Prowler | Leaf | Leaf Prowler |  |
-| Ledge Ghoul | regular | Undead | Ghoul | Ledge | Ledge Ghoul |  |
-| Ledge Grazer | regular | Beast | Grazer | Ledge | Ledge Grazer |  |
-| Lesser Field Sprite | regular | Fey | Sprite | Field | Field Sprite |  |
-| Lingering Ash-Smith | regular | Humanoid | Laborer | Lingering | Lingering Laborer |  |
-| Lorebound Pilgrim | regular | Humanoid | Wanderer | Lorebound | Lorebound Wanderer |  |
-| Lost Amber Camel | regular | Beast | Camel | Lost | Lost Camel |  |
-| Lost Herder | regular | Humanoid | Wanderer | Lost | Lost Wanderer |  |
-| Lost Mariner Ghoul | rare | Undead | Ghoul | Lost | Lost Ghoul |  |
-| Lost Sentinel of the Thorn-Wall | rare | Humanoid | Soldier | Lost | Lost Soldier |  |
-| Lost Sentry of the Wall | regular | Humanoid | Soldier | Lost | Lost Soldier |  |
-| Lost Steppe-Shadow | regular | ? | ? |  | ? | Afklares |
-| Maelor Ashvein, the Far-Stalker | boss | Beast | Prowler | Maelor | Maelor Ashvein | Boss: beholder eget navn |
-| Marsh Skitterer | regular | Vermin | Beetle | Marsh | Marsh Beetle |  |
-| Marsh-Stalker Outlaw | regular | Humanoid | Bandit | Marsh | Marsh Bandit |  |
-| Master of Chronologies | regular | Humanoid | Scholar | Master | Master Scholar |  |
-| Master of the Silent Forge | rare | Humanoid | Scholar | Master | Master Scholar |  |
-| Meadow Finch | regular | Bird | Songbird | Meadow | Meadow Songbird |  |
-| Meadow Grazer | regular | Beast | Grazer | Meadow | Meadow Grazer |  |
-| Meadow Hummer | regular | Bird | Songbird | Meadow | Meadow Songbird |  |
-| Meadow Marauder | regular | Humanoid | Bandit | Meadow | Meadow Bandit |  |
-| Mimic-Spore Miffid | regular | Plant | Creeper | Mimic | Mimic Creeper |  |
-| Minor Gale-Drake | regular | Dragon | Drake | Gale | Gale Drake |  |
-| Mirage Fox | rare | Beast | Fox | Mirage | Mirage Fox |  |
-| Mire-Adder | regular | Reptile | Serpent | Mire | Mire Serpent |  |
-| Mire-Shell Crab | regular | Aquatic | Crab | Mire | Mire Crab |  |
-| Mist-Pelt Alpha | regular | Beast | Prowler | Mist | Mist Prowler |  |
-| Mist-Stalker Prowler | rare | Beast | Prowler | Mist | Mist Prowler |  |
-| Mocking-Thrush | regular | Bird | Songbird | Mocking | Mocking Songbird |  |
-| Moon-Stalking Prowler | rare | Beast | Prowler | Moon | Moon Prowler |  |
-| Moss-Back Panther | regular | Beast | Cat | Moss | Moss Cat |  |
-| Moss-Back Strider | regular | Beast | Grazer | Moss | Moss Grazer |  |
-| Mourn-Wood Apparition | regular | Spirit | Wraith | Mourn | Mourn Wraith |  |
-| Mourn-Wood Carrion Crow | regular | Bird | Crow | Mourn | Mourn Crow |  |
-| Mourn-Wood Deserter | regular | Humanoid | Deserter | Mourn | Mourn Deserter |  |
-| Mourn-Wood Hermit | regular | Humanoid | Wanderer | Mourn | Mourn Wanderer |  |
-| Mourn-Wood Sentinel | regular | Humanoid | Soldier | Mourn | Mourn Soldier |  |
-| Mourning Healer | regular | Humanoid | Cultist | Mourning | Mourning Cultist |  |
-| Needle-Hair Spider | regular | Vermin | Spider | Needle | Needle Spider |  |
-| Nomad Feather-Stalker | regular | Humanoid | Wanderer | Nomad | Nomad Wanderer |  |
-| Oak-Spinner Spider | regular | Vermin | Spider | Oak | Oak Spider |  |
-| Oathbound Knight | regular | Humanoid | Soldier | Oathbound | Oathbound Soldier |  |
-| Oathbound Knight-Captain | regular | Humanoid | Soldier | Oathbound | Oathbound Soldier |  |
-| Obsidian Forge Guardian | regular | Humanoid | Soldier | Obsidian | Obsidian Soldier |  |
-| Obsidian Golem Mote | regular | Construct | Golem | Obsidian | Obsidian Golem |  |
-| Obsidian Hexer | rare | Humanoid | Cultist | Obsidian | Obsidian Cultist |  |
-| Obsidian Initiate | regular | Humanoid | Cultist | Obsidian | Obsidian Cultist |  |
-| Obsidian Stalker | regular | Beast | Prowler | Obsidian | Obsidian Prowler |  |
-| Obsidian-Horn Rammax | regular | Beast | Goat | Obsidian | Obsidian Goat |  |
-| Old Scar-Hide | rare | Beast | Prowler | Scar | Scar Prowler |  |
-| Onyx-Stinger Alpha | rare | Vermin | Scorpion | Onyx | Onyx Scorpion |  |
-| Ooze-Tongue Newt | regular | Reptile | Lizard | Ooze | Ooze Lizard |  |
-| Orath Veyl, Keeper of the Turning Mind | boss | ? | ? |  | Orath Veyl | Afklares |
-| Pack Alpha Shadow-Fur | rare | Beast | Prowler | Shadow | Shadow Prowler |  |
-| Pale Deep-Wraith | regular | Spirit | Wraith | Pale | Pale Wraith |  |
-| Pale Dusk-Wing | regular | Bird | Songbird | Pale | Pale Songbird |  |
-| Pale Will-O-Wisp Flare | rare | Spirit | Wisp | Pale | Pale Wisp |  |
-| Pasture Crane | regular | Bird | Wader | Pasture | Pasture Wader |  |
-| Pasture Hare | regular | Beast | Hare | Pasture | Pasture Hare |  |
-| Pasture Poacher | regular | Humanoid | Bandit | Pasture | Pasture Bandit |  |
-| Pasture Prowler | regular | Beast | Prowler | Pasture | Pasture Prowler |  |
-| Pasture Skulker | regular | Beast | Prowler | Pasture | Pasture Prowler |  |
-| Pasture Vole | regular | Beast | Rodent | Pasture | Pasture Rodent |  |
-| Pasture Wolf | regular | Beast | Wolf | Pasture | Pasture Wolf |  |
-| Pasture Wolfbolt | regular | Beast | Wolf | Pasture | Pasture Wolf |  |
-| Peak-Crush Ancient | rare | Construct | Golem | Peak | Peak Golem |  |
-| Pensive Wanderer Mazara | regular | Humanoid | Wanderer | Pensive | Pensive Wanderer |  |
-| Plains Doe | regular | Beast | Deer | Plains | Plains Deer |  |
-| Plains Gopher | regular | Beast | Rodent | Plains | Plains Rodent |  |
-| Plains Hummer | regular | Bird | Songbird | Plains | Plains Songbird |  |
-| Prism-Back Skink | rare | Reptile | Lizard | Prism | Prism Lizard |  |
-| Puff-Ball Beetle | regular | Vermin | Beetle | Puff | Puff Beetle |  |
-| Rare Magma Apparition | rare | Spirit | Wraith | Magma | Magma Wraith |  |
-| Red-Crag Centipede | regular | Vermin | Beetle | Red | Red Beetle |  |
-| Red-Crested Vulture | regular | Bird | Vulture | Red | Red Vulture |  |
-| Red-Rock Stalker | regular | Beast | Prowler | Red | Red Prowler |  |
-| Rell Vane, the Third Cut | boss | ? | ? |  | Rell Vane | Afklares |
-| Resonant Pebble-Sprite | regular | Fey | Sprite | Resonant | Resonant Sprite |  |
-| Restless Condemned Spirit | regular | Spirit | Wraith | Restless | Restless Wraith |  |
-| Rift-Scale Serpent | regular | Reptile | Serpent | Rift | Rift Serpent |  |
-| Rock-Back Tortoise | regular | Reptile | Turtle | Rock | Rock Turtle |  |
-| Rock-Hopper Goat | regular | Beast | Goat | Rock | Rock Goat |  |
-| Root-Bound Bandit | regular | Humanoid | Bandit | Root | Root Bandit |  |
-| Root-Gatherer Elf | regular | Humanoid | Laborer | Root | Root Laborer |  |
-| Root-Wight Shade | regular | Spirit | Wraith | Root | Root Wraith |  |
-| Royal Crypt Warden | rare | Humanoid | Soldier | Crypt | Crypt Soldier |  |
-| Royal Crypt Warden | regular | Humanoid | Soldier | Crypt | Crypt Soldier |  |
-| Ruin Scribe | regular | Humanoid | Scholar | Ruin | Ruin Scholar |  |
-| Rusted Sentry-Golem | rare | Construct | Golem | Rusted | Rusted Golem |  |
-| Salt-Wing Osprey | regular | Bird | Raptor | Salt | Salt Raptor |  |
-| Saltwake Assassin | regular | Humanoid | Bandit | Saltwake | Saltwake Bandit |  |
-| Saltwake Gate-Warden | regular | Humanoid | Soldier | Saltwake | Saltwake Soldier |  |
-| Saltwake Lieutenant | rare | Humanoid | Soldier | Saltwake | Saltwake Soldier |  |
-| Sand-Gale Wisp | regular | Spirit | Wisp | Sand | Sand Wisp |  |
-| Sand-Skin Python | regular | Reptile | Serpent | Sand | Sand Serpent |  |
-| Sand-Spitter Skink | regular | Reptile | Lizard | Sand | Sand Lizard |  |
-| Scarland Marksman | regular | Humanoid | Scout | Scarland | Scarland Scout |  |
-| Scarland Ravager | regular | Beast | Prowler | Scarland | Scarland Prowler |  |
-| Scarland Sharpshooter | regular | Humanoid | Scout | Scarland | Scarland Scout |  |
-| Scarred Brush-Mauler Savage | regular | Beast | Prowler | Scarred | Scarred Prowler |  |
-| Scarred Steppe Sentinel Rose | rare | Humanoid | Soldier | Scarred | Scarred Soldier |  |
-| Scarred Tribesman | regular | Humanoid | Wanderer | Scarred | Scarred Wanderer |  |
-| Scorch-Runner Packling | regular | Beast | Prowler | Scorch | Scorch Prowler |  |
-| Scrap-Chitin Hunter | regular | Vermin | Beetle | Scrap | Scrap Beetle |  |
-| Scroll-Seeker Vade | rare | ? | ? |  | ? | Afklares |
-| Sentinel Mirage | rare | Humanoid | Soldier | Sentinel | Sentinel Soldier |  |
-| Ser Caldris, the Drowned Blade | boss | ? | ? |  | Ser Caldris | Afklares |
-| Shadow of the Stillpoint | rare | ? | ? |  | ? | Afklares |
-| Shadow-Bound Mastiff | regular | Beast | Hound | Shadow | Shadow Hound |  |
-| Shadow-Mane Doe | regular | Beast | Deer | Shadow | Shadow Deer |  |
-| Shadow-Pelt Ravager | regular | Beast | Prowler | Shadow | Shadow Prowler |  |
-| Shadow-Weaver Acolyte | regular | Humanoid | Cultist | Shadow | Shadow Cultist |  |
-| Shale-Viper Group | regular | Reptile | Serpent | Shale | Shale Serpent |  |
-| Shard-Bound Sentinel | regular | Humanoid | Soldier | Shard | Shard Soldier |  |
-| Sharp-Tooth Rat | regular | Beast | Rodent | Sharp | Sharp Rodent |  |
-| Shimmer-Skin Toad | regular | Reptile | Toad | Shimmer | Shimmer Toad |  |
-| Silent Row-Warden | regular | Humanoid | Soldier | Silent | Silent Soldier |  |
-| Silken Larva | regular | Vermin | Spider | Silken | Silken Spider |  |
-| Silt-Sucker Lamprey | regular | Aquatic | Eel | Silt | Silt Eel |  |
-| Silver-Dappled Stag | regular | Beast | Deer | Silver | Silver Deer |  |
-| Silver-Dust Wisp | regular | Spirit | Wisp | Silver | Silver Wisp |  |
-| Silver-Gaze Owl | regular | Bird | Owl | Silver | Silver Owl |  |
-| Silver-Horn Hart captive | regular | Beast | Deer | Silver | Silver Deer |  |
-| Silver-Pelt Stalker | regular | Beast | Prowler | Silver | Silver Prowler |  |
-| Silver-Tail Marmot | regular | Beast | Rodent | Silver | Silver Rodent |  |
-| Silverback Stalker | rare | Beast | Prowler | Silverback | Silverback Prowler |  |
-| Siren of the Peaks | regular | Spirit | Wraith | Siren | Siren Wraith |  |
-| Sister Veyra, the Drowned Saint | boss | Humanoid | Cultist | Sister | Sister Veyra | Boss: beholder eget navn |
-| Skeldrath, the Shattered Peak | boss | ? | ? |  | Skeldrath | Afklares |
-| Skerry Scavenger | regular | Humanoid | Scavenger | Skerry | Skerry Scavenger |  |
-| Skerry Snow-Hunter | regular | Humanoid | Scout | Skerry | Skerry Scout |  |
-| Slate-Wing Raptor | regular | Bird | Raptor | Slate | Slate Raptor |  |
-| Slate-Wing RaptorCode | regular | Bird | Raptor | Slate | Slate Raptor |  |
-| Snarling Stray | regular | Beast | Hound | Snarling | Snarling Hound |  |
-| Snow-Grizzly | regular | Beast | Bear | Snow | Snow Bear |  |
-| Snow-Leopard of the Glass-Step | regular | Beast | Cat | Snow | Snow Cat |  |
-| Sodden Drowner | regular | Undead | Ghoul | Sodden | Sodden Ghoul |  |
-| Sodden Ghoul | regular | Undead | Ghoul | Sodden | Sodden Ghoul |  |
-| Solenne, the Last Lamplighter | boss | ? | ? |  | Solenne | Afklares |
-| Soot-Feather Crane | regular | Bird | Wader | Soot | Soot Wader |  |
-| Soot-Feathered Crow | regular | Bird | Crow | Soot | Soot Crow |  |
-| Speckled Badger | regular | Beast | Badger | Speckled | Speckled Badger |  |
-| Stair-Runner Thug | regular | Humanoid | Bandit | Stair | Stair Bandit |  |
-| Star-Bound Thespian | rare | Humanoid | Performer | Star | Star Performer |  |
-| Static Lynx | regular | Beast | Cat | Static | Static Cat |  |
-| Steppe Scavenger | regular | Humanoid | Scavenger | Steppe | Steppe Scavenger |  |
-| Steppe Scavenger | regular | Humanoid | Scavenger | Steppe | Steppe Scavenger |  |
-| Steppe Scythe-Claw | regular | Beast | Prowler | Steppe | Steppe Prowler |  |
-| Steppe Sky-Slider | regular | Bird | Songbird | Steppe | Steppe Songbird |  |
-| Steppe Strider | regular | Beast | Grazer | Steppe | Steppe Grazer |  |
-| Steppe-Watcher Nomad | regular | Humanoid | Wanderer | Steppe | Steppe Wanderer |  |
-| Stillpoint Sentry | regular | Humanoid | Soldier | Stillpoint | Stillpoint Soldier |  |
-| Stilt-Walker Heron | regular | Bird | Wader | Stilt | Stilt Wader |  |
-| Stone-Reader Elder | regular | Humanoid | Cultist | Stone | Stone Cultist |  |
-| Stray Bull | regular | Beast | Hound | Stray | Stray Hound |  |
-| Sulfur-Back Tanker | regular | Vermin | Beetle | Sulfur | Sulfur Beetle |  |
-| Sun-Basker Skink | regular | Reptile | Lizard | Sun | Sun Lizard |  |
-| Sun-Basking Skink | regular | Reptile | Lizard | Sun | Sun Lizard |  |
-| Swift-Strike Viper | regular | Reptile | Serpent | Swift | Swift Serpent |  |
-| The Bell-Shell Matriarch | boss | Reptile | Turtle | Bell | The Bell-Shell Matriarch | Boss: beholder eget navn |
-| The Great White Hart | rare | Beast | Deer | White | White Deer |  |
-| The Hollowroot Warden | boss | Humanoid | Soldier | Hollowroot | The Hollowroot Warden | Boss: beholder eget navn |
-| The Kings Treasurer | regular | ? | ? |  | ? | Afklares |
-| The Mirelight Devourer | boss | ? | ? |  | The Mirelight Devourer | Afklares |
-| The Penitent King | boss | ? | ? |  | The Penitent King | Afklares |
-| The Rot-King of Hollow-Rib | boss | ? | ? |  | The Rot-King of Hollow-Rib | Afklares |
-| Thicket Kobold Scout | regular | Humanoid | Kobold | Thicket | Thicket Kobold |  |
-| Thicket Prowler | regular | Beast | Prowler | Thicket | Thicket Prowler |  |
-| Thicket Sentry | regular | Humanoid | Soldier | Thicket | Thicket Soldier |  |
-| Thicket Sharpshooter | regular | Humanoid | Scout | Thicket | Thicket Scout |  |
-| Thicket Trapper | regular | Humanoid | Scout | Thicket | Thicket Scout |  |
-| Thicket Wolf | regular | Beast | Wolf | Thicket | Thicket Wolf |  |
-| Thorn-Knit Blightgateman | regular | ? | ? |  | ? | Afklares |
-| Thorn-Stalker Widow | regular | Beast | Prowler | Thorn | Thorn Prowler |  |
-| Thorn-Wall Constrictor | regular | Reptile | Serpent | Thorn | Thorn Serpent |  |
-| Threshold Sentinel | regular | Humanoid | Soldier | Threshold | Threshold Soldier |  |
-| Thrum the Stone-King | boss | ? | ? |  | Thrum the Stone-King | Afklares |
-| Tidal Scribe | regular | Humanoid | Scholar | Tidal | Tidal Scholar |  |
-| Tide-Hunter Moray | rare | Aquatic | Eel | Tide | Tide Eel |  |
-| Toll-Keeper Thug | regular | Humanoid | Bandit | Toll | Toll Bandit |  |
-| Trench-Digger Badger | regular | Beast | Badger | Trench | Trench Badger |  |
-| Tunnel Champion | rare | Humanoid | Soldier | Tunnel | Tunnel Soldier |  |
-| Twilight Owl | regular | Bird | Owl | Twilight | Twilight Owl |  |
-| Tyz'Balabalaax, the Black Wyrm | boss | Dragon | Drake | Tyz'Balabalaax | Tyz'Balabalaax | Boss: beholder eget navn |
-| Undercrag Miner | regular | Humanoid | Laborer | Undercrag | Undercrag Laborer |  |
-| Undercrag Smith | regular | Humanoid | Laborer | Undercrag | Undercrag Laborer |  |
-| Undercrag Wolf-Handler | regular | Humanoid | Laborer | Undercrag | Undercrag Laborer |  |
-| Unmade Singularity | regular | ? | ? |  | ? | Afklares |
-| Vaeroth, the Sleeping Hoard | boss | ? | ? |  | Vaeroth | Afklares |
-| Vanguard of the Nightfall | rare | Humanoid | Soldier | Vanguard | Vanguard Soldier |  |
-| Varkhul, the Ashen Headsman | boss | ? | ? |  | Varkhul | Afklares |
-| Varneth Historian | regular | Humanoid | Scholar | Varneth | Varneth Scholar |  |
-| Vault Shadow-Stalker | regular | Beast | Prowler | Vault | Vault Prowler |  |
-| Vel’kaar, the Unbound Executioner | boss | ? | ? |  | Vel’kaar | Afklares |
-| Verbalis Warbler | regular | Bird | Songbird | Verbalis | Verbalis Songbird |  |
-| Verge Ember-Fox | regular | Beast | Fox | Verge | Verge Fox |  |
-| Verge Scavenger | regular | Humanoid | Scavenger | Verge | Verge Scavenger |  |
-| Verge Timberwolf | regular | Beast | Wolf | Verge | Verge Wolf |  |
-| Veteran of the Salt-Guard | rare | Humanoid | Soldier | of | of Soldier |  |
-| Vile-Vine Creeper Savage | regular | Plant | Creeper | Vile | Vile Creeper |  |
-| Void-Slasher Hound | regular | Beast | Hound | Void | Void Hound |  |
-| Void-Stitched Weaver | regular | Vermin | Spider | Void | Void Spider |  |
-| Votive Caretaker | regular | Humanoid | Cultist | Votive | Votive Cultist |  |
-| Wailing Grass-Wraith | regular | Spirit | Wraith | Wailing | Wailing Wraith |  |
-| Wall-Grip Creeper | regular | Plant | Creeper | Wall | Wall Creeper |  |
-| Wandering Ascetic | regular | Humanoid | Wanderer | Wandering | Wandering Wanderer |  |
-| Wandering Ash-Priest | regular | Humanoid | Cultist | Wandering | Wandering Cultist |  |
-| Warren Sentry | regular | Humanoid | Soldier | Warren | Warren Soldier |  |
-| Waste-Spitter Frill-Lizard | regular | Reptile | Lizard | Waste | Waste Lizard |  |
-| Wastes Coyote | regular | Beast | Wolf | Wastes | Wastes Wolf |  |
-| Wastes Drifter | regular | Humanoid | Wanderer | Wastes | Wastes Wanderer |  |
-| Wastes LookoutLocal Bandits | regular | Humanoid | Bandit | Wastes | Wastes Bandit |  |
-| Wayfaring Scholar | regular | Humanoid | Scholar | Wayfaring | Wayfaring Scholar |  |
-| Waylaid Deserter | regular | Humanoid | Deserter | Waylaid | Waylaid Deserter |  |
-| Waylaid Scoundrel | regular | Humanoid | Bandit | Waylaid | Waylaid Bandit |  |
-| Weary Pilgrim | regular | Humanoid | Wanderer | Weary | Weary Wanderer |  |
-| Weaver-in-the-Wind | regular | Vermin | Spider | Weaver | Weaver Spider |  |
-| Web-Cloaked Ravager | regular | Beast | Prowler | Web | Web Prowler |  |
-| Weeping Apparition | rare | Spirit | Wraith | Weeping | Weeping Wraith |  |
-| Whispering Midge Swarm | regular | Vermin | Swarm | Whispering | Whispering Swarm |  |
-| Whispering Outcast | regular | Humanoid | Wanderer | Whispering | Whispering Wanderer |  |
-| Whispering Stalker | regular | Beast | Prowler | Whispering | Whispering Prowler |  |
-| Wind-Sear Hermit | regular | Humanoid | Wanderer | Wind | Wind Wanderer |  |
-| Wooly Hill-Grazer | regular | Beast | Grazer | Wooly | Wooly Grazer |  |
-| Yrsa Rimefeather, the Gale-Huntress | boss | ? | ? |  | Yrsa Rimefeather | Afklares |
-| ZZ_COMBAT2_TEST_BOSS_SENTINEL | boss | Test | Test |  | ZZ_COMBAT2_TEST_BOSS_SENTINEL | Boss: beholder eget navn |
-| ZZ_COMBAT2_TEST_EQUAL_AGGRESSOR | regular | Test | Test |  | (testcreature, uændret) |  |
-| ZZ_COMBAT2_TEST_HIGH_BRUTE | rare | Test | Test |  | (testcreature, uændret) |  |
-| ZZ_COMBAT2_TEST_HIGH_SKIRMISHER | regular | Test | Test |  | (testcreature, uændret) |  |
-| ZZ_COMBAT2_TEST_LOW_AGGRESSOR | regular | Test | Test |  | (testcreature, uændret) |  |
-| ZZ_COMBAT2_TEST_LOW_PASSIVE | regular | Test | Test |  | (testcreature, uændret) |  |
-| Zhar’gorath, the Chain of Cinders | boss | ? | ? |  | Zhar’gorath | Afklares |
+“Forslag” betyder ikke godkendt eller implementeret. “Art afklares” betyder typisk, at visningsrollen er kendt, men racen ikke er. Bevarede særnavne er undtagelser fra generisk navngivning, ikke nye artsnavne. CSV-versionen indeholder også de fulde aktuelle beskrivelser og levelintervaller til din gennemgang.
+
+| Nuværende navn | Antal | Rank | Familie | Species | Variant | Foreslået navn | Vurdering / begrundelse |
+|---|---:|---|---|---|---|---|---|
+| Abyssal Arcanist | 1 | rare | Humanoid | Afklares | — | Mage | Art afklares. Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu. |
+| Abyssal Remnant | 1 | regular | Aberration | Eye Horror | — | Eye Horror | Forslag. Svævende masse af øjne og tænder: forslag Eye Horror, ikke Ghoul uden tegn på udødhed. |
+| Aelthir the Rootbound Seer | 1 | boss | Fey | Dryad | — | Aelthir the Rootbound Seer | Bevar navn; identitet foreslået. Hele individuelle navn bevares. Træbundet tidligere stifinder; Dryad er foreløbig fortolkning, ikke bekræftet race. |
+| Alpha Veldt-Cat | 1 | rare | Beast | Cat | — | Cat | Forslag. Fælles Cat-art; pels, miljø og magiske særtræk opretter ikke en variant i denne revision. |
+| Amber Wind-Serpent | 1 | regular | Reptile | Snake | — | Snake | Forslag.  |
+| Amber-Coil Viper | 1 | regular | Reptile | Snake | — | Snake | Forslag.  |
+| Amber-Pelt Ravager | 1 | regular | Beast | Afklares | — | Amber-Pelt Ravager | Afklares. Pattedyr med pels, men grundart ikke beskrevet. |
+| Amber-Tail Cougar | 1 | regular | Beast | Cat | — | Cat | Forslag. Fælles Cat-art; pels, miljø og magiske særtræk opretter ikke en variant i denne revision. |
+| Ancient Peak-Wisp | 1 | rare | Spirit | Wisp | — | Wisp | Forslag.  |
+| Ancient Plains-Crag | 1 | rare | Elemental | Earth Elemental | — | Earth Elemental | Afklares. Levende sten/krystal eller naturånd, ikke automatisk konstrueret Golem. Foreløbig naturfortolkning for Plains-Crag. |
+| Ancient Tusker-Gorgit | 1 | rare | Beast | Afklares | — | Ancient Tusker-Gorgit | Afklares. Forhistorisk dyr med stødtænder; Boar kan ikke bekræftes. |
+| Ancient Vault Sentry | 1 | regular | Construct | Automaton | — | Automaton | Forslag.  |
+| Ancient Verge Buck | 1 | regular | Beast | Deer | — | Deer | Forslag.  |
+| Animated Comic Mask | 1 | regular | Construct | Animated Mask | — | Animated Mask | Forslag. Masken er grundformen; Comic/Tragic skaber ikke artsopdeling. |
+| Animated Tragic Mask | 1 | regular | Construct | Animated Mask | — | Animated Mask | Forslag. Masken er grundformen; Comic/Tragic skaber ikke artsopdeling. |
+| Apex Shard-Cat | 1 | rare | Beast | Cat | — | Cat | Forslag. Fælles Cat-art; pels, miljø og magiske særtræk opretter ikke en variant i denne revision. |
+| Ash-Feather Vulture | 1 | regular | Bird | Vulture | — | Vulture | Forslag.  |
+| Ash-Walker Scavenger | 1 | regular | Humanoid | Afklares | — | Scavenger | Art afklares. Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu. |
+| Ashbound Gaoler | 2 | regular | Humanoid | Afklares | — | Guard | Art afklares. Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu. |
+| Ashen-Mist Stag | 1 | regular | Beast | Deer | — | Deer | Forslag.  |
+| Ashen-Rise Scavenger | 1 | regular | Humanoid | Afklares | — | Scavenger | Art afklares. Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu. |
+| Aureth, the Returning Flame | 1 | boss | Elemental | Fire Elemental | — | Aureth, the Returning Flame | Bevar navn; identitet foreslået. Hele individuelle navn bevares. Levende ild med genfødsel; Phoenix er muligt, men ikke sikkert nok til separat art. |
+| Azure-Tipped Hare | 1 | regular | Beast | Hare | — | Hare | Forslag.  |
+| Basalt-Scale Crawler | 1 | regular | Reptile | Lizard | — | Lizard | Forslag.  |
+| Blackstone Captain | 1 | rare | Undead | Skeleton | — | Skeleton | Forslag.  |
+| Blade-Carrying Usher | 1 | regular | Humanoid | Afklares | — | Usher | Art afklares. Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu. |
+| Blazing Hermit | 1 | regular | Humanoid | Afklares | — | Mage | Art afklares. Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu. |
+| Blight-Bound Reaver captive | 1 | regular | Plant | Blight | — | Blight | Forslag. Planteomdannet humanoid; Blight er forslag til genkendelig fantasy-grundform, ikke en påstand om eksisterende art. |
+| Blighted Bark-Shell | 1 | regular | Spirit | Afklares | — | Spirit | Afklares. Skov-/jordbundet ånd; præcis grundform afklares, ikke automatisk Turtle eller særskilt områdeart. |
+| Blighted Silk-Weaver | 1 | rare | Fey | Dryad | — | Dryad | Forslag. Beskrivelsen siger dryad; ikke Spider trods Silk-Weaver i navnet. |
+| Blighting Hermit | 1 | rare | Humanoid | Afklares | — | Druid | Art afklares. Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu. |
+| Bloated Castle Rat | 3 | regular | Beast | Rat | — | Rat | Forslag.  |
+| Blooted Broodmother | 1 | rare | Arthropod | Spider | — | Spider | Forslag.  |
+| Blue-Winged Jay | 1 | regular | Bird | Jay | — | Jay | Forslag.  |
+| Bog-Trotter Scavenger | 1 | regular | Humanoid | Afklares | — | Scavenger | Art afklares. Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu. |
+| Bramble-Back Weaver | 1 | regular | Arthropod | Spider | — | Spider | Forslag.  |
+| Briar-Heart Behemoth | 1 | rare | Plant | Treant | — | Treant | Forslag. Animeret træ/rodfysik; foreslået fælles Treant-art, ikke Golem alene på grund af størrelse. |
+| Brier-Sprite Skirmisher | 1 | regular | Fey | Sprite | — | Sprite | Forslag.  |
+| Brine-Scarred Marauder | 1 | regular | Humanoid | Afklares | — | Bandit | Art afklares. Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu. |
+| Brine-Shell Pincher | 1 | regular | Arthropod | Crab | — | Crab | Forslag.  |
+| Bristle-Back Grouse | 1 | regular | Bird | Grouse | — | Grouse | Forslag.  |
+| Bristleback Shoat | 2 | regular | Beast | Boar | — | Boar | Forslag.  |
+| Camp Mastiff | 1 | regular | Beast | Hound | — | Hound | Forslag.  |
+| Canopy Striker | 1 | regular | Humanoid | Afklares | — | Scout | Art afklares. Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu. |
+| Canyon Marauder | 1 | regular | Humanoid | Afklares | — | Bandit | Art afklares. Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu. |
+| Canyon Prowler | 1 | regular | Beast | Afklares | — | Canyon Prowler | Afklares. Rovdyr, men ingen faktisk art. |
+| Canyon Ravager Scout | 1 | regular | Humanoid | Afklares | — | Scout | Art afklares. Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu. |
+| Carrion Vulture | 1 | regular | Bird | Vulture | — | Vulture | Forslag.  |
+| Catchpit Tormentor | 1 | regular | Humanoid | Goblin | — | Goblin | Forslag. Goblins udtrykkeligt beskrevet; Tormentor er rolle, ikke art. |
+| Cavern Scavenger | 1 | regular | Humanoid | Goblin | — | Scavenger | Forslag. Rolle er visningsnavn, ikke Species. Arten fremgår af beskrivelsen. |
+| Cedar-Singe Fox | 1 | regular | Beast | Fox | — | Fox | Forslag.  |
+| Chained Prisoner | 2 | regular | Humanoid | Afklares | — | Prisoner | Art afklares. Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu. |
+| Cinder-Crest Python | 1 | regular | Reptile | Snake | — | Snake | Forslag.  |
+| Cinder-Scale Serpent | 1 | regular | Reptile | Snake | — | Snake | Forslag.  |
+| Cinder-Shell Beetle | 1 | regular | Arthropod | Beetle | — | Beetle | Forslag.  |
+| Cinder-Shell Scorpid | 1 | regular | Arthropod | Scorpion | — | Scorpion | Forslag.  |
+| Cinder-Swift Bird | 1 | regular | Bird | Afklares | — | Bird | Afklares. Fugl bekræftet, præcis art mangler. Bird er midlertidigt visningsforslag, ikke en ny art. |
+| Cloud-Leopard of the Rise | 1 | rare | Beast | Cat | — | Cat | Forslag. Fælles Cat-art; pels, miljø og magiske særtræk opretter ikke en variant i denne revision. |
+| Coast Guard Renegade | 1 | regular | Humanoid | Afklares | — | Bandit | Art afklares. Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu. |
+| Coast Gull | 1 | regular | Bird | Gull | — | Gull | Forslag.  |
+| Coastline Scavenger | 1 | regular | Humanoid | Afklares | — | Scavenger | Art afklares. Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu. |
+| Copper-Feather Hawk | 1 | regular | Bird | Hawk | — | Hawk | Forslag.  |
+| Copper-Fur Vole | 1 | regular | Beast | Vole | — | Vole | Forslag.  |
+| Corrupted Royal Guard | 2 | rare | Humanoid | Afklares | — | Guard | Art afklares. Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu. |
+| Corvane, the Silenced Maestro | 1 | boss | Humanoid | Afklares | — | Corvane, the Silenced Maestro | Bevar navn; identitet afklares. Hele individuelle navn bevares. Dirigentens race og levende/udød-status er uklare. |
+| Crag-Hoof Grazer | 1 | regular | Beast | Goat | — | Goat | Forslag.  |
+| Crag-Hopper Goat | 1 | regular | Beast | Goat | — | Goat | Forslag.  |
+| Crag-Shadow Wolf | 1 | regular | Beast | Wolf | — | Wolf | Forslag.  |
+| Crag-Stalker Bear | 1 | regular | Beast | Bear | — | Bear | Forslag.  |
+| Crag-Troll Wanderer | 1 | rare | Giantkin | Troll | — | Troll | Forslag.  |
+| Crazed Castaway | 1 | regular | Humanoid | Afklares | — | Castaway | Art afklares. Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu. |
+| Crazed Relic-Hunter | 1 | regular | Humanoid | Afklares | — | Mage | Art afklares. Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu. |
+| Crimson-Feathered Strigid | 1 | regular | Bird | Owl | — | Owl | Forslag. Owl som grundart; den spektrale Glass-Feather Owl kræver senere miljøreview, ikke automatisk ny art. |
+| Crystal-Back Weaver | 1 | regular | Arthropod | Spider | — | Spider | Forslag.  |
+| Curious Acolyte | 1 | regular | Humanoid | Afklares | — | Scholar | Art afklares. Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu. |
+| Dead Sentry | 3 | regular | Undead | Skeleton | — | Skeleton | Forslag.  |
+| Deep-Chitin Stalker | 1 | regular | Arthropod | Spider | — | Spider | Forslag.  |
+| Deep-Iron Sentinel | 1 | regular | Humanoid | Dwarf | — | Guard | Forslag. Rolle er visningsnavn, ikke Species. Arten fremgår af beskrivelsen. |
+| Delirious Hermit | 1 | regular | Humanoid | Afklares | — | Hermit | Art afklares. Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu. |
+| Desperate Peasant | 1 | regular | Humanoid | Afklares | — | Bandit | Art afklares. Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu. |
+| Disgraced Standard-Bearer | 2 | regular | Spirit | Ghost | — | Ghost | Forslag.  |
+| Distant Memory Flicker | 1 | regular | Spirit | Wisp | — | Wisp | Forslag.  |
+| Drowned Shambler | 1 | regular | Undead | Zombie | — | Zombie | Forslag. Gående genoplivet lig; Ghoul/Zombie bør afklares ved senere lore-review, her foreslås Zombie efter beskrivelsen. |
+| Dry-Hoof Goat | 1 | regular | Beast | Goat | — | Goat | Forslag.  |
+| Dune-Stalker Scorpion | 1 | regular | Arthropod | Scorpion | — | Scorpion | Forslag.  |
+| Dusk-Fur Hyena | 1 | regular | Beast | Hyena | — | Hyena | Forslag.  |
+| Dust Elemental | 1 | regular | Elemental | Air Elemental | — | Air Elemental | Forslag. Luft/støv/vind er substans, ikke område eller rank. Air Elemental er grundformen; ingen Dust/Sand-variant oprettet. |
+| Dust-Adder | 1 | regular | Reptile | Snake | — | Snake | Forslag.  |
+| Dust-Choked Wraith outdoor | 1 | regular | Spirit | Wraith | — | Wraith | Forslag. Malevolent spirit er beskrevet; outdoor og Dust er ikke art eller variant. |
+| Dust-Coated Automaton | 1 | regular | Construct | Automaton | — | Automaton | Forslag.  |
+| Dust-Devil Elemental Rose | 1 | regular | Elemental | Air Elemental | — | Air Elemental | Forslag. Luft/støv/vind er substans, ikke område eller rank. Air Elemental er grundformen; ingen Dust/Sand-variant oprettet. |
+| Dust-Eater Beetle | 1 | regular | Arthropod | Beetle | — | Beetle | Forslag.  |
+| Dust-Hopper | 1 | regular | Beast | Afklares | — | Dust-Hopper | Afklares. Gnaver, men præcis art mangler. |
+| Dust-Walker Scout | 1 | regular | Humanoid | Afklares | — | Scout | Art afklares. Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu. |
+| Dust-Wing Vulture | 1 | regular | Bird | Vulture | — | Vulture | Forslag.  |
+| Ebon-Thorn Acolyte | 1 | regular | Humanoid | Afklares | — | Cultist | Art afklares. Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu. |
+| Echo-Bound Crusader | 1 | regular | Afklares | Afklares | — | Echo-Bound Crusader | Afklares. Knight med stenfuseret rustning; levende, undead eller construct er uklart. |
+| Echo-Hollow Creeper | 1 | regular | Afklares | Afklares | — | Echo-Hollow Creeper | Afklares. Blind beast; navnet Creeper er ikke evidens for en plante. |
+| Echo-Pulse Warden | 1 | rare | Construct | Automaton | — | Automaton | Forslag.  |
+| Echo-Wraith | 1 | regular | Spirit | Ghost | — | Ghost | Forslag.  |
+| Echoing Flutist | 1 | regular | Spirit | Ghost | — | Ghost | Forslag.  |
+| Echoing Lutenist | 1 | regular | Spirit | Ghost | — | Ghost | Forslag.  |
+| Edge-Wood Fox | 1 | regular | Beast | Fox | — | Fox | Forslag.  |
+| Elder Flame-Guard | 1 | rare | Humanoid | Afklares | — | Guard | Art afklares. Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu. |
+| Elderwood Stag | 1 | regular | Beast | Deer | — | Deer | Forslag.  |
+| Ember-Feather Owl | 1 | regular | Bird | Owl | — | Owl | Forslag. Owl som grundart; den spektrale Glass-Feather Owl kræver senere miljøreview, ikke automatisk ny art. |
+| Ember-Maned Stalker | 1 | regular | Beast | Afklares | — | Ember-Maned Stalker | Afklares. Pelsklædt rovdyr er beskrevet, men ingen sikker grundart; nuværende navn beholdes. |
+| Emberspark Wisp | 1 | regular | Elemental | Fire Elemental | — | Fire Elemental | Forslag.  |
+| Enraged Sun-Gazer | 1 | rare | Afklares | Afklares | — | Enraged Sun-Gazer | Afklares. Sun-Gazer uden grundart i beskrivelsen. |
+| Enthralled Dervish | 1 | regular | Humanoid | Afklares | — | Dancer | Art afklares. Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu. |
+| Enthralled Soprano | 1 | regular | Humanoid | Afklares | — | Singer | Art afklares. Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu. |
+| Extinguished Soul | 1 | regular | Spirit | Ghost | — | Ghost | Forslag.  |
+| Faceless Woodsman | 1 | regular | Plant | Blight | — | Blight | Forslag. Planteomdannet humanoid; Blight er forslag til genkendelig fantasy-grundform, ikke en påstand om eksisterende art. |
+| Fallen Blackstone Knight | 6 | regular | Undead | Skeleton | — | Skeleton | Forslag.  |
+| Fen-Cutter Mudcrab | 1 | regular | Arthropod | Crab | — | Crab | Forslag.  |
+| Fen-Dweller Scavenger | 1 | regular | Humanoid | Afklares | — | Scavenger | Art afklares. Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu. |
+| Feral Brass Scuttler | 1 | regular | Construct | Automaton | — | Automaton | Forslag.  |
+| Feral Mourn-Boar | 1 | regular | Beast | Boar | — | Boar | Forslag.  |
+| Feral Sheep-Dog | 1 | regular | Beast | Hound | — | Hound | Forslag.  |
+| Fern-Crested Skink | 1 | regular | Reptile | Lizard | — | Lizard | Forslag.  |
+| Field Rat | 1 | regular | Beast | Rat | — | Rat | Forslag.  |
+| Flicker-Wing Midge Swarm | 1 | regular | Arthropod | Midge | — | Midge Swarm | Forslag. En sværm er en visnings-/mødeform; grundarten er Midge, ikke Swarm. |
+| Flurry-Pounce Lynx | 1 | regular | Beast | Cat | — | Cat | Forslag. Fælles Cat-art; pels, miljø og magiske særtræk opretter ikke en variant i denne revision. |
+| Forest Lurker | 1 | regular | Humanoid | Afklares | — | Deserter | Art afklares. Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu. |
+| Forsworn Guard | 1 | regular | Spirit | Ghost | — | Ghost | Forslag.  |
+| Frost-Bound Eyrie-Guard | 1 | regular | Bird | Eagle | — | Eagle | Forslag.  |
+| Frost-Peak Howler | 1 | regular | Beast | Wolf | — | Wolf | Forslag.  |
+| Frost-Peak Owl | 2 | regular | Bird | Owl | — | Owl | Forslag. Owl som grundart; den spektrale Glass-Feather Owl kræver senere miljøreview, ikke automatisk ny art. |
+| Frost-Stair Sentry | 1 | regular | Humanoid | Afklares | — | Scout | Art afklares. Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu. |
+| Frost-Wool Ram | 1 | regular | Beast | Sheep | — | Ram | Forslag. Ram er visningsnavn; grundarten Sheep samler væddere og øvrige får i samme fremtidige Familiarity. |
+| Fungal Gatherer | 1 | regular | Humanoid | Afklares | — | Gatherer | Art afklares. Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu. |
+| Gale-Crested Serpent | 1 | regular | Reptile | Snake | — | Snake | Forslag.  |
+| Gallows Alpha | 1 | rare | Beast | Hound | — | Hound | Forslag. Fire hoveder er beskrevet; Hound som fælles grundart, ikke en rank-bestemt ny art. |
+| Gallows Hound | 2 | regular | Undead | Hound | — | Undead Hound | Forslag. Mindst én beskrivelse siger skelet-hund. Samme Hound-grundidentitet som levende hunde; oprindelse må ikke alene kræve ny arts-Familiarity. Beskrivelserne varierer; afklar ved område-review. |
+| Gargantuan Keystone Mask | 1 | regular | Construct | Animated Mask | — | Animated Mask | Forslag. Masken er grundformen; Comic/Tragic skaber ikke artsopdeling. |
+| Ghost-Tail Eel | 1 | regular | Fish | Eel | — | Eel | Forslag.  |
+| Ghost-Tail Fox | 1 | regular | Beast | Fox | — | Fox | Forslag.  |
+| Giant Moss-Back Toad | 1 | rare | Amphibian | Toad | — | Toad | Forslag.  |
+| Gilded Hart | 1 | rare | Beast | Deer | — | Deer | Forslag.  |
+| Gilded Meadow Stag | 1 | regular | Beast | Deer | — | Deer | Forslag.  |
+| Gilded Pheasant | 1 | regular | Bird | Pheasant | — | Pheasant | Forslag.  |
+| Gilded Sky-Sovereign | 1 | rare | Bird | Afklares | — | Bird | Afklares. Fugl bekræftet, præcis art mangler. Bird er midlertidigt visningsforslag, ikke en ny art. |
+| Girdle-Stone Behemoth | 1 | rare | Construct | Golem | — | Golem | Forslag.  |
+| Glacial Monolith | 1 | rare | Elemental | Ice Elemental | — | Ice Elemental | Forslag. Is/rim er beskrevet som selve substansen; Ice Elemental er tematisk grundform, ikke level-variant. |
+| Glass-Eater Skitterer | 1 | regular | Reptile | Lizard | — | Lizard | Forslag.  |
+| Glass-Feather Owl | 1 | regular | Bird | Owl | — | Owl | Forslag. Owl som grundart; den spektrale Glass-Feather Owl kræver senere miljøreview, ikke automatisk ny art. |
+| Glass-Shard Weaver | 1 | regular | Elemental | Earth Elemental | — | Earth Elemental | Forslag. Levende sten/krystal eller naturånd, ikke automatisk konstrueret Golem. Foreløbig naturfortolkning for Plains-Crag. |
+| Glass-Step Marauder | 1 | regular | Humanoid | Afklares | — | Bandit | Art afklares. Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu. |
+| Glass-Step Nanny | 1 | regular | Beast | Goat | — | Goat | Forslag.  |
+| Glass-Wing Diver | 1 | regular | Bird | Eagle | — | Eagle | Forslag.  |
+| Glimmer-Seed Squirrel | 1 | regular | Beast | Squirrel | — | Squirrel | Forslag.  |
+| Glinting Jackal | 1 | regular | Beast | Jackal | — | Jackal | Forslag.  |
+| Gloom-Stalk Panther Bird | 1 | regular | Beast | Cat | — | Cat | Forslag. Fælles Cat-art; pels, miljø og magiske særtræk opretter ikke en variant i denne revision. |
+| Gloom-Stalker Scout | 1 | regular | Humanoid | Elf | — | Scout | Forslag. Rolle er visningsnavn, ikke Species. Arten fremgår af beskrivelsen. |
+| Gloom-Stalker Widow | 1 | regular | Arthropod | Spider | — | Spider | Forslag.  |
+| Gnarl-Root Horror | 1 | rare | Plant | Treant | — | Treant | Forslag. Animeret træ/rodfysik; foreslået fælles Treant-art, ikke Golem alene på grund af størrelse. |
+| Golden Mirage Spirit | 1 | rare | Spirit | Ghost | — | Ghost | Forslag.  |
+| Gossamer Drake | 1 | regular | Dragon | Dragon | — | Dragon | Forslag. Dragonet/Drake er her samme dragegrundart; størrelse alene skaber ikke arts-Familiarity. |
+| Gossamer Hare | 1 | rare | Beast | Hare | — | Hare | Forslag.  |
+| Grain-Thief Rodent | 1 | regular | Beast | Rat | — | Rat | Forslag.  |
+| Grand Stage-Warden | 1 | regular | Humanoid | Afklares | — | Usher | Art afklares. Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu. |
+| Granite Crag-Leaper | 1 | regular | Beast | Goat | — | Goat | Forslag.  |
+| Granite Marmot | 1 | regular | Beast | Marmot | — | Marmot | Forslag.  |
+| Granite Outlaw | 1 | regular | Humanoid | Afklares | — | Scout | Art afklares. Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu. |
+| Granite Scalers | 1 | regular | Reptile | Lizard | — | Lizard | Forslag.  |
+| Grass Viper | 1 | regular | Reptile | Snake | — | Snake | Forslag.  |
+| Grass-Weaver Spider | 1 | regular | Arthropod | Spider | — | Spider | Forslag.  |
+| Grass-Whistle Raptor | 1 | regular | Bird | Afklares | — | Raptor | Afklares. Rovfugl er bekræftet, men ingen mere præcis art; Raptor er et midlertidigt samlenavn, ikke en endelig Familiarity-art. |
+| Grassland Barker Mammal | 1 | regular | Beast | Coyote | — | Coyote | Forslag.  |
+| Gravel-Skin Toad | 1 | rare | Amphibian | Toad | — | Toad | Forslag.  |
+| Great Mottled Strigid | 1 | rare | Bird | Owl | — | Owl | Forslag. Owl som grundart; den spektrale Glass-Feather Owl kræver senere miljøreview, ikke automatisk ny art. |
+| Great Skerry Turtle | 1 | regular | Reptile | Turtle | — | Turtle | Forslag.  |
+| Great Sun-Basker | 1 | rare | Reptile | Lizard | — | Lizard | Forslag.  |
+| Great-Horn Oxen | 1 | regular | Beast | Cattle | — | Ox | Forslag. Ox er visningsnavn; fælles Cattle-art, ikke opdelt efter køn eller arbejdsrolle. |
+| Great-Horn ram | 1 | regular | Beast | Sheep | — | Ram | Forslag. Ram er visningsnavn; grundarten Sheep samler væddere og øvrige får i samme fremtidige Familiarity. |
+| Great-Horned Grazer | 1 | regular | Beast | Afklares | — | Great-Horned Grazer | Afklares. Hornet planteæder; Cattle/Sheep/Goat kan ikke skelnes. |
+| Greater Soot-Ostrich | 1 | rare | Bird | Ostrich | — | Ostrich | Forslag.  |
+| Grey-Tuft Brawler | 1 | regular | Beast | Sheep | — | Sheep | Forslag.  |
+| Greywatch Huntmaster | 1 | rare | Humanoid | Afklares | — | Officer | Art afklares. Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu. |
+| Greywatch Scout | 1 | regular | Humanoid | Afklares | — | Scout | Art afklares. Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu. |
+| Greywatch Tracker | 1 | regular | Humanoid | Afklares | — | Scout | Art afklares. Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu. |
+| Grothrik, King Beneath the Crags | 1 | boss | Humanoid | Goblin | — | Grothrik, King Beneath the Crags | Bevar navn; identitet foreslået. Hele individuelle navn bevares. Goblin udtrykkeligt beskrevet. |
+| Haze-Scale Basilisk Vitriol | 1 | regular | Reptile | Afklares | — | Haze-Scale Basilisk Vitriol | Bevar særnavn; forslag. Vitriol kan være særnavn og bevares. Basilisk i navnet, men beskrivelsen siger kun øgle; afklar grundarten. |
+| Hearthvale Ox | 1 | regular | Beast | Cattle | — | Ox | Forslag. Ox er visningsnavn; fælles Cattle-art, ikke opdelt efter køn eller arbejdsrolle. |
+| Heath-Hound Pup | 1 | regular | Beast | Hound | — | Hound | Forslag.  |
+| High Warden of the Bastion | 1 | rare | Humanoid | Afklares | — | Guard | Art afklares. Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu. |
+| High-Ledge Scavenger | 1 | regular | Humanoid | Afklares | — | Scavenger | Art afklares. Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu. |
+| Highland Caprine | 1 | regular | Beast | Goat | — | Goat | Forslag.  |
+| Highland Marauder | 1 | regular | Humanoid | Afklares | — | Bandit | Art afklares. Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu. |
+| Highland Moss-Creeper Larry | 1 | regular | Beast | Afklares | — | Highland Moss-Creeper Larry | Bevar særnavn; afklares. Hele individuelle navn bevares. Mospåklædt pattedyr, ikke en plante; Larry kan være individuelt navn. |
+| Highland Ram | 1 | regular | Beast | Sheep | — | Ram | Forslag. Ram er visningsnavn; grundarten Sheep samler væddere og øvrige får i samme fremtidige Familiarity. |
+| Highway Reaver | 1 | regular | Humanoid | Afklares | — | Bandit | Art afklares. Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu. |
+| Hollow-Guard Veteran | 1 | rare | Humanoid | Afklares | — | Guard | Art afklares. Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu. |
+| Hospice Acolyte | 1 | regular | Humanoid | Afklares | — | Monk | Art afklares. Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu. |
+| Hospice Elder | 1 | regular | Humanoid | Afklares | — | Priest | Art afklares. Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu. |
+| Ignis Colossus | 1 | boss | Construct | Golem | — | Ignis Colossus | Bevar navn; identitet foreslået. Hele individuelle navn bevares. Bundet panserskal og smeltet kerne; Golem er foreløbig, elemental er mulig. |
+| Iron-Cursed Banshee | 1 | regular | Spirit | Banshee | — | Banshee | Forslag.  |
+| Iron-Shell Monarch | 1 | rare | Arthropod | Crab | — | Crab | Forslag.  |
+| Ithrak Vaal, the Ashen Arcanist | 1 | boss | Humanoid | Afklares | — | Ithrak Vaal, the Ashen Arcanist | Bevar navn; identitet afklares. Hele individuelle navn bevares. Troldmand, ingen sikker race. |
+| Ithram, the Unbound Scholar | 1 | boss | Spirit | Ghost | — | Ithram, the Unbound Scholar | Bevar navn; identitet foreslået. Hele individuelle navn bevares. Spektral scholar er foreslået; afklar om han faktisk er død. |
+| Keep Deserter | 1 | regular | Humanoid | Afklares | — | Deserter | Art afklares. Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu. |
+| Kelp-Strangle Viper | 1 | regular | Reptile | Snake | — | Snake | Forslag.  |
+| Khar-Zul the Unmoving | 1 | boss | Beast | Afklares | — | Khar-Zul the Unmoving | Bevar navn; identitet afklares. Hele individuelle navn bevares. Pansret titandyr; skallen beviser ikke Turtle. |
+| King Aldric Vael, the Unbroken | 1 | boss | Humanoid | Human | — | King Aldric Vael, the Unbroken | Bevar navn; identitet foreslået. Hele individuelle navn bevares. Mand/konge beskrevet; Human er foreslået grundart. |
+| King Pasture Goose | 1 | regular | Bird | Goose | — | Goose | Forslag.  |
+| Leaf-Lurker Stalker | 1 | regular | Beast | Afklares | — | Leaf-Lurker Stalker | Afklares. Camoufleret rovdyr; ikke nok til Cat. |
+| Ledge Ghoul | 1 | regular | Undead | Ghoul | — | Ghoul | Forslag.  |
+| Ledge Grazer | 1 | regular | Afklares | Afklares | — | Ledge Grazer | Afklares. Stenskal, men biologisk art versus elemental er uklart. |
+| Lesser Field Sprite | 1 | regular | Fey | Sprite | — | Sprite | Forslag.  |
+| Lingering Ash-Smith | 1 | regular | Spirit | Ghost | — | Ghost | Forslag.  |
+| Lorebound Pilgrim | 1 | regular | Humanoid | Afklares | — | Pilgrim | Art afklares. Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu. |
+| Lost Amber Camel | 1 | regular | Beast | Camel | — | Camel | Forslag.  |
+| Lost Herder | 1 | regular | Humanoid | Afklares | — | Herder | Art afklares. Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu. |
+| Lost Mariner Ghoul | 1 | rare | Undead | Skeleton | — | Skeleton | Forslag.  |
+| Lost Sentinel of the Thorn-Wall | 1 | rare | Spirit | Ghost | — | Ghost | Forslag.  |
+| Lost Sentry of the Wall | 1 | regular | Undead | Skeleton | — | Skeleton | Forslag.  |
+| Lost Steppe-Shadow | 1 | regular | Spirit | Ghost | — | Ghost | Forslag.  |
+| Maelor Ashvein, the Far-Stalker | 1 | boss | Humanoid | Afklares | — | Maelor Ashvein, the Far-Stalker | Bevar navn; identitet afklares. Hele individuelle navn bevares. Huntmaster/archer, ikke et dyr; race ukendt. |
+| Marsh Skitterer | 1 | regular | Arthropod | Afklares | — | Insect | Afklares. Insekt bekræftet, men art ikke beskrevet. Larve/sværm/livsstadie må ikke skabe egen Familiarity-art. |
+| Marsh-Stalker Outlaw | 1 | regular | Humanoid | Afklares | — | Bandit | Art afklares. Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu. |
+| Master of Chronologies | 1 | regular | Humanoid | Afklares | — | Scholar | Art afklares. Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu. |
+| Master of the Silent Forge | 1 | rare | Construct | Automaton | — | Automaton | Forslag.  |
+| Meadow Finch | 1 | regular | Bird | Finch | — | Finch | Forslag.  |
+| Meadow Grazer | 1 | regular | Beast | Afklares | — | Meadow Grazer | Afklares. Lille planteæder uden præcis art. |
+| Meadow Hummer | 1 | regular | Arthropod | Afklares | — | Insect | Afklares. Insekt bekræftet, men art ikke beskrevet. Larve/sværm/livsstadie må ikke skabe egen Familiarity-art. |
+| Meadow Marauder | 1 | regular | Humanoid | Afklares | — | Bandit | Art afklares. Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu. |
+| Mimic-Spore Miffid | 1 | regular | Fungus | Fungus | — | Fungus | Forslag. Svampevæsen er ikke en plante. Fælles grundform; ingen art oprettet alene fra det opfundne ord Miffid. |
+| Minor Gale-Drake | 1 | regular | Elemental | Air Elemental | — | Air Elemental | Forslag. Luft/støv/vind er substans, ikke område eller rank. Air Elemental er grundformen; ingen Dust/Sand-variant oprettet. |
+| Mirage Fox | 1 | rare | Beast | Fox | — | Fox | Forslag.  |
+| Mire-Adder | 1 | regular | Reptile | Snake | — | Snake | Forslag.  |
+| Mire-Shell Crab | 1 | regular | Arthropod | Crab | — | Crab | Forslag.  |
+| Mist-Pelt Alpha | 1 | regular | Beast | Wolf | — | Wolf | Forslag.  |
+| Mist-Stalker Prowler | 1 | rare | Beast | Cat | — | Cat | Forslag. Fælles Cat-art; pels, miljø og magiske særtræk opretter ikke en variant i denne revision. |
+| Mocking-Thrush | 1 | regular | Bird | Thrush | — | Thrush | Forslag.  |
+| Moon-Stalking Prowler | 1 | rare | Beast | Cat | — | Cat | Forslag. Fælles Cat-art; pels, miljø og magiske særtræk opretter ikke en variant i denne revision. |
+| Moss-Back Panther | 1 | regular | Beast | Cat | — | Cat | Forslag. Fælles Cat-art; pels, miljø og magiske særtræk opretter ikke en variant i denne revision. |
+| Moss-Back Strider | 1 | regular | Bird | Afklares | — | Bird | Afklares. Fugl bekræftet, præcis art mangler. Bird er midlertidigt visningsforslag, ikke en ny art. |
+| Mourn-Wood Apparition | 1 | regular | Spirit | Ghost | — | Ghost | Forslag.  |
+| Mourn-Wood Carrion Crow | 1 | regular | Bird | Crow | — | Crow | Forslag.  |
+| Mourn-Wood Deserter | 1 | regular | Humanoid | Afklares | — | Scavenger | Art afklares. Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu. |
+| Mourn-Wood Hermit | 1 | regular | Humanoid | Afklares | — | Druid | Art afklares. Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu. |
+| Mourn-Wood Sentinel | 1 | regular | Humanoid | Elf | — | Guard | Forslag. Rolle er visningsnavn, ikke Species. Arten fremgår af beskrivelsen. |
+| Mourning Healer | 1 | regular | Humanoid | Afklares | — | Healer | Art afklares. Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu. |
+| Needle-Hair Spider | 1 | regular | Arthropod | Spider | — | Spider | Forslag.  |
+| Nomad Feather-Stalker | 1 | regular | Humanoid | Afklares | — | Scout | Art afklares. Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu. |
+| Oak-Spinner Spider | 1 | regular | Arthropod | Spider | — | Spider | Forslag.  |
+| Oathbound Knight | 3 | regular | Undead | Afklares | — | Undead Knight | Afklares. Beskrivelser spænder fra hul rustning til undead knight. Knight er rolle, ikke biologisk art: afklares inden arts-ID tildeles. |
+| Oathbound Knight-Captain | 1 | regular | Afklares | Afklares | — | Oathbound Knight-Captain | Afklares. Knight med stenfuseret rustning; oprindelse uklar. |
+| Obsidian Forge Guardian | 1 | regular | Construct | Golem | — | Golem | Forslag.  |
+| Obsidian Golem Mote | 1 | regular | Construct | Golem | — | Golem | Forslag.  |
+| Obsidian Hexer | 1 | rare | Humanoid | Goblin | — | Shaman | Forslag. Rolle er visningsnavn, ikke Species. Arten fremgår af beskrivelsen. |
+| Obsidian Initiate | 1 | regular | Humanoid | Elf | — | Initiate | Forslag. Rolle er visningsnavn, ikke Species. Arten fremgår af beskrivelsen. |
+| Obsidian Stalker | 1 | regular | Beast | Cat | — | Cat | Forslag. Fælles Cat-art; pels, miljø og magiske særtræk opretter ikke en variant i denne revision. |
+| Obsidian-Horn Rammax | 1 | regular | Beast | Goat | — | Goat | Forslag.  |
+| Old Scar-Hide | 1 | rare | Beast | Bear | — | Bear | Forslag.  |
+| Onyx-Stinger Alpha | 1 | rare | Arthropod | Scorpion | — | Scorpion | Forslag.  |
+| Ooze-Tongue Newt | 1 | regular | Amphibian | Salamander | — | Salamander | Forslag.  |
+| Orath Veyl, Keeper of the Turning Mind | 1 | boss | Humanoid | Afklares | — | Orath Veyl, Keeper of the Turning Mind | Bevar navn; identitet afklares. Hele individuelle navn bevares. Menneskelignende skikkelse, race ukendt. |
+| Pack Alpha Shadow-Fur | 1 | rare | Beast | Wolf | — | Wolf | Forslag.  |
+| Pale Deep-Wraith | 1 | regular | Spirit | Ghost | — | Ghost | Forslag.  |
+| Pale Dusk-Wing | 1 | regular | Arthropod | Moth | — | Moth | Forslag.  |
+| Pale Will-O-Wisp Flare | 1 | rare | Spirit | Wisp | — | Wisp | Forslag.  |
+| Pasture Crane | 1 | regular | Bird | Crane | — | Crane | Forslag.  |
+| Pasture Hare | 2 | regular | Beast | Hare | — | Hare | Forslag.  |
+| Pasture Poacher | 1 | regular | Humanoid | Afklares | — | Bandit | Art afklares. Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu. |
+| Pasture Prowler | 1 | regular | Humanoid | Afklares | — | Bandit | Art afklares. Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu. |
+| Pasture Skulker | 1 | regular | Humanoid | Afklares | — | Bandit | Art afklares. Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu. |
+| Pasture Vole | 1 | regular | Beast | Vole | — | Vole | Forslag.  |
+| Pasture Wolf | 1 | regular | Beast | Wolf | — | Wolf | Forslag.  |
+| Pasture Wolfbolt | 1 | regular | Beast | Wolf | — | Wolf | Forslag.  |
+| Peak-Crush Ancient | 1 | rare | Elemental | Earth Elemental | — | Earth Elemental | Forslag. Levende sten/krystal eller naturånd, ikke automatisk konstrueret Golem. Foreløbig naturfortolkning for Plains-Crag. |
+| Pensive Wanderer Mazara | 1 | regular | Humanoid | Afklares | — | Pensive Wanderer Mazara | Bevar særnavn; art afklares. Individuelt navn bevares; Pilgrim er rolle, ikke art. Race mangler. |
+| Plains Doe | 1 | regular | Beast | Deer | — | Deer | Forslag.  |
+| Plains Gopher | 1 | regular | Beast | Gopher | — | Gopher | Forslag.  |
+| Plains Hummer | 1 | regular | Arthropod | Bee | — | Bee | Forslag.  |
+| Prism-Back Skink | 1 | rare | Reptile | Lizard | — | Lizard | Forslag.  |
+| Puff-Ball Beetle | 1 | regular | Arthropod | Beetle | — | Beetle | Forslag.  |
+| Rare Magma Apparition | 1 | rare | Elemental | Fire Elemental | — | Fire Elemental | Forslag.  |
+| Red-Crag Centipede | 1 | regular | Arthropod | Centipede | — | Centipede | Forslag.  |
+| Red-Crested Vulture | 1 | regular | Bird | Vulture | — | Vulture | Forslag.  |
+| Red-Rock Stalker | 1 | regular | Beast | Afklares | — | Red-Rock Stalker | Afklares. Flokjæger uden artsbeskrivelse. |
+| Rell Vane, the Third Cut | 1 | boss | Humanoid | Afklares | — | Rell Vane, the Third Cut | Bevar navn; identitet afklares. Hele individuelle navn bevares. Navngiven snigmorder, race ukendt. |
+| Resonant Pebble-Sprite | 1 | regular | Elemental | Air Elemental | — | Air Elemental | Forslag. Luft/støv/vind er substans, ikke område eller rank. Air Elemental er grundformen; ingen Dust/Sand-variant oprettet. |
+| Restless Condemned Spirit | 3 | regular | Spirit | Ghost | — | Ghost | Forslag.  |
+| Rift-Scale Serpent | 1 | regular | Reptile | Snake | — | Snake | Forslag.  |
+| Rock-Back Tortoise | 1 | regular | Reptile | Turtle | — | Turtle | Forslag.  |
+| Rock-Hopper Goat | 1 | regular | Beast | Goat | — | Goat | Forslag.  |
+| Root-Bound Bandit | 1 | regular | Plant | Blight | — | Blight | Forslag. Planteomdannet humanoid; Blight er forslag til genkendelig fantasy-grundform, ikke en påstand om eksisterende art. |
+| Root-Gatherer Elf | 1 | regular | Humanoid | Elf | — | Gatherer | Forslag. Rolle er visningsnavn, ikke Species. Arten fremgår af beskrivelsen. |
+| Root-Wight Shade | 1 | regular | Spirit | Ghost | — | Ghost | Forslag.  |
+| Royal Crypt Warden | 1 | rare | Humanoid | Afklares | — | Guard | Art afklares. Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu. |
+| Royal Crypt Warden | 1 | regular | Humanoid | Afklares | — | Guard | Art afklares. Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu. |
+| Ruin Scribe | 1 | regular | Humanoid | Afklares | — | Scholar | Art afklares. Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu. |
+| Rusted Sentry-Golem | 1 | rare | Construct | Golem | — | Golem | Forslag.  |
+| Salt-Wing Osprey | 1 | regular | Bird | Osprey | — | Osprey | Forslag.  |
+| Saltwake Assassin | 1 | regular | Humanoid | Afklares | — | Assassin | Art afklares. Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu. |
+| Saltwake Gate-Warden | 1 | regular | Undead | Skeleton | — | Skeleton | Forslag.  |
+| Saltwake Lieutenant | 1 | rare | Humanoid | Afklares | — | Officer | Art afklares. Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu. |
+| Sand-Gale Wisp | 1 | regular | Elemental | Air Elemental | — | Air Elemental | Forslag. Luft/støv/vind er substans, ikke område eller rank. Air Elemental er grundformen; ingen Dust/Sand-variant oprettet. |
+| Sand-Skin Python | 1 | regular | Reptile | Snake | — | Snake | Forslag.  |
+| Sand-Spitter Skink | 1 | regular | Reptile | Lizard | — | Lizard | Forslag.  |
+| Scarland Marksman | 1 | regular | Humanoid | Afklares | — | Scout | Art afklares. Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu. |
+| Scarland Ravager | 1 | regular | Humanoid | Afklares | — | Bandit | Art afklares. Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu. |
+| Scarland Sharpshooter | 1 | regular | Humanoid | Goblin | — | Scout | Forslag. Rolle er visningsnavn, ikke Species. Arten fremgår af beskrivelsen. |
+| Scarred Brush-Mauler Savage | 1 | regular | Beast | Bear | — | Bear | Forslag.  |
+| Scarred Steppe Sentinel Rose | 1 | rare | Humanoid | Afklares | — | Scarred Steppe Sentinel Rose | Bevar særnavn; afklares. Hele individuelle navn bevares. Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu. |
+| Scarred Tribesman | 1 | regular | Humanoid | Afklares | — | Warrior | Art afklares. Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu. |
+| Scorch-Runner Packling | 1 | regular | Reptile | Lizard | — | Lizard | Forslag.  |
+| Scrap-Chitin Hunter | 1 | regular | Arthropod | Spider | — | Spider | Forslag.  |
+| Scroll-Seeker Vade | 1 | rare | Humanoid | Afklares | — | Scroll-Seeker Vade | Bevar særnavn; art afklares. Individuelt navn bevares; Scholar er rolle, ikke art. Race mangler. |
+| Sentinel Mirage | 1 | rare | Afklares | Afklares | — | Sentinel Mirage | Afklares. Fysisk rovdyrs-mirage; ophav og grundart uklare. |
+| Ser Caldris, the Drowned Blade | 1 | boss | Undead | Afklares | — | Ser Caldris, the Drowned Blade | Bevar navn; identitet afklares. Hele individuelle navn bevares. Død druknet ridder; præcis undead-grundform afklares. |
+| Shadow of the Stillpoint | 1 | rare | Spirit | Ghost | — | Ghost | Forslag.  |
+| Shadow-Bound Mastiff | 1 | regular | Beast | Hound | — | Hound | Forslag.  |
+| Shadow-Mane Doe | 1 | regular | Beast | Deer | — | Deer | Forslag.  |
+| Shadow-Pelt Ravager | 1 | regular | Beast | Wolf | — | Wolf | Forslag.  |
+| Shadow-Weaver Acolyte | 1 | regular | Humanoid | Afklares | — | Cultist | Art afklares. Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu. |
+| Shale-Viper Group | 1 | regular | Reptile | Snake | — | Snake | Forslag.  |
+| Shard-Bound Sentinel | 1 | regular | Construct | Golem | — | Golem | Forslag.  |
+| Sharp-Tooth Rat | 1 | regular | Beast | Rat | — | Rat | Forslag.  |
+| Shimmer-Skin Toad | 1 | regular | Amphibian | Toad | — | Toad | Forslag.  |
+| Silent Row-Warden | 1 | regular | Humanoid | Afklares | — | Usher | Art afklares. Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu. |
+| Silken Larva | 1 | regular | Arthropod | Afklares | — | Insect | Afklares. Insekt bekræftet, men art ikke beskrevet. Larve/sværm/livsstadie må ikke skabe egen Familiarity-art. |
+| Silt-Sucker Lamprey | 1 | regular | Fish | Lamprey | — | Lamprey | Forslag. Lamprey er ikke en ål; navnet og den leech-lignende beskrivelse understøtter særskilt art. |
+| Silver-Dappled Stag | 1 | regular | Beast | Deer | — | Deer | Forslag.  |
+| Silver-Dust Wisp | 1 | regular | Spirit | Wisp | — | Wisp | Forslag.  |
+| Silver-Gaze Owl | 1 | regular | Bird | Owl | — | Owl | Forslag. Owl som grundart; den spektrale Glass-Feather Owl kræver senere miljøreview, ikke automatisk ny art. |
+| Silver-Horn Hart captive | 1 | regular | Beast | Deer | — | Deer | Forslag.  |
+| Silver-Pelt Stalker | 1 | regular | Beast | Wolf | — | Wolf | Forslag.  |
+| Silver-Tail Marmot | 1 | regular | Beast | Marmot | — | Marmot | Forslag.  |
+| Silverback Stalker | 1 | rare | Beast | Wolf | — | Wolf | Forslag.  |
+| Siren of the Peaks | 1 | regular | Elemental | Air Elemental | — | Air Elemental | Forslag. Luft/støv/vind er substans, ikke område eller rank. Air Elemental er grundformen; ingen Dust/Sand-variant oprettet. |
+| Sister Veyra, the Drowned Saint | 1 | boss | Humanoid | Afklares | — | Sister Veyra, the Drowned Saint | Bevar navn; identitet afklares. Hele individuelle navn bevares. Healer og historie er kendt; race og undead-status ikke sikre. |
+| Skeldrath, the Shattered Peak | 1 | boss | Elemental | Earth Elemental | — | Skeldrath, the Shattered Peak | Bevar navn; identitet foreslået. Hele individuelle navn bevares. Bjerget selv bevæger sig; naturform, ikke en bygget maskine. |
+| Skerry Scavenger | 1 | regular | Humanoid | Afklares | — | Scavenger | Art afklares. Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu. |
+| Skerry Snow-Hunter | 1 | regular | Humanoid | Afklares | — | Scout | Art afklares. Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu. |
+| Slate-Wing Raptor | 1 | regular | Bird | Afklares | — | Raptor | Afklares. Rovfugl er bekræftet, men ingen mere præcis art; Raptor er et midlertidigt samlenavn, ikke en endelig Familiarity-art. |
+| Slate-Wing RaptorCode | 1 | regular | Bird | Eagle | — | Eagle | Forslag.  |
+| Snarling Stray | 1 | regular | Beast | Hound | — | Hound | Forslag.  |
+| Snow-Grizzly | 1 | regular | Beast | Bear | — | Bear | Forslag.  |
+| Snow-Leopard of the Glass-Step | 1 | regular | Beast | Cat | — | Cat | Forslag. Fælles Cat-art; pels, miljø og magiske særtræk opretter ikke en variant i denne revision. |
+| Sodden Drowner | 1 | regular | Undead | Zombie | — | Zombie | Forslag. Gående genoplivet lig; Ghoul/Zombie bør afklares ved senere lore-review, her foreslås Zombie efter beskrivelsen. |
+| Sodden Ghoul | 1 | regular | Undead | Zombie | — | Zombie | Forslag. Gående genoplivet lig; Ghoul/Zombie bør afklares ved senere lore-review, her foreslås Zombie efter beskrivelsen. |
+| Solenne, the Last Lamplighter | 1 | boss | Spirit | Ghost | — | Solenne, the Last Lamplighter | Bevar navn; identitet foreslået. Hele individuelle navn bevares. Translucent kvinde med stjålet lys; spektral fortolkning foreslået. |
+| Soot-Feather Crane | 1 | regular | Bird | Crane | — | Crane | Forslag.  |
+| Soot-Feathered Crow | 1 | regular | Bird | Crow | — | Crow | Forslag.  |
+| Speckled Badger | 1 | regular | Beast | Badger | — | Badger | Forslag.  |
+| Stair-Runner Thug | 1 | regular | Humanoid | Afklares | — | Bandit | Art afklares. Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu. |
+| Star-Bound Thespian | 1 | rare | Humanoid | Afklares | — | Performer | Art afklares. Performer er rolle; art og levende/spektral oprindelse afklares. |
+| Static Lynx | 1 | regular | Beast | Cat | — | Cat | Forslag. Fælles Cat-art; pels, miljø og magiske særtræk opretter ikke en variant i denne revision. |
+| Steppe Scavenger | 1 | regular | Humanoid | Afklares | — | Scavenger | Art afklares. Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu. |
+| Steppe Scavenger | 1 | regular | Humanoid | Afklares | — | Scavenger | Art afklares. Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu. |
+| Steppe Scythe-Claw | 1 | regular | Arthropod | Afklares | — | Insect | Afklares. Insekt bekræftet, men art ikke beskrevet. Larve/sværm/livsstadie må ikke skabe egen Familiarity-art. |
+| Steppe Sky-Slider | 1 | regular | Reptile | Snake | — | Feathered Snake | Forslag. Fjer og svævebevægelse er en konkret anatomisk forskel, ikke et områdesuffiks; fælles Snake-art, ingen separat Familiarity. |
+| Steppe Strider | 1 | regular | Humanoid | Afklares | — | Scout | Art afklares. Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu. |
+| Steppe-Watcher Nomad | 1 | regular | Bird | Afklares | — | Bird | Afklares. Fugl bekræftet, præcis art mangler. Bird er midlertidigt visningsforslag, ikke en ny art. |
+| Stillpoint Sentry | 1 | regular | Humanoid | Afklares | — | Guard | Art afklares. Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu. |
+| Stilt-Walker Heron | 1 | regular | Bird | Heron | — | Heron | Forslag.  |
+| Stone-Reader Elder | 1 | regular | Humanoid | Afklares | — | Scholar | Art afklares. Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu. |
+| Stray Bull | 1 | regular | Beast | Cattle | — | Bull | Forslag. Samme Cattle-art som Ox; køn skaber ikke separat Familiarity. |
+| Sulfur-Back Tanker | 1 | regular | Arthropod | Beetle | — | Beetle | Forslag.  |
+| Sun-Basker Skink | 1 | regular | Reptile | Lizard | — | Lizard | Forslag.  |
+| Sun-Basking Skink | 1 | regular | Reptile | Lizard | — | Lizard | Forslag.  |
+| Swift-Strike Viper | 1 | regular | Reptile | Snake | — | Snake | Forslag.  |
+| The Bell-Shell Matriarch | 1 | boss | Arthropod | Crab | — | The Bell-Shell Matriarch | Bevar navn; identitet foreslået. Hele individuelle navn bevares. Crustacean beskrevet; Crab foreslået, ikke Turtle. |
+| The Great White Hart | 1 | rare | Beast | Deer | — | The Great White Hart | Bevar særnavn; forslag. Legendarisk individuelt tilnavn bevares, selv om rank er rare; samme Deer-art. |
+| The Hollowroot Warden | 1 | boss | Plant | Treant | — | The Hollowroot Warden | Bevar navn; identitet foreslået. Hele individuelle navn bevares. Rod-/trækrop med gammel maske; Treant foreslået, ikke Humanoid Soldier. |
+| The Kings Treasurer | 1 | regular | Afklares | Afklares | — | The Kings Treasurer | Bevar særnavn; afklares. Hele individuelle navn bevares. Tom beskrivelse; bevar særlig titel. |
+| The Mirelight Devourer | 1 | boss | Afklares | Afklares | — | The Mirelight Devourer | Bevar navn; identitet afklares. Hele individuelle navn bevares. Vandlevende rovdyr med lyslokkemad; hverken fisk eller padde kan fastslås. |
+| The Penitent King | 1 | boss | Afklares | Afklares | — | The Penitent King | Bevar navn; identitet afklares. Hele individuelle navn bevares. Tom beskrivelse; hverken titel eller humanoid-markør er nok. |
+| The Rot-King of Hollow-Rib | 1 | boss | Undead | Giant | — | The Rot-King of Hollow-Rib | Bevar navn; identitet foreslået. Hele individuelle navn bevares. Udød giant står udtrykkeligt i beskrivelsen; Giant er grundidentitet, ikke rank. |
+| Thicket Kobold Scout | 1 | regular | Humanoid | Kobold | — | Kobold Scout | Forslag. Kobold er art, Scout er rolle; samme fremtidige arts-Familiarity som øvrige kobolds. |
+| Thicket Prowler | 1 | regular | Humanoid | Afklares | — | Scout | Art afklares. Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu. |
+| Thicket Sentry | 1 | regular | Humanoid | Afklares | — | Guard | Art afklares. Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu. |
+| Thicket Sharpshooter | 1 | regular | Humanoid | Afklares | — | Scout | Art afklares. Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu. |
+| Thicket Trapper | 1 | regular | Humanoid | Afklares | — | Trapper | Art afklares. Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu. |
+| Thicket Wolf | 1 | regular | Beast | Wolf | — | Wolf | Forslag.  |
+| Thorn-Knit Blightgateman | 1 | regular | Plant | Vine | — | Vine | Forslag.  |
+| Thorn-Stalker Widow | 1 | regular | Arthropod | Spider | — | Spider | Forslag.  |
+| Thorn-Wall Constrictor | 1 | regular | Plant | Vine | — | Vine | Forslag.  |
+| Threshold Sentinel | 1 | regular | Afklares | Afklares | — | Threshold Sentinel | Afklares. Røg-/silkeskikkelse, ingen bekræftet art. |
+| Thrum the Stone-King | 1 | boss | Giantkin | Troll | — | Thrum the Stone-King | Bevar navn; identitet foreslået. Hele individuelle navn bevares. Troll udtrykkeligt beskrevet. |
+| Tidal Scribe | 1 | regular | Humanoid | Afklares | — | Scholar | Art afklares. Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu. |
+| Tide-Hunter Moray | 1 | rare | Fish | Eel | — | Eel | Forslag.  |
+| Toll-Keeper Thug | 1 | regular | Humanoid | Afklares | — | Bandit | Art afklares. Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu. |
+| Trench-Digger Badger | 1 | regular | Beast | Badger | — | Badger | Forslag.  |
+| Tunnel Champion | 1 | rare | Humanoid | Goblin | — | Warrior | Forslag. Rolle er visningsnavn, ikke Species. Arten fremgår af beskrivelsen. |
+| Twilight Owl | 1 | regular | Bird | Owl | — | Owl | Forslag. Owl som grundart; den spektrale Glass-Feather Owl kræver senere miljøreview, ikke automatisk ny art. |
+| Tyz'Balabalaax, the Black Wyrm | 1 | boss | Dragon | Dragon | — | Tyz'Balabalaax, the Black Wyrm | Bevar navn; identitet foreslået. Hele individuelle navn bevares. Black dragon udtrykkeligt beskrevet. |
+| Undercrag Miner | 1 | regular | Humanoid | Goblin | — | Miner | Forslag. Rolle er visningsnavn, ikke Species. Arten fremgår af beskrivelsen. |
+| Undercrag Smith | 1 | regular | Humanoid | Goblin | — | Smith | Forslag. Rolle er visningsnavn, ikke Species. Arten fremgår af beskrivelsen. |
+| Undercrag Wolf-Handler | 1 | regular | Humanoid | Goblin | — | Wolf Handler | Forslag. Rolle er visningsnavn, ikke Species. Arten fremgår af beskrivelsen. |
+| Unmade Singularity | 1 | regular | Aberration | Afklares | — | Unmade Singularity | Bevar særnavn; afklares. Særlig entitetsidentitet bevares; raw unmaking energy, ikke nok til bestemt art. |
+| Vaeroth, the Sleeping Hoard | 1 | boss | Dragon | Dragon | — | Vaeroth, the Sleeping Hoard | Bevar navn; identitet foreslået. Hele individuelle navn bevares. Skæl, vinger og hoard understøtter Dragon. |
+| Vanguard of the Nightfall | 1 | rare | Humanoid | Elf | — | Guard | Forslag. Rolle er visningsnavn, ikke Species. Arten fremgår af beskrivelsen. |
+| Varkhul, the Ashen Headsman | 1 | boss | Humanoid | Afklares | — | Varkhul, the Ashen Headsman | Bevar navn; identitet afklares. Hele individuelle navn bevares. Executioner med rustning; ingen sikker race. |
+| Varneth Historian | 1 | regular | Humanoid | Afklares | — | Scholar | Art afklares. Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu. |
+| Vault Shadow-Stalker | 1 | regular | Afklares | Afklares | — | Vault Shadow-Stalker | Afklares. Skygge på loftet; humanoid-markør er ikke artsbevis. |
+| Vel’kaar, the Unbound Executioner | 1 | boss | Spirit | Wraith | — | Vel’kaar, the Unbound Executioner | Bevar navn; identitet foreslået. Hele individuelle navn bevares. Fleshless, drivende skikkelse; Wraith er foreløbig fortolkning. |
+| Verbalis Warbler | 1 | regular | Bird | Warbler | — | Warbler | Forslag.  |
+| Verge Ember-Fox | 1 | regular | Beast | Fox | — | Fox | Forslag.  |
+| Verge Scavenger | 1 | regular | Humanoid | Afklares | — | Scavenger | Art afklares. Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu. |
+| Verge Timberwolf | 2 | regular | Beast | Wolf | — | Wolf | Forslag.  |
+| Veteran of the Salt-Guard | 1 | rare | Humanoid | Afklares | — | Guard | Art afklares. Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu. |
+| Vile-Vine Creeper Savage | 1 | regular | Plant | Vine | — | Vine | Forslag.  |
+| Void-Slasher Hound | 1 | regular | Beast | Hound | — | Hound | Forslag.  |
+| Void-Stitched Weaver | 1 | regular | Arthropod | Spider | — | Spider | Forslag.  |
+| Votive Caretaker | 1 | regular | Humanoid | Afklares | — | Caretaker | Art afklares. Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu. |
+| Wailing Grass-Wraith | 1 | regular | Elemental | Air Elemental | — | Air Elemental | Forslag. Luft/støv/vind er substans, ikke område eller rank. Air Elemental er grundformen; ingen Dust/Sand-variant oprettet. |
+| Wall-Grip Creeper | 1 | regular | Plant | Vine | — | Vine | Forslag.  |
+| Wandering Ascetic | 1 | regular | Humanoid | Afklares | — | Nomad | Art afklares. Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu. |
+| Wandering Ash-Priest | 1 | regular | Humanoid | Afklares | — | Priest | Art afklares. Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu. |
+| Warren Sentry | 1 | regular | Humanoid | Goblin | — | Guard | Forslag. Rolle er visningsnavn, ikke Species. Arten fremgår af beskrivelsen. |
+| Waste-Spitter Frill-Lizard | 1 | regular | Reptile | Lizard | — | Lizard | Forslag.  |
+| Wastes Coyote | 1 | regular | Beast | Coyote | — | Coyote | Forslag.  |
+| Wastes Drifter | 1 | regular | Humanoid | Afklares | — | Outcast | Art afklares. Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu. |
+| Wastes LookoutLocal Bandits | 1 | regular | Humanoid | Afklares | — | Bandit | Art afklares. Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu. |
+| Wayfaring Scholar | 1 | regular | Humanoid | Afklares | — | Scholar | Art afklares. Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu. |
+| Waylaid Deserter | 1 | regular | Humanoid | Afklares | — | Bandit | Art afklares. Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu. |
+| Waylaid Scoundrel | 1 | regular | Humanoid | Afklares | — | Bandit | Art afklares. Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu. |
+| Weary Pilgrim | 1 | regular | Humanoid | Afklares | — | Pilgrim | Art afklares. Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu. |
+| Weaver-in-the-Wind | 1 | regular | Spirit | Ghost | — | Ghost | Forslag.  |
+| Web-Cloaked Ravager | 1 | regular | Beast | Wolf | — | Wolf | Forslag.  |
+| Weeping Apparition | 1 | rare | Spirit | Ghost | — | Ghost | Forslag.  |
+| Whispering Midge Swarm | 1 | regular | Arthropod | Midge | — | Midge Swarm | Forslag. En sværm er en visnings-/mødeform; grundarten er Midge, ikke Swarm. |
+| Whispering Outcast | 1 | regular | Humanoid | Afklares | — | Mage | Art afklares. Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu. |
+| Whispering Stalker | 1 | regular | Elemental | Air Elemental | — | Air Elemental | Forslag. Luft/støv/vind er substans, ikke område eller rank. Air Elemental er grundformen; ingen Dust/Sand-variant oprettet. |
+| Wind-Sear Hermit | 1 | regular | Humanoid | Afklares | — | Mage | Art afklares. Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu. |
+| Wooly Hill-Grazer | 1 | regular | Beast | Afklares | — | Wooly Hill-Grazer | Afklares. Stor græsæder; ikke nok til Goat/Sheep. |
+| Yrsa Rimefeather, the Gale-Huntress | 1 | boss | Humanoid | Afklares | — | Yrsa Rimefeather, the Gale-Huntress | Bevar navn; identitet afklares. Hele individuelle navn bevares. Navngiven huntress; race ikke angivet. |
+| Zhar’gorath, the Chain of Cinders | 1 | boss | Elemental | Fire Elemental | — | Zhar’gorath, the Chain of Cinders | Bevar navn; identitet foreslået. Hele individuelle navn bevares. Levende ild og skygge; demon er muligt, men ikke fastslået. |
+| ZZ_COMBAT2_TEST_BOSS_SENTINEL | 1 | boss | — | — | — | ZZ_COMBAT2_TEST_BOSS_SENTINEL | Test; uændret. Testfixture helt uændret; ikke en verdensfamilie/art. |
+| ZZ_COMBAT2_TEST_EQUAL_AGGRESSOR | 1 | regular | — | — | — | ZZ_COMBAT2_TEST_EQUAL_AGGRESSOR | Test; uændret. Testfixture helt uændret; ikke en verdensfamilie/art. |
+| ZZ_COMBAT2_TEST_HIGH_BRUTE | 1 | rare | — | — | — | ZZ_COMBAT2_TEST_HIGH_BRUTE | Test; uændret. Testfixture helt uændret; ikke en verdensfamilie/art. |
+| ZZ_COMBAT2_TEST_HIGH_SKIRMISHER | 1 | regular | — | — | — | ZZ_COMBAT2_TEST_HIGH_SKIRMISHER | Test; uændret. Testfixture helt uændret; ikke en verdensfamilie/art. |
+| ZZ_COMBAT2_TEST_LOW_AGGRESSOR | 1 | regular | — | — | — | ZZ_COMBAT2_TEST_LOW_AGGRESSOR | Test; uændret. Testfixture helt uændret; ikke en verdensfamilie/art. |
+| ZZ_COMBAT2_TEST_LOW_PASSIVE | 1 | regular | — | — | — | ZZ_COMBAT2_TEST_LOW_PASSIVE | Test; uændret. Testfixture helt uændret; ikke en verdensfamilie/art. |

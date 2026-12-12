@@ -2,7 +2,7 @@
 # WoV project state
 
 Based on source SHA: `e1faa06b4fbf59d723636bde74af6abd503609a2`
-Last recorded update: 2026-11-30T16:00:00Z
+Last recorded update: 2026-12-12T23:43:32.323062Z
 
 GitHub `origin/main` is authoritative for source. Repository presence does not prove installation, deployment, or frontend publication. A descendant SHA is valid when ancestry is verified. Only Mik manually publishes the frontend.
 
