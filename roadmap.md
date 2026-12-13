@@ -5,7 +5,7 @@
 - [x] Add durable per-character Species/Family progression with exactly-once victory awards for meaningful damage, healing or support; exclude test encounters and preserve all existing progression.
 - [x] Add a personal Bestiary and unlocked creature details while keeping the compact creature row and hidden exact HP.
 - [x] Test progression, participation, replay and UI; install the database change and verify a bounded real fight (0043–0048; no worker change required).
-- [ ] Update engine rules/roadmap and operational evidence; leave frontend publication to Mik.
+- [x] Update engine rules/roadmap and operational evidence; leave frontend publication to Mik.
 
 ## Creature Identity & Naming — Mik 2026-12-13
 - [x] Verify name/identity dependencies and preserve existing Familiarity/progression (no executable Creature Familiarity existed).

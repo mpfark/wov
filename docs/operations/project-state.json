@@ -963,15 +963,15 @@
     }
   ],
   "frontend_publication": {
-    "identity": "WOV-IDEA-025 manually published Admin materials — owner-observed salvage PASS",
-    "status": "manually_published",
+    "identity": "Mik manual publication of Creature Familiarity & Bestiary",
+    "status": "ready_for_manual_publish",
     "sha": null,
-    "timestamp": "2026-10-22T08:21:18.054Z",
-    "evidence_type": "operator_reported",
-    "reporting_actor": "Mik (owner)",
-    "directly_verified": false,
-    "artifact": "docs/operations/idea-025-admin-material-grant-handoff.md",
-    "evidence": "Owner confirms successful live testing in published game: existing administrator accesses Admin UI and grants salvage to own character. Recording date2026-10-22, exact Publish/gameplay times/live bundle/request ID/quantity and balance deltas not supplied. Gem grants/replay/conflict/refusal not fully live-tested; no complete acceptance. Prior033 publication/gem and015 crafting evidence retained in docs/operations/gem-runtime-and-gameplay-blockers.md and docs/operations/idea-015-runtime-equipment-regression.md. Earlier minted-requester-session403 and nonmutating-check gaps remain separately scoped, not proof current owner account fails."
+    "timestamp": "2026-12-13T01:29:57Z",
+    "evidence_type": "repository",
+    "reporting_actor": "Lovable; Mik approved Familiarity implementation",
+    "directly_verified": true,
+    "artifact": "docs/design/creature-familiarity.md; src/features/creatures/components/BestiaryPanel.tsx",
+    "evidence": "Preview is verified for empty and awarded Bestiary states, ordinary-world victory and hidden exact HP. Mik manually publishes the frontend. Natural rank-up and multiplayer acceptance remain separate verification work; no automatic publication is requested or implied."
   },
   "combat2_operational_work": [
     {
@@ -3556,7 +3556,7 @@
     }
   ],
   "next_approved_task": {
-    "identity": "Mik manual publication of Creature Familiarity & Bestiary",
+    "identity": "Publish Creature Familiarity & Bestiary and verify first victory",
     "status": "ready_for_manual_publish",
     "sha": null,
     "timestamp": "2026-12-13T01:29:57Z",
