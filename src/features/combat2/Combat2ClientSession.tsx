@@ -6,6 +6,9 @@ import { useCombat2IntentSession } from './useCombat2IntentSession';
 import { useCombat2Presentation } from './useCombat2Presentation';
 import { useCombat2RespawnSession } from './useCombat2RespawnSession';
 import { deriveCombat2ActionReadiness } from './action-readiness';
+import { combat2EquipmentDamageBetween, type Combat2EquipmentDamageFlash } from './equipment-damage';
+
+export type { Combat2EquipmentDamageFlash } from './equipment-damage';
 
 export interface Combat2ClientSessionProps {
   controlled?: boolean;
@@ -42,18 +45,20 @@ export function useCombat2ClientSession(props: Combat2ClientSessionProps) {
     preserveOnDetach: true,
   });
   const presentation = useCombat2Presentation(enteredSessionKey, delivery, props.classKey);
+  const [equipmentDamageFlash, setEquipmentDamageFlash] = useState<Combat2EquipmentDamageFlash | null>(null);
   const inventoryRefreshCursor = useRef<{ key: string | null; tick: number }>({ key: null, tick: 0 });
   useEffect(() => {
     if (inventoryRefreshCursor.current.key !== enteredSessionKey) {
       inventoryRefreshCursor.current = { key: enteredSessionKey, tick: 0 };
+      setEquipmentDamageFlash(null);
     }
     if (!enteredSessionKey || delivery.lastAppliedTick <= inventoryRefreshCursor.current.tick) return;
-    const durabilityCommitted = delivery.batches.some(batch => batch.tick > inventoryRefreshCursor.current.tick
-      && batch.tick <= delivery.lastAppliedTick
-      && batch.events.some(event => event.kind === 'durability_lost' || event.kind === 'equipment_broken'));
+    const damage = combat2EquipmentDamageBetween(delivery.batches, props.characterId,
+      inventoryRefreshCursor.current.tick, delivery.lastAppliedTick);
     inventoryRefreshCursor.current.tick = delivery.lastAppliedTick;
-    if (durabilityCommitted) window.dispatchEvent(new Event('inventory:changed'));
-  }, [delivery.batches, delivery.lastAppliedTick, enteredSessionKey]);
+    if (damage.flash) setEquipmentDamageFlash(damage.flash);
+    if (damage.durabilityCommitted) window.dispatchEvent(new Event('inventory:changed'));
+  }, [delivery.batches, delivery.lastAppliedTick, enteredSessionKey, props.characterId]);
   const model = presentation.model;
   const dead = model ? model.character.hp <= 0 || model.fighterExitState === 'dead' : props.characterHp === 0;
   const testArenaDeath = dead
@@ -122,6 +127,7 @@ export function useCombat2ClientSession(props: Combat2ClientSessionProps) {
     testArenaDeath,
     pendingFlee,
     encounterId,
+    equipmentDamageFlash,
     ownsActiveCombat,
     sessionStatus: encounterId ? 'active' as const : releasedSessionKey === enteredSessionKey && enteredSessionKey
       ? 'exited' as const

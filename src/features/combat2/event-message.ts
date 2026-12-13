@@ -135,7 +135,9 @@ export function formatCombat2Event(event: Combat2SafeEvent, context: MessageCont
       return typeof meta.text === 'string' && meta.text.trim() ? meta.text.trim() : `Your equipped item restores ${amount ?? 0} HP.`;
     case 'item_proc_damage':
       return typeof meta.text === 'string' && meta.text.trim() ? meta.text.trim() : `Your equipped item deals ${amount ?? 0} damage to ${target}.`;
-    case 'durability_lost': return `Your equipped ${String(meta.slot ?? 'item').replaceAll('_', ' ')} loses 1 durability.`;
+    // Ordinary wear is shown once on the affected equipment slot instead of
+    // adding another routine log line. A break remains important enough to log.
+    case 'durability_lost': return null;
     case 'equipment_broken': return `Your equipped ${String(meta.slot ?? 'item').replaceAll('_', ' ')} breaks.`;
     case 'boss_cast_evaded': return event.outcomeReason === 'no_target'
       ? `${action} lands on empty ground.` : `${action} is evaded.`;

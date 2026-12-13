@@ -1512,6 +1512,7 @@ export default function GamePage({ character, updateCharacter: writeCharacter, u
     partyRegenBuff,
     inspireBuff,
     soulringGlow,
+    equipmentDamageFlash: combat2.equipmentDamageFlash,
     // Stat allocation moved to TrainerPanel; CharacterPanel only displays balances now.
   }), [
     character, combat2BlocksLegacy, presentedCharacter, authoritativeCombat2Reservations,
@@ -1520,7 +1521,8 @@ export default function GamePage({ character, updateCharacter: writeCharacter, u
     regenTick,
     inCombat, equipmentLockReason, keyboardMovement.actionBindings, baseRegen, itemHpRegen,
     foodBuff, critBuff, battleCryBuff, poisonBuff, evasionBuff, igniteBuff, absorbBuff,
-    damageBuff, partyRegenBuff, inspireBuff, soulringGlow, abilityLoadout, openBestiary,
+    damageBuff, partyRegenBuff, inspireBuff, soulringGlow, combat2.equipmentDamageFlash,
+    abilityLoadout, openBestiary,
   ]);
 
   const activeBuffs = useMemo(() => ({

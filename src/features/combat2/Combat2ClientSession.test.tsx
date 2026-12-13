@@ -114,7 +114,11 @@ describe('Combat2ClientSession application bridge', () => {
             targetMode: 'current_tank_at_resolution', targetFighterId: null, targetCharacterId: null, targetEntrySeq: null,
           },
         }], effects: [], rewardClaims: [],
-        batches: [{ id: 'batch-1', tick: 1, createdAt: '2026-09-01T00:00:00Z', events: [{ seq: 1, kind: 'attack', amount: 2 }] }],
+        batches: [{ id: 'batch-1', tick: 1, createdAt: '2026-09-01T00:00:00Z', events: [
+          { seq: 1, kind: 'attack', amount: 2 },
+          { seq: 2, kind: 'durability_lost', actor: { type: 'character', id: CHARACTER, name: 'Tester' },
+            meta: { inventoryId: 'inventory-1', slot: 'chest', durabilityAfter: 99 } },
+        ] }],
       }, error: null };
       if (name === 'combat_flee') return { data: { ok: true, kind: 'already_fled', event_id: eventId }, error: null };
       throw new Error(`unexpected RPC ${name}: ${JSON.stringify(args)}`);
@@ -131,6 +135,8 @@ describe('Combat2ClientSession application bridge', () => {
     expect(result.current.presentation.model).toMatchObject({ character: { hp: 9, cp: 4, mp: 7 }, lastAppliedTick: 1 });
     expect(result.current.presentation.model?.events).toHaveLength(1);
     expect(result.current.presentation.model?.telegraphs).toHaveLength(1);
+    await waitFor(() => expect(result.current.equipmentDamageFlash).toEqual({ id: 'batch-1:2', inventoryId: 'inventory-1' }));
+    expect(result.current.presentation.model?.events.some(event => event.message.includes('durability'))).toBe(false);
     await act(async () => { expect(await result.current.flee.flee()).toMatchObject({ status: 'fled', classification: 'already_fled' }); });
     await waitFor(() => expect(result.current.sessionStatus).toBe('exited'));
     expect(result.current.encounterId).toBeNull();

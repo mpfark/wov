@@ -62,6 +62,8 @@ interface Props {
   abilityLoadout?: AbilityLoadoutState;
   /** Transient soft glow on equipped Soulforged ring slots (fires on tier-up). */
   soulringGlow?: boolean;
+  /** Latest committed wear/break event; matching inventory id pulses once. */
+  equipmentDamageFlash?: { id: string; inventoryId: string } | null;
   // Stat allocation, respec, and Renown training are now handled exclusively
   // at trainer nodes via TrainerPanel. CharacterPanel only displays balances.
 
@@ -94,22 +96,26 @@ const SLOT_LABELS: Record<string, string> = {
   ring: 'Ring', ring_2: 'Ring', trinket: 'Trinket',
 };
 
-function EquipSlot({ slot, item, blocked, onUnequip, locked, classKey, weaponProgression, badge, glow }: {
+function EquipSlot({ slot, item, blocked, onUnequip, locked, classKey, weaponProgression, badge, glow, equipmentDamageFlash }: {
   slot: string; item: InventoryItem | undefined; blocked: boolean; onUnequip: (id: string) => void; locked?: boolean;
   classKey?: string; weaponProgression?: import('@/shared/formulas/combat').WeaponProgressionConfig;
   badge?: React.ReactNode;
   glow?: boolean;
+  equipmentDamageFlash?: { id: string; inventoryId: string } | null;
 }) {
+  const flashId = item && equipmentDamageFlash?.inventoryId === item.id ? equipmentDamageFlash.id : null;
   return (
     <Tooltip>
       <TooltipTrigger asChild>
         <div
+          key={flashId ?? 'stable'}
+          data-durability-flash={flashId ?? undefined}
           className={`w-full flex items-center gap-2 px-2 py-1 border rounded transition-colors ${
             locked ? 'cursor-not-allowed opacity-60' : item && !blocked ? 'cursor-pointer' : ''
           } ${
             blocked ? 'border-border/30 bg-background/10 opacity-50' :
             item ? 'border-primary/50 bg-primary/5' : 'surface-row'
-          } ${glow ? 'soulring-glow' : ''}`}
+          } ${glow ? 'soulring-glow' : ''} ${flashId ? 'equipment-durability-flash' : ''}`}
           onClick={() => item && !blocked && !locked && onUnequip(item.id)}
         >
           <div className="text-[10px] text-muted-foreground capitalize w-16 shrink-0">{SLOT_LABELS[slot]}</div>
@@ -333,6 +339,7 @@ export default function CharacterPanel({
   inCombat = false, equipmentLockReason,
   actionBindings: _actionBindings,
   soulringGlow = false,
+  equipmentDamageFlash = null,
   abilityLoadout,
 }: Props) {
   const equipmentLocked = inCombat || !!equipmentLockReason;
@@ -407,7 +414,7 @@ export default function CharacterPanel({
               <div className="flex flex-col gap-1">
                 <EquipSlot
                   slot="main_hand" item={getEquippedInSlot('main_hand')} blocked={false}
-                  onUnequip={onUnequip} locked={equipmentLocked} classKey={character.class} weaponProgression={weaponProgression}
+                  onUnequip={onUnequip} locked={equipmentLocked} classKey={character.class} weaponProgression={weaponProgression} equipmentDamageFlash={equipmentDamageFlash}
                   badge={isProficient ? (
                     <Tooltip>
                       <TooltipTrigger asChild>
@@ -419,7 +426,7 @@ export default function CharacterPanel({
                 />
                 <EquipSlot
                   slot="off_hand" item={getEquippedInSlot('off_hand')} blocked={!!isTwoHanded}
-                  onUnequip={onUnequip} locked={equipmentLocked} classKey={character.class} weaponProgression={weaponProgression}
+                  onUnequip={onUnequip} locked={equipmentLocked} classKey={character.class} weaponProgression={weaponProgression} equipmentDamageFlash={equipmentDamageFlash}
                   badge={offHandIsShield ? (
                     <Tooltip>
                       <TooltipTrigger asChild>
@@ -429,13 +436,13 @@ export default function CharacterPanel({
                     </Tooltip>
                   ) : undefined}
                 />
-                <EquipSlot slot="head" item={getEquippedInSlot('head')} blocked={false} onUnequip={onUnequip} locked={equipmentLocked} classKey={character.class} weaponProgression={weaponProgression} />
-                <EquipSlot slot="chest" item={getEquippedInSlot('chest')} blocked={false} onUnequip={onUnequip} locked={equipmentLocked} classKey={character.class} weaponProgression={weaponProgression} />
-                <EquipSlot slot="gloves" item={getEquippedInSlot('gloves')} blocked={false} onUnequip={onUnequip} locked={equipmentLocked} classKey={character.class} weaponProgression={weaponProgression} />
-                <EquipSlot slot="pants" item={getEquippedInSlot('pants')} blocked={false} onUnequip={onUnequip} locked={equipmentLocked} classKey={character.class} weaponProgression={weaponProgression} />
-                <EquipSlot slot="trinket" item={getEquippedInSlot('trinket')} blocked={false} onUnequip={onUnequip} locked={equipmentLocked} classKey={character.class} weaponProgression={weaponProgression} />
-                <EquipSlot slot="ring" item={getEquippedInSlot('ring')} blocked={false} onUnequip={onUnequip} locked={equipmentLocked} classKey={character.class} weaponProgression={weaponProgression} glow={soulringGlow && !!getEquippedInSlot('ring')?.item?.is_soulbound} />
-                <EquipSlot slot="ring_2" item={getEquippedInSlot('ring_2')} blocked={false} onUnequip={onUnequip} locked={equipmentLocked} classKey={character.class} weaponProgression={weaponProgression} glow={soulringGlow && !!getEquippedInSlot('ring_2')?.item?.is_soulbound} />
+                <EquipSlot slot="head" item={getEquippedInSlot('head')} blocked={false} onUnequip={onUnequip} locked={equipmentLocked} classKey={character.class} weaponProgression={weaponProgression} equipmentDamageFlash={equipmentDamageFlash} />
+                <EquipSlot slot="chest" item={getEquippedInSlot('chest')} blocked={false} onUnequip={onUnequip} locked={equipmentLocked} classKey={character.class} weaponProgression={weaponProgression} equipmentDamageFlash={equipmentDamageFlash} />
+                <EquipSlot slot="gloves" item={getEquippedInSlot('gloves')} blocked={false} onUnequip={onUnequip} locked={equipmentLocked} classKey={character.class} weaponProgression={weaponProgression} equipmentDamageFlash={equipmentDamageFlash} />
+                <EquipSlot slot="pants" item={getEquippedInSlot('pants')} blocked={false} onUnequip={onUnequip} locked={equipmentLocked} classKey={character.class} weaponProgression={weaponProgression} equipmentDamageFlash={equipmentDamageFlash} />
+                <EquipSlot slot="trinket" item={getEquippedInSlot('trinket')} blocked={false} onUnequip={onUnequip} locked={equipmentLocked} classKey={character.class} weaponProgression={weaponProgression} equipmentDamageFlash={equipmentDamageFlash} />
+                <EquipSlot slot="ring" item={getEquippedInSlot('ring')} blocked={false} onUnequip={onUnequip} locked={equipmentLocked} classKey={character.class} weaponProgression={weaponProgression} equipmentDamageFlash={equipmentDamageFlash} glow={soulringGlow && !!getEquippedInSlot('ring')?.item?.is_soulbound} />
+                <EquipSlot slot="ring_2" item={getEquippedInSlot('ring_2')} blocked={false} onUnequip={onUnequip} locked={equipmentLocked} classKey={character.class} weaponProgression={weaponProgression} equipmentDamageFlash={equipmentDamageFlash} glow={soulringGlow && !!getEquippedInSlot('ring_2')?.item?.is_soulbound} />
               </div>
 
               {/* Belt-potion system removed with the belt slot. */}

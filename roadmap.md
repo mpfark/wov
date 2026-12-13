@@ -1,5 +1,9 @@
 # Roadmap — WoV Classic Modernization
 
+## Equipment durability feedback — Mik 2026-12-13
+- [x] Replace routine durability-loss log lines with one brief red pulse on the exact equipped item; retain the distinct break warning.
+- [x] Verify committed-event routing, repeated hits on one item, 18 focused tests and isolated real-component browser presentation without changing durability rules. No live combat opened; Mik manually publishes frontend.
+
 ## Attribute Redesign stage 3 — approved implementation, Mik 2026-12-13
 - [x] Review current engine, composed abilities, class configuration and affected live resource definitions without changing gameplay.
 - [x] Write and review the before/after proposal covering CP, class scaling, defensive exceptions, WIS learning, progression/provenance and all 36 class abilities plus five statuses.

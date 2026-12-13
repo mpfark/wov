@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-13T20:44:28Z",
-  "based_on_source_sha": "77cded476ba7890c706a0d5880a78d805a0abc47",
+  "updated_at": "2026-12-13T23:27:43Z",
+  "based_on_source_sha": "10579c09d89f4a16f1cf50643a613698da107a75",
   "status_vocabulary": [
     "authored",
     "committed",
@@ -3666,6 +3666,17 @@
     "evidence": "SQL0050–0052 installed/verified; matching workers deployed. Seven transition respecs committed/replayed; Latencyprobe self_reward_denied needs another authorized administrator, never bypass. Four live rounds1751–1754 at1.795–2.182s intervals and player-facing respawn verified. World restored asleep/maintenance/no combat scheduler. Smooth combat display/multiplayer/high-level/class-ability/WIS victory/optional respec-use remain unverified; one backward-cutoff departure refusal and transient location presentation need targeted follow-up. Mik manually publishes compatible frontend."
   },
   "volatile_runtime_observations": [
+    {
+      "identity": "equipment-durability-flash-source-2026-12-13",
+      "status": "ready_for_manual_publish",
+      "sha": "10579c09d89f4a16f1cf50643a613698da107a75",
+      "timestamp": "2026-12-13T23:27:43Z",
+      "evidence_type": "repository",
+      "reporting_actor": "Lovable; Mik presentation request",
+      "directly_verified": true,
+      "artifact": "src/features/combat2/equipment-damage.ts; src/features/character/components/CharacterPanel.tsx; src/features/combat2/event-message.ts",
+      "evidence": "Presentation-only ENG-MODERNIZE-003/005 follow-up; Engine principles and authority preserved, no durability/engine rule change. Routine own durability_lost no longer creates a log row; exact committed inventoryId receives one650ms destructive-token pulse and subsequent events retrigger even on the same item. equipment_broken still pulses and retains its distinct break warning.18 focused tests pass including repeated identity, other-character/old-round exclusion, session routing and exact panel row. Isolated real Vite/React browser observation: one active animation/red background and border, zero after completion, one on repeat, no page errors. Platform build OK. Broader presentation.test has an unrelated pre-existing static creatureHpOverrides expectation mismatch on unchanged GamePage code; not altered or claimed fixed. No database/worker/world control or live combat; Mik manually publishes frontend."
+    },
     {
       "identity": "eng-attr-003-live-fight-and-restoration-2026-12-13",
       "status": "unknown",
