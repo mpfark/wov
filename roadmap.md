@@ -12,10 +12,12 @@
 - [x] Mik authorized the next Cloud inspection and original SQL cutover; inspection found healthy Cloud, asleep/maintenance, zero live claims/fighting players, matching seven functions and 50 executed migrations.
 - [x] Original SQL stopped on a Grand Finale before-image mismatch; verified rollback, unchanged character/inventory fingerprints and no appended migration.
 - [x] Compare all 36 abilities/28 bases, prepare separately hashed hosted-catalog correction and rehearse it: nine native tests pass; original reviewed artifact remains unchanged.
-- [ ] Install the hosted-catalog correction only after its explicit review approval; recheck quiet-world prerequisites and verify SQL/catalog/resources/ACLs.
-- [ ] Deploy only combat2-tick/combat2-dispatch after verified SQL (Mik approved 20:24 UTC).
-- [ ] Install the reviewed respec cohort and award once through the existing Overlord authority after verified SQL (Mik approved 20:26 UTC).
-- [ ] Verify bounded live gameplay after compatible backend; world-control/gameplay scope and Mik manual frontend publication remain separate.
+- [x] Install approved hosted-catalog correction (0050); verify exact bytes, seven definitions, 36 abilities/28 bases, all eight resource formulas and preserved progression. Install separately approved private-backup ACL correction (0051).
+- [x] Deploy only the existing combat2-tick-once/combat2-dispatch-once after verified SQL; both GET405 and invalid-auth POST401 verified; 189 focused parity/golden tests pass.
+- [x] Install reviewed cohort (0052), verify private ACLs; Mik approved existing Steward award action20:35UTC; seven committed grants and stable-ID replays verified and reconciled to cohort.
+- [x] Bounded live combat after Mik test-window approval: Latencyprobe vs Wolf, four committed rounds1751–1754 at1.795–2.182s intervals; death, player-facing respawn and resource caps verified. Restored asleep/maintenance/no combat scheduler at20:44:28UTC.
+- [ ] One transition respec remains pending: Latencyprobe belongs to the acting Steward; installed self_reward_denied must be handled by another authorized administrator, never bypassed.
+- [ ] Full release acceptance: multiplayer/high-level/class-ability/WIS victory paths and smooth player combat display remain unverified; test exposed transient location display and one backward-cutoff departure refusal. Mik manually publishes compatible frontend.
 
 ## Whole-row creature targeting — Mik 2026-12-13
 - [x] Make the entire creature row select the target; preserve independent Attack/Inspect controls and dead-creature restrictions.

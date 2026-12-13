@@ -176,6 +176,13 @@ describe('ENG-ATTR-003 composed attribute bindings', () => {
     expect(new Set(published.abilities.map(row => row.classAbilityKey))).toEqual(new Set(Object.keys(allowed)));
   });
 
+  it('Power Strike authoring accuracy matches STR and the installed accuracy synchronizer', () => {
+    const authored = source.assignments.find(row => row.class_ability_key === 'power_strike')!.ability;
+    expect(authored.accuracy_stat).toBe('str');
+    expect(authored.effect_config.accuracy_stat).toBe('str');
+    expect(published.abilities.find(row => row.classAbilityKey === 'power_strike')!.effectConfig.accuracy_stat).toBe('str');
+  });
+
   it('Eagle Eye preserves the former equal-stat result at 0.25 DEX and ignores WIS', () => {
     const ctx = context();
     ctx.actor = { ...ctx.actor, dex: 12, wis: 12 };

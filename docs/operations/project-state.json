@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-13T20:28:00Z",
-  "based_on_source_sha": "0d4d6000fba16de457e2f5a60ccb2e34bd2e1c7e",
+  "updated_at": "2026-12-13T20:44:28Z",
+  "based_on_source_sha": "77cded476ba7890c706a0d5880a78d805a0abc47",
   "status_vocabulary": [
     "authored",
     "committed",
@@ -24,6 +24,39 @@
     "evidence": "Local R2 source/config/0006/journal/snapshot/runtime identity verified against checkpoint a4bd4e923dcdd86d73cdf550cbdc7bba65b3718c. Closure reconciles operator evidence under R2 acceptance; docs/operations/progression-001F-closure.md. No runtime changes. HOSTED MULTI-SESSION BEHAVIOR UNPROVEN; NATURAL RUNTIME PATH NOT YET OBSERVED; AUTHENTICATED COMMANDS-PAUSED RUNTIME PROBE NOT EXECUTED; RP EARNING AUTHORITY GAP."
   },
   "database_migrations": [
+    {
+      "identity": "0052_attribute_redesign_stage_3_respec_cohort",
+      "status": "installed",
+      "sha": "77cded476ba7890c706a0d5880a78d805a0abc47",
+      "timestamp": "2026-12-13T20:44:28Z",
+      "evidence_type": "cloud_inspection",
+      "reporting_actor": "Lovable; Mik scoped approvals",
+      "directly_verified": true,
+      "artifact": "docs/operations/attribute-redesign-stage-3-hosted-release.md",
+      "evidence": "Exact SHA2562f98a2767cf903ca7d24dd6c926104b35e3bf8cb3df09c347d3fa7f4c039a1cc installed. Cohort8/table postgres-only/wrapper service-only. Verified-email requester Steward, so approved existing Steward award action used without role elevation:7 commits and replays/one self_reward_denied pending. Cohort reconciled only against exact installed receipts/logs. No attribute rewrite/respec use."
+    },
+    {
+      "identity": "0051_attribute_redesign_stage_3_backup_access",
+      "status": "installed",
+      "sha": "77cded476ba7890c706a0d5880a78d805a0abc47",
+      "timestamp": "2026-12-13T20:44:28Z",
+      "evidence_type": "cloud_inspection",
+      "reporting_actor": "Lovable; Mik scoped approvals",
+      "directly_verified": true,
+      "artifact": "docs/operations/attribute-redesign-stage-3-hosted-release.md",
+      "evidence": "Exact SHA2563d350443989c4a9abda7b02f136b66e250e2554f4073681270ad056b5ed9614a installed after Mik explicit approval. Only new private backup ACL narrowed; postgres+service_role only/RLS/no policies/no player access. No data/default privilege/role changes."
+    },
+    {
+      "identity": "0050_attribute_redesign_stage_3_hosted_cutover",
+      "status": "installed",
+      "sha": "77cded476ba7890c706a0d5880a78d805a0abc47",
+      "timestamp": "2026-12-13T20:44:28Z",
+      "evidence_type": "cloud_inspection",
+      "reporting_actor": "Lovable; Mik scoped approvals",
+      "directly_verified": true,
+      "artifact": "docs/operations/attribute-redesign-stage-3-hosted-release.md",
+      "evidence": "Exact approved source/generated/history51 SHA256c0e3fccc6be3b4cfb4c169757763d3b2d4d31eee89f20917062068321ae19717 installed once; prior50/49 hashes unchanged. Seven definitions match; all8 gear-aware resources and36 abilities/28 bases verified. Attributes/XP/investment/inventory/origin/Familiarity preservation fingerprints unchanged at cutover; config2/remainders0. Initial inherited backup grants stopped activation and were separately corrected0051."
+    },
     {
       "identity": "0049_combat_empty_gems_pickup_correction",
       "status": "installed",
@@ -697,14 +730,36 @@
   "generated_supabase_types": {
     "status": "authored",
     "sha": null,
-    "timestamp": "2026-12-13T01:29:57Z",
+    "timestamp": "2026-12-13T20:44:28Z",
     "artifact": "src/integrations/supabase/types.ts",
     "evidence_type": "cloud_inspection",
     "reporting_actor": "Lovable migration tool; Lovable source verification",
     "directly_verified": true,
-    "evidence": "0043–0048 each regenerated official Cloud types; final observed SHA256 be72d34775661e326b9cfa5fc8b38f616cbd0759c5d24047a3480c3a3a8f618d. Adds Familiarity configuration, Species/Family journal, breadth and private award shapes plus last-observed creature IDs. Typecheck and build pass. No Edge deployment or frontend publication is implied."
+    "evidence": "Official migration tool regenerated types through0052. Final SHA2566154656a69e681f006d208b196db1e102691ee908256d2d642ac0b2c49438f40. Platform build OK; not publication."
   },
   "edge_function_deployments": [
+    {
+      "identity": "ENG-ATTR-003 combat2-dispatch-once",
+      "status": "deployed",
+      "sha": "77cded476ba7890c706a0d5880a78d805a0abc47",
+      "timestamp": "2026-12-13T20:44:28Z",
+      "evidence_type": "cloud_inspection",
+      "reporting_actor": "Lovable; Mik scoped approvals",
+      "directly_verified": true,
+      "artifact": "docs/operations/attribute-redesign-stage-3-hosted-release.md",
+      "evidence": "Deployed existing named worker after verified SQL/access. Submitted source SHA2569807fe76876df9095c8c0d0e4720f87c4b70281d75659457b03ac03745b0c1e7; deployed GET405/explicit invalid-auth POST401 pass. Live four-round fight observed; no independently downloaded bundle identity. Scheduler/auth unchanged."
+    },
+    {
+      "identity": "ENG-ATTR-003 combat2-tick-once",
+      "status": "deployed",
+      "sha": "77cded476ba7890c706a0d5880a78d805a0abc47",
+      "timestamp": "2026-12-13T20:44:28Z",
+      "evidence_type": "cloud_inspection",
+      "reporting_actor": "Lovable; Mik scoped approvals",
+      "directly_verified": true,
+      "artifact": "docs/operations/attribute-redesign-stage-3-hosted-release.md",
+      "evidence": "Deployed existing named worker after verified SQL/access. Submitted source SHA256628b09fae578a0eb734c5b8d99b6c873d3de6fe1d686eaba7068323acb369e7a; deployed GET405/explicit invalid-auth POST401 pass. Live four-round fight observed; no independently downloaded bundle identity. Scheduler/auth unchanged."
+    },
     {
       "identity": "combat2-tick-once-latency-2026-11-14",
       "status": "deployed",
@@ -3329,6 +3384,17 @@
   ],
   "known_blockers": [
     {
+      "identity": "eng-attr-003-one-self-respec-pending",
+      "status": "blocked",
+      "sha": "77cded476ba7890c706a0d5880a78d805a0abc47",
+      "timestamp": "2026-12-13T20:44:28Z",
+      "evidence_type": "cloud_inspection",
+      "reporting_actor": "Lovable; Mik scoped approvals",
+      "directly_verified": true,
+      "artifact": "docs/operations/attribute-redesign-stage-3-hosted-release.md",
+      "evidence": "Seven frozen cohort targets awarded1 exactly through approved requester Steward action, replays verified. Latencyprobe owned by acting Steward refused self_reward_denied; another authorized administrator must use its stable requestcf693fe9-78bb-7e7b-3569-d1eb0f8e9759. No role elevation, private writer bypass or raw token change."
+    },
+    {
       "identity": "combat2-round-150ms-2026-11-14",
       "status": "blocked",
       "sha": "e7ac229bd253be58526a3d6e5ab0c8c6a71919e9",
@@ -3589,17 +3655,28 @@
     }
   ],
   "next_approved_task": {
-    "identity": "ENG-ATTR-003 — reviewed catalog correction before hosted cutover",
+    "identity": "ENG-ATTR-003 — remaining acceptance and one refused respec",
     "status": "blocked",
-    "sha": "f3be160494b51e334dd10ea5b6b1f9aca3ad3748",
-    "timestamp": "2026-12-13T20:28:00Z",
+    "sha": "77cded476ba7890c706a0d5880a78d805a0abc47",
+    "timestamp": "2026-12-13T20:44:28Z",
     "evidence_type": "cloud_inspection",
-    "reporting_actor": "Lovable; Mik scoped SQL/deployment/respec approvals",
+    "reporting_actor": "Lovable; Mik scoped approvals",
     "directly_verified": true,
     "artifact": "docs/operations/attribute-redesign-stage-3-hosted-release.md",
-    "evidence": "Original exact cutover stopped on Grand Finale catalog before-image mismatch; rollback verified20:24:29UTC, no backup table/config remains1/history50/unchanged character and inventory fingerprints. Seven functions match; world asleep/maintenance/no live claims or combat scheduler. All36 abilities/28 bases compared; public-catalog text/flag mismatches confined to four identities. Separately hashed hosted derivative prepared with unchanged existing post-images and one canonical Battle Cry base reconciliation; nine native tests pass. Await exact corrected-file approval; deployment and respec authorized only after verified SQL. No Cloud change/deployment/publication/gameplay yet."
+    "evidence": "SQL0050–0052 installed/verified; matching workers deployed. Seven transition respecs committed/replayed; Latencyprobe self_reward_denied needs another authorized administrator, never bypass. Four live rounds1751–1754 at1.795–2.182s intervals and player-facing respawn verified. World restored asleep/maintenance/no combat scheduler. Smooth combat display/multiplayer/high-level/class-ability/WIS victory/optional respec-use remain unverified; one backward-cutoff departure refusal and transient location presentation need targeted follow-up. Mik manually publishes compatible frontend."
   },
   "volatile_runtime_observations": [
+    {
+      "identity": "eng-attr-003-live-fight-and-restoration-2026-12-13",
+      "status": "unknown",
+      "sha": "77cded476ba7890c706a0d5880a78d805a0abc47",
+      "timestamp": "2026-12-13T20:44:28Z",
+      "evidence_type": "cloud_inspection",
+      "reporting_actor": "Lovable; Mik scoped approvals",
+      "directly_verified": true,
+      "artifact": "docs/operations/attribute-redesign-stage-3-hosted-release.md",
+      "evidence": "Approved own-character test: Latencyprobe vs Wolf, four rounds1751–1754 at20:43:31.773/33.928/35.723/37.905UTC. Tester died, ordinary UI Respawn passed returning Hearthvale1/27HP/49CP/135MP/XP38/gold108; later5HP/145MP. Restored asleep/maintenance/zero scheduler/live claims and original3 daily retention jobs20:44:28UTC. Async server-script wait gave an early false completion and is not acceptance evidence; fresh batch/HP reads and UI respawn are. Transient location display and one backward cutoff refusal unresolved. Not full balance/multiplayer/WIS victory proof."
+    },
     {
       "identity": "eng-attr-003-original-cutover-rollback-2026-12-13",
       "status": "blocked",

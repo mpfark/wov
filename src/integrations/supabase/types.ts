@@ -1115,14 +1115,22 @@ export type Database = {
           family_id: string | null
           family_new_rank: number
           family_old_rank: number
+          family_remainder_after: number | null
+          family_remainder_before: number | null
           family_xp: number
+          family_xp_exact: number | null
           id: string
+          learning_multiplier: number | null
+          learning_wis: number | null
           reward_claim_id: string
           spawn_seq: number
           species_id: string | null
           species_new_rank: number
           species_old_rank: number
+          species_remainder_after: number | null
+          species_remainder_before: number | null
           species_xp: number
+          species_xp_exact: number | null
         }
         ComputedFields: never
         Insert: {
@@ -1135,14 +1143,22 @@ export type Database = {
           family_id?: string | null
           family_new_rank: number
           family_old_rank: number
+          family_remainder_after?: number | null
+          family_remainder_before?: number | null
           family_xp: number
+          family_xp_exact?: number | null
           id?: string
+          learning_multiplier?: number | null
+          learning_wis?: number | null
           reward_claim_id: string
           spawn_seq: number
           species_id?: string | null
           species_new_rank: number
           species_old_rank: number
+          species_remainder_after?: number | null
+          species_remainder_before?: number | null
           species_xp: number
+          species_xp_exact?: number | null
         }
         Update: {
           announced_at?: string | null
@@ -1154,14 +1170,22 @@ export type Database = {
           family_id?: string | null
           family_new_rank?: number
           family_old_rank?: number
+          family_remainder_after?: number | null
+          family_remainder_before?: number | null
           family_xp?: number
+          family_xp_exact?: number | null
           id?: string
+          learning_multiplier?: number | null
+          learning_wis?: number | null
           reward_claim_id?: string
           spawn_seq?: number
           species_id?: string | null
           species_new_rank?: number
           species_old_rank?: number
+          species_remainder_after?: number | null
+          species_remainder_before?: number | null
           species_xp?: number
+          species_xp_exact?: number | null
         }
         Relationships: [
           {
@@ -1190,6 +1214,7 @@ export type Database = {
           last_at: string
           last_creature_id: string | null
           last_creature_name: string | null
+          learning_remainder: number
           lowest_level: number | null
           victories: number
         }
@@ -1203,6 +1228,7 @@ export type Database = {
           last_at?: string
           last_creature_id?: string | null
           last_creature_name?: string | null
+          learning_remainder?: number
           lowest_level?: number | null
           victories?: number
         }
@@ -1215,6 +1241,7 @@ export type Database = {
           last_at?: string
           last_creature_id?: string | null
           last_creature_name?: string | null
+          learning_remainder?: number
           lowest_level?: number | null
           victories?: number
         }
@@ -1634,6 +1661,7 @@ export type Database = {
           last_at: string
           last_creature_id: string | null
           last_creature_name: string | null
+          learning_remainder: number
           lowest_level: number | null
           species_id: string
           victories: number
@@ -1647,6 +1675,7 @@ export type Database = {
           last_at?: string
           last_creature_id?: string | null
           last_creature_name?: string | null
+          learning_remainder?: number
           lowest_level?: number | null
           species_id: string
           victories?: number
@@ -1659,6 +1688,7 @@ export type Database = {
           last_at?: string
           last_creature_id?: string | null
           last_creature_name?: string | null
+          learning_remainder?: number
           lowest_level?: number | null
           species_id?: string
           victories?: number
@@ -3592,6 +3622,7 @@ export type Database = {
           family_share: number
           family_thresholds: number[]
           key: string
+          learning_curve_denominator: number
           level_multipliers: NonNullable<Json>
           rarity_species_xp: NonNullable<Json>
           species_thresholds: number[]
@@ -3606,6 +3637,7 @@ export type Database = {
           family_share: number
           family_thresholds: number[]
           key: string
+          learning_curve_denominator?: number
           level_multipliers: NonNullable<Json>
           rarity_species_xp: NonNullable<Json>
           species_thresholds: number[]
@@ -3619,6 +3651,7 @@ export type Database = {
           family_share?: number
           family_thresholds?: number[]
           key?: string
+          learning_curve_denominator?: number
           level_multipliers?: NonNullable<Json>
           rarity_species_xp?: NonNullable<Json>
           species_thresholds?: number[]
@@ -4555,6 +4588,56 @@ export type Database = {
           row_key?: string
           source_table?: string
           stacks?: Json | null
+        }
+        Relationships: []
+      }
+      eng_attr_003_cutover_backup: {
+        Row: {
+          backed_up_at: string
+          payload: NonNullable<Json>
+          row_key: string
+          source_table: string
+        }
+        ComputedFields: never
+        Insert: {
+          backed_up_at?: string
+          payload: NonNullable<Json>
+          row_key: string
+          source_table: string
+        }
+        Update: {
+          backed_up_at?: string
+          payload?: NonNullable<Json>
+          row_key?: string
+          source_table?: string
+        }
+        Relationships: []
+      }
+      eng_attr_003_respec_cohort: {
+        Row: {
+          actor_id: string | null
+          captured_at: string
+          character_id: string
+          completed_at: string | null
+          request_id: string
+          result: Json | null
+        }
+        ComputedFields: never
+        Insert: {
+          actor_id?: string | null
+          captured_at?: string
+          character_id: string
+          completed_at?: string | null
+          request_id: string
+          result?: Json | null
+        }
+        Update: {
+          actor_id?: string | null
+          captured_at?: string
+          character_id?: string
+          completed_at?: string | null
+          request_id?: string
+          result?: Json | null
         }
         Relationships: []
       }
@@ -8561,6 +8644,7 @@ export type Database = {
         Args: { _encounter_id: string }
         Returns: boolean
       }
+      eng_attr_003_award_respec: { Args: { _actor: string }; Returns: Json }
       expire_king_slayer: {
         Args: Record<PropertyKey, never>
         Returns: undefined

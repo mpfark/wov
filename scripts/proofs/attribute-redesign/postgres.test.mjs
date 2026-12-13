@@ -253,6 +253,17 @@ for (const name of functionNames) {
 
 const preservationBefore = await sql`SELECT id,str,dex,con,int,wis,cha,level,xp,unspent_stat_points,respec_points,bhp,bhp_trained,rp_total_earned FROM public.characters ORDER BY id`;
 
+// Narrow dependency double for the existing hosted validator's observed accuracy
+// normalization. Other authoring validators are not exercised by this fixture.
+await sql.unsafe(`CREATE FUNCTION public.fixture_accuracy_sync() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+  IF NEW.accuracy_stat IS NOT NULL THEN
+    NEW.effect_config:=COALESCE(NEW.effect_config,'{}'::jsonb)||jsonb_build_object('accuracy_stat',NEW.accuracy_stat);
+  ELSE NEW.effect_config:=COALESCE(NEW.effect_config,'{}'::jsonb)-'accuracy_stat'; END IF;
+  RETURN NEW;
+END $$;
+CREATE TRIGGER fixture_accuracy_sync BEFORE UPDATE ON public.abilities FOR EACH ROW EXECUTE FUNCTION public.fixture_accuracy_sync();`);
+
 await assert.rejects(sql.begin(async tx => {
   await tx.unsafe(definitions.sync_character_resources.replace('30+(c.level-1)*3','31+(c.level-1)*3'));
   await tx.unsafe(candidate);
@@ -373,6 +384,18 @@ test('private backup and familiarity authority deny browser roles', async () => 
   await sql.unsafe('RESET ROLE; RESET test.actor;');
   assert.equal((await sql`SELECT has_function_privilege('service_role','public.creature_familiarity_apply_reward_internal(uuid)','EXECUTE') allowed`)[0].allowed,true);
   assert.equal((await sql`SELECT has_function_privilege('authenticated','public.creature_familiarity_apply_reward_internal(uuid)','EXECUTE') allowed`)[0].allowed,false);
+});
+
+test('backup access correction removes inherited direct grants without changing before-images', async () => {
+  const correction = await readFile(new URL('../../../docs/operations/attribute-redesign-stage-3-backup-access.sql', import.meta.url), 'utf8');
+  await sql.unsafe('CREATE ROLE fixture_extra_backup_role; GRANT SELECT,INSERT ON public.eng_attr_003_cutover_backup TO fixture_extra_backup_role');
+  const beforeRows = await sql`SELECT source_table,row_key,payload FROM public.eng_attr_003_cutover_backup ORDER BY source_table,row_key`;
+  assert.equal((await sql`SELECT has_table_privilege('fixture_extra_backup_role','public.eng_attr_003_cutover_backup','SELECT') allowed`)[0].allowed,true);
+  await sql.begin(async tx => tx.unsafe(correction));
+  await sql.begin(async tx => tx.unsafe(correction));
+  assert.equal((await sql`SELECT has_table_privilege('fixture_extra_backup_role','public.eng_attr_003_cutover_backup','SELECT,INSERT') allowed`)[0].allowed,false);
+  assert.equal((await sql`SELECT has_table_privilege('service_role','public.eng_attr_003_cutover_backup','SELECT,INSERT') allowed`)[0].allowed,true);
+  assert.deepEqual(await sql`SELECT source_table,row_key,payload FROM public.eng_attr_003_cutover_backup ORDER BY source_table,row_key`,beforeRows);
 });
 
 test('small and negative WIS retain value and existing low-level Family minimum', async () => {

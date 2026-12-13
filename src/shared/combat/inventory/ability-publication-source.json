@@ -5123,7 +5123,7 @@
           "stat": "str",
           "resolved_by": "combat-tick",
           "unarmed_die": "1d4",
-          "accuracy_stat": "dex",
+          "accuracy_stat": "str",
           "weapon_scaled": true
         },
         "combat_text": {

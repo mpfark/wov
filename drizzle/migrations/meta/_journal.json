@@ -351,6 +351,27 @@
       "when": 1797151857982,
       "tag": "0049_combat_empty_gems_pickup_correction",
       "breakpoints": true
+    },
+    {
+      "idx": 50,
+      "version": "7",
+      "when": 1797193788883,
+      "tag": "0050_attribute_redesign_stage_3_hosted_cutover",
+      "breakpoints": true
+    },
+    {
+      "idx": 51,
+      "version": "7",
+      "when": 1797193949997,
+      "tag": "0051_attribute_redesign_stage_3_backup_access",
+      "breakpoints": true
+    },
+    {
+      "idx": 52,
+      "version": "7",
+      "when": 1797194095786,
+      "tag": "0052_attribute_redesign_stage_3_respec_cohort",
+      "breakpoints": true
     }
   ]
 }
