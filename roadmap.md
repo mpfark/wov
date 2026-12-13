@@ -4,10 +4,12 @@
 - [x] Review current engine, composed abilities, class configuration and affected live resource definitions without changing gameplay.
 - [x] Write and review the before/after proposal covering CP, class scaling, defensive exceptions, WIS learning, progression/provenance and all 36 class abilities plus five statuses.
 - [x] Mik approved ENG-ATTR-003 with revisions: INT Max CP, WIS CP regen and diminishing-return learning, DEX AC/crit, CON MP, Wayfarer highest STR/DEX/INT, preserved progression and no broad respec.
-- [ ] Update canonical documentation and implement class/resource/combat rules with focused numeric, golden-master and mirror tests.
-- [ ] Rebind and calibrate the composed 36-ability/five-status catalog without changing identities, mechanics, costs, cooldowns, statuses or procs.
-- [ ] Document CP balance and prepare guarded forward SQL/native tests; no Cloud installation or deployment before separate approval.
-- [ ] Prepare exactly one additional respec token per existing character through the existing provenance-safe authority; never auto-rewrite attributes or refund undocumented growth.
+- [x] Update canonical documentation and implement class/resource/combat rules with focused numeric, golden-master and mirror tests.
+- [x] Rebind and calibrate the composed 36-ability/five-status catalog without changing identities, mechanics, costs, cooldowns, statuses or procs.
+- [x] Document CP balance and prepare guarded forward SQL/native tests; no Cloud installation or deployment before separate approval.
+- [x] Prepare exactly one additional respec token per existing character through the existing provenance-safe authority; never auto-rewrite attributes or refund undocumented growth.
+
+- [ ] Install reviewed SQL, award transition respecs, deploy matching workers and verify bounded gameplay only after Mik’s separate approval.
 
 ## Whole-row creature targeting — Mik 2026-12-13
 - [x] Make the entire creature row select the target; preserve independent Attack/Inspect controls and dead-creature restrictions.

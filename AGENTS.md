@@ -40,3 +40,6 @@ Creature Familiarity writes join the accepted reward-claim transaction, one awar
 Empty ground-loot gem arrays normalize only when picked up; the combat decoder and exact equipment fence stay strict, preventing silent changes to claimed gear.
 
 Creature rows use a native full-row target button beside separate Attack/Inspect buttons; keep them siblings so target selection never submits a combat command.
+
+Class-primary attack selection belongs to the canonical class helpers, including classless highest-effective STR/DEX/INT; resource ownership stays independently INT/CON/WIS so offense never silently replaces universal functions.
+Familiarity learning fractions belong to the accepted SQL reward transaction and durable progress rows; never add a browser XP writer or retroactive learning recalculation.

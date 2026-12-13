@@ -169,3 +169,15 @@ Mik har godkendt **én ekstra gratis respec-token pr. eksisterende karakter**. T
 6. Afgrænset acceptance: L1/10/20/42, attributes 8/10/14/18/30, alle syv classes og Wayfarer, CP exhaustion/reservation/regen, gear/broken gear, Force Shield, death/respawn, multiplayer og Familiarity med lille/høj WIS.
 
 Berørte specification-afsnit: Resources and attributes; Raw attributes; Combat resolution; Effects and stances; Progression and rewards; Rewards and unique items; Failure, diagnostics and verification. Roadmap: ENG-ATTR-003, ENG-FAMILIARITY-001 og WOV-DIR-ATTR-001. Denne etape ændrer bevidst de godkendte formler, men bevarer server authority og den ene verdens-heartbeat.
+
+## 11. Implementeringsforberedelse og afgrænsning
+
+Den kanoniske motor og det composed katalog er forberedt lokalt. Forward SQL ligger uden for migrationshistorikken i `docs/operations/attribute-redesign-stage-3-cutover.sql`; den særskilte respec-kampagne ligger i `attribute-redesign-stage-3-respec.sql`. Ingen Cloud-installation eller deployment er udført.
+
+Familys nuværende minimum på 1 basis-XP, inklusive under-level-sejre, bevares før WIS-multiplikatoren. Små WIS-investeringer får dermed ekstra værdi gennem carried fractions uden at ændre eksisterende minimumsbelønninger. Native testen dækker WIS −5/0/1/10/25, lave-level-belønninger, gear og replay. Konfigurationens denominator starter på 50; ranks, unlocks og breadth er uændrede.
+
+`apply_crafting_xp` indeholder stadig historiske formler, men er en pensioneret writer: ingen kilde-/Edge-importer eller andre installerede SQL-funktioner kalder den i det kontrollerede scope. Aktiv crafting bruger den kanoniske progression-authority og dermed `character_sync_derived_internal`. Den pensionerede helper må ikke genaktiveres eller ændres som en konkurrerende authority i denne etape.
+
+Respec-kampagnen fastfryser alle beholdte karakterer ved installation. Den bruger et stabilt request-ID pr. karakter og den eksisterende `admin_respec_award` med en Overlord-actor. Dead/unsafe/deleted eller udokumenterede tilfælde forbliver pending til den eksisterende authority tillader handlingen; der indføres ingen genveje, timer eller rå attribute-opdateringer. Nye karakterer efter cohort-snapshot får ikke overgangstokenet. Otte aktive karakterer havde provenance ved den læsende kontrol; det er tidsstemplet operational evidence, ikke et fast antal i kampagnens regler.
+
+Preview/manual og lokal prediction kan ikke bruges til at godkende live balance før SQL og matchende workers er verificeret. CP-puljevalget er fortsat første balancebaseline; multiplayer, høje-level-kampe og live respec-acceptance afventer godkendt cutover.

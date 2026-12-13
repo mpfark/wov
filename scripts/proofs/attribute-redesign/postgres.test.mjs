@@ -367,3 +367,50 @@ test('private backup and familiarity authority deny browser roles', async () => 
   assert.equal((await sql`SELECT has_function_privilege('service_role','public.creature_familiarity_apply_reward_internal(uuid)','EXECUTE') allowed`)[0].allowed,true);
   assert.equal((await sql`SELECT has_function_privilege('authenticated','public.creature_familiarity_apply_reward_internal(uuid)','EXECUTE') allowed`)[0].allowed,false);
 });
+
+test('small and negative WIS retain value and existing low-level Family minimum', async () => {
+  const small=randomUUID(), negative=randomUUID();
+  await addCharacter(small,{wis:1}); await addCharacter(negative,{wis:-5});
+  for(let i=0;i<25;i+=1) await victory(small);
+  assert.equal((await learning(small)).species.experience,101);
+  await victory(negative);
+  assert.equal((await learning(negative)).species.experience,4);
+  const creature=randomUUID();
+  await sql`INSERT INTO public.creatures VALUES (${creature},'Wolf',1,'regular',${beast},${wolf})`;
+  await sql`UPDATE public.characters SET level=20 WHERE id=${negative}`;
+  await sql`INSERT INTO public.node_participation VALUES (${encounter},${creature},${++spawn},${negative},'qualified')`;
+  const claim=(await sql`INSERT INTO public.node_reward_claim(encounter_id,creature_id,spawn_seq,character_id) VALUES (${encounter},${creature},${spawn},${negative}) RETURNING id`)[0];
+  const result=(await sql`SELECT public.creature_familiarity_apply_reward_internal(${claim.id}) result`)[0].result;
+  assert.equal(result.species_xp,1); assert.equal(result.family_xp,1);
+});
+
+test('respec campaign freezes cohort, retries refusals and never grants twice',async()=>{
+  // Only the wrapper is under test here. Installed D4 authority remains unchanged;
+  // this dependency double models its receipt/replay and lifecycle-refusal contract.
+  await sql.unsafe(`CREATE TABLE public.fixture_token_receipt(request_id uuid PRIMARY KEY,character_id uuid NOT NULL);
+    CREATE FUNCTION public.admin_respec_award(uuid,uuid,uuid,integer,text) RETURNS jsonb LANGUAGE plpgsql AS $stub$
+    BEGIN
+      IF EXISTS(SELECT 1 FROM public.fixture_token_receipt WHERE request_id=$3) THEN RETURN '{"kind":"replayed"}'::jsonb; END IF;
+      IF (SELECT hp FROM public.characters WHERE id=$2)<=0 THEN RETURN '{"kind":"refused","reason":"dead"}'::jsonb; END IF;
+      INSERT INTO public.fixture_token_receipt VALUES($3,$2);
+      UPDATE public.characters SET respec_points=respec_points+$4 WHERE id=$2;
+      RETURN '{"kind":"committed"}'::jsonb;
+    END $stub$;`);
+  await sql`INSERT INTO public.user_roles VALUES (${owner},'overlord')`;
+  const campaign=await readFile(new URL('../../../docs/operations/attribute-redesign-stage-3-respec.sql',import.meta.url),'utf8');
+  await sql`UPDATE public.characters SET hp=0 WHERE id=${ids.main}`;
+  await sql.begin(async tx=>tx.unsafe(campaign));
+  const count=(await sql`SELECT count(*)::int n FROM public.eng_attr_003_respec_cohort`)[0].n;
+  const later=randomUUID();await addCharacter(later);
+  const first=(await sql`SELECT public.eng_attr_003_award_respec(${owner}) result`)[0].result;
+  assert.equal(first.granted,count-1);assert.equal(first.pending,1);
+  await sql`UPDATE public.characters SET hp=20 WHERE id=${ids.main}`;
+  const retry=(await sql`SELECT public.eng_attr_003_award_respec(${owner}) result`)[0].result;
+  assert.deepEqual(retry,{granted:1,pending:0});
+  const replay=(await sql`SELECT public.eng_attr_003_award_respec(${owner}) result`)[0].result;
+  assert.deepEqual(replay,{granted:0,pending:0});
+  assert.equal((await sql`SELECT respec_points FROM public.characters WHERE id=${ids.main}`)[0].respec_points,3);
+  assert.equal((await sql`SELECT respec_points FROM public.characters WHERE id=${later}`)[0].respec_points,2);
+  assert.equal((await sql`SELECT has_function_privilege('authenticated','public.eng_attr_003_award_respec(uuid)','EXECUTE') allowed`)[0].allowed,false);
+  await assert.rejects(sql`SELECT public.eng_attr_003_award_respec(${randomUUID()})`,/unauthorized/);
+});

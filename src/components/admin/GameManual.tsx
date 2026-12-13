@@ -48,6 +48,7 @@ import {
   CLASS_WEAPON_AFFINITY, WEAPON_TAG_LABELS,
 } from '@/lib/game-data';
 import { CLASS_ABILITIES } from '@/features/combat2/ui/class-abilities';
+import publishedAbilities from '@/shared/combat/inventory/active-abilities.json';
 
 const STAT_KEYS = ['str', 'dex', 'con', 'int', 'wis', 'cha'] as const;
 const MAX_LEVEL = 42;
@@ -201,8 +202,8 @@ Character Stats & Creation
             </AccordionTrigger>
             <AccordionContent className="px-4 space-y-3">
               <p className="text-xs text-muted-foreground">
-                Base stats: <code className="text-primary">8</code> in all attributes. Final = Base + Race + Class modifiers.
-                Race choice has a <strong className="text-foreground">major impact</strong> on derived stats — tough races (Dwarf, Edain) provide significantly more HP via CON, while wise/mental races (Elf, Half-Elf) provide larger CP pools via INT/WIS/CHA.
+                Base stats: <code className="text-primary">8</code> in all attributes. Final = Base + race bonuses + earned growth + chosen investments.
+                Race choice has a <strong className="text-foreground">major impact</strong> on derived stats — tough races (Dwarf, Edain) provide significantly more HP via CON, while INT increases the CP pool and WIS supports CP recovery and learning.
               </p>
 
               {/* What Each Attribute Does */}
@@ -210,24 +211,19 @@ Character Stats & Creation
                 <CardContent className="p-3 space-y-2">
                   <p className="text-xs font-display text-primary"> Attribute Effects</p>
                   <div className="text-xs text-muted-foreground space-y-1.5">
-                    <p><strong className="text-foreground">STR (Strength)</strong> — Increases melee attack bonus, carry capacity, and provides a <strong>minimum damage floor</strong> on all attacks (even spells): <code className="text-primary">min(3, floor(√mod))</code> min damage.</p>
-                    <p><strong className="text-foreground">DEX (Dexterity)</strong> — Increases AC (dodge chance), ranged/finesse attack bonus, max Stamina (MP), MP regen rate, and <strong>improves critical hit range</strong>: <code className="text-primary">min(4, floor(√mod))</code> — max crit on 16-20.</p>
-                    <p><strong className="text-foreground">CON (Constitution)</strong> — Increases max HP, passive HP regeneration rate, and resistance to DoT effects. Primary stat for Warrior CP regen.</p>
-                    <p><strong className="text-foreground">INT (Intelligence)</strong> — Contributes to max CP, spell damage, and <strong>improves hit chance</strong>: <code className="text-primary">min(5, floor(√mod))</code> bonus to attack rolls.</p>
-                    <p><strong className="text-foreground">WIS (Wisdom)</strong> — Contributes to max CP, controls passive CP regeneration, healing power, search bonus, and a <strong>chance to reduce incoming damage by 25%</strong>: <code className="text-primary">min(15%, √mod × 3%)</code>.</p>
-                    <p><strong className="text-foreground">CHA (Charisma)</strong> — Bard ability effectiveness, CP regen for Bards/Assassins, <strong>vendor prices</strong> (sell up to 80%, buy discount capped at 10%), and <strong>humanoid gold bonus</strong> capped at +25%.</p>
+                    <p><strong className="text-foreground">STR</strong> — Carry capacity; Warrior and Templar damage and accuracy.</p>
+                    <p><strong className="text-foreground">DEX</strong> — Universal AC and critical range; Ranger and Assassin damage and accuracy. Crit bonus: min(4, floor(DEX / 7)).</p>
+                    <p><strong className="text-foreground">CON</strong> — HP, HP regeneration, Move Points, MP regeneration and authored defensive pools or durations.</p>
+                    <p><strong className="text-foreground">INT</strong> — Universal maximum Concentration Points; Wizard, Healer and Bard damage, healing and accuracy.</p>
+                    <p><strong className="text-foreground">WIS</strong> — CP regeneration and Creature Familiarity learning: 1 + WIS / (WIS + 50), using nonnegative effective WIS.</p>
+                    <p><strong className="text-foreground">CHA</strong> — Existing vendor prices and humanoid gold bonuses. Bonds and NPC relations are future stages.</p>
                   </div>
-                  <p className="text-[10px] text-muted-foreground/70 mt-1">
-                    Stat modifier = <code className="text-primary">floor((stat − 10) / 2)</code>. A stat of 10 gives +0, 12 gives +1, 14 gives +2, etc.
-                  </p>
-                  <p className="text-[10px] text-muted-foreground/70">
-<strong className="text-foreground">Diminishing returns:</strong> All cross-stat bonuses scale with <code className="text-primary">√(modifier)</code> instead of linearly, with hard caps. Early investment is impactful; extreme stacking gives sharply reduced returns.
-                  </p>
+                  <p className="text-[10px] text-muted-foreground/70">Raw attributes are used directly. Class growth grants +1 primary and +1 CON at existing milestones. Wayfarer uses the highest effective STR, DEX or INT for attacks and receives no class growth.</p>
                 </CardContent>
               </Card>
 
               <div>
-                <p className="text-xs font-display text-primary mb-1">Race Modifiers</p>
+                <p className="text-xs font-display text-primary mb-1">Race Bonuses</p>
                 <Table>
                   <TableHeader>
                     <TableRow>
@@ -251,7 +247,7 @@ Character Stats & Creation
               </div>
 
               <div>
-                <p className="text-xs font-display text-primary mb-1">Class Modifiers</p>
+                <p className="text-xs font-display text-primary mb-1">Class Starting Bonuses</p>
                 <Table>
                   <TableHeader>
                     <TableRow>
@@ -284,9 +280,9 @@ HP, AC & Regeneration
             </AccordionTrigger>
             <AccordionContent className="px-4 space-y-3">
               <div className="space-y-1 text-xs text-muted-foreground">
-                <p><strong className="text-foreground">Max HP</strong> = Base Class HP + floor((CON − 10) / 2) + (level − 1) × 5</p>
-                <p><strong className="text-foreground">AC</strong> = Base Class AC + floor((DEX − 10) / 2)</p>
-                <p><strong className="text-foreground">Passive HP Regen</strong> (every 4s) = 2 + floor(√(CON − 10)) + gear + food + milestone + inn</p>
+                <p><strong className="text-foreground">Max HP</strong> = Base Class HP + CON + (level − 1) × 5 + gear HP</p>
+                <p><strong className="text-foreground">AC</strong> = Base Class AC + DEX / 2 + gear AC (rounded once)</p>
+                <p><strong className="text-foreground">Passive HP Regen</strong> (every 4s) = 2 + floor(√max(CON − 10, 0)) + gear + food + milestone + inn</p>
                 <p className="text-amber-400 mt-1"> <strong>In Combat:</strong> Passive HP and Stamina regeneration are paused. Combat2 restores WIS-based passive CP once every 4 seconds; authored effects remain additive.</p>
                 <p className="mt-1"> <strong>Inn Rest:</strong> +10 flat regen to HP, CP, and Stamina per tick.</p>
                 <p className="mt-1">Example: CON 14 → base regen = <code className="text-primary">{getStatRegen(14)}</code> HP/tick, CON 20 → <code className="text-primary">{getStatRegen(20)}</code> HP/tick</p>
@@ -319,12 +315,12 @@ Concentration Points (CP)
             </AccordionTrigger>
             <AccordionContent className="px-4 space-y-3">
               <div className="space-y-1 text-xs text-muted-foreground">
-                <p>CP is the resource that powers class abilities. It replaces cooldown timers — abilities cost CP to use and are disabled when you don't have enough.</p>
-                <p><strong className="text-foreground">Max CP</strong> = <code className="text-primary">30 + (level − 1) × 3 + (INT_mod + WIS_mod) × 3</code></p>
-                <p className="ml-4 text-[10px]"><code>INT_mod = max(floor((INT − 10) / 2), 0)</code>, <code>WIS_mod = max(floor((WIS − 10) / 2), 0)</code></p>
-                <p className="mt-1"><strong className="text-foreground">Race Impact:</strong> Caster races like <strong>Elf</strong> (+3 WIS, +2 INT) and <strong>Half-Elf</strong> (+3 CHA, +2 WIS) start with higher CP pools than tank races like <strong>Dwarf</strong> (+4 CON but low mental stats). Investing in both INT and WIS rewards split investment over stacking a single mental stat.</p>
-                <p><strong className="text-foreground">CP Regen</strong> = <code className="text-primary">1 CP per 4 seconds</code> + bonus from primary stat</p>
-                <p><strong className="text-foreground">Regen Bonus</strong> = +0.5 CP/4s for every 2 points of primary stat modifier</p>
+                <p>CP is the resource that powers class abilities. Abilities retain their authored costs and cooldowns and are disabled when you do not have enough available CP.</p>
+                <p><strong className="text-foreground">Max CP</strong> = <code className="text-primary">40 + (level − 1) × 4 + max(INT, 0)</code></p>
+                <p>INT increases capacity; WIS increases recovery. Level growth keeps all classes viable without mandatory INT investment.</p>
+                <p>Race bonuses remain unchanged. CP management remains tactical; class primary does not replace INT or WIS in the resource formulas.</p>
+                <p><strong className="text-foreground">CP Regen:</strong> 2 + floor(sqrt(max(WIS − 10, 0))) + existing level milestone, every 4 seconds.</p>
+                <p>Existing food, inn and authored effect bonuses remain additive.</p>
                 <p><strong className="text-foreground"> Inn Rest</strong> = +10 flat CP regen per tick</p>
                 <p><strong className="text-foreground"> Food Buff</strong> = Adds 50% of food's HP regen value as bonus CP regen for 5 minutes</p>
               </div>
@@ -370,18 +366,18 @@ Combat
             <AccordionContent className="px-4 space-y-3">
               <div className="space-y-1 text-xs text-muted-foreground">
                 <p><strong className="text-foreground">Attack Speed:</strong> Fixed <code className="text-primary">2.0s</code> heartbeat for all classes. One attack per tick.</p>
-                <p><strong className="text-foreground">Autoattack Damage:</strong> Weapon-based — <code className="text-primary">1d{'{'}weaponDie{'}'} + STR mod</code>. Class no longer affects autoattack dice; class identity comes from <strong className="text-foreground">abilities</strong> (Fireball, Power Strike, Aimed Shot, etc.).</p>
+                <p><strong className="text-foreground">Autoattack Damage:</strong> Weapon-based — <code className="text-primary">1d{'{'}weaponDie{'}'} + class primary / 2</code>. Class no longer affects autoattack dice; class identity comes from <strong className="text-foreground">abilities</strong> (Fireball, Power Strike, Aimed Shot, etc.).</p>
                 <p><strong className="text-foreground">Two-Handed Weapons:</strong> Benefit is expressed entirely through a larger weapon die — there is no separate damage multiplier.</p>
-                <p><strong className="text-foreground">Unarmed:</strong> Falls back to <code className="text-primary">1d3 + STR mod</code> when no weapon is equipped.</p>
+                <p><strong className="text-foreground">Unarmed:</strong> Falls back to <code className="text-primary">1d4 + class primary / 2</code> when no weapon is equipped.</p>
                 <p><strong className="text-foreground">Weapon Affinity:</strong> When your class matches the equipped weapon, gain <code className="text-primary">+1 hit</code> and <code className="text-primary">×1.10 damage</code>.</p>
-                <p><strong className="text-foreground">Attack Roll (To-Hit):</strong> <code className="text-primary">d20 + DEX mod + INT hit bonus + affinity</code> ≥ target AC → hit. <em>DEX governs accuracy for both melee and ranged autoattacks; STR governs damage and the minimum-damage floor — so high-STR / low-DEX builds (Warriors) hit hard but miss more often.</em></p>
-                <p><strong className="text-foreground">Min Damage Floor (STR):</strong> All non-crit autoattacks deal at least <code className="text-primary">1 + min(3, floor(√STR_mod))</code> damage</p>
-                <p><strong className="text-foreground">Hit Bonus (INT):</strong> <code className="text-primary">min(5, floor(√INT_mod))</code> bonus to attack rolls — diminishing returns</p>
-                <p><strong className="text-foreground">Critical Hit:</strong> roll ≥ crit range → <code className="text-primary">×1.5</code> damage. Most classes crit on natural 20; <strong className="text-foreground">assassin</strong> crits on 19-20. <strong>DEX bonus:</strong> <code className="text-primary">min(4, floor(√DEX_mod))</code> widens the range — max crit on 16-20.</p>
-                <p><strong className="text-foreground">Crit Resistance (WIS):</strong> <code className="text-primary">min(15%, √WIS_mod × 3%)</code> chance to downgrade an incoming crit to a normal hit. Shield adds +5%.</p>
-                <p><strong className="text-foreground">Shield Block:</strong> When a shield is equipped, <code className="text-primary">5% + √DEX_mod × 4.5%</code> chance to block, reducing damage by <code className="text-primary">round(11 + 2.5 × √STR_mod)</code> flat.</p>
-                <p><strong className="text-foreground">Creature Counterattack:</strong> d20 + STR mod + <code className="text-primary">floor(level × 0.4)</code> attack bonus vs player AC</p>
-                <p><strong className="text-foreground">Creature Damage:</strong> 1d(base_die + floor(level × 0.7)) + STR mod, ×(1 + level_gap × 0.08) if creature out-levels player</p>
+                <p><strong className="text-foreground">Attack Roll:</strong> d20 + floor(class primary / 3) + level proficiency + affinity versus target AC. No extra universal INT rider.</p>
+
+
+                <p><strong className="text-foreground">Critical Hit:</strong> Existing class-specific crit ranges and multipliers are preserved. DEX adds min(4, floor(DEX / 7)) range bonus for every class.</p>
+
+                <p><strong className="text-foreground">Shield Block:</strong> Authored shield abilities retain their mechanics. Shield Wall uses STR for chance and CON for amount; inactive passive helpers are not activated.</p>
+
+
                 <p><strong className="text-foreground">Creature Critical Hit:</strong> <code className="text-primary">×1.25</code> damage (players crit for ×1.5). Deliberately lower so telegraphed boss casts remain the biggest single hit.</p>
                 <p><strong className="text-foreground">Party Combat:</strong> Tank absorbs all hits; single counterattack per round</p>
                 <p><strong className="text-foreground">Party XP Bonus:</strong> Grouped play grants a scaling XP bonus — 2 players: <code className="text-primary">×1.15</code>, 3 players: <code className="text-primary">×1.30</code>, 4 players: <code className="text-primary">×1.40</code></p>
@@ -516,53 +512,15 @@ Class Abilities
                 <div className="p-2 bg-soulforged/10 rounded border border-soulforged/40 mb-2">
                   <p className="text-[10px] text-foreground"><span className="text-soulforged font-display"> Stance</span> — toggle on/off. Locks a percentage of your max CP for as long as it is active and persists across combat / movement until you drop it or log out. Reservation cost: <strong>T1 = 10%</strong>, <strong>T2 = 15%</strong>, <strong>T3 = 20%</strong> of max CP (min 5). Dropping a stance frees the slot but <strong>does NOT refund the CP</strong> — you must regenerate it. Ignite and Envenom are mutually exclusive. Stances clear on logout, character load, death, and respec. Stances:Eagle Eye,Force Shield,Holy Shield (T1) · Arcane Surge,Battle Cry (T2) · Ignite,Envenom (T3).</p>
                 </div>
-                <div className="space-y-1 text-xs text-muted-foreground">
-                  <p className="text-[10px] text-muted-foreground/80 mt-1">T0 abilities scale from each class's primary stat: <code className="text-primary">max(1, 5 + 2 × statMod + floor(level / 3))</code>.</p>
-
-                  <p className="text-[10px] font-semibold text-primary/70 mt-2">— Warrior —</p>
-                  <p><strong className="text-foreground"> Second Wind (T1, 15 CP):</strong> Heal = <code className="text-primary">max(3, CON_mod × 3 + level)</code></p>
-                  <p><strong className="text-foreground"> Battle Cry (T2 stance, 25 CP):</strong> <span className="text-soulforged">◆</span> Reserves 15% of max CP. Damage Reduction = <code className="text-primary">15% base (20% with shield)</code>, Crit DR = <code className="text-primary">+15% extra on crits</code>. <em className="text-muted-foreground">Persists until dropped — reserved CP is not refunded.</em></p>
-                  <p><strong className="text-foreground"> Rend (T3, 40 CP):</strong> Bleed = <code className="text-primary">floor((softScale(STR_mod, 'dot') × 1.5 + 2) × 0.67)</code> per 2s tick (STR, soft-scaled past +20), Duration = <code className="text-primary">min(30s, 20s + DEX_mod × 1s)</code> (DEX keeps the wound open). <em className="text-muted-foreground">Multi-target: can bleed multiple creatures simultaneously (tracked per creature).</em></p>
-                  <p><strong className="text-foreground"> Sunder Armor (T4, 60 CP):</strong> AC Reduction = <code className="text-primary">round(2 + softScale(STR_mod, 'utility'))</code> (STR, soft-scaled past 12), Duration = <code className="text-primary">min(20s, 12s + DEX_mod)</code>s (DEX = precise strike, lasting weakness)</p>
-
-                  <p className="text-[10px] font-semibold text-primary/70 mt-2">— Wizard —</p>
-                  <p><strong className="text-foreground"> Force Shield (T1 stance):</strong> <span className="text-soulforged">◆</span> Reserves 10% of max CP. Maintains an arcane ward with cap ≈ <code className="text-primary">WIS_mod + floor(level × 0.5)</code> HP. The shield <strong>does not regenerate during combat</strong> — once depleted, it stays down for the rest of the fight. While <strong>out of combat</strong>, the ward gradually recharges at <code className="text-primary">1 + floor(INT_mod / 2)</code> HP every ~2s up to the cap (WIS shapes the pool, INT shapes the spark). Shield HP persists across fights, so jumping into the next pull too soon means a partially-charged ward. <em className="text-muted-foreground">Persists until dropped — CP not refunded.</em></p>
-                  <p><strong className="text-foreground"> Arcane Surge (T2 stance, 25 CP):</strong> <span className="text-soulforged">◆</span> Reserves 15% of max CP. +15% damage to all your attacks (autoattacks, abilities, DoTs, off-hand, Ignite pulses). <em className="text-muted-foreground">Persists until dropped — CP not refunded.</em></p>
-                  <p><strong className="text-foreground"> Ignite (T3 stance, 50 CP):</strong> <span className="text-soulforged">◆</span> Reserves 20% of max CP. While in combat, each heartbeat an orb has a 40% chance to strike your target for <code className="text-primary">2 + INT_mod</code> direct damage and apply a burn — <code className="text-primary">floor(softScale(WIS_mod, 'dot') × 0.7 × 0.67)</code> damage per stack per 2s tick (max 5 stacks, soft-scaled past +20). Duration <code className="text-primary">30s + WIS_mod × 1s</code> (cap 45s). INT shapes the spark, WIS sustains the flame. <em className="text-muted-foreground">Mutually exclusive with Envenom. Persists until dropped — CP not refunded.</em></p>
-                  <p><strong className="text-foreground"> Conflagrate (T4, 60 CP):</strong> Dmg = <code className="text-primary">(1d8 + INT_mod) × (1 + 0.5 × burn_stacks)</code>, consumes all burn stacks</p>
-
-                  <p className="text-[10px] font-semibold text-primary/70 mt-2">— Ranger —</p>
-                  <p><strong className="text-foreground"> Eagle Eye (T1 stance, 15 CP):</strong> <span className="text-soulforged">◆</span> Reserves 10% of max CP. Crit Range widened by <code className="text-primary">min(DEX_mod, 5)</code>. <em className="text-muted-foreground">Persists until dropped — CP not refunded.</em></p>
-                  <p><strong className="text-foreground"> Barrage (T2, 25 CP):</strong> Fire <code className="text-primary">DEX_mod ≥ 3 ? 3 : 2</code> arrows at 70% damage each</p>
-                  <p><strong className="text-foreground"> Nature's Snare (T3, 40 CP):</strong> <span className="text-elvish">●</span> Target damage −30%, Duration = <code className="text-primary">min(15s, 8s + WIS_mod × 1s)</code></p>
-                  <p><strong className="text-foreground"> Disengage (T4, 60 CP):</strong> <span className="text-elvish">●</span> 100% dodge for <code className="text-primary">min(8s, 5s + DEX_mod × 0.5s)</code>, next hit +50% damage</p>
-
-                  <p className="text-[10px] font-semibold text-primary/70 mt-2">— Assassin —</p>
-                  <p><strong className="text-foreground"> Shadowstep (T1, 15 CP):</strong> <span className="text-elvish">●</span> Stealth (2× next hit, dodge while fleeing), Duration = <code className="text-primary">min(25s, 15s + DEX_mod × 1s)</code></p>
-                  <p><strong className="text-foreground"> Envenom (T3 stance, 50 CP):</strong> <span className="text-soulforged">◆</span> Reserves 20% of max CP. Each hit has a 40% chance to apply a stackable poison DoT — <code className="text-primary">floor(softScale(DEX_mod, 'dot') × 1.2 × 0.67)</code> per stack per 2s tick (max 5 stacks, stacks last 25s, soft-scaled past +20). <em className="text-muted-foreground">Mutually exclusive with Ignite. Persists until dropped — CP not refunded.</em></p>
-                  <p><strong className="text-foreground"> Eviscerate (T3, 40 CP):</strong> Dmg = <code className="text-primary">(1d6 + DEX_mod) × (1 + 0.5 × poison_stacks)</code>, consumes all poison stacks</p>
-                  <p><strong className="text-foreground"> Cloak of Shadows (T4, 60 CP):</strong> <span className="text-elvish">●</span> 50% dodge chance, Duration = <code className="text-primary">min(15s, 10s + DEX_mod × 0.5s)</code></p>
-
-                  <p className="text-[10px] font-semibold text-primary/70 mt-2">— Healer —</p>
-                  <p><strong className="text-foreground"> Heal (T1, 15 CP):</strong> Restore = <code className="text-primary">max(3, WIS_mod × 3 + level)</code></p>
-                  <p><strong className="text-foreground"> Transfer Health (T2, 25 CP):</strong> Sacrifice own HP to heal ally = <code className="text-primary">WIS_mod × 3 + level</code> (capped by own HP − 1)</p>
-                  <p><strong className="text-foreground"> Purifying Light (T3, 40 CP):</strong> <span className="text-elvish">●</span> Party heal = <code className="text-primary">max(1, WIS_mod + 2)</code> per 2s tick, Duration = <code className="text-primary">min(25s, 15s + WIS_mod × 1s)</code></p>
-                  <p><strong className="text-foreground"> Divine Aegis (T4, 60 CP):</strong> <span className="text-elvish">●</span> Places an absorb shield on a targeted ally (or self). Pool = <code className="text-primary">WIS_mod × 2 + floor(level × 0.7)</code>. <strong>Now timed</strong> — the shield lasts up to <code className="text-primary">60s</code>, duration scales with CON, and expires whether or not it was fully absorbed.</p>
-
-                  <p className="text-[10px] font-semibold text-primary/70 mt-2">— Bard —</p>
-                  <p><strong className="text-foreground"> Inspire (T1, 15 CP):</strong> <span className="text-elvish">●</span> Flat HP & CP regen for self + party, magnitude scales with CHA, duration scales with INT (60–180s). Recast to refresh — keeps the stronger HP/CP regen values.</p>
-                  <p><strong className="text-foreground"> Dissonance (T2, 25 CP):</strong> <span className="text-elvish">●</span> Target damage −30%, Duration = <code className="text-primary">min(15s, 8s + WIS_mod × 1s)</code></p>
-                  <p><strong className="text-foreground"> Crescendo (T3, 40 CP):</strong> <span className="text-elvish">●</span> Party heal = <code className="text-primary">max(1, CHA_mod + 2)</code> per 2s tick, Duration = <code className="text-primary">min(25s, 15s + CHA_mod × 1s)</code></p>
-                  <p><strong className="text-foreground"> Grand Finale (T4, 60 CP):</strong> Dmg = <code className="text-primary">max(8, softScale(CHA_mod, 'burst') × 4 + floor(level × 1.5)) + 1d(softScale(CHA_mod, 'burst') × 2)</code> (CHA soft-scaled past +18)</p>
-
-                  <p className="text-[10px] font-semibold text-primary/70 mt-2">— Templar —</p>
-                  <p><strong className="text-foreground"> Judgment (T0, 10 CP):</strong> Holy damage = <code className="text-primary">floor((5 + 2·WIS_mod + floor(level/3)) × 0.8)</code> — 20% reduced vs the shared smite baseline for balance.</p>
-                  <p><strong className="text-foreground"> Holy Shield (T1 stance, 15 CP):</strong> <span className="text-soulforged">◆</span> A holy aura burns each attacker that strikes you for <code className="text-primary">floor(2 + floor(WIS_mod × 0.8) + CON_kicker + floor(level/4))</code> holy damage in return (max once per attacker per 2s tick). WIS contribution reduced 20%. <em className="text-muted-foreground">Persists until dropped.</em></p>
-                  <p><strong className="text-foreground"> Shield Wall (T2 Stance):</strong> <span className="text-soulforged">◆</span> Dual-primary scaling — WIS adds bonus block chance (+25.5% floor, scaling up to +46.75% at high WIS); CON adds bonus block amount (+~4 floor, scaling up to +~9 at high CON). Stacks on top of base block (DEX→chance, STR→amount); final chance capped at 95%. <strong>Requires a shield equipped.</strong> Click again to drop.</p>
-                  <p><strong className="text-foreground"> Consecrate (T3, 40 CP):</strong> Sanctifies the ground for a limited number of ticks. Each tick <strong>heals all party members on this node</strong> and <strong>burns creatures currently engaged</strong>. Heal / burn per tick = <code className="text-primary">floor((2 + WIS_mod) × bond × 0.65)</code> (35% reduced). Number of ticks scales with <strong>CON</strong>: 3 base, +1 at CON ≥ 3 mod, +1 at CON ≥ 6 mod (cap 5 ticks / 10s).</p>
-                  <p><strong className="text-foreground"> Divine Challenge (T4, 60 CP):</strong> <span className="text-elvish">●</span> Subtracts a flat amount from every incoming hit: <code className="text-primary">round(6 + dim(WIS_mod, 1.8, 18))</code> (min 6, up to ~24 at high WIS). Duration 30s + CON. Stacks with Battle Cry / WIS dampen.</p>
-
-                  <p className="ml-4 text-[10px] mt-2">All modifiers include equipment bonuses unless noted. modifier = floor((stat − 10) / 2). INT hit bonus capped at +5. Lv 39+ milestone: all CP costs −10%.</p>
+                <div className="space-y-2 text-xs text-muted-foreground">
+                  <p>Ability formulas and descriptions come from the canonical composed class catalog. Primary attribute determines offense; explicitly defensive pools and durations may use CON. Costs, cooldowns, statuses and procs retain their authored rules.</p>
+                  {Object.entries(CLASS_ABILITIES).map(([classKey]) => (
+                    <div key={classKey}>
+                      <p className="font-display text-primary">{CLASS_LABELS[classKey] ?? classKey}</p>
+                      {publishedAbilities.abilities.filter(ability => ability.classKey === classKey).map(ability => <p key={ability.abilityKey}><strong className="text-foreground">{ability.label}:</strong> {ability.description}</p>)}
+                    </div>
+                  ))}
+                  <p>Force Shield: CON pool, INT reformation outside combat. Eagle Eye: floor(0.25 × DEX), clamped 1–5. Barrage: two arrows, plus one at DEX 16 and one at DEX 18. All attributes include usable equipment bonuses.</p>
                 </div>
               </div>
             </AccordionContent>
@@ -863,8 +821,8 @@ Stamina (Move Points)
                 <p>Stamina (MP) limits how far you can travel before needing to rest. Each move between nodes costs <strong className="text-foreground">10 MP</strong>. A 500ms cooldown prevents rapid movement spam.</p>
 
                 <div className="space-y-1">
-                  <p><strong className="text-foreground">Max MP Formula:</strong> 100 + (DEX mod × 10) + ((level − 1) × 2)</p>
-                  <p><strong className="text-foreground">Regen Rate:</strong> floor((5 + DEX mod) × 0.67) MP every 2 seconds</p>
+                  <p><strong className="text-foreground">Max MP Formula:</strong> 100 + 5 × max(CON, 0) + 2 × (level − 1)</p>
+                  <p><strong className="text-foreground">Regen Rate:</strong> round((5 + 0.25 × CON) × 0.67) MP per 2 seconds, settled every 4 seconds</p>
                   <p><strong className="text-foreground">Inn Bonus:</strong> Regen rate tripled (×3) while resting at an Inn</p>
                   <p><strong className="text-foreground">Movement Cost:</strong> 10 MP per node traversal (base)</p>
                 </div>
@@ -872,14 +830,14 @@ Stamina (Move Points)
                 <div className="space-y-1 bg-background/40 p-2 rounded border border-border">
                   <p className="text-foreground font-display text-xs"> Encumbrance</p>
                   <p>Players have a <strong className="text-foreground">carry capacity</strong> based on Strength:</p>
-                  <p><strong className="text-foreground">Carry Capacity</strong> = 12 + STR modifier (minimum 10)</p>
+                  <p><strong className="text-foreground">Carry Capacity</strong> = floor(STR + 2), minimum 10</p>
                   <p>Items have different <strong className="text-foreground">weights</strong>: equipment = 1 slot, consumables = ⅓ slot. Equipped items and belted potions don't count.</p>
                   <p>Exceeding capacity doesn't prevent picking up items, but <strong className="text-foreground">increases movement cost</strong>:</p>
                   <p><strong className="text-foreground">Move Cost</strong> = 10 + (weight over capacity × 5) MP</p>
-                  <p className="text-muted-foreground">Example: A character with STR 14 (capacity 14) carrying 12 equipment + 9 potions has weight 12 + 3 = 15, paying 10 + (1 × 5) = 15 MP per move.</p>
+                  <p className="text-muted-foreground">Example: STR 14 gives capacity 16. Equipped items do not count toward bag weight.</p>
                 </div>
 
-                <p className="text-muted-foreground">DEX-focused classes like Rangers and Assassins naturally gain higher max MP and faster recovery. STR-focused classes like Warriors can carry more items before becoming encumbered.</p>
+                <p className="text-muted-foreground">CON investment gives every class higher max MP and faster recovery. STR-focused classes like Warriors can carry more items before becoming encumbered.</p>
               </div>
             </AccordionContent>
           </AccordionItem>

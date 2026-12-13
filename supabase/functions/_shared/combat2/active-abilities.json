@@ -952,7 +952,7 @@
       "classAbilityKey": "inspire",
       "abilityKey": "inspire",
       "label": "Inspire",
-      "description": "A song that grants you and your party flat HP & CP regen, scaling with your Charisma. Duration scales with Intelligence (60–180s). Recasting refreshes the duration and keeps the stronger regen values.",
+      "description": "A song that grants you and your party flat HP & CP regen, scaling with your Intelligence. Duration scales with Intelligence (60–180s). Recasting refreshes the duration and keeps the stronger regen values.",
       "tooltip": "Grant party HP & CP regen. Regen scales with INT, duration with INT.",
       "unlockLevel": 5,
       "isDefault": true,
@@ -1144,7 +1144,7 @@
       "classAbilityKey": "heal",
       "abilityKey": "heal",
       "label": "Heal",
-      "description": "Restore HP based on your Wisdom",
+      "description": "Restore HP based on your Intelligence",
       "tooltip": "Restore your HP. Scales with INT.",
       "unlockLevel": 5,
       "isDefault": true,
@@ -1522,7 +1522,7 @@
       "classAbilityKey": "barrage",
       "abilityKey": "barrage",
       "label": "Barrage",
-      "description": "Fire a volley of arrows. Each arrow rolls your equipped weapon damage (unarmed: 1d4) + half DEX. Arrow count scales with DEX: 2 base, +1 with DEX≥3, +1 more with DEX≥4 (max 4).",
+      "description": "Fire a volley of arrows. Each arrow rolls your equipped weapon damage (unarmed: 1d4) + half DEX. Arrow count scales with DEX: 2 base, +1 with DEX≥16, +1 more with DEX≥18 (max 4).",
       "tooltip": "Volley of arrows. Each rolls weapon damage + half DEX; count scales with DEX.",
       "unlockLevel": 10,
       "isDefault": true,
@@ -1726,7 +1726,7 @@
       "classAbilityKey": "eagle_eye",
       "abilityKey": "eagle_eye",
       "label": "Eagle Eye",
-      "description": " Stance. Widens your critical hit range based on a blend of DEX (precision) and DEX (attunement) while active. Click again to drop.",
+      "description": " Stance. Widens your critical hit range based on DEX (precision) while active. Click again to drop.",
       "tooltip": "Widen your crit range. Scales with DEX. Stance.",
       "unlockLevel": 5,
       "isDefault": true,
@@ -2681,7 +2681,7 @@
       "classAbilityKey": "conflagrate",
       "abilityKey": "conflagrate",
       "label": "Conflagrate",
-      "description": "Consume all burn stacks on your target for bonus damage per stack. Per-stack bonus scales with INT; stack count scales with WIS via Orbs of Fire.",
+      "description": "Consume all burn stacks on your target for bonus damage per stack. Per-stack bonus scales with INT; stack count scales with INT via Orbs of Fire.",
       "tooltip": "Consume burn stacks for bonus damage. Per-stack scales with INT.",
       "unlockLevel": 20,
       "isDefault": true,
@@ -3109,5 +3109,5 @@
       "onHitEffect": null
     }
   ],
-  "sourceHash": "21e78319c4d89fa2071872a870f5f26d53323763e0315e2d75c0b1dcda58e28d"
+  "sourceHash": "96f5b87b58a874cc1f0490b4f870ef9ffecc7ee16005496972e4fae9eb65832b"
 }
