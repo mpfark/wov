@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-13T00:26:20Z",
-  "based_on_source_sha": "e1faa06b4fbf59d723636bde74af6abd503609a2",
+  "updated_at": "2026-12-13T01:29:57Z",
+  "based_on_source_sha": "10588d494e8e75de556d4ab7211a76443396086a",
   "status_vocabulary": [
     "authored",
     "committed",
@@ -24,6 +24,72 @@
     "evidence": "Local R2 source/config/0006/journal/snapshot/runtime identity verified against checkpoint a4bd4e923dcdd86d73cdf550cbdc7bba65b3718c. Closure reconciles operator evidence under R2 acceptance; docs/operations/progression-001F-closure.md. No runtime changes. HOSTED MULTI-SESSION BEHAVIOR UNPROVEN; NATURAL RUNTIME PATH NOT YET OBSERVED; AUTHENTICATED COMMANDS-PAUSED RUNTIME PROBE NOT EXECUTED; RP EARNING AUTHORITY GAP."
   },
   "database_migrations": [
+    {
+      "identity": "0048_creature_familiarity_v1_catalog_names",
+      "status": "installed",
+      "sha": null,
+      "timestamp": "2026-12-13T01:29:57Z",
+      "evidence_type": "cloud_inspection",
+      "reporting_actor": "Lovable; Mik approved Familiarity implementation",
+      "directly_verified": true,
+      "artifact": "drizzle/migrations/0048_creature_familiarity_v1_catalog_names.sql",
+      "evidence": "Installed once through managed Drizzle; reviewed source SHA256 684d6f8a2390d9598c4f1e5f9614b354c6f3029f76885cbb963e9e62a2ca694f. Replaces rank-event catalog reads with the actual V3 display_name columns. Earlier name reads safely rolled commits back with42703 and no HP/progression changes; after installation the blocked encounter committed ticks53–59 and completed. Native fixture now uses the real catalog columns; six integration tests pass. No combat, earning or access rule changed."
+    },
+    {
+      "identity": "0047_creature_familiarity_v1_access_correction",
+      "status": "installed",
+      "sha": null,
+      "timestamp": "2026-12-13T01:29:57Z",
+      "evidence_type": "cloud_inspection",
+      "reporting_actor": "Lovable; Mik approved Familiarity implementation",
+      "directly_verified": true,
+      "artifact": "drizzle/migrations/0047_creature_familiarity_v1_access_correction.sql",
+      "evidence": "Installed once through managed Drizzle; reviewed source SHA256 18818b439e7cd4061596a8171fbc7436879f933754651dafe6b5853157f55f9e. Direct ACL inspection: authenticated SELECT only on config and the three progress/breadth tables; anon has none; authenticated writes are denied; private award ledger is unreadable by application roles and writable only by service_role. RLS remains owner-scoped."
+    },
+    {
+      "identity": "0046_creature_familiarity_v1_event_text",
+      "status": "installed",
+      "sha": null,
+      "timestamp": "2026-12-13T01:29:57Z",
+      "evidence_type": "cloud_inspection",
+      "reporting_actor": "Lovable; Mik approved Familiarity implementation",
+      "directly_verified": true,
+      "artifact": "drizzle/migrations/0046_creature_familiarity_v1_event_text.sql",
+      "evidence": "Installed once through managed Drizzle; reviewed source SHA256 d77d422d46f554af0c9b3e972c8062c764dd4727f6c7a406b7f2385ce4520192. Personal rank-up text is carried through the existing combat2_sync meta.text allowlist; no RPC, worker, tick or other-player visibility change."
+    },
+    {
+      "identity": "0045_creature_familiarity_v1_observed_creature",
+      "status": "installed",
+      "sha": null,
+      "timestamp": "2026-12-13T01:29:57Z",
+      "evidence_type": "cloud_inspection",
+      "reporting_actor": "Lovable; Mik approved Familiarity implementation",
+      "directly_verified": true,
+      "artifact": "drizzle/migrations/0045_creature_familiarity_v1_observed_creature.sql",
+      "evidence": "Installed once through managed Drizzle; reviewed source SHA256 5cb1101be6c220b57bdb39a491c495cbbdca519fd3233d622489f5c9c654135c. Adds last_creature_id to Species/Family journal rows and preserves the concrete last observed creature for detail loading."
+    },
+    {
+      "identity": "0044_creature_familiarity_v1_indexes",
+      "status": "installed",
+      "sha": null,
+      "timestamp": "2026-12-13T01:29:57Z",
+      "evidence_type": "cloud_inspection",
+      "reporting_actor": "Lovable; Mik approved Familiarity implementation",
+      "directly_verified": true,
+      "artifact": "drizzle/migrations/0044_creature_familiarity_v1_indexes.sql",
+      "evidence": "Installed once through managed Drizzle; reviewed source SHA256 81ff06c4eb7c29eb96dd19238d09a129d815fc77ad0b0034770fc5073d6cb23c. Adds the five foreign-key indexes identified by the migration advisor; no rule or data change."
+    },
+    {
+      "identity": "0043_creature_familiarity_v1",
+      "status": "installed",
+      "sha": null,
+      "timestamp": "2026-12-13T01:29:57Z",
+      "evidence_type": "cloud_inspection",
+      "reporting_actor": "Lovable; Mik approved Familiarity implementation",
+      "directly_verified": true,
+      "artifact": "drizzle/migrations/0043_creature_familiarity_v1.sql",
+      "evidence": "Installed once through managed Drizzle; reviewed source SHA256 acd34c006eb0cd81c69015a7915409301dfdd7497b91e903d955d24a22169c5a. Creates configurable Species/Family progression, owner-read journal/breadth tables, private exactly-once award ledger, configurable six-rank helpers, reward-claim trigger and same-batch rank-event projection. Reuses durable damage/heal/absorb/debuff/buff/summon/revive qualification; excludes Test Arena and ZZ test creatures. Existing40 reward claims were not backfilled. Six native PostgreSQL integration tests pass. No Edge deployment or extra heartbeat required."
+    },
     {
       "identity": "0042_creature_identity_v3_access_correction",
       "status": "installed",
@@ -620,12 +686,12 @@
   "generated_supabase_types": {
     "status": "authored",
     "sha": null,
-    "timestamp": "2026-12-13T00:23:01Z",
+    "timestamp": "2026-12-13T01:29:57Z",
     "artifact": "src/integrations/supabase/types.ts",
     "evidence_type": "cloud_inspection",
     "reporting_actor": "Lovable migration tool; Lovable source verification",
     "directly_verified": true,
-    "evidence": "0041 and0042 each regenerated official Cloud types; final observed SHA256 105c851045a87de6e1b2eef1b6ed576e2f85d260d39c89a818d60bc8837c0315. Adds creature_families/creature_species/private backup shapes and nullable creatures family_id/species_id/variant references; admin RPC signature unchanged. Typecheck and46 focused tests pass. No Edge deployment/publication/runtime proof."
+    "evidence": "0043–0048 each regenerated official Cloud types; final observed SHA256 be72d34775661e326b9cfa5fc8b38f616cbd0759c5d24047a3480c3a3a8f618d. Adds Familiarity configuration, Species/Family journal, breadth and private award shapes plus last-observed creature IDs. Typecheck and build pass. No Edge deployment or frontend publication is implied."
   },
   "edge_function_deployments": [
     {
@@ -908,6 +974,17 @@
     "evidence": "Owner confirms successful live testing in published game: existing administrator accesses Admin UI and grants salvage to own character. Recording date2026-10-22, exact Publish/gameplay times/live bundle/request ID/quantity and balance deltas not supplied. Gem grants/replay/conflict/refusal not fully live-tested; no complete acceptance. Prior033 publication/gem and015 crafting evidence retained in docs/operations/gem-runtime-and-gameplay-blockers.md and docs/operations/idea-015-runtime-equipment-regression.md. Earlier minted-requester-session403 and nonmutating-check gaps remain separately scoped, not proof current owner account fails."
   },
   "combat2_operational_work": [
+    {
+      "identity": "ENG-FAMILIARITY-001 — Creature Familiarity and personal Bestiary",
+      "status": "ready_for_manual_publish",
+      "sha": null,
+      "timestamp": "2026-12-13T01:29:57Z",
+      "evidence_type": "cloud_inspection",
+      "reporting_actor": "Lovable; Mik approved Familiarity implementation",
+      "directly_verified": true,
+      "artifact": "docs/design/creature-familiarity.md; src/features/creatures; scripts/proofs/creature-familiarity/postgres.test.mjs",
+      "evidence": "Six native PostgreSQL integration tests cover exact values, meaningful damage/healing/support, replay, Family breadth, unknown/test exclusions and private authority. Focused UI/static tests and typecheck/build pass; one older unrelated GamePage source-text expectation remains a baseline failure. Authenticated preview created a test character, walked S,S,SW,E, fought an ordinary Rat and observed victory. Live reward claim a06efdb8-936e-4f1a-b4ac-5ff36dd1b20e produced exactly one award: Species4XP/Family2XP, one victory each and concrete Rat creature ID772232cd-54c0-4bf3-abe5-45d1c7a18192. Bestiary displayed Rat/Unknown/1 victory without exact HP. Initial rank-event catalog-name defect safely refused commits;0048 corrected it and ticks53–59 committed. No combat formula,WIS,CP,item,bond,worker or heartbeat change. Test deletion was refused by lifecycle guards; no bypass."
+    },
     {
       "identity": "WOV-DIR-ATTR-001-stage-1-creature-identity-admin",
       "status": "ready_for_manual_publish",
@@ -3479,17 +3556,28 @@
     }
   ],
   "next_approved_task": {
-    "identity": "Mik manual publication of Creature Identity V3",
+    "identity": "Mik manual publication of Creature Familiarity & Bestiary",
     "status": "ready_for_manual_publish",
     "sha": null,
-    "timestamp": "2026-12-13T00:23:01Z",
+    "timestamp": "2026-12-13T01:29:57Z",
     "evidence_type": "repository",
-    "reporting_actor": "Lovable; Mik approved V3 implementation",
+    "reporting_actor": "Lovable; Mik approved Familiarity implementation",
     "directly_verified": true,
-    "artifact": "docs/design/creature-identity-naming.md; docs/operations/creature-identity-v3-change-log.csv",
-    "evidence": "Mik manually publishes the frontend and checks ordinary generic names in play. Authenticated Creature Admin display-name/Family/Species/Variant save/readback already passed on a temporary row, including an empty Variant and no unchanged-reward request; the row was deleted. General configuration remains gated. Stage2 Creature Familiarity is a separate future design and is not authorized by this implementation."
+    "artifact": "docs/design/creature-familiarity.md; docs/roadmap/game-engine-roadmap.md",
+    "evidence": "Mik manually publishes the frontend and can verify a first ordinary-world victory in Bestiary. Natural rank-up and multiplayer remain bounded acceptance checks, not authorization to begin Attribute Redesign, Bonds or Itemization/Balancing."
   },
   "volatile_runtime_observations": [
+    {
+      "identity": "creature-familiarity-ordinary-rat-victory-2026-12-13",
+      "status": "unknown",
+      "sha": null,
+      "timestamp": "2026-12-13T01:29:57Z",
+      "evidence_type": "cloud_inspection",
+      "reporting_actor": "Lovable",
+      "directly_verified": true,
+      "artifact": "docs/design/creature-familiarity.md",
+      "evidence": "Authenticated disposable character468af68a-f014-4959-b744-558ff273801b won the ordinary-world Rat fight at encounter16ca9a18-614c-47b6-979a-fd23912a6201,tick59. Reward claim a06efdb8-936e-4f1a-b4ac-5ff36dd1b20e has one Familiarity award: Species e767d22a-96ff-55ee-b983-097bbbf3c989=4XP/1victory, Beast Family1dbddd97-e28f-5ffb-848e-552a1bd3b987=2XP/1victory and one family-species breadth row. Browser Bestiary showed Rat,Unknown,1victory and authored description with no exact HP. No rank event was expected at4/2XP. Before0048, repeated42703 commit refusals changed no HP; after correction,ticks53–59 committed. UI soft deletion later returnedlifecycle_not_quiescent from stale test presence; direct physical cleanup was refusedlifecycle_physical_purge_not_authorized and was not bypassed. Volatile test evidence, not multiplayer or natural rank-up proof."
+    },
     {
       "identity": "creature-identity-v3-installed-catalog-2026-12-13",
       "status": "unknown",
@@ -3932,6 +4020,17 @@
     }
   ],
   "product_backlog": [
+    {
+      "identity": "WOV-DIR-ATTR-001-stage-2-creature-familiarity",
+      "status": "ready_for_manual_publish",
+      "sha": null,
+      "timestamp": "2026-12-13T01:29:57Z",
+      "evidence_type": "cloud_inspection",
+      "reporting_actor": "Lovable; Mik approved Familiarity implementation",
+      "directly_verified": true,
+      "artifact": "docs/design/creature-familiarity.md; docs/operations/creature-familiarity-v1.sql",
+      "evidence": "Six-rank Species/Family progression, breadth, personal Bestiary and rank-gated authored knowledge are implemented and installed through0043–0048. Exactly-once ordinary victory participation, test/unknown exclusions, owner reads and replay are covered by native tests. Bounded live Rat victory and Bestiary readback passed. No WIS,combat bonus,CP,item,bond or heartbeat change. Mik manual publication and natural rank-up/multiplayer acceptance remain separate; later stages are not started."
+    },
     {
       "identity": "WOV-DIR-ATTR-001-stage-1-creature-identity-naming",
       "status": "ready_for_manual_publish",

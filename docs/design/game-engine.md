@@ -221,6 +221,8 @@ No intentional dual XP authority during cutover: preparation can be split, activ
 
 Creature Identity & Naming (WOV-DIR-ATTR-001 stage 1) implements the owner-approved [naming/taxonomy revision 3](creature-identity-naming.md). Each creature keeps its immutable creature UUID and display name independently of stable Family and Species UUIDs. Species is global rather than Family-scoped, so Beast/Hound and Undead/Hound share one Species identity. Variant is optional and empty by default; unresolved Family/Species remain NULL rather than artificial Unknown categories. Duplicate display names never merge creature, spawn, reward or progression rows. Administrators may edit display name, Family, Species and Variant as metadata-only changes without settling HP or rewriting combat state. The ID-keyed change log and private one-time backup support audit and rollback. No Familiarity counters, awards or mechanics are introduced in this stage; targeting, stats, combat, attributes, bonds and itemization are unchanged.
 
+Creature Familiarity & Bestiary (WOV-DIR-ATTR-001 stage 2, `ENG-FAMILIARITY-001`) implements the owner-approved [first-version rules](creature-familiarity.md). Species progress is global across area, level, rank and Variant; Family progress belongs to the concrete creature's Family and also requires breadth across Species learned in that Family. Unknown classifications never create artificial progression groups. The personal Bestiary unlocks authored knowledge through six ranks while condition words continue to hide exact HP. No WIS scaling, combat bonus, CP, item or bond rule is added.
+
 Source correction (ENG-COMBAT-002): [healthy idle hostile-ability readiness](../operations/templar-ability-and-admin-test-teleport.md) permits submission to the existing authoritative initiation RPC before the first snapshot, including peaceful no_engagement. It does not make ordinary encounter actions ready or bypass synchronization, movement, level/CP/target/stance checks. Rules unchanged; local frontend correction, not live acceptance.
 
 
@@ -318,6 +320,8 @@ Gold, salvage and item selection are independent reward channels unless a source
 
 World-pool eligibility and weights come from item catalogue fields. Assigned tables use relational loot tables/entries. Unique boss drops require immutable global unique-instance identity across physical holding surfaces. Ground loot and pickup are authoritative transfer boundaries. The pending `20260915200000_combat2_authoritative_reward_channels.sql` and related ADM-025B source are **not installed**; project state is authoritative for its operational status.
 
+`ENG-FAMILIARITY-001` reuses a newly accepted ordinary-world `node_reward_claim` as its exactly-once boundary. Every durably qualified damage, healing or support participant earns independently; last hit is irrelevant. Test Arena encounters and test creatures are excluded. Species/Family updates occur in the claim transaction, and a newly crossed rank appends one personal event to the same committed tick batch. Replay adds nothing and creates no extra heartbeat or browser write path.
+
 Unresolved authoring decisions remain explicit: King Aldric's key plus weapon and multiple unique candidates on one creature; Rusty Key as gate access rather than a global unique; and safe authoring of mutually exclusive sources with no fallback. Do not solve these by inference (`ENG-REWARD-001`, `ENG-REWARD-002`).
 
 ## Failure, diagnostics and verification
@@ -327,6 +331,8 @@ Scheduler, dispatcher and worker are separate failure domains. The scheduler ope
 Client timing distinguishes authoritative data age from short presentation transitions. Realtime is the preferred delivery path; bounded polling/reconnect recovery is fallback. Old-session responses cannot replace a current projection. Diagnostic recording is bounded, admin-controlled and must not reveal credentials.
 
 The visible event log is bounded in-memory presentation for the mounted character session; browser history is not automatically restored or accumulated. Persistent display preferences and temporary, manually exported diagnostic recordings are separate from authoritative server event history, delivery cursors and rewards.
+
+Familiarity verification must cover exact earning values, meaningful participation without last hit, replay, Family breadth, unknown/test exclusions, owner-only reads and rank-event projection against the installed catalog column names. Live acceptance must observe a real victory, persisted Species/Family progress and the personal Bestiary without exposing exact HP. Multiplayer and a natural rank crossing remain separate acceptance evidence until observed.
 
 Verification levels are deliberately different:
 

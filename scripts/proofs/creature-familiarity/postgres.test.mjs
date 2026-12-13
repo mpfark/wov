@@ -32,13 +32,14 @@ const candidate = await readFile(new URL('../../../docs/operations/creature-fami
 const observedCreature = await readFile(new URL('../../../docs/operations/creature-familiarity-v1-observed-creature.sql', import.meta.url), 'utf8');
 const eventText = await readFile(new URL('../../../docs/operations/creature-familiarity-v1-event-text.sql', import.meta.url), 'utf8');
 const accessCorrection = await readFile(new URL('../../../docs/operations/creature-familiarity-v1-access-correction.sql', import.meta.url), 'utf8');
+const catalogNames = await readFile(new URL('../../../docs/operations/creature-familiarity-v1-catalog-names.sql', import.meta.url), 'utf8');
 await sql.unsafe(`
   CREATE ROLE anon; CREATE ROLE authenticated; CREATE ROLE service_role;
   CREATE SCHEMA auth;
   CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS $$ SELECT nullif(current_setting('test.actor', true), '')::uuid $$;
   CREATE TABLE public.characters(id uuid PRIMARY KEY, user_id uuid NOT NULL, name text NOT NULL, level integer NOT NULL DEFAULT 10);
-  CREATE TABLE public.creature_families(id uuid PRIMARY KEY, name text NOT NULL);
-  CREATE TABLE public.creature_species(id uuid PRIMARY KEY, name text NOT NULL);
+  CREATE TABLE public.creature_families(id uuid PRIMARY KEY, display_name text NOT NULL);
+  CREATE TABLE public.creature_species(id uuid PRIMARY KEY, display_name text NOT NULL);
   CREATE TABLE public.creatures(id uuid PRIMARY KEY, name text NOT NULL, level integer NOT NULL, rarity text NOT NULL,
     family_id uuid REFERENCES public.creature_families, species_id uuid REFERENCES public.creature_species);
   CREATE TABLE public.node_encounter(id uuid PRIMARY KEY, test_arena_id uuid);
@@ -56,6 +57,7 @@ await sql.unsafe(candidate);
 await sql.unsafe(observedCreature);
 await sql.unsafe(eventText);
 await sql.unsafe(accessCorrection);
+await sql.unsafe(catalogNames);
 
 const owner = randomUUID();
 const otherOwner = randomUUID();

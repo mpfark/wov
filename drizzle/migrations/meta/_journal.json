@@ -337,6 +337,13 @@
       "when": 1797124246210,
       "tag": "0047_creature_familiarity_v1_access_correction",
       "breakpoints": true
+    },
+    {
+      "idx": 48,
+      "version": "7",
+      "when": 1797125208804,
+      "tag": "0048_creature_familiarity_v1_catalog_names",
+      "breakpoints": true
     }
   ]
 }
