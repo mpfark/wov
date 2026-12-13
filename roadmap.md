@@ -1,5 +1,11 @@
 # Roadmap — WoV Classic Modernization
 
+## Combat start blocked by empty gem arrays — Mik 2026-12-13
+- [x] Reproduce snapshot rejection from Calikon's Worn Circlet; verify correcting only the empty gem representation passes strict decoding.
+- [x] Correct the one affected inventory row after Mik's scoped approval; preserve equipment and combat fences.
+- [x] Correct pickup's empty-gem expression after separate approval; preserve ownership, uniqueness and all nonempty gem data (0049).
+- [x] Run regressions and verify authoritative rounds in the running game; record scoped evidence and handoff (15 contract tests, six native tests; Wolf defeated at tick1750,27XP; browser Peaceful readback).
+
 ## Creature Familiarity & Bestiary — Mik 2026-12-13
 - [x] Document the approved six ranks, configurable earning values and knowledge unlocks without changing combat, WIS, bonds or items.
 - [x] Add durable per-character Species/Family progression with exactly-once victory awards for meaningful damage, healing or support; exclude test encounters and preserve all existing progression.

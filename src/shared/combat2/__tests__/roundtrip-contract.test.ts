@@ -142,6 +142,30 @@ const { specs } = buildAbilityCatalog(
 );
 
 describe('installed claim contract', () => {
+  it('rejects an empty gem array on head equipment instead of silently changing the equipment fence', () => {
+    const claim = structuredClone(CLAIM);
+    Object.assign(claim.snapshot.fighters[0].equipment[0], {
+      slot: 'head', hands: null, weapon_tag: null, base_stats: { wis: 1 }, applied_gems: [],
+    });
+    const decoded = decodeClaim(claim);
+    expect(decoded.ok).toBe(false);
+    if (decoded.ok === false) expect(decoded.errors).toEqual([
+      'snapshot.fighters[0].equipment[0].applied_gems: expected object',
+    ]);
+  });
+
+  it('accepts the corrected empty gem object without changing head equipment stats or identity', () => {
+    const claim = structuredClone(CLAIM);
+    Object.assign(claim.snapshot.fighters[0].equipment[0], {
+      slot: 'head', hands: null, weapon_tag: null, base_stats: { wis: 1 }, applied_gems: {},
+    });
+    const decoded = decodeClaim(claim);
+    expect(decoded.ok).toBe(true);
+    if (decoded.ok) expect(decoded.snapshot.fighters[0].equipment[0]).toEqual(
+      claim.snapshot.fighters[0].equipment[0],
+    );
+  });
+
   it('decodes the real claim envelope, including the equipped weapon', () => {
     const decoded = decodeClaim(CLAIM);
     expect(decoded.ok).toBe(true);

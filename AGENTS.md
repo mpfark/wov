@@ -36,3 +36,5 @@ Browser round prediction (ENG-RT-001 step 2) is display-only: workers publish po
 Combat2 delivery starts a fight view from the last 10 rounds (one latest-tick probe, then a window) instead of paging the encounter's whole history; long-lived node encounters made the first round arrive seconds late and the current fight's rounds land at once. On first sync, older fights show at once and the current fight (rounds about 2 s apart) is paced.
 The player log is current-session only; the on-device archive and scrollback were removed because Mik found old history irrelevant.
 Creature Familiarity writes join the accepted reward-claim transaction, one award per claim, and rank-up events append to the same committed batch; no client writer or extra timer owns progression.
+
+Empty ground-loot gem arrays normalize only when picked up; the combat decoder and exact equipment fence stay strict, preventing silent changes to claimed gear.

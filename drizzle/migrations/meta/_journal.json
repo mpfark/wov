@@ -344,6 +344,13 @@
       "when": 1797125208804,
       "tag": "0048_creature_familiarity_v1_catalog_names",
       "breakpoints": true
+    },
+    {
+      "idx": 49,
+      "version": "7",
+      "when": 1797151857982,
+      "tag": "0049_combat_empty_gems_pickup_correction",
+      "breakpoints": true
     }
   ]
 }
