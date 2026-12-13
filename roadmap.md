@@ -1,5 +1,9 @@
 # Roadmap — WoV Classic Modernization
 
+## Fresh event/combat log on each game visit — Mik 2026-12-13
+- [x] Start each mounted game visit at the latest committed combat round; do not restore earlier combat rounds or reward lines.
+- [x] Keep newly arriving events for the current visit only, with reload/browser close/crash discarding the in-memory log; 89 focused tests and typecheck pass, and authenticated entry shows a fresh log. No gameplay or server-delivery rule changes; active-fight reload remains live-unverified.
+
 ## Equipment durability feedback — Mik 2026-12-13
 - [x] Replace routine durability-loss log lines with one brief red pulse on the exact equipped item; retain the distinct break warning.
 - [x] Verify committed-event routing, repeated hits on one item, 18 focused tests and isolated real-component browser presentation without changing durability rules. No live combat opened; Mik manually publishes frontend.

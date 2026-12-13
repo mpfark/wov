@@ -71,13 +71,13 @@ const defaultClient: Combat2DeliveryClient = {
   removeChannel: (channel) => supabase.removeChannel(channel as unknown as RealtimeChannel),
 };
 
-/** Rounds of earlier history fetched when a fight view starts; older rounds are never shown. */
-export const HISTORY_ROUNDS = 10;
+/** A new mounted game visit starts at the latest committed round, with no old log lines. */
+export const INITIAL_HISTORY_ROUNDS = 0;
 /** Rounds committed this close together belong to the fight that is happening now. */
 const FRESH_ROUND_GAP_MS = 3000;
 
 const defaultFactory: Combat2DeliveryControllerFactory = (options) =>
-  new Combat2DeliveryAdapter({ historyRounds: HISTORY_ROUNDS, ...options });
+  new Combat2DeliveryAdapter({ historyRounds: INITIAL_HISTORY_ROUNDS, ...options });
 
 /**
  * First sync: everything before the current fight is history and shows at once.

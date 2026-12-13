@@ -2,7 +2,13 @@ import { startCombat2Recording, recoverableCombat2Recording, clearCombat2Recordi
 import { readFileSync } from 'node:fs';
 import { act, renderHook, waitFor } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
-import { Combat2DeliveryError, type Combat2DeliveryOptions, type Combat2SyncResult } from './delivery';
+import {
+  Combat2DeliveryError,
+  type Combat2DeliveryClient,
+  type Combat2DeliveryOptions,
+  type Combat2RealtimeChannel,
+  type Combat2SyncResult,
+} from './delivery';
 import {
   useCombat2DeliverySession,
   type Combat2DeliveryController,
@@ -91,6 +97,36 @@ describe('useCombat2DeliverySession active lifecycle', () => {
     expect(result.current.lastAppliedTick).toBe(3);
     expect(result.current.batches.map((batch) => batch.tick)).toEqual([1, 2, 3]);
     expect(result.current.snapshot?.encounter.id).toBe(ENCOUNTER);
+  });
+
+  it('starts a mounted visit without old rounds, then accepts newly committed rounds', async () => {
+    const current = sync([]);
+    current.latest_tick = 8;
+    current.returned_through_tick = 8;
+    current.encounter = { ...current.encounter, tick: 8, stateVersion: 8 };
+    const next = sync([9]);
+    const responses = [current, current, next];
+    let notice: ((payload: { new?: unknown }) => void) | undefined;
+    const channel: Combat2RealtimeChannel = {
+      on: vi.fn((_type, _filter, callback) => { notice = callback; return channel; }),
+      subscribe: vi.fn(() => channel),
+    };
+    const rpc = vi.fn(async (
+      _name: 'combat2_sync',
+      _args: { _character_id: string; _encounter_id: string; _after_tick: number; _limit: number },
+    ) => ({ data: responses.shift(), error: null }));
+    const client = { rpc, channel: vi.fn(() => channel), removeChannel: vi.fn() } as unknown as Combat2DeliveryClient;
+    const view = renderHook(() => useCombat2DeliverySession({
+      enabled: true, characterId: CHARACTER, encounterId: ENCOUNTER, client,
+    }));
+    await waitFor(() => expect(view.result.current.lastAppliedTick).toBe(8));
+    expect(view.result.current.batches).toEqual([]);
+    expect(rpc.mock.calls.map(call => (call[1] as unknown as { _after_tick: number })._after_tick)).toEqual([2147483647, 8]);
+    await act(async () => { await new Promise(resolve => setTimeout(resolve, 0)); });
+    act(() => notice?.({ new: { encounter_id: ENCOUNTER, tick: 9 } }));
+    await waitFor(() => expect(view.result.current.batches.map(batch => batch.tick)).toEqual([9]), { timeout: 3000 });
+    expect(view.result.current.lastAppliedTick).toBe(9);
+    view.unmount();
   });
 
   it('unsubscribes and resets safely when the encounter changes', async () => {

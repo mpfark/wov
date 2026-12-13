@@ -466,6 +466,11 @@ export function buildCombat2Presentation(delivery: Combat2DeliverySessionState, 
       && c.creatureId === autoattack.targetCreatureId && c.spawnSeq === autoattack.spawnSeq)) {
     throw new Combat2PresentationError('combat2_sync autoattack target is outside the current creature life');
   }
+  // Reward claims remain in the authoritative snapshot after their round. Only
+  // claims from rounds delivered during this mounted visit belong in its log.
+  const firstDeliveredAt = ordered.length > 0 ? Date.parse(ordered[0].createdAt) : null;
+  const visitRewardClaims = firstDeliveredAt === null ? []
+    : rewardClaims.filter(claim => Date.parse(claim.createdAt) >= firstDeliveredAt);
   return {
     encounterId,
     encounterTick,
@@ -494,7 +499,7 @@ export function buildCombat2Presentation(delivery: Combat2DeliverySessionState, 
     telegraphs,
     telegraphsByCreatureLife,
     rewardClaims,
-    events: [...presentEvents(ordered, characterId, classKey), ...presentRewardClaims(rewardClaims)],
+    events: [...presentEvents(ordered, characterId, classKey), ...presentRewardClaims(visitRewardClaims)],
     lastAppliedTick: delivery.lastAppliedTick,
   };
 }

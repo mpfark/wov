@@ -232,6 +232,22 @@ describe('Combat2 authoritative presentation model', () => {
     expect(model.character).toMatchObject({ level: 3, xp: 120, gold: 45 });
   });
 
+  it('keeps prior reward claims as state without restoring their lines into a fresh visit log', () => {
+    const state = delivery(0);
+    state.lastAppliedTick = 8;
+    state.historyStartTick = 8;
+    state.snapshot!.latest_tick = 8;
+    state.snapshot!.returned_through_tick = 8;
+    state.snapshot!.encounter = { ...state.snapshot!.encounter, tick: 8, stateVersion: 8 };
+    state.snapshot!.rewardClaims = [{
+      creatureId: CREATURE, spawnSeq: 4, xpAwarded: 25, goldAwarded: 8,
+      isKiller: true, createdAt: '2026-09-01T00:00:02Z',
+    }];
+    const model = buildCombat2Presentation(state);
+    expect(model.rewardClaims).toHaveLength(1);
+    expect(model.events.filter(event => event.type === 'reward')).toEqual([]);
+  });
+
   it('fences reward presentation by creature spawn and rejects malformed claims', () => {
     const state = delivery();
     state.snapshot!.rewardClaims = [

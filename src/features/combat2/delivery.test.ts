@@ -127,6 +127,18 @@ describe('Combat2DeliveryAdapter', () => {
     expect(adapter.lastAppliedTick).toBe(1732);
   });
 
+  it('starts at the latest round without fetching earlier batches when initial history is disabled', async () => {
+    const probe = { ...result([], 1732), returned_through_tick: 1732 };
+    const current = { ...result([], 1732), returned_through_tick: 1732 };
+    const h = harness([probe, current]);
+    const adapter = new Combat2DeliveryAdapter({ client: h.client, characterId: CHARACTER, encounterId: ENCOUNTER, historyRounds: 0 });
+    const out = await adapter.start();
+    expect(h.rpc.mock.calls.map((call) => call[1]._after_tick)).toEqual([2147483647, 1732]);
+    expect(out.batches).toEqual([]);
+    expect(out.history_start_tick).toBe(1732);
+    expect(adapter.lastAppliedTick).toBe(1732);
+  });
+
   it('keeps full history for an encounter shorter than the window', async () => {
     const h = harness([{ ...result([], 3), returned_through_tick: 3 }, result([1, 2, 3], 3)]);
     const adapter = new Combat2DeliveryAdapter({ client: h.client, characterId: CHARACTER, encounterId: ENCOUNTER, historyRounds: 10 });

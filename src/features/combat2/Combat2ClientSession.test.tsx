@@ -99,11 +99,15 @@ describe('Combat2ClientSession application bridge', () => {
 
   it('authoritative flee exits only that session, stops delivery, preserves batches, and blocks intents', async () => {
     const eventId = 'cccccccc-0000-4000-8000-000000000001';
+    let syncCount = 0;
     const rpc = vi.spyOn(supabase, 'rpc').mockImplementation((async (name: string, args: Record<string, unknown>) => {
       if (name === 'combat_enter') return { data: { ok: true, kind: 'entered', encounter_id: ENCOUNTER }, error: null };
-      if (name === 'combat2_sync') return { data: {
-        ok: true, kind: 'sync', latest_tick: 1, returned_through_tick: 1, has_more: false,
-        encounter: { id: ENCOUNTER, status: 'active', tick: 1, stateVersion: 1 },
+      if (name === 'combat2_sync') {
+        syncCount += 1;
+        const beforeFirstRound = syncCount === 1;
+        return { data: {
+        ok: true, kind: 'sync', latest_tick: beforeFirstRound ? 0 : 1, returned_through_tick: beforeFirstRound ? 0 : 1, has_more: false,
+        encounter: { id: ENCOUNTER, status: 'active', tick: beforeFirstRound ? 0 : 1, stateVersion: beforeFirstRound ? 0 : 1 },
         character: { id: CHARACTER, hp: 9, maxHp: 10, cp: 4, maxCp: 8, mp: 7, maxMp: 10, level: 2, xp: 20, gold: 4 },
         fighter: { id: 'fighter-1', characterId: CHARACTER, entrySeq: 3, present: true },
         creatures: [{
@@ -114,12 +118,13 @@ describe('Combat2ClientSession application bridge', () => {
             targetMode: 'current_tank_at_resolution', targetFighterId: null, targetCharacterId: null, targetEntrySeq: null,
           },
         }], effects: [], rewardClaims: [],
-        batches: [{ id: 'batch-1', tick: 1, createdAt: '2026-09-01T00:00:00Z', events: [
+        batches: beforeFirstRound ? [] : [{ id: 'batch-1', tick: 1, createdAt: '2026-09-01T00:00:00Z', events: [
           { seq: 1, kind: 'attack', amount: 2 },
           { seq: 2, kind: 'durability_lost', actor: { type: 'character', id: CHARACTER, name: 'Tester' },
             meta: { inventoryId: 'inventory-1', slot: 'chest', durabilityAfter: 99 } },
         ] }],
       }, error: null };
+      }
       if (name === 'combat_flee') return { data: { ok: true, kind: 'already_fled', event_id: eventId }, error: null };
       throw new Error(`unexpected RPC ${name}: ${JSON.stringify(args)}`);
     }) as never);

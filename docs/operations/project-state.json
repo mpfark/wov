@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-13T23:27:43Z",
+  "updated_at": "2026-12-13T23:48:34Z",
   "based_on_source_sha": "10579c09d89f4a16f1cf50643a613698da107a75",
   "status_vocabulary": [
     "authored",
@@ -3666,6 +3666,17 @@
     "evidence": "SQL0050–0052 installed/verified; matching workers deployed. Seven transition respecs committed/replayed; Latencyprobe self_reward_denied needs another authorized administrator, never bypass. Four live rounds1751–1754 at1.795–2.182s intervals and player-facing respawn verified. World restored asleep/maintenance/no combat scheduler. Smooth combat display/multiplayer/high-level/class-ability/WIS victory/optional respec-use remain unverified; one backward-cutoff departure refusal and transient location presentation need targeted follow-up. Mik manually publishes compatible frontend."
   },
   "volatile_runtime_observations": [
+    {
+      "identity": "fresh-session-event-combat-log-source-2026-12-13",
+      "status": "ready_for_manual_publish",
+      "sha": "10579c09d89f4a16f1cf50643a613698da107a75",
+      "timestamp": "2026-12-13T23:48:34Z",
+      "evidence_type": "repository",
+      "reporting_actor": "Lovable; Mik presentation request",
+      "directly_verified": true,
+      "artifact": "src/features/combat2/useCombat2DeliverySession.ts; src/features/combat2/presentation.ts",
+      "evidence": "Presentation-only ENG-MODERNIZE-003/005 follow-up; Failure, diagnostics and verification visible-log rule preserved. Production delivery primes at the latest committed tick with zero initial history, so earlier batches are not restored on mounted entry/reload; newly committed batches still arrive. Reward claims remain authoritative snapshot state, but only claims from rounds delivered in the current visit create log lines.89 focused tests pass with one unrelated pre-existing static creatureHpOverrides expectation excluded; TypeScript passes. Authenticated Calikon entry at peaceful Traveler's Chest showed only a fresh Welcome back line. Isolated reload returned character selection with no old lines; active-fight reload remains live-unverified. No database, worker, world-control or combat action; Mik manually publishes frontend."
+    },
     {
       "identity": "equipment-durability-flash-source-2026-12-13",
       "status": "ready_for_manual_publish",
