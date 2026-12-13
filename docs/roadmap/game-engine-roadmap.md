@@ -10,6 +10,15 @@ Current E/F rollout (2026-10-22): owner and published Lovable reports confirm 00
 
 ## Now — engine stabilization
 
+### ENG-ATTR-003 — Attribute Redesign stage 3 formula review
+
+- **Engine area / status:** attributes and class scaling; `decision_needed` for the proposed formulas. Mik authorized documentation-only preparation on 2026-12-13.
+- **Outcome:** one reviewed before/after model covering STR/DEX/INT class-primary scaling, CON, CP/regen, accuracy/crit, all 36 class-ability references and five statuses, WIS learning, class growth/provenance and resource writers. See [the proposal](../design/attribute-redesign-stage-3-proposal.md).
+- **Preservation:** ENG-ATTR-002 and all current gameplay rules remain unchanged. No SQL installation, worker deployment, frontend activation, bonds or itemization is authorized by this preparation.
+- **Dependencies / decisions:** owner approval of CP, CON defense/stamina, removal of cross-class INT accuracy, class-growth handling, Wayfarer reference and WIS learning values; natural Familiarity rank-up and multiplayer remain separate acceptance checks. Preserve invested points, receipts, earned progress and one authoritative world heartbeat.
+- **Acceptance for implementation:** canonical composed-catalog baseline; numeric and golden/mirror regressions; minimal forward SQL with data/ACL preservation; separately authorized SQL then compatible Edge then Mik's manual frontend publication; representative class/CP/respawn and multiplayer checks. No blanket current-class reconstruction of historical growth.
+- **Specification sections:** Resources and attributes; Raw attributes; Combat resolution; Effects and stances; Rewards and unique items; Failure, diagnostics and verification. Related: ENG-BALANCE-001, ENG-FAMILIARITY-001, WOV-DIR-ATTR-001.
+
 ### ENG-FAMILIARITY-001 — Creature Familiarity and personal Bestiary
 
 - **Engine area / status:** post-victory knowledge progression; `live_verification_pending` for natural rank-up and multiplayer after the bounded ordinary-world victory passed.

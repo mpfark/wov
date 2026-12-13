@@ -38,7 +38,7 @@ Core principle: WIS and CHA raise the **rate** at which knowledge and relationsh
 4. **Class & Player Bonds** — evolve these systems with WIS and CHA respectively as supporting attributes.
 5. **Itemization & Balancing** — adapt items, gems, loot tables and crafting to the combined structure.
 
-Each stage needs its own scoped specification, roadmap entry and owner approval before implementation. Stage 1 is the next candidate.
+Each stage needs its own scoped specification, roadmap entry and owner approval before implementation. Mik authorized preparation of the [stage 3 before/after proposal](attribute-redesign-stage-3-proposal.md) on 2026-12-13 after the creature stages. This authorizes the formula/dependency review only; proposed values and gameplay implementation still require approval. Stage 4 bonds and stage 5 itemization remain outside this preparation.
 
 ## Relation to existing records
 

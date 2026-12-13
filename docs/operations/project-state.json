@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-13T09:03:37Z",
+  "updated_at": "2026-12-13T11:46:30Z",
   "based_on_source_sha": "10588d494e8e75de556d4ab7211a76443396086a",
   "status_vocabulary": [
     "authored",
@@ -985,6 +985,17 @@
     "evidence": "Preview is verified for empty and awarded Bestiary states, ordinary-world victory and hidden exact HP. Mik manually publishes the frontend. Natural rank-up and multiplayer acceptance remain separate verification work; no automatic publication is requested or implied."
   },
   "combat2_operational_work": [
+    {
+      "identity": "ENG-ATTR-003 \u2014 stage 3 formula proposal",
+      "status": "authored",
+      "sha": null,
+      "timestamp": "2026-12-13T11:46:30Z",
+      "evidence_type": "repository",
+      "reporting_actor": "Lovable; Mik authorized formula/dependency preparation only",
+      "directly_verified": true,
+      "artifact": "docs/design/attribute-redesign-stage-3-proposal.md; .lovable/reviews/attribute-redesign-review.md",
+      "evidence": "Documentation-only before/after proposal after read-only code/catalog and affected Cloud definition review. Covers36 composed class-ability references,5 statuses, class-primary/CON, CP/regen, WIS learning, growth provenance and resource writers. Current ENG-ATTR-002 rules unchanged. Proposed numeric values, historical growth cutover and gameplay implementation await Mik review. No SQL, type generation, Edge deployment, frontend activation/publication or gameplay calls. Natural Familiarity rank-up/multiplayer remain unverified."
+    },
     {
       "identity": "whole-row-creature-targeting",
       "status": "ready_for_manual_publish",
@@ -3578,15 +3589,15 @@
     }
   ],
   "next_approved_task": {
-    "identity": "Publish Creature Familiarity & Bestiary and verify first victory",
-    "status": "ready_for_manual_publish",
+    "identity": "Review Attribute Redesign stage 3 formula proposal",
+    "status": "blocked",
     "sha": null,
-    "timestamp": "2026-12-13T01:29:57Z",
+    "timestamp": "2026-12-13T11:46:30Z",
     "evidence_type": "repository",
-    "reporting_actor": "Lovable; Mik approved Familiarity implementation",
+    "reporting_actor": "Lovable; Mik approved preparation on 2026-12-13",
     "directly_verified": true,
-    "artifact": "docs/design/creature-familiarity.md; docs/roadmap/game-engine-roadmap.md",
-    "evidence": "Mik manually publishes the frontend and can verify a first ordinary-world victory in Bestiary. Natural rank-up and multiplayer remain bounded acceptance checks, not authorization to begin Attribute Redesign, Bonds or Itemization/Balancing."
+    "artifact": "docs/design/attribute-redesign-stage-3-proposal.md; .lovable/reviews/attribute-redesign-review.md",
+    "evidence": "Before/after proposal prepared. Waiting for Mik to approve or revise class-primary/CON formulas, CP, WIS earning values and growth transition scope. Approval of preparation is not implementation, migration or deployment approval. All existing gameplay and prior installation/publication states preserved."
   },
   "volatile_runtime_observations": [
     {
