@@ -29,8 +29,10 @@ await ctl(['-D', join(root, 'data'), '-l', join(root, 'server.log'), '-o', `-h 1
 const sql = postgres({ host: '127.0.0.1', port, username: 'postgres', database: 'postgres', max: 1, onnotice: () => {} });
 after(async () => { await sql.end({ timeout: 1 }); await ctl(['-D', join(root, 'data'), '-m', 'immediate', '-w', 'stop']); });
 
-const candidate = await readFile(new URL('../../../docs/operations/attribute-redesign-stage-3-cutover.sql', import.meta.url), 'utf8');
-const before = JSON.parse(await readFile(new URL('./fixtures/catalog-before.json', import.meta.url), 'utf8'));
+// Optional explicit paths rehearse a separately reviewed hosted before-image derivative;
+// the original candidate and historical fixture remain the defaults and stay immutable.
+const candidate = await readFile(process.argv[3] ? resolve(process.argv[3]) : new URL('../../../docs/operations/attribute-redesign-stage-3-cutover.sql', import.meta.url), 'utf8');
+const before = JSON.parse(await readFile(process.argv[4] ? resolve(process.argv[4]) : new URL('./fixtures/catalog-before.json', import.meta.url), 'utf8'));
 const afterCatalog = JSON.parse(await readFile(new URL('../../../src/shared/combat/inventory/ability-publication-source.json', import.meta.url), 'utf8'));
 const fixture = async name => readFile(new URL(`./fixtures/${name}.sql`, import.meta.url), 'utf8');
 
@@ -255,6 +257,11 @@ await assert.rejects(sql.begin(async tx => {
   await tx.unsafe(definitions.sync_character_resources.replace('30+(c.level-1)*3','31+(c.level-1)*3'));
   await tx.unsafe(candidate);
 }), /ENG-ATTR-003 definition drift/);
+assert.equal((await sql`SELECT to_regclass('public.eng_attr_003_cutover_backup') AS table_name`)[0].table_name,null);
+await assert.rejects(sql.begin(async tx => {
+  await tx`UPDATE public.abilities SET amount_calc=jsonb_set(amount_calc,'{note}',to_jsonb('unreviewed drift'::text)) WHERE id='6fd94057-a79d-46b4-a939-2e68f0cf5823'`;
+  await tx.unsafe(candidate);
+}), /ENG-ATTR-003 ability before-image mismatch/);
 assert.equal((await sql`SELECT to_regclass('public.eng_attr_003_cutover_backup') AS table_name`)[0].table_name,null);
 await sql.begin(async tx => { await tx.unsafe(candidate); });
 

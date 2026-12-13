@@ -9,7 +9,13 @@
 - [x] Document CP balance and prepare guarded forward SQL/native tests; no Cloud installation or deployment before separate approval.
 - [x] Prepare exactly one additional respec token per existing character through the existing provenance-safe authority; never auto-rewrite attributes or refund undocumented growth.
 
-- [ ] Install reviewed SQL, award transition respecs, deploy matching workers and verify bounded gameplay only after Mik’s separate approval.
+- [x] Mik authorized the next Cloud inspection and original SQL cutover; inspection found healthy Cloud, asleep/maintenance, zero live claims/fighting players, matching seven functions and 50 executed migrations.
+- [x] Original SQL stopped on a Grand Finale before-image mismatch; verified rollback, unchanged character/inventory fingerprints and no appended migration.
+- [x] Compare all 36 abilities/28 bases, prepare separately hashed hosted-catalog correction and rehearse it: nine native tests pass; original reviewed artifact remains unchanged.
+- [ ] Install the hosted-catalog correction only after its explicit review approval; recheck quiet-world prerequisites and verify SQL/catalog/resources/ACLs.
+- [ ] Deploy only combat2-tick/combat2-dispatch after verified SQL (Mik approved 20:24 UTC).
+- [ ] Install the reviewed respec cohort and award once through the existing Overlord authority after verified SQL (Mik approved 20:26 UTC).
+- [ ] Verify bounded live gameplay after compatible backend; world-control/gameplay scope and Mik manual frontend publication remain separate.
 
 ## Whole-row creature targeting — Mik 2026-12-13
 - [x] Make the entire creature row select the target; preserve independent Attack/Inspect controls and dead-creature restrictions.
