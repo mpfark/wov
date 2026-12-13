@@ -288,6 +288,20 @@
       "when": 1796155616292,
       "tag": "0040_gem_application_accept_empty_gem_list",
       "breakpoints": true
+    },
+    {
+      "idx": 41,
+      "version": "7",
+      "when": 1797121292051,
+      "tag": "0041_creature_identity_v3",
+      "breakpoints": true
+    },
+    {
+      "idx": 42,
+      "version": "7",
+      "when": 1797121330710,
+      "tag": "0042_creature_identity_v3_access_correction",
+      "breakpoints": true
     }
   ]
 }

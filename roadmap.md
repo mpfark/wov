@@ -1,5 +1,12 @@
 # Roadmap — WoV Classic Modernization
 
+## Creature Identity & Naming — Mik 2026-12-13
+- [x] Verify name/identity dependencies and preserve existing Familiarity/progression (no executable Creature Familiarity existed).
+- [x] Add stable Family, Species and optional Variant identities; apply approved V3 names by creature ID with a reversible change record (0041–0042).
+- [x] Make display name, Family, Species and Variant editable in creature administration; unchanged rewards no longer trigger a separate write.
+- [x] Run 46 focused tests, typecheck and authenticated browser save/readback on a temporary row; verify hosted data/access, clean up and update documentation. Awaiting Mik's manual frontend publication.
+
+
 ## Ability editor completion — Mik 2026-11-15
 - [x] Direct creation from the selected base; open the saved draft automatically (persistence test passes).
 - [x] Front-page level-10 / attribute-14 magnitude preview using canonical formulas.

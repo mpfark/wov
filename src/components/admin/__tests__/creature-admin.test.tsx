@@ -3,7 +3,7 @@ import ts from 'typescript';
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen, fireEvent, act } from '@testing-library/react';
 import CreatureManager from '../CreatureManager';
-import { CREATURE_ADMIN_ENABLED, configuration, configurationChange, decodeCreatureResult, mutateCreature } from '../creature-admin';
+import { CREATURE_ADMIN_ENABLED, configuration, configurationChange, decodeCreatureResult, isIdentityOnlyCommand, mutateCreature, rewardConfiguration } from '../creature-admin';
 import { buildBossCastSave } from '../boss-cast-form';
 
 const mock = vi.hoisted(() => ({ rpc: vi.fn(), from: vi.fn(), error: vi.fn(), success: vi.fn() }));
@@ -28,7 +28,7 @@ function saveFixture(creating = false) {
   const form = handler(manager, 'defaultForm', {})();
   Object.assign(form, { name: 'wounded', description: 'new', node_id: null });
   const pendingRef = { current: null }, dispatchingRef = { current: false };
-  const baseline = { ...configuration({ ...form, description: '' }), max_hp: 100, node_id: null };
+  const baseline = { ...configuration({ ...form, description: '', variant: null }), max_hp: 100, node_id: null };
   const mutate = vi.fn(), rpc = vi.fn().mockResolvedValue({ data: { ok: true, kind: 'updated' }, error: null });
   const query = { select: () => query, eq: () => query, single: async () => ({ data: { ...form, id: 'fixture', hp: 40, max_hp: 100 } }),
     order: async () => ({ data: [] }) };
@@ -43,16 +43,37 @@ function saveFixture(creating = false) {
 }
 
 describe('Creature Admin boundary', () => {
-  it('stays off and never contacts an incompatible backend', async () => {
+  it('keeps general configuration gated without contacting the backend', async () => {
     expect(CREATURE_ADMIN_ENABLED).toBe(false);
-    await expect(mutateCreature({ action: 'save', id: 'x', expected: {}, patch: {} })).rejects.toThrow('cutover');
+    await expect(mutateCreature({ action: 'save', id: 'x', expected: {}, patch: {} })).rejects.toThrow('Only display name');
+    await expect(mutateCreature({ action: 'save', id: 'x', expected: { level: 1 }, patch: { level: 2 } })).rejects.toThrow('Only display name');
     expect(mock.rpc).not.toHaveBeenCalled();
+  });
+  it('allows only display-name and taxonomy edits through the guarded RPC', async () => {
+    expect(isIdentityOnlyCommand({ action: 'save', id: 'x', expected: {}, patch: { family_id: null } })).toBe(true);
+    expect(isIdentityOnlyCommand({ action: 'save', id: 'x', expected: {}, patch: { name: 'Wolf', level: 2 } })).toBe(false);
+    expect(isIdentityOnlyCommand({ action: 'create', id: 'x', expected: {}, patch: { name: 'Wolf' } })).toBe(false);
+    mock.rpc.mockResolvedValueOnce({ data: { ok: true, kind: 'updated', creatureId: 'x' }, error: null });
+    await expect(mutateCreature({ action: 'save', id: 'x', expected: { species_id: null }, patch: { species_id: 'species' } })).resolves.toMatchObject({ ok: true });
+    expect(mock.rpc).toHaveBeenCalledWith('admin_creature_mutate', expect.objectContaining({ _creature_id: 'x' }));
   });
   it('selects dirty configuration only and keeps derived-max dependencies', () => {
     const before = { ...configuration({ name: 'old', level: 1, rarity: 'regular' }), max_hp: 23 };
     const desired = { ...before, name: 'new', hp: 999, stats: { str: 99 } };
     expect(configurationChange(before, desired)).toEqual({ expected: { name: 'old' }, patch: { name: 'new' } });
     expect(configurationChange(before, { ...before, level: 2 }).expected).toEqual({ level: 1, rarity: 'regular', max_hp: 23 });
+    const identity = { ...before, family_id: null, species_id: null, variant: null };
+    expect(configurationChange(identity, { ...identity, family_id: 'beast', species_id: 'wolf', variant: null }))
+      .toEqual({ expected: { family_id: null, species_id: null }, patch: { family_id: 'beast', species_id: 'wolf' } });
+    expect(configurationChange({ ...identity, species_id: 'wolf' }, { ...identity, species_id: null }))
+      .toEqual({ expected: { species_id: 'wolf' }, patch: { species_id: null } });
+  });
+  it('normalizes inactive reward channels so identity-only saves skip the reward RPC', () => {
+    expect(rewardConfiguration({ item_source: 'none', loot_table_id: 'retired-table', drop_chance: 0.5,
+      unique_item_id: 'retired-item', unique_drop_chance: 0.5 })).toMatchObject({
+      item_source: 'none', loot_table_id: null, drop_chance: null, unique_item_id: null, unique_drop_chance: null,
+    });
+    expect(rewardConfiguration({ item_source: 'world_pool', drop_chance: 0.25 })).toMatchObject({ drop_chance: 0.25 });
   });
   it('normalizes equivalent rates and rejects unrelated or malformed responses', () => {
     expect(configurationChange({ regen_percent_4s: '2' }, { regen_percent_4s: '2.00' }).patch).toEqual({});
@@ -65,6 +86,21 @@ describe('Creature Admin boundary', () => {
     await x.run();
     expect(x.mutate.mock.calls[0][0]).toEqual({ action: 'save', id: 'fixture', expected: { description: '' }, patch: { description: 'new' } });
     expect(mock.error).toHaveBeenCalledWith(expect.stringContaining('Configuration saved; reward update refused'));
+  });
+  it('actual identity handler sends only touched taxonomy fields and no HP/stats', async () => {
+    const x = saveFixture();
+    Object.assign(x.form, { description: '', family_id: 'beast-id', species_id: 'wolf-id', variant: 'Snow' });
+    Object.assign(x.env.rewardExpected, { gold_enabled: false, gold_min: 0, gold_max: 0, gold_chance: 0.5,
+      salvage_enabled: false, item_source: 'none', loot_table_id: null, drop_chance: null,
+      unique_item_id: null, unique_drop_chance: null });
+    x.mutate.mockResolvedValue({ ok: true, kind: 'updated' });
+    await x.run();
+    expect(x.rpc).not.toHaveBeenCalled();
+    expect(x.mutate.mock.calls[0][0]).toEqual({ action: 'save', id: 'fixture',
+      expected: { family_id: null, species_id: null, variant: null },
+      patch: { family_id: 'beast-id', species_id: 'wolf-id', variant: 'Snow' } });
+    expect(x.mutate.mock.calls[0][0].patch).not.toHaveProperty('hp');
+    expect(x.mutate.mock.calls[0][0].patch).not.toHaveProperty('stats');
   });
   it('actual create handler retains exact identity/payload on uncertain failure and blocks replacement', async () => {
     const x = saveFixture(true); x.mutate.mockRejectedValue(new Error('uncertain'));
@@ -107,7 +143,7 @@ describe('Creature Admin boundary', () => {
     await run(); expect(mutate).toHaveBeenCalledWith({ action: 'move', id: 'creature',
       expected: { node_id: 'origin' }, patch: { node_id: 'destination' } }); expect(from).not.toHaveBeenCalled();
   });
-  it('renders the real 4-second configuration input and disabled activation gate', async () => {
+  it('renders identity controls while general creation and regeneration stay gated', async () => {
     const q = { select: () => q, order: () => q, eq: () => q,
       then: (resolve: (v: unknown) => unknown) => Promise.resolve({ data: [] }).then(resolve) };
     mock.from.mockReturnValue(q);

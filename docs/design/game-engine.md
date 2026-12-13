@@ -219,7 +219,7 @@ No intentional dual XP authority during cutover: preparation can be split, activ
 
 ## Creatures, targeting and initiation
 
-Creature Identity & Naming (WOV-DIR-ATTR-001 stage 1) has [naming/taxonomy revision 3](creature-identity-naming.md) for owner review. It changes no installed names, identities, targeting, stats or Familiarity rules; implementation requires a separate decision.
+Creature Identity & Naming (WOV-DIR-ATTR-001 stage 1) implements the owner-approved [naming/taxonomy revision 3](creature-identity-naming.md). Each creature keeps its immutable creature UUID and display name independently of stable Family and Species UUIDs. Species is global rather than Family-scoped, so Beast/Hound and Undead/Hound share one Species identity. Variant is optional and empty by default; unresolved Family/Species remain NULL rather than artificial Unknown categories. Duplicate display names never merge creature, spawn, reward or progression rows. Administrators may edit display name, Family, Species and Variant as metadata-only changes without settling HP or rewriting combat state. The ID-keyed change log and private one-time backup support audit and rollback. No Familiarity counters, awards or mechanics are introduced in this stage; targeting, stats, combat, attributes, bonds and itemization are unchanged.
 
 Source correction (ENG-COMBAT-002): [healthy idle hostile-ability readiness](../operations/templar-ability-and-admin-test-teleport.md) permits submission to the existing authoritative initiation RPC before the first snapshot, including peaceful no_engagement. It does not make ordinary encounter actions ready or bypass synchronization, movement, level/CP/target/stance checks. Rules unchanged; local frontend correction, not live acceptance.
 

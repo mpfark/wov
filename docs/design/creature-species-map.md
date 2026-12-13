@@ -1,6 +1,6 @@
 # Creature Identity & Naming — revideret navneliste
 
-Status: **forslag til Miks gennemgang; intet anvendt i spillet.** Revision 3, 2026-12-12. Denne revision indarbejder Miks målrettede kommentarer og erstatter revision 2 som forslag, ikke som installeret regel.
+Status: **V3 godkendt af Mik 2026-12-13 og anvendt i spillets database.** Denne revision indarbejder Miks målrettede kommentarer og erstatter revision 2. Den ID-baserede [implementeringsoversigt](../operations/creature-identity-v3-change-log.csv) er den autoritative liste over faktiske før/efter-navne.
 
 Se [design og taksonomigennemgang](creature-identity-naming.md). Navne beholdes på engelsk som i spillet.
 
@@ -8,7 +8,7 @@ Se [design og taksonomigennemgang](creature-identity-naming.md). Navne beholdes 
 
 Kataloglæsningen fra den 2026-12-12 kl. 23:39:41 UTC er uændret: **459 creature-rækker, 435 forskellige navne og 437 kombinationer af navn/rank/humanoid-markør**. Revision 3 ændrer kun forslagene ud fra Miks feedback; den har ikke ændret eller genindlæst spillets data. Kolonnen Antal summerer til 459 og medtager spawnkopier.
 
-Familie/art er **forslag**, ikke eksisterende katalogfelter. Almindelige dyr fra revision 2 er ikke gennemgået igen. Humanoider og fantasy-creatures er målrettet revideret, og taksonomien er vurderet efter gameplay og fremtidig Familiarity frem for biologisk korrekthed.
+Familie/art var forslag ved V3-gennemgangen og er nu stabile katalogfelter. Almindelige dyr fra revision 2 er ikke gennemgået igen. Humanoider og fantasy-creatures er målrettet revideret, og taksonomien er vurderet efter gameplay og fremtidig Familiarity frem for biologisk korrekthed.
 
 - Almindelige dyr beholder de enkle navne: Cat, Wolf, Ram, Spider.
 - Humanoider beholder meningsfulde tilhørsforhold, racer og roller. Greywatch Scout og Pasture Poacher omdøbes derfor ikke til generiske roller.
@@ -45,7 +45,7 @@ Familie/art er **forslag**, ikke eksisterende katalogfelter. Almindelige dyr fra
 
 ## Fuld navneliste
 
-“Forslag” betyder ikke godkendt eller implementeret. En tom Species, vist som —, betyder at ingen artsidentitet er fastlagt endnu. CSV-versionen indeholder fulde aktuelle beskrivelser og levelintervaller til gennemgangen.
+“Forslag” i begrundelserne er den historiske vurdering fra gennemgangen; den godkendte værdi er nu anvendt. En tom Species, vist som —, betyder at ingen artsidentitet er fastlagt endnu. CSV-versionen indeholder fulde aktuelle beskrivelser og levelintervaller fra gennemgangen.
 
 | Nuværende navn | Antal | Rank | Familie | Species | Variant | Foreslået navn | Vurdering / begrundelse |
 |---|---:|---|---|---|---|---|---|
@@ -76,7 +76,7 @@ Familie/art er **forslag**, ikke eksisterende katalogfelter. Almindelige dyr fra
 | Blackstone Captain | 1 | rare | Undead | Skeleton | — | Blackstone Captain | Bevar særligt udtryk. Det meningsfulde fysiske, magiske eller sociale udtryk bevares uden at oprette en ny Species eller Variant. Grundidentiteten er Skeleton. |
 | Blade-Carrying Usher | 1 | regular | Humanoid | — | — | Blade-Carrying Usher | Species ikke fastlagt. Species efterlades tom indtil en senere område-/loregennemgang. Der oprettes ikke et kunstigt Unknown-/Afklares-arts-ID. Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu. |
 | Blazing Hermit | 1 | regular | Humanoid | — | — | Blazing Hermit | Species ikke fastlagt. Species efterlades tom indtil en senere område-/loregennemgang. Der oprettes ikke et kunstigt Unknown-/Afklares-arts-ID. Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu. |
-| Blight-Bound Reaver captive | 1 | regular | Plant | Blight | — | Blight-Bound Reaver captive | Bevar særligt udtryk. Det meningsfulde fysiske, magiske eller sociale udtryk bevares uden at oprette en ny Species eller Variant. Grundidentiteten er Blight. |
+| Blight-Bound Reaver captive | 1 | regular | Plant | Blight | — | Blight-Bound Reaver | Implementeret oprydning. Det utilsigtede `captive`-suffiks er fjernet; grundidentiteten er Blight. |
 | Blighted Bark-Shell | 1 | regular | Spirit | — | — | Blighted Bark-Shell | Species ikke fastlagt. Species efterlades tom indtil en senere område-/loregennemgang. Der oprettes ikke et kunstigt Unknown-/Afklares-arts-ID. Skov-/jordbundet ånd; præcis grundform afklares, ikke automatisk Turtle eller særskilt områdeart. |
 | Blighted Silk-Weaver | 1 | rare | Fey | Dryad | — | Silk-Weaver Dryad | Bevar særligt udtryk. Det meningsfulde fysiske, magiske eller sociale udtryk bevares uden at oprette en ny Species eller Variant. Grundidentiteten er Dryad. |
 | Blighting Hermit | 1 | rare | Humanoid | — | — | Blighting Hermit | Species ikke fastlagt. Species efterlades tom indtil en senere område-/loregennemgang. Der oprettes ikke et kunstigt Unknown-/Afklares-arts-ID. Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu. |
@@ -137,7 +137,7 @@ Familie/art er **forslag**, ikke eksisterende katalogfelter. Almindelige dyr fra
 | Dusk-Fur Hyena | 1 | regular | Beast | Hyena | — | Hyena | Forslag |
 | Dust Elemental | 1 | regular | Elemental | Air Elemental | — | Dust Elemental | Bevar særligt udtryk. Det meningsfulde fysiske, magiske eller sociale udtryk bevares uden at oprette en ny Species eller Variant. Grundidentiteten er Air Elemental. |
 | Dust-Adder | 1 | regular | Reptile | Snake | — | Snake | Forslag |
-| Dust-Choked Wraith outdoor | 1 | regular | Spirit | Wraith | — | Dust-Choked Wraith outdoor | Bevar særligt udtryk. Det meningsfulde fysiske, magiske eller sociale udtryk bevares uden at oprette en ny Species eller Variant. Grundidentiteten er Wraith. |
+| Dust-Choked Wraith outdoor | 1 | regular | Spirit | Wraith | — | Dust-Choked Wraith | Implementeret oprydning. Det utilsigtede `outdoor`-suffiks er fjernet; grundidentiteten er Wraith. |
 | Dust-Coated Automaton | 1 | regular | Construct | Automaton | — | Dust-Coated Automaton | Bevar særligt udtryk. Det meningsfulde fysiske, magiske eller sociale udtryk bevares uden at oprette en ny Species eller Variant. Grundidentiteten er Automaton. |
 | Dust-Devil Elemental Rose | 1 | regular | Elemental | Air Elemental | — | Dust-Devil Elemental Rose | Bevar særligt udtryk. Det meningsfulde fysiske, magiske eller sociale udtryk bevares uden at oprette en ny Species eller Variant. Grundidentiteten er Air Elemental. |
 | Dust-Eater Beetle | 1 | regular | Arthropod | Beetle | — | Beetle | Forslag |
@@ -465,7 +465,7 @@ Familie/art er **forslag**, ikke eksisterende katalogfelter. Almindelige dyr fra
 | Waste-Spitter Frill-Lizard | 1 | regular | Reptile | Lizard | — | Lizard | Forslag |
 | Wastes Coyote | 1 | regular | Beast | Coyote | — | Coyote | Forslag |
 | Wastes Drifter | 1 | regular | Humanoid | — | — | Wastes Drifter | Species ikke fastlagt. Species efterlades tom indtil en senere område-/loregennemgang. Der oprettes ikke et kunstigt Unknown-/Afklares-arts-ID. Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu. |
-| Wastes LookoutLocal Bandits | 1 | regular | Humanoid | — | — | Wastes LookoutLocal Bandits | Species ikke fastlagt. Species efterlades tom indtil en senere område-/loregennemgang. Der oprettes ikke et kunstigt Unknown-/Afklares-arts-ID. Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu. |
+| Wastes LookoutLocal Bandits | 1 | regular | Humanoid | — | — | Wastes Lookout | Implementeret oprydning af sammenklistret navn. Species forbliver tom indtil en senere område-/loregennemgang. |
 | Wayfaring Scholar | 1 | regular | Humanoid | — | — | Wayfaring Scholar | Species ikke fastlagt. Species efterlades tom indtil en senere område-/loregennemgang. Der oprettes ikke et kunstigt Unknown-/Afklares-arts-ID. Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu. |
 | Waylaid Deserter | 1 | regular | Humanoid | — | — | Waylaid Deserter | Species ikke fastlagt. Species efterlades tom indtil en senere område-/loregennemgang. Der oprettes ikke et kunstigt Unknown-/Afklares-arts-ID. Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu. |
 | Waylaid Scoundrel | 1 | regular | Humanoid | — | — | Waylaid Scoundrel | Species ikke fastlagt. Species efterlades tom indtil en senere område-/loregennemgang. Der oprettes ikke et kunstigt Unknown-/Afklares-arts-ID. Rolle er visningsnavn, ikke Species. Humanoid-grundform er foreslået; race/art fremgår ikke sikkert, så intet arts-ID foreslås endnu. |

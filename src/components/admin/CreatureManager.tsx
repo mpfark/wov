@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { CREATURE_ADMIN_ENABLED, CREATURE_ADMIN_GATE, configuration, configurationChange, mutateCreature, type CreatureCommand } from './creature-admin';
+import { CREATURE_ADMIN_ENABLED, CREATURE_ADMIN_GATE, configuration, configurationChange, mutateCreature, rewardConfiguration, type CreatureCommand } from './creature-admin';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
@@ -19,9 +19,18 @@ import { renderFlavor } from '@shared/proc-log-format';
 import { bossCastFormFromCreature, buildBossCastSave, type BossCastTargeting } from './boss-cast-form';
 
 
+interface IdentityOption {
+  id: string;
+  key: string;
+  display_name: string;
+}
+
 interface Creature {
   id: string;
   name: string;
+  family_id: string | null;
+  species_id: string | null;
+  variant: string | null;
   description: string;
   node_id: string | null;
   rarity: string;
@@ -103,6 +112,9 @@ interface BossCritFlavor {
 
 const defaultForm = () => ({
   name: '', description: '', node_id: '' as string | null,
+  family_id: null as string | null,
+  species_id: null as string | null,
+  variant: '',
   regen_percent_4s: '2',
   level: 1, rarity: 'regular',
   is_aggressive: false, is_humanoid: false, respawn_seconds: 300,
@@ -136,6 +148,8 @@ export default function CreatureManager() {
   const pendingRef = useRef<CreatureCommand | null>(null);
   const dispatchingRef = useRef(false);
   const [creatures, setCreatures] = useState<Creature[]>([]);
+  const [families, setFamilies] = useState<IdentityOption[]>([]);
+  const [species, setSpecies] = useState<IdentityOption[]>([]);
   const [nodes, setNodes] = useState<NodeOption[]>([]);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [isNew, setIsNew] = useState(false);
@@ -164,14 +178,18 @@ export default function CreatureManager() {
   const [cmAreas, setCmAreas] = useState<AreaOption[]>([]);
 
   const loadData = async () => {
-    const [c, n, r, lt, a, ui] = await Promise.all([
+    const [c, n, r, lt, a, ui, f, s] = await Promise.all([
       supabase.from('creatures').select('*').order('name'),
       supabase.from('nodes').select('id, name, region_id, area_id, is_inn, is_vendor, is_blacksmith, is_teleport, is_trainer').order('name'),
       supabase.from('regions').select('id, name'),
       supabase.from('loot_tables').select('id, name').order('name'),
       supabase.from('areas').select('id, name'),
       supabase.from('items').select('id,name,origin_id').eq('rarity','unique').order('name'),
+      supabase.from('creature_families').select('id, key, display_name').order('display_name'),
+      supabase.from('creature_species').select('id, key, display_name').order('display_name'),
     ]);
+    if (f.data) setFamilies(f.data);
+    if (s.data) setSpecies(s.data);
     if (lt.data) setLootTables(lt.data as LootTableOption[]);
     if (c.data) setCreatures(c.data as unknown as Creature[]);
     if (r.data) setCmRegions(r.data as RegionOption[]);
@@ -220,12 +238,14 @@ export default function CreatureManager() {
     setSelectedId(c.id);
     setIsNew(false);
     const rawLoot = Array.isArray(c.loot_table) ? c.loot_table : [];
-    const goldEntry = rawLoot.find((e: any) => e.type === 'gold');
     const itemLoot = rawLoot.filter((e: any) => e.type !== 'gold');
-    const reward={gold_enabled:!!c.gold_enabled,gold_min:c.gold_min??goldEntry?.min??0,gold_max:c.gold_max??goldEntry?.max??0,gold_chance:c.gold_chance??goldEntry?.chance??0,salvage_enabled:!!c.salvage_enabled,item_source:c.item_source??'none',loot_table_id:c.loot_table_id??null,drop_chance:c.drop_chance??0.5,unique_item_id:c.unique_item_id??null,unique_drop_chance:c.unique_drop_chance??null};
+    const reward=rewardConfiguration(c as unknown as Record<string, unknown>);
     setRewardExpected(reward);
     setForm({
       name: c.name, description: c.description, node_id: c.node_id,
+      family_id: c.family_id,
+      species_id: c.species_id,
+      variant: c.variant ?? '',
       regen_percent_4s: String(c.regen_percent_4s ?? 2),
       level: c.level, rarity: c.rarity,
       is_aggressive: (c as any).base_aggressive ?? c.is_aggressive, is_humanoid: c.is_humanoid ?? false,
@@ -234,7 +254,7 @@ export default function CreatureManager() {
       gold_min: reward.gold_min as number,
       gold_max: reward.gold_max as number,
       gold_chance: reward.gold_chance as number,
-      gold_enabled: reward.gold_enabled, salvage_enabled: reward.salvage_enabled,
+      gold_enabled: !!reward.gold_enabled, salvage_enabled: !!reward.salvage_enabled,
       item_source: reward.item_source as typeof form.item_source,
       unique_item_id: reward.unique_item_id as string|null,
       unique_drop_chance: (reward.unique_drop_chance as number|null) ?? 0.5,
@@ -263,7 +283,7 @@ export default function CreatureManager() {
   };
 
   const handleSave = async () => {
-    if (!CREATURE_ADMIN_ENABLED) return toast.error(CREATURE_ADMIN_GATE);
+    if (!CREATURE_ADMIN_ENABLED && !selectedId) return toast.error(CREATURE_ADMIN_GATE);
     if (loading || dispatchingRef.current) return;
     if (needsRefreshRef.current) return toast.error('Reopen the editor to refresh authoritative configuration first.');
     if (!/^(?:0|[1-9][0-9]*)(?:\.[0-9]{1,2})?$/.test(form.regen_percent_4s) || Number(form.regen_percent_4s) > 100) return toast.error('Regeneration requires 0–100%, at most two decimals.');
@@ -301,6 +321,9 @@ export default function CreatureManager() {
 
     const payload = {
       name: form.name.trim(),
+      family_id: form.family_id,
+      species_id: form.species_id,
+      variant: form.variant.trim() || null,
 
       description: form.description.trim(),
       node_id: form.node_id || null,
@@ -353,14 +376,17 @@ export default function CreatureManager() {
     if(savedId){
       const desired={gold_enabled:form.gold_enabled,gold_min:form.gold_min,gold_max:form.gold_max,gold_chance:form.gold_chance,salvage_enabled:form.salvage_enabled,item_source:form.item_source,loot_table_id:form.item_source==='assigned_table'?form.loot_table_id:null,drop_chance:form.item_source==='assigned_table'||form.item_source==='world_pool'?form.drop_chance:null,unique_item_id:form.item_source==='unique_boss_drop'?form.unique_item_id:null,unique_drop_chance:form.item_source==='unique_boss_drop'?form.unique_drop_chance:null};
       const expected=rewardExpected??{gold_enabled:false,gold_min:0,gold_max:0,gold_chance:0,salvage_enabled:false,item_source:'none',loot_table_id:null,drop_chance:null,unique_item_id:null,unique_drop_chance:null};
-      const key=JSON.stringify({savedId,expected,desired});
-      if(rewardRequestRef.current?.key!==key)rewardRequestRef.current={key,id:crypto.randomUUID()};
-      const {data,error}=await supabase.rpc('admin_set_creature_rewards' as any,{_creature_id:savedId,_expected:expected,_desired:desired,_request_id:rewardRequestRef.current.id});
-      const result=decodeRewardMutationResult(data);
-      if(error||!result){toast.error('Configuration saved; rewards unresolved: ' + (error?.message||'Malformed reward response'));setLoading(false);return;}
-      if(!result.ok){if(result.kind==='stale')setRewardExpected(result.current);toast.error('Configuration saved; reward update refused: ' + result.kind);setLoading(false);return;}
-      rewardRequestRef.current=null;
-      setRewardExpected(desired); toast.success(selectedId?'Creature updated':'Creature created');
+      if(JSON.stringify(desired)!==JSON.stringify(expected)){
+        const key=JSON.stringify({savedId,expected,desired});
+        if(rewardRequestRef.current?.key!==key)rewardRequestRef.current={key,id:crypto.randomUUID()};
+        const {data,error}=await supabase.rpc('admin_set_creature_rewards' as any,{_creature_id:savedId,_expected:expected,_desired:desired,_request_id:rewardRequestRef.current.id});
+        const result=decodeRewardMutationResult(data);
+        if(error||!result){toast.error('Configuration saved; rewards unresolved: ' + (error?.message||'Malformed reward response'));setLoading(false);return;}
+        if(!result.ok){if(result.kind==='stale')setRewardExpected(result.current);toast.error('Configuration saved; reward update refused: ' + result.kind);setLoading(false);return;}
+        rewardRequestRef.current=null;
+        setRewardExpected(desired);
+      }
+      toast.success(selectedId?'Creature updated':'Creature created');
     }
     setLoading(false);
     const { data: refreshed } = await supabase.from('creatures').select('*').order('name');
@@ -609,10 +635,39 @@ export default function CreatureManager() {
           <AdminEditorHeader title={selectedId ? `Edit: ${form.name || 'Creature'}` : 'New Creature'} onClose={closePanel} />
           <ScrollArea className="flex-1">
             <div className="p-3 space-y-3">
-              <Input placeholder="Creature name" value={form.name} maxLength={100}
+              <label className="block text-[10px] text-muted-foreground" htmlFor="creature-display-name">Display name</label>
+              <Input id="creature-display-name" placeholder="Creature name" value={form.name} maxLength={100}
                 onChange={e => setForm(f => ({ ...f, name: e.target.value }))} className="h-8 text-xs" />
-              <Textarea placeholder="Description" value={form.description} maxLength={2000}
+              <Textarea aria-label="Description" placeholder="Description" value={form.description} maxLength={2000}
                 onChange={e => setForm(f => ({ ...f, description: e.target.value }))} rows={2} className="text-xs" />
+
+              <AdminFormSection title="Identity" description="Stable Family and Species support future Familiarity. Display names and ranks do not change Species identity.">
+                <div className="grid grid-cols-2 gap-2">
+                  <div>
+                    <label className="text-[10px] text-muted-foreground" htmlFor="creature-family">Family</label>
+                    <Select value={form.family_id ?? 'unclassified'} onValueChange={value => setForm(f => ({ ...f, family_id: value === 'unclassified' ? null : value }))}>
+                      <SelectTrigger id="creature-family" className="h-8 text-xs"><SelectValue placeholder="Unclassified" /></SelectTrigger>
+                      <SelectContent className="bg-popover border-border z-50 max-h-60">
+                        <SelectItem value="unclassified" className="text-xs">Unclassified</SelectItem>
+                        {families.map(family => <SelectItem key={family.id} value={family.id} className="text-xs">{family.display_name}</SelectItem>)}
+                      </SelectContent>
+                    </Select>
+                  </div>
+                  <div>
+                    <label className="text-[10px] text-muted-foreground" htmlFor="creature-species">Species</label>
+                    <Select value={form.species_id ?? 'unclassified'} onValueChange={value => setForm(f => ({ ...f, species_id: value === 'unclassified' ? null : value }))}>
+                      <SelectTrigger id="creature-species" className="h-8 text-xs"><SelectValue placeholder="Unclassified" /></SelectTrigger>
+                      <SelectContent className="bg-popover border-border z-50 max-h-60">
+                        <SelectItem value="unclassified" className="text-xs">Unclassified</SelectItem>
+                        {species.map(option => <SelectItem key={option.id} value={option.id} className="text-xs">{option.display_name}</SelectItem>)}
+                      </SelectContent>
+                    </Select>
+                  </div>
+                </div>
+                <label className="block text-[10px] text-muted-foreground" htmlFor="creature-variant">Variant (optional)</label>
+                <Input id="creature-variant" value={form.variant} maxLength={100} placeholder="Empty unless a real variation is needed"
+                  onChange={e => setForm(f => ({ ...f, variant: e.target.value }))} className="h-8 text-xs" />
+              </AdminFormSection>
 
               <div className="grid grid-cols-2 gap-2">
                 <div>
@@ -978,7 +1033,7 @@ export default function CreatureManager() {
                   onChange={e => setForm(f => ({ ...f, regen_percent_4s: e.target.value }))} />
                 <span>Default 2%; 0–100%, up to two decimals. Preview: {((selectedId ? creatures.find(c => c.id === selectedId)?.max_hp ?? previewStats.hp : previewStats.hp) * Number(form.regen_percent_4s) / 100).toFixed(2)} HP per eligible interval.</span>
               </label>
-              <AdminStickyActions onSave={handleSave} onCancel={closePanel} saveLabel={selectedId ? 'Update' : 'Create'} loading={loading || !CREATURE_ADMIN_ENABLED} />
+              <AdminStickyActions onSave={handleSave} onCancel={closePanel} saveLabel={selectedId ? 'Update' : 'Create'} loading={loading || (!CREATURE_ADMIN_ENABLED && !selectedId)} />
             </div>
           </ScrollArea>
           </>

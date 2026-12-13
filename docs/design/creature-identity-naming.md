@@ -1,8 +1,8 @@
-# Creature Identity & Naming — revideret designforslag
+# Creature Identity & Naming — godkendt design og implementering
 
-WOV-DIR-ATTR-001, etape 1. Revision 3, 2026-12-12. **Kun dokumentation til Miks gennemgang. Ingen ændring i spillet, data, skema, combat, items, attributes eller bonds.**
+WOV-DIR-ATTR-001, etape 1. Revision 3 godkendt af Mik 2026-12-13 og implementeret samme dag. **Combat, items, attributes, bonds og Familiarity-mekanikker er ikke ændret.**
 
-Revision 3 indarbejder Miks målrettede kommentarer til revision 2. [Attribute Redesign-retningen](attribute-redesign-direction.md) og den nuværende engine bevares. Den fulde [navneliste](creature-species-map.md) og [CSV med aktuelle beskrivelser](creature-species-map.csv) er grundlaget for ejerens gennemgang.
+Revision 3 indarbejder Miks målrettede kommentarer til revision 2. [Attribute Redesign-retningen](attribute-redesign-direction.md) og den nuværende engine bevares. Den fulde [navneliste](creature-species-map.md), [CSV med aktuelle beskrivelser](creature-species-map.csv) og den ID-baserede [implementeringsoversigt](../operations/creature-identity-v3-change-log.csv) dokumenterer grundlaget og det anvendte resultat.
 
 ## Navnefilosofi
 
@@ -109,19 +109,21 @@ Forslaget indeholder fortsat **82 forskellige Species** og **83 Family/Species-k
 - Der oprettes **ikke** en kunstig Species kaldet Unknown eller Afklares.
 - Manglende humanoidracer skal ikke alle afklares nu; de venter på senere område- og loregennemgange.
 - Visningsnavne kan gennemgås uafhængigt af en manglende Species.
-- Ingen tom værdi i dette dokument er en godkendt databasekolonne, NULL-konvention eller migrationsplan.
+- Tomme værdier gemmes som NULL på `creatures.family_id` og `creatures.species_id`. Variant er ligeledes NULL, når den ikke bruges.
 
-## Miks gennemgang og senere etaper
+## Implementeringsresultat og senere etaper
 
-Gennemgå de 15 families, humanoidernes bevarede identiteter, fantasy-visningsnavnene og de tomme Species. Almindelige dyr kræver ikke en ny gennemgang.
+Mik godkendte V3 og implementeringen 2026-12-13 uden behov for endnu en navnerunde. De 15 Families og 82 Species har separate, stabile UUID'er. Species er ikke underordnet Family, så Hound deles på tværs af Beast og Undead. Visningsnavn, Family, Species og Variant kan redigeres som metadata i creature administration; øvrig konfiguration beholder sin eksisterende spærring.
 
-Efter godkendelse kræves et separat afgrænset implementeringsforslag med stabile identiteter, eksisterende Familiarity-afhængigheder, databevarelse, adminforløb og scoped SQL-/frontend-autorisation. Gentagne displaynavne må ikke slå creature-, spawn- eller reward-rækker sammen. Etape 2 Familiarity kommer derefter; attributes, CP, bonds, items og balance bliver i deres senere etaper.
+Alle 459 eksisterende creature-ID'er er bevaret. 218 visningsnavne er ændret, herunder tre åbenlyse oprydninger: `Blight-Bound Reaver captive` → `Blight-Bound Reaver`, `Dust-Choked Wraith outdoor` → `Dust-Choked Wraith` og `Wastes LookoutLocal Bandits` → `Wastes Lookout`. Bosser og seks testcreatures er uændrede. Ingen rækker er slået sammen.
 
-## Afgrænset dokumentationshandoff
+Migrationerne0041–0042 indeholder bevarelsestjek af alle øvrige creature-felter. Den private `creature_identity_v3_backup` og den offentligt tilgængelige [CSV-ændringsliste](../operations/creature-identity-v3-change-log.csv) gør ændringerne sporbare og navnene reversible gennem en ny, udtrykkeligt autoriseret ændring. Der fandtes ingen eksisterende Creature Familiarity-tabeller eller -funktioner at migrere; etape2 skal derfor ikke antage eksisterende spillerprogression.
 
-- Omfang: WOV-DIR-ATTR-001 etape 1; relateret roadmap ENG-BALANCE-001. Engine-afsnit Creatures, targeting and initiation bevares; kun forslagshenvisningen præciseres. Ingen engineregel er ændret.
-- Kildebasis: revision 2-commit `f9eb23ba256bc8f1110922cea2c1f6ccdd9c57aa`; lokale `origin/main` `f36fad98a7e37f262806421120cb24f1fa1767c8` og `based_on_source_sha` `e1faa06b4fbf59d723636bde74af6abd503609a2` er ancestors af HEAD. Ingen fetch udført, da platformen ejer fetch; remote freshness er derfor ukendt.
-- Artefakter: denne designgennemgang, Markdown-navneliste og CSV med fulde aktuelle beskrivelser. Eksakt reviewcommit gives i leveringsbeskeden; dokumenterne autoriserer ingen rollout.
-- Checks: dæknings-, antal-, boss-, test-, variant-, humanoid-, fantasy- og tom-Species-kontroller samt `npm run project-state:check`; resultater registreres i projekt-state. Ingen runtime-test eller build er nødvendig for dokumentations-only arbejde.
-- Hosted: ingen ny kataloglæsning eller ændring i denne revision. Ingen SQL-installation, typegenerering, Edge-deployment, gameplay-kald, skemaforandring eller frontend-publication.
-- Næste autoriserede handling: Mik gennemgår revision 3. Ingen ændring i spillet før videre beslutning.
+## Handoff og afgrænsning
+
+- Omfang: WOV-DIR-ATTR-001 etape1; relateret roadmap ENG-BALANCE-001. Engine-afsnittet Creatures, targeting and initiation beskriver nu de stabile metadataidentiteter; combat og heartbeat er uændret.
+- Artefakter: design, navneliste, ID-baseret CSV, installations-SQL og fokuserede administrations-/manifesttests.
+- Verificeret: 459 ID'er, 218 navneændringer,15 Families,82 Species, delt Hound, tomme ukendte værdier, boss/test-bevarelse, metadatafunktion og tilsigtede tabelrettigheder.46 fokuserede tests og TypeScript består.
+- Browseraccept: en isoleret midlertidig testrække fik ændret navn/Family/Species/Variant og blev læst tilbage; afsluttende save viste `Creature updated`, kun admin-RPC200 og ingen browserfejl. Testrækken er slettet, og kataloget er igen459 rækker.
+- Hosted: 0041–0042 installeret og Cloud-typer genereret. Ingen Edge-deployment er nødvendig. Frontend er klar til Miks manuelle publication.
+- Næste etape: Creature Familiarity kræver et nyt, afgrænset design. Attributes, CP, bonds, items og balance er ikke påbegyndt her.

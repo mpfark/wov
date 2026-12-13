@@ -3348,6 +3348,81 @@ export type Database = {
           },
         ]
       }
+      creature_families: {
+        Row: {
+          created_at: string
+          display_name: string
+          id: string
+          key: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          display_name: string
+          id: string
+          key: string
+        }
+        Update: {
+          created_at?: string
+          display_name?: string
+          id?: string
+          key?: string
+        }
+        Relationships: []
+      }
+      creature_identity_v3_backup: {
+        Row: {
+          applied_name: string
+          backed_up_at: string
+          creature_id: string
+          family_key: string | null
+          previous_name: string
+          species_key: string | null
+          variant: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          applied_name: string
+          backed_up_at?: string
+          creature_id: string
+          family_key?: string | null
+          previous_name: string
+          species_key?: string | null
+          variant?: string | null
+        }
+        Update: {
+          applied_name?: string
+          backed_up_at?: string
+          creature_id?: string
+          family_key?: string | null
+          previous_name?: string
+          species_key?: string | null
+          variant?: string | null
+        }
+        Relationships: []
+      }
+      creature_species: {
+        Row: {
+          created_at: string
+          display_name: string
+          id: string
+          key: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          display_name: string
+          id: string
+          key: string
+        }
+        Update: {
+          created_at?: string
+          display_name?: string
+          id?: string
+          key?: string
+        }
+        Relationships: []
+      }
       creatures: {
         Row: {
           ac: number
@@ -3359,6 +3434,7 @@ export type Database = {
           description: string
           died_at: string | null
           drop_chance: number
+          family_id: string | null
           gold_chance: number
           gold_enabled: boolean
           gold_max: number
@@ -3388,7 +3464,9 @@ export type Database = {
           rewards_awarded_at: string | null
           salvage_enabled: boolean
           spawn_seq: number
+          species_id: string | null
           stats: NonNullable<Json>
+          variant: string | null
         }
         ComputedFields: never
         Insert: {
@@ -3401,6 +3479,7 @@ export type Database = {
           description?: string
           died_at?: string | null
           drop_chance?: number
+          family_id?: string | null
           gold_chance?: number
           gold_enabled?: boolean
           gold_max?: number
@@ -3430,7 +3509,9 @@ export type Database = {
           rewards_awarded_at?: string | null
           salvage_enabled?: boolean
           spawn_seq?: number
+          species_id?: string | null
           stats?: NonNullable<Json>
+          variant?: string | null
         }
         Update: {
           ac?: number
@@ -3442,6 +3523,7 @@ export type Database = {
           description?: string
           died_at?: string | null
           drop_chance?: number
+          family_id?: string | null
           gold_chance?: number
           gold_enabled?: boolean
           gold_max?: number
@@ -3471,9 +3553,18 @@ export type Database = {
           rewards_awarded_at?: string | null
           salvage_enabled?: boolean
           spawn_seq?: number
+          species_id?: string | null
           stats?: NonNullable<Json>
+          variant?: string | null
         }
         Relationships: [
+          {
+            foreignKeyName: "creatures_family_id_fkey"
+            columns: ["family_id"]
+            isOneToOne: false
+            referencedRelation: "creature_families"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "creatures_loot_table_id_fkey"
             columns: ["loot_table_id"]
@@ -3486,6 +3577,13 @@ export type Database = {
             columns: ["node_id"]
             isOneToOne: false
             referencedRelation: "nodes"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "creatures_species_id_fkey"
+            columns: ["species_id"]
+            isOneToOne: false
+            referencedRelation: "creature_species"
             referencedColumns: ["id"]
           },
         ]
