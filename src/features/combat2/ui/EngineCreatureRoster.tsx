@@ -43,16 +43,17 @@ export function EngineCreatureRoster(props: Props) {
       // Selected target: gold edge. In the fight: orange edge. Aggression is shown by the background only.
       const border = selected ? 'border-2 border-primary/70' : engaged || active ? 'border-2 border-dwarvish/70' : 'border border-border';
       const bg = creature.is_aggressive ? 'bg-destructive/10' : 'bg-background/50';
-      return <article key={life} aria-label={creature.name} data-engaged={engaged || undefined} data-aggressive={creature.is_aggressive || undefined} className={`min-w-0 rounded ${bg} px-2 py-1 ${border} ${props.flashingIds?.has(creature.id) ? 'motion-safe:animate-aggro-flash' : ''}`}>
-        <div className="flex items-center gap-1.5">
-          <Button variant="ghost" disabled={!living || !props.onSelectTarget} aria-pressed={selected}
+      return <article key={life} aria-label={creature.name} data-engaged={engaged || undefined} data-aggressive={creature.is_aggressive || undefined} className={`relative min-w-0 rounded ${bg} px-2 py-1 ${border} ${props.flashingIds?.has(creature.id) ? 'motion-safe:animate-aggro-flash' : ''}`}>
+          <button type="button" disabled={!living || !props.onSelectTarget} aria-pressed={selected}
             aria-label={`Target ${creature.name}`} onClick={() => props.onSelectTarget?.(creature.id)}
-            className="h-6 min-w-0 shrink justify-start gap-1.5 px-0 py-0 text-left">
+            className="absolute inset-0 rounded cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-default" />
+        <div className="pointer-events-none relative flex items-center gap-1.5">
+          <span className="flex h-6 min-w-0 shrink items-center gap-1.5 text-left">
             <span className="shrink-0 text-[10px] text-muted-foreground">L{creature.level}</span>
             <span className="min-w-0 truncate font-display text-xs">{creature.name}</span>
-          </Button>
+          </span>
           {props.onInspectCreature && <Button variant="ghost" size="icon" aria-label={`Inspect ${creature.name}`} title={`Inspect ${creature.name}`}
-            onClick={() => props.onInspectCreature?.(creature.id)} className="h-6 w-6 shrink-0 p-0 text-muted-foreground">
+            onClick={() => props.onInspectCreature?.(creature.id)} className="pointer-events-auto h-6 w-6 shrink-0 p-0 text-muted-foreground">
             <Info className="h-3 w-3" />
           </Button>}
           <span className="flex min-w-0 flex-1 items-center gap-1 overflow-hidden">
@@ -66,7 +67,7 @@ export function EngineCreatureRoster(props: Props) {
             <Button size="icon" variant="destructive" aria-label="Attack" disabled={!props.rosterActionable || props.playerAlive === false || pending}
               title={props.rosterActionable ? 'Attack' : 'Confirming who stands here…'}
               onClick={() => { if (props.rosterActionable && living && props.playerAlive !== false) props.onAttack(creature.id); }}
-              className={`h-6 w-6 shrink-0 p-0 ${pending ? 'opacity-50' : ''}`}><Swords className="h-3 w-3" /></Button>}
+              className={`pointer-events-auto h-6 w-6 shrink-0 p-0 ${pending ? 'opacity-50' : ''}`}><Swords className="h-3 w-3" /></Button>}
         </div>
       </article>;
     })}

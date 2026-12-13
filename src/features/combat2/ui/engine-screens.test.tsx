@@ -28,6 +28,17 @@ describe('engine creature commands', () => {
     expect(commands.onAttack).not.toHaveBeenCalled();
     fireEvent.click(screen.getByRole('button', { name: 'Attack' }));
     expect(commands.onAttack).toHaveBeenCalledExactlyOnceWith('wolf');
+    expect(commands.onSelectTarget).toHaveBeenCalledExactlyOnceWith('wolf');
+  });
+  it('selects with the keyboard without submitting an attack', () => {
+    const commands = roster();
+    const target = screen.getByRole('button', { name: 'Target Wolf' });
+    target.focus();
+    expect(document.activeElement).toBe(target);
+    // Native button activation uses the same click handler as pointer input.
+    fireEvent.click(target, { detail: 0 });
+    expect(commands.onSelectTarget).toHaveBeenCalledExactlyOnceWith('wolf');
+    expect(commands.onAttack).not.toHaveBeenCalled();
   });
   it('does not submit an attack from an unconfirmed roster', () => {
     const commands = roster({ rosterActionable: false });

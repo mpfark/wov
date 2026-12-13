@@ -1,5 +1,9 @@
 # Roadmap — WoV Classic Modernization
 
+## Whole-row creature targeting — Mik 2026-12-13
+- [x] Make the entire creature row select the target; preserve independent Attack/Inspect controls and dead-creature restrictions.
+- [x] Verify focused UI tests and signed-in browser clicks on empty row space plus Enter; no attack submitted, character returned to starting node.
+
 ## Combat start blocked by empty gem arrays — Mik 2026-12-13
 - [x] Reproduce snapshot rejection from Calikon's Worn Circlet; verify correcting only the empty gem representation passes strict decoding.
 - [x] Correct the one affected inventory row after Mik's scoped approval; preserve equipment and combat fences.

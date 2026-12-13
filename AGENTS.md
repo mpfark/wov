@@ -38,3 +38,5 @@ The player log is current-session only; the on-device archive and scrollback wer
 Creature Familiarity writes join the accepted reward-claim transaction, one award per claim, and rank-up events append to the same committed batch; no client writer or extra timer owns progression.
 
 Empty ground-loot gem arrays normalize only when picked up; the combat decoder and exact equipment fence stay strict, preventing silent changes to claimed gear.
+
+Creature rows use a native full-row target button beside separate Attack/Inspect buttons; keep them siblings so target selection never submits a combat command.

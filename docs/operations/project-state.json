@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-13T08:54:06Z",
+  "updated_at": "2026-12-13T09:03:37Z",
   "based_on_source_sha": "10588d494e8e75de556d4ab7211a76443396086a",
   "status_vocabulary": [
     "authored",
@@ -985,6 +985,17 @@
     "evidence": "Preview is verified for empty and awarded Bestiary states, ordinary-world victory and hidden exact HP. Mik manually publishes the frontend. Natural rank-up and multiplayer acceptance remain separate verification work; no automatic publication is requested or implied."
   },
   "combat2_operational_work": [
+    {
+      "identity": "whole-row-creature-targeting",
+      "status": "ready_for_manual_publish",
+      "sha": "e6fc197e6d6269f95012026c871bd0dd39c623b1",
+      "timestamp": "2026-12-13T09:03:37Z",
+      "evidence_type": "repository",
+      "reporting_actor": "Lovable; Mik requested whole-row targeting",
+      "directly_verified": true,
+      "artifact": "src/features/combat2/ui/EngineCreatureRoster.tsx",
+      "evidence": "Full-row native target button is a sibling of independent Attack/Inspect controls; existing living/selection restrictions preserved. 24 focused UI/target/condition/no-emoji tests pass. Signed-in preview Calikon/Wolf: empty-space click and Enter selected target while peaceful, no attack submitted; returned from The Whispering Thicket to The Western Arch. Frontend-only; no SQL or Edge changes. Mik manually publishes. Starting SHA recorded, not final change commit."
+    },
     {
       "identity": "ENG-FAMILIARITY-001 \u2014 Creature Familiarity and personal Bestiary",
       "status": "ready_for_manual_publish",
