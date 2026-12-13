@@ -1104,6 +1104,187 @@ export type Database = {
           },
         ]
       }
+      character_familiarity_award: {
+        Row: {
+          announced_at: string | null
+          character_id: string
+          config_version: number
+          created_at: string
+          creature_id: string
+          encounter_id: string
+          family_id: string | null
+          family_new_rank: number
+          family_old_rank: number
+          family_xp: number
+          id: string
+          reward_claim_id: string
+          spawn_seq: number
+          species_id: string | null
+          species_new_rank: number
+          species_old_rank: number
+          species_xp: number
+        }
+        ComputedFields: never
+        Insert: {
+          announced_at?: string | null
+          character_id: string
+          config_version: number
+          created_at?: string
+          creature_id: string
+          encounter_id: string
+          family_id?: string | null
+          family_new_rank: number
+          family_old_rank: number
+          family_xp: number
+          id?: string
+          reward_claim_id: string
+          spawn_seq: number
+          species_id?: string | null
+          species_new_rank: number
+          species_old_rank: number
+          species_xp: number
+        }
+        Update: {
+          announced_at?: string | null
+          character_id?: string
+          config_version?: number
+          created_at?: string
+          creature_id?: string
+          encounter_id?: string
+          family_id?: string | null
+          family_new_rank?: number
+          family_old_rank?: number
+          family_xp?: number
+          id?: string
+          reward_claim_id?: string
+          spawn_seq?: number
+          species_id?: string | null
+          species_new_rank?: number
+          species_old_rank?: number
+          species_xp?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "character_familiarity_award_character_id_fkey"
+            columns: ["character_id"]
+            isOneToOne: false
+            referencedRelation: "characters"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "character_familiarity_award_reward_claim_id_fkey"
+            columns: ["reward_claim_id"]
+            isOneToOne: true
+            referencedRelation: "node_reward_claim"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      character_family_familiarity: {
+        Row: {
+          character_id: string
+          experience: number
+          family_id: string
+          first_at: string
+          highest_level: number | null
+          last_at: string
+          last_creature_id: string | null
+          last_creature_name: string | null
+          lowest_level: number | null
+          victories: number
+        }
+        ComputedFields: never
+        Insert: {
+          character_id: string
+          experience?: number
+          family_id: string
+          first_at?: string
+          highest_level?: number | null
+          last_at?: string
+          last_creature_id?: string | null
+          last_creature_name?: string | null
+          lowest_level?: number | null
+          victories?: number
+        }
+        Update: {
+          character_id?: string
+          experience?: number
+          family_id?: string
+          first_at?: string
+          highest_level?: number | null
+          last_at?: string
+          last_creature_id?: string | null
+          last_creature_name?: string | null
+          lowest_level?: number | null
+          victories?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "character_family_familiarity_character_id_fkey"
+            columns: ["character_id"]
+            isOneToOne: false
+            referencedRelation: "characters"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "character_family_familiarity_family_id_fkey"
+            columns: ["family_id"]
+            isOneToOne: false
+            referencedRelation: "creature_families"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      character_family_species: {
+        Row: {
+          character_id: string
+          family_id: string
+          first_at: string
+          last_at: string
+          species_id: string
+          victories: number
+        }
+        ComputedFields: never
+        Insert: {
+          character_id: string
+          family_id: string
+          first_at?: string
+          last_at?: string
+          species_id: string
+          victories?: number
+        }
+        Update: {
+          character_id?: string
+          family_id?: string
+          first_at?: string
+          last_at?: string
+          species_id?: string
+          victories?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "character_family_species_character_id_fkey"
+            columns: ["character_id"]
+            isOneToOne: false
+            referencedRelation: "characters"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "character_family_species_family_id_fkey"
+            columns: ["family_id"]
+            isOneToOne: false
+            referencedRelation: "creature_families"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "character_family_species_species_id_fkey"
+            columns: ["species_id"]
+            isOneToOne: false
+            referencedRelation: "creature_species"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       character_guide_reads: {
         Row: {
           character_id: string
@@ -1440,6 +1621,61 @@ export type Database = {
             columns: ["origin_node_id"]
             isOneToOne: false
             referencedRelation: "nodes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      character_species_familiarity: {
+        Row: {
+          character_id: string
+          experience: number
+          first_at: string
+          highest_level: number | null
+          last_at: string
+          last_creature_id: string | null
+          last_creature_name: string | null
+          lowest_level: number | null
+          species_id: string
+          victories: number
+        }
+        ComputedFields: never
+        Insert: {
+          character_id: string
+          experience?: number
+          first_at?: string
+          highest_level?: number | null
+          last_at?: string
+          last_creature_id?: string | null
+          last_creature_name?: string | null
+          lowest_level?: number | null
+          species_id: string
+          victories?: number
+        }
+        Update: {
+          character_id?: string
+          experience?: number
+          first_at?: string
+          highest_level?: number | null
+          last_at?: string
+          last_creature_id?: string | null
+          last_creature_name?: string | null
+          lowest_level?: number | null
+          species_id?: string
+          victories?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "character_species_familiarity_character_id_fkey"
+            columns: ["character_id"]
+            isOneToOne: false
+            referencedRelation: "characters"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "character_species_familiarity_species_id_fkey"
+            columns: ["species_id"]
+            isOneToOne: false
+            referencedRelation: "creature_species"
             referencedColumns: ["id"]
           },
         ]
@@ -3347,6 +3583,49 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      creature_familiarity_config: {
+        Row: {
+          breadth_species: number[]
+          breadth_species_rank: number[]
+          created_at: string
+          family_share: number
+          family_thresholds: number[]
+          key: string
+          level_multipliers: NonNullable<Json>
+          rarity_species_xp: NonNullable<Json>
+          species_thresholds: number[]
+          updated_at: string
+          version: number
+        }
+        ComputedFields: never
+        Insert: {
+          breadth_species: number[]
+          breadth_species_rank: number[]
+          created_at?: string
+          family_share: number
+          family_thresholds: number[]
+          key: string
+          level_multipliers: NonNullable<Json>
+          rarity_species_xp: NonNullable<Json>
+          species_thresholds: number[]
+          updated_at?: string
+          version: number
+        }
+        Update: {
+          breadth_species?: number[]
+          breadth_species_rank?: number[]
+          created_at?: string
+          family_share?: number
+          family_thresholds?: number[]
+          key?: string
+          level_multipliers?: NonNullable<Json>
+          rarity_species_xp?: NonNullable<Json>
+          species_thresholds?: number[]
+          updated_at?: string
+          version?: number
+        }
+        Relationships: []
       }
       creature_families: {
         Row: {
@@ -7987,6 +8266,23 @@ export type Database = {
         Returns: undefined
       }
       creature_admin_referenced: { Args: { cid: string }; Returns: boolean }
+      creature_familiarity_apply_reward_internal: {
+        Args: { _reward_claim_id: string }
+        Returns: Json
+      }
+      creature_familiarity_family_rank: {
+        Args: {
+          _character_id: string
+          _experience: number
+          _family_id: string
+          _thresholds: number[]
+        }
+        Returns: number
+      }
+      creature_familiarity_rank: {
+        Args: { _experience: number; _thresholds: number[] }
+        Returns: number
+      }
       creature_hp_account: { Args: { coverage: Json }; Returns: undefined }
       creature_hp_cover: {
         Args: { input_actors: string[]; input_nodes: string[] }

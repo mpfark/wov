@@ -1,5 +1,5 @@
 import { creatureCondition } from './creature-condition';
-import { Swords } from 'lucide-react';
+import { Info, Swords } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import type { Creature } from '@/features/creatures';
 import { Combat2EffectPills } from '../Combat2EffectPills';
@@ -22,6 +22,7 @@ interface Props {
   encounterTick: number;
   flashingIds?: ReadonlySet<string>;
   onSelectTarget?: (id: string) => void;
+  onInspectCreature?: (id: string) => void;
   onAttack: (id: string) => void;
 }
 
@@ -50,6 +51,10 @@ export function EngineCreatureRoster(props: Props) {
             <span className="shrink-0 text-[10px] text-muted-foreground">L{creature.level}</span>
             <span className="min-w-0 truncate font-display text-xs">{creature.name}</span>
           </Button>
+          {props.onInspectCreature && <Button variant="ghost" size="icon" aria-label={`Inspect ${creature.name}`} title={`Inspect ${creature.name}`}
+            onClick={() => props.onInspectCreature?.(creature.id)} className="h-6 w-6 shrink-0 p-0 text-muted-foreground">
+            <Info className="h-3 w-3" />
+          </Button>}
           <span className="flex min-w-0 flex-1 items-center gap-1 overflow-hidden">
             <Combat2EffectPills effects={(props.effects?.[creature.id] ?? []).filter(effect => effect.kind !== 'autoattack')} />
           </span>

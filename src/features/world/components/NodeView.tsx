@@ -48,6 +48,7 @@ interface Props {
   eventLog: GameLogEvent[];
   onAttack: (creatureId: string) => void;
   onSelectTarget?: (creatureId: string) => void;
+  onInspectCreature?: (creatureId: string) => void;
   onTalkToNPC?: (npc: NPC) => void;
   inCombat?: boolean;
   lastTickTime?: number | null;
@@ -95,7 +96,7 @@ interface Props {
 }
 
 export default function NodeView({
-  node, region, area, allNodes = [], players, creatures, npcs = [], character, eventLog: _eventLog, onAttack, onSelectTarget, onTalkToNPC,
+  node, region, area, allNodes = [], players, creatures, npcs = [], character, eventLog: _eventLog, onAttack, onSelectTarget, onInspectCreature, onTalkToNPC,
   inCombat, lastTickTime, activeCombatCreatureId, selectedTargetId, engagedCreatureIds = [], creatureHpOverrides = {}, authoritativeCreatureEffects, classAbilities = [], onUseAbility, abilityTargetId, abilityAvailableCp,
   pendingAbilityIndex = null,
   combatActionsReady = true,
@@ -300,7 +301,7 @@ export default function NodeView({
                     pendingTargetId={pendingBasicAttackTargetId} hpOverrides={creatureHpOverrides}
                     effects={authoritativeCreatureEffects} telegraphs={authoritativeTelegraphs}
                     tankByLife={authoritativeTankByCreatureLife} encounterTick={authoritativeEncounterTick}
-                    flashingIds={flashingIds} onSelectTarget={onSelectTarget} onAttack={onAttack} />}
+                    flashingIds={flashingIds} onSelectTarget={onSelectTarget} onInspectCreature={onInspectCreature} onAttack={onAttack} />}
                   {[...npcs].sort((a, b) => {
                     const order: Record<string, number> = { recruiter: 0, heraldry: 1, trainer: 2, vendor: 3, blacksmith: 4, jewelcrafter: 5 };
                     const ao = a.service_role ? order[a.service_role] ?? 90 : 99;

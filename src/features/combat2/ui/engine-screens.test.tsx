@@ -34,6 +34,14 @@ describe('engine creature commands', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Attack' }));
     expect(commands.onAttack).not.toHaveBeenCalled();
   });
+  it('inspects without selecting a target or attacking, even while dead', () => {
+    const onInspectCreature = vi.fn();
+    const commands = roster({ onInspectCreature, playerAlive: false });
+    fireEvent.click(screen.getByRole('button', { name: 'Inspect Wolf' }));
+    expect(onInspectCreature).toHaveBeenCalledExactlyOnceWith('wolf');
+    expect(commands.onSelectTarget).not.toHaveBeenCalled();
+    expect(commands.onAttack).not.toHaveBeenCalled();
+  });
   it('does not offer another attack for an engaged or pending identity', () => {
     roster({ engagedIds: ['wolf'] });
     expect(screen.queryByRole('button', { name: 'Attack' })).toBeNull();

@@ -302,6 +302,41 @@
       "when": 1797121330710,
       "tag": "0042_creature_identity_v3_access_correction",
       "breakpoints": true
+    },
+    {
+      "idx": 43,
+      "version": "7",
+      "when": 1797124007531,
+      "tag": "0043_creature_familiarity_v1",
+      "breakpoints": true
+    },
+    {
+      "idx": 44,
+      "version": "7",
+      "when": 1797124028489,
+      "tag": "0044_creature_familiarity_v1_indexes",
+      "breakpoints": true
+    },
+    {
+      "idx": 45,
+      "version": "7",
+      "when": 1797124057701,
+      "tag": "0045_creature_familiarity_v1_observed_creature",
+      "breakpoints": true
+    },
+    {
+      "idx": 46,
+      "version": "7",
+      "when": 1797124235147,
+      "tag": "0046_creature_familiarity_v1_event_text",
+      "breakpoints": true
+    },
+    {
+      "idx": 47,
+      "version": "7",
+      "when": 1797124246210,
+      "tag": "0047_creature_familiarity_v1_access_correction",
+      "breakpoints": true
     }
   ]
 }

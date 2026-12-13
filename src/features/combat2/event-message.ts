@@ -115,6 +115,15 @@ export function formatCombat2Event(event: Combat2SafeEvent, context: MessageCont
     }
     case 'character_died': return `${target === 'you' ? 'You are' : `${event.target?.name || subject} is`} defeated.`;
     case 'creature_died': return `${event.target?.name || subject} is defeated.`;
+    case 'familiarity_rank_up': {
+      if (!own) return null;
+      if (typeof meta.text === 'string' && meta.text.trim()) return meta.text.trim();
+      const rankLabel = typeof meta.rankLabel === 'string' ? meta.rankLabel : null;
+      const scope = meta.familiarityScope === 'family' ? 'family' : meta.familiarityScope === 'species' ? 'species' : null;
+      const knowledgeName = scope === 'family' ? meta.familyName : meta.speciesName;
+      if (!rankLabel || !scope || typeof knowledgeName !== 'string' || !knowledgeName.trim()) return null;
+      return `Your familiarity with ${knowledgeName} rises to ${rankLabel}.`;
+    }
     case 'xp_reward': return `${subject} ${verb('gains', 'gain')} ${amount ?? 0} experience.`;
     case 'gold_reward': return `${subject} ${verb('loots', 'loot')} ${amount ?? 0} gold.`;
     case 'loot_drop': return `Loot drops from ${event.target?.name || 'the creature'}.`;

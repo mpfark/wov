@@ -62,6 +62,15 @@ describe('safe delivered Combat2 message wording', () => {
     expect(messages([event]).events[0].message).toBe("Hero's Power Strike deals 2 damage to Wolf.");
   });
 
+  it('shows only the current character\'s committed Familiarity rank messages', () => {
+    const event: Combat2SafeEvent = { kind: 'familiarity_rank_up', actor: self,
+      meta: { familiarityScope: 'species', speciesName: 'Wolf', rankLabel: 'Recognized', rank: 1 } };
+    const own = messages([event]);
+    expect(own.events[0].message).toBe('Your familiarity with Wolf rises to Recognized.');
+    expect(own.events[0].type).toBe('reward');
+    expect(messages([{ ...event, actor: { ...self, id: 'other-character' } }]).events).toEqual([]);
+  });
+
   it('shows explicit reductions without summing overlapping metadata or reconstructing raw damage', () => {
     const text = messages([{ kind: 'creature_attack', actor: wolf, target: self, amount: 3,
       meta: { percentMitigated: 2, shieldBonusApplied: 1, flatMitigated: 4, blocked: 5, absorbed: 6 } }]).events[0].message;

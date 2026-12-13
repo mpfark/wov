@@ -10,7 +10,7 @@ import { getClassCritRange } from '@/shared/formulas/classes';
 import { Button } from '@/components/ui/button';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
-import { ArrowDownToLine, ArrowUpDown, Heart, Package, Pin, PinOff, Shield, Trash2, Map as MapIcon, TriangleAlert } from 'lucide-react';
+import { ArrowDownToLine, ArrowUpDown, BookOpen, Heart, Package, Pin, PinOff, Shield, Trash2, Map as MapIcon, TriangleAlert } from 'lucide-react';
 import _vitruvianMan from '@/assets/vitruvian-man.png';
 // StatPlannerDialog has moved into the Trainer service panel.
 import ItemTooltipCard from '@/components/items/ItemTooltipCard';
@@ -39,6 +39,7 @@ interface Props {
   onUseConsumable?: (inventoryId: string) => void;
   onTogglePin?: (inventoryId: string) => void;
   onOpenMap?: (inventoryId: string) => void;
+  onOpenBestiary?: () => void;
   
   // Regen info
   isAtInn?: boolean;
@@ -326,7 +327,7 @@ export function ActiveBuffs({ isAtInn, foodBuff, critBuff, battleCryBuff, poison
 }
 
 export default function CharacterPanel({
-  character, equipped, unequipped, equipmentBonuses, onEquip, onUnequip, onDrop, onDestroy, onUseConsumable, onTogglePin, onOpenMap,
+  character, equipped, unequipped, equipmentBonuses, onEquip, onUnequip, onDrop, onDestroy, onUseConsumable, onTogglePin, onOpenMap, onOpenBestiary,
   isAtInn, regenTick: _regenTick, baseRegen: _baseRegen = 1, itemHpRegen = 0, foodBuff, critBuff, battleCryBuff,
   poisonBuff, damageBuff, evasionBuff, igniteBuff, absorbBuff, partyRegenBuff, inspireBuff,
   inCombat = false, equipmentLockReason,
@@ -372,6 +373,10 @@ export default function CharacterPanel({
             {RACE_LABELS[character.race]} {CLASS_LABELS[character.class]} — Lvl {character.level}
           </p>
         </div>
+
+        {onOpenBestiary && <Button type="button" variant="ghost" size="sm" onClick={onOpenBestiary} className="h-7 gap-1.5 self-center text-xs">
+          <BookOpen className="h-3.5 w-3.5" />Bestiary
+        </Button>}
 
         {/* Tabs: Equipment & Attributes */}
         <Tabs defaultValue="equipment" className="gap-row">

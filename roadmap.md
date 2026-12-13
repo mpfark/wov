@@ -1,5 +1,12 @@
 # Roadmap — WoV Classic Modernization
 
+## Creature Familiarity & Bestiary — Mik 2026-12-13
+- [ ] Document the approved six ranks, configurable earning values and knowledge unlocks without changing combat, WIS, bonds or items.
+- [ ] Add durable per-character Species/Family progression with exactly-once victory awards for meaningful damage, healing or support; exclude test encounters and preserve all existing progression.
+- [ ] Add a personal Bestiary and unlocked creature details while keeping the compact creature row and hidden exact HP.
+- [ ] Test progression, participation, replay and UI; install the database change, deploy any required worker and verify a bounded real fight.
+- [ ] Update engine rules/roadmap and operational evidence; leave frontend publication to Mik.
+
 ## Creature Identity & Naming — Mik 2026-12-13
 - [x] Verify name/identity dependencies and preserve existing Familiarity/progression (no executable Creature Familiarity existed).
 - [x] Add stable Family, Species and optional Variant identities; apply approved V3 names by creature ID with a reversible change record (0041–0042).

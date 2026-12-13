@@ -3,6 +3,7 @@ import { toast } from 'sonner';
 import { LoadingScreen } from '@/components/LoadingScreen';
 
 import CharacterPanel from '@/features/character/components/CharacterPanel';
+import BestiaryPanel from '@/features/creatures/components/BestiaryPanel';
 import { useAbilityLoadout } from '@/hooks/useAbilityLoadout';
 import { useAbilityRegistry } from '@/hooks/useAbilityRegistry';
 import NodeView from '@/features/world/components/NodeView';
@@ -173,6 +174,17 @@ export default function GamePage({ character, updateCharacter: writeCharacter, u
   const guide = useGuide(character?.id);
   const openGuide = useCallback(() => {
     setGuideOpen(true);
+  }, []);
+  const [bestiaryOpen, setBestiaryOpen] = useState(false);
+  const [inspectedCreatureId, setInspectedCreatureId] = useState<string | null>(null);
+  const openBestiary = useCallback(() => {
+    setCharPanelOpen(false);
+    setInspectedCreatureId(null);
+    setBestiaryOpen(true);
+  }, []);
+  const inspectCreature = useCallback((creatureId: string) => {
+    setInspectedCreatureId(creatureId);
+    setBestiaryOpen(true);
   }, []);
 
   const [isWideScreen, setIsWideScreen] = useState(false);
@@ -1482,6 +1494,7 @@ export default function GamePage({ character, updateCharacter: writeCharacter, u
     onTogglePin: togglePin,
     onUseConsumable: handleUseConsumable,
     onOpenMap: (invId: string) => setOpenMapInvId(invId),
+    onOpenBestiary: openBestiary,
     isAtInn: currentNode?.is_inn ?? false,
     regenTick,
     inCombat,
@@ -1507,7 +1520,7 @@ export default function GamePage({ character, updateCharacter: writeCharacter, u
     regenTick,
     inCombat, equipmentLockReason, keyboardMovement.actionBindings, baseRegen, itemHpRegen,
     foodBuff, critBuff, battleCryBuff, poisonBuff, evasionBuff, igniteBuff, absorbBuff,
-    damageBuff, partyRegenBuff, inspireBuff, soulringGlow, abilityLoadout,
+    damageBuff, partyRegenBuff, inspireBuff, soulringGlow, abilityLoadout, openBestiary,
   ]);
 
   const activeBuffs = useMemo(() => ({
@@ -1673,6 +1686,7 @@ export default function GamePage({ character, updateCharacter: writeCharacter, u
               eventLog={eventLog}
               onAttack={handleSelectedBasicAttack}
               onSelectTarget={(id) => setSelectedTargetId(id)}
+              onInspectCreature={inspectCreature}
               onTalkToNPC={handleTalkToNPC}
               inCombat={combat2.ownsActiveCombat}
               lastTickTime={combat2.delivery.batches.length ? Date.parse(combat2.delivery.batches[combat2.delivery.batches.length - 1].createdAt) : null}
@@ -2092,6 +2106,13 @@ export default function GamePage({ character, updateCharacter: writeCharacter, u
           body="Open this panel to see and customize movement (QWE/ASD/ZXC), attack, abilities, and more."
         />
       )}
+
+      <BestiaryPanel
+        open={bestiaryOpen}
+        onClose={() => { setBestiaryOpen(false); setInspectedCreatureId(null); }}
+        characterId={character.id}
+        inspectedCreatureId={inspectedCreatureId}
+      />
 
       {/* The Wayfarer's Guide — reader overlay */}
       <GuideReader
