@@ -560,8 +560,8 @@
           "id": "creature",
           "name": "Golden Wolf"
         },
-        "hitQuality": "strong",
-        "amount": 14,
+        "hitQuality": "normal",
+        "amount": 12,
         "meta": {
           "basicAttack": true,
           "isCrit": false,
@@ -737,7 +737,7 @@
           200
         ]
       ],
-      "creature_hp": 1805,
+      "creature_hp": 1807,
       "effects": [
         [
           "autoattack",
@@ -773,7 +773,7 @@
           "stack",
           "ignite",
           1,
-          7
+          8
         ]
       ]
     }

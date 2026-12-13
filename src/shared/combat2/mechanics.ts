@@ -12,7 +12,12 @@
  * a re-resolved tick reproduces the same numbers exactly.
  */
 
-import { getClassCritRange, getWeaponAffinityBonus } from './rules/classes';
+import {
+  getClassCritRange,
+  getClassPrimaryAttribute,
+  getClassPrimaryValue,
+  getWeaponAffinityBonus,
+} from './rules/classes';
 import {
   evaluateCalc,
   type AbilityCalc,
@@ -23,7 +28,6 @@ import {
 import {
   getAccuracyBonus,
   getAccuracyProficiency,
-  getCombatInsightBonus,
   getHitQuality,
   HIT_QUALITY_MULT,
   GLANCING_WEAK_CAP,
@@ -354,12 +358,12 @@ export function decideAttack(
   critEdge = 0,
   extraHitBonus = 0,
 ): AttackDecision {
-  const accStat = spec.accuracyStat;
-  const accValue = ctx.actor[accStat as keyof SnapshotFighter] as number;
+  // ENG-ATTR-003: every rolled player attack uses class-primary accuracy.
+  // INT supplies no second universal hit bonus; DEX still owns critical range.
+  const accValue = getClassPrimaryValue(ctx.actor.class ?? '', ctx.actor);
   const bonus =
     getAccuracyProficiency(ctx.actor.level) +
-    getAccuracyBonus(accValue) +
-    getCombatInsightBonus(accStat, ctx.actor.int);
+    getAccuracyBonus(accValue);
 
   const roll = ctx.rng.d20(stream, ctx.actor.character_id, spec.abilityKey, ctx.tick);
   const critRange =
@@ -486,7 +490,9 @@ export function resolveBasicAttack(ctx: MechanicContext): MechanicOutcome {
     return outcome;
   }
   const spec = {
-    abilityKey: 'basic_attack', accuracyStat: 'dex', classKey: '', classAbilityKey: '', label: 'Basic attack',
+    abilityKey: 'basic_attack',
+    accuracyStat: getClassPrimaryAttribute(ctx.actor.class ?? '') ?? 'str',
+    classKey: '', classAbilityKey: '', label: 'Basic attack',
   } as AbilitySpec;
   const main = ctx.actor.equipment.find(row => row.slot === 'main_hand');
   const affinity = getWeaponAffinityBonus(ctx.actor.class ?? '', main?.weapon_tag ?? null);
@@ -508,7 +514,8 @@ export function resolveBasicAttack(ctx: MechanicContext): MechanicOutcome {
   const stealthMultiplier = stealth ? Math.max(1, stealth.magnitude ?? 1) : 1;
   const nextHit = effects.find(effect => effect.kind === 'offense' && effect.config?.offense_mode === 'next_hit_mult');
   const nextHitMultiplier = nextHit ? Math.max(1, nextHit.magnitude ?? 1) : 1;
-  const raw = Math.max(1, Math.floor((rolled + ctx.actor.str / 2) * affinity.damageMult
+  const primary = getClassPrimaryValue(ctx.actor.class ?? '', ctx.actor);
+  const raw = Math.max(1, Math.floor((rolled + primary / 2) * affinity.damageMult
     * offenseMultiplier * stealthMultiplier * nextHitMultiplier));
   if (nextHit) outcome.consumeEffectIds.push(nextHit.id);
   if (stealth) outcome.consumeEffectIds.push(stealth.id);

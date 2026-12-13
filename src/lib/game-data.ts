@@ -42,14 +42,14 @@ export const CLASS_STATS: Record<string, Record<string, number>> = {
 
 
 export const CLASS_DESCRIPTIONS: Record<string, string> = {
-  warrior: 'Heaviest HP and AC in the realm. STR & DEX gains every 3 levels drive autoattack damage, accuracy and shield blocks — the most forgiving path to level 42.',
-  wizard: 'Glass-cannon caster. INT & WIS scale every 3 levels for arcane hit bonus and a deep CP pool fuelling Ignite, Force Shield and burst spells.',
-  ranger: 'Bow-and-blade hunter. DEX & WIS gains sharpen accuracy, AC and CP pool; native bow + dagger affinity grants +1 hit and +10% damage.',
-  assassin: 'Shadow striker. Native crit on natural 19–20, with DEX & CHA gains powering accuracy, AC and trade. Fragile but lethal with daggers and swords.',
-  healer: 'Divine support. WIS & CON gains stack CP pool and HP, letting you sustain the party with mace or staff in hand.',
-  bard: 'Loremaster and dealmaker. CHA & INT gains boost arcane accuracy, vendor prices and gold drops — a flexible support class.',
-  templar: 'Holy defender, sword-and-shield. WIS & CON gains every 3 levels deepen the CP pool and HP. Reactive holy strikes, guaranteed blocks, consecrated ground and pure damage reduction make the Templar the realm\'s living bulwark.',
-  classless: 'Wayfarer — a wanderer sworn to no order. Walk the realm at your own pace, then seek an Order Hall when a calling stirs you.',
+  warrior: 'Heaviest HP and AC in the realm. STR & CON gains every 3 levels drive physical attacks and durability — the most forgiving path to level 42.',
+  wizard: 'Glass-cannon caster. INT & CON scale every 3 levels for spells, healing and survival; INT also deepens the CP pool.',
+  ranger: 'Bow-and-blade hunter. DEX & CON gains sharpen attacks, critical range and durability; native bow + dagger affinity grants +1 hit and +10% damage.',
+  assassin: 'Shadow striker. Native crit on natural 19–20, with DEX & CON gains powering attacks, critical range and survival.',
+  healer: 'Divine support. INT & CON gains strengthen healing, HP and stamina, letting you sustain the party with mace or staff in hand.',
+  bard: 'Loremaster and dealmaker. INT & CON gains strengthen abilities and survival; CHA retains its economic roles.',
+  templar: 'Holy defender, sword-and-shield. STR & CON gains every 3 levels drive holy attacks, HP and stamina. Reactive strikes, authored blocks, consecrated ground and damage reduction make the Templar the realm\'s living bulwark.',
+  classless: 'Wayfarer — a wanderer sworn to no order. Your highest of STR, DEX and INT guides basic attacks until you seek an Order Hall and find a calling.',
 };
 
 export const STAT_LABELS: Record<string, string> = {

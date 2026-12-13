@@ -1,9 +1,7 @@
-/** ENG-ATTR-002: every formula reads the raw attribute (approved table 2026-11-30). */
+/** ENG-ATTR-002 raw values with the approved ENG-ATTR-003 bindings. */
 import { describe, expect, it } from 'vitest';
-import { getMaxHp, getMaxCp, getMaxMp } from '../resources';
-import {
-  calculateAC, getIntHitBonus, getDexCritBonus, getWisAntiCrit, getShieldBlockChance,
-} from '../combat';
+import { getMaxHp, getMaxCp, getMaxMp, getCpRegen, getWisLearningMultiplier } from '../resources';
+import { calculateAC, getDexCritBonus, getWisAntiCrit, getShieldBlockChance } from '../combat';
 import { getChaSellMultiplier, getCarryCapacity } from '../economy';
 import { evaluateCalc, type AbilityCalc } from '../ability-calc';
 import { toRawAttributeCalc } from '../raw-attribute-calc';
@@ -13,27 +11,31 @@ const mods = (v: number) => ({ str: v, dex: v, con: v, int: v, wis: v, cha: v })
 
 describe('approved raw-attribute formulas', () => {
   it('Max HP adds CON', () => {
-    expect(A.map(a => getMaxHp('warrior', a, 1) - 24)).toEqual([8, 10, 13, 14, 18, 24, 30]);
+    expect(A.map(a => getMaxHp('warrior', a, 1) - 24)).toEqual(A);
   });
-  it('Max CP adds INT and WIS', () => {
-    expect(A.map(a => getMaxCp(1, a, 0) - 30)).toEqual([8, 10, 13, 14, 18, 24, 30]);
+  it('Max CP is 40 + 4 per level after 1 + raw INT', () => {
+    expect(A.map(a => getMaxCp(1, a) - 40)).toEqual(A);
+    expect([1, 10, 20, 42].map(level => getMaxCp(level, 10))).toEqual([50, 86, 126, 214]);
   });
-  it('Max MP adds 5 x DEX', () => {
+  it('Max MP adds 5 x CON', () => {
     expect(A.map(a => getMaxMp(1, a) - 100)).toEqual([40, 50, 65, 70, 90, 120, 150]);
+  });
+  it('WIS keeps CP regeneration and owns diminishing-return learning, not Max CP', () => {
+    expect(getCpRegen(10)).toBe(2);
+    expect(getCpRegen(14)).toBe(4);
+    expect(getWisLearningMultiplier(0)).toBe(1);
+    expect(getWisLearningMultiplier(10)).toBeCloseTo(1.1666666667, 10);
+    expect(getWisLearningMultiplier(50)).toBe(1.5);
+    expect(getWisLearningMultiplier(1000)).toBeLessThan(2);
   });
   it('AC adds DEX / 2 rounded down', () => {
     expect(A.map(a => calculateAC('warrior', a) - calculateAC('warrior', 0))).toEqual([4, 5, 6, 7, 9, 12, 15]);
   });
-  it('INT hit bonus is INT / 5, max 5', () => {
-    expect(A.map(getIntHitBonus)).toEqual([1, 2, 2, 2, 3, 4, 5]);
-  });
   it('DEX crit range is DEX / 7, max 4', () => {
     expect(A.map(getDexCritBonus)).toEqual([1, 1, 1, 2, 2, 3, 4]);
   });
-  it('WIS anti-crit is WIS / 2 percent, max 15', () => {
+  it('retains the existing inactive helper math without making it a new passive rule', () => {
     expect(A.map(a => Math.round(getWisAntiCrit(a) * 1000) / 10)).toEqual([4, 5, 6.5, 7, 9, 12, 15]);
-  });
-  it('Shield block is 5% + DEX / 2 percent, max 25', () => {
     expect(A.map(a => Math.round(getShieldBlockChance(a) * 1000) / 10)).toEqual([9, 10, 11.5, 12, 14, 17, 20]);
   });
   it('CHA sell price is 40% + CHA percent, max 80', () => {

@@ -17,7 +17,7 @@ describe('001A non-persisting progression oracle — not database integration pr
     expect([t.discretionaryPointsGranted, t.thresholdsPaid, t.appliedXp, t.discardedXp]).toEqual([vector.points, vector.paid, vector.applied, vector.discarded]);
     expect(t.crossedLevels.filter(l => Object.keys(l.classGrowth).length).map(l => l.toLevel)).toEqual(vector.growthLevels);
     expect(t.respecMilestonesGranted).toEqual(vector.milestones);
-    expect(t.permanentStatDeltas).toEqual(vector.growthLevels.length ? { int: vector.growthLevels.length, wis: vector.growthLevels.length } : {});
+    expect(t.permanentStatDeltas).toEqual(vector.growthLevels.length ? { int: vector.growthLevels.length, con: vector.growthLevels.length } : {});
     expect(t.offeredXp).toBe(t.appliedXp + t.discardedXp);
     expect(vector.xp + t.appliedXp).toBe(t.thresholdsPaid + t.after.xp);
     expect(t.crossedLevels.map(l => l.toLevel)).toEqual(Array.from({ length: vector.points }, (_, i) => vector.level + i + 1));
@@ -51,16 +51,16 @@ describe('001A non-persisting progression oracle — not database integration pr
     const warrior = run(2, 0, 200, 'warrior');
     const reach4 = run(warrior.after.level, warrior.after.xp, 450, 'warrior');
     const wizard = run(reach4.after.level, reach4.after.xp, 2050, 'wizard');
-    expect(warrior.permanentStatDeltas).toEqual({ str: 1, dex: 1 });
+    expect(warrior.permanentStatDeltas).toEqual({ str: 1, con: 1 });
     expect(reach4.permanentStatDeltas).toEqual({});
     expect(wizard.after).toEqual({ level: 6, xp: 0 });
-    expect(wizard.permanentStatDeltas).toEqual({ int: 1, wis: 1 });
+    expect(wizard.permanentStatDeltas).toEqual({ int: 1, con: 1 });
     const wayfarer = run(2, 0, 650, 'classless');
     expect(wayfarer.after).toEqual({ level: 4, xp: 0 });
     expect(wayfarer.permanentStatDeltas).toEqual({});
     expect(wayfarer.discretionaryPointsGranted).toBe(2);
     const joined = run(4, 0, 2050, 'wizard');
-    expect(joined.permanentStatDeltas).toEqual({ int: 1, wis: 1 });
+    expect(joined.permanentStatDeltas).toEqual({ int: 1, con: 1 });
   });
   it('suppresses previously claimed milestone eligibility without refunding admin tokens', () => {
     const r = calculateXpTransition({ level: 1, xp: 0, offeredXp: 1191050, capturedClass: classFixture('classless'), claimedRespecMilestones: [10, 30] });
@@ -78,7 +78,7 @@ describe('001A non-persisting progression oracle — not database integration pr
     expect(JSON.stringify(input)).toBe(before);
     if (first.kind !== 'calculated') throw new Error('Expected transition');
     (input.capturedClass.levelBonuses as { int?: number }).int = 99;
-    expect(first.transition.permanentStatDeltas).toEqual({ int: 2, wis: 2 });
+    expect(first.transition.permanentStatDeltas).toEqual({ int: 2, con: 2 });
   });
   it.each([NaN, Infinity, -Infinity, undefined])('rejects malformed award %s', offeredXp => {
     expect(calculateXpTransition({ level: 1, xp: 0, offeredXp, capturedClass: classFixture('wizard'), claimedRespecMilestones: [] }))
@@ -101,8 +101,8 @@ describe('resource formulas and approved ordinary level policy — no persistent
   it.each(RESOURCE_FORMULA_VECTORS)('$name', v => {
     expect([
       getEffectiveMaxHp('warrior', v.stats.con, v.level, v.gear),
-      getEffectiveMaxCp(v.level, v.stats.int, v.stats.wis, v.gear),
-      getEffectiveMaxMp(v.level, v.stats.dex, v.gear),
+      getEffectiveMaxCp(v.level, v.stats.int, v.gear),
+      getEffectiveMaxMp(v.level, v.stats.con, v.gear),
       getEffectiveAC('warrior', v.stats.dex, v.gear, v.shield),
     ]).toEqual(v.expected);
   });
@@ -114,11 +114,11 @@ describe('resource formulas and approved ordinary level policy — no persistent
   it('applies final multi-level class growth before one HP refill', () => {
     const r = calculateXpTransition({ level: 2, xp: 0, offeredXp: 4500, capturedClass: classFixture('healer'), claimedRespecMilestones: [] });
     if (r.kind !== 'calculated') throw new Error('Expected transition');
-    expect(r.transition.permanentStatDeltas).toEqual({ wis: 2, con: 2 });
+    expect(r.transition.permanentStatDeltas).toEqual({ int: 2, con: 2 });
     const level = r.transition.after.level;
-    const final = { maxHp: getEffectiveMaxHp('healer', 12, level, {}), maxCp: getEffectiveMaxCp(level, 10, 12, {}), maxMp: getEffectiveMaxMp(level, 10, {}), effectiveAc: getEffectiveAC('healer', 10, {}, false) };
+    const final = { maxHp: getEffectiveMaxHp('healer', 12, level, {}), maxCp: getEffectiveMaxCp(level, 10, {}), maxMp: getEffectiveMaxMp(level, 10, {}), effectiveAc: getEffectiveAC('healer', 10, {}, false) };
     expect(applyLevelResourcePolicy({ levelGained: true, alive: true, current: { hp: 2, cp: 7, mp: 8 }, final }))
-      .toEqual({ maxHp: 60, hp: 60, maxCp: 70, cp: 7, maxMp: 162, mp: 8, effectiveAc: 14 });
+      .toEqual({ maxHp: 60, hp: 60, maxCp: 74, cp: 7, maxMp: 162, mp: 8, effectiveAc: 14 });
   });
 });
 

@@ -35,8 +35,8 @@
       "base_ac": 12,
       "crit_range": 20,
       "level_bonuses": {
-        "dex": 1,
-        "str": 1
+        "str": 1,
+        "con": 1
       },
       "weapon_proficiencies": [
         "sword",
@@ -48,7 +48,7 @@
       "created_at": "2026-07-31T13:48:50.272589+00:00",
       "updated_at": "2026-08-03T22:40:08.775147+00:00",
       "primary_attribute": "str",
-      "secondary_attribute": "dex"
+      "secondary_attribute": "con"
     },
     {
       "class_key": "wizard",
@@ -64,7 +64,7 @@
       "crit_range": 20,
       "level_bonuses": {
         "int": 1,
-        "wis": 1
+        "con": 1
       },
       "weapon_proficiencies": [
         "staff",
@@ -75,7 +75,7 @@
       "created_at": "2026-07-31T13:48:50.272589+00:00",
       "updated_at": "2026-08-03T22:40:08.775147+00:00",
       "primary_attribute": "int",
-      "secondary_attribute": null
+      "secondary_attribute": "con"
     },
     {
       "class_key": "ranger",
@@ -91,7 +91,7 @@
       "crit_range": 20,
       "level_bonuses": {
         "dex": 1,
-        "wis": 1
+        "con": 1
       },
       "weapon_proficiencies": [
         "bow",
@@ -102,7 +102,7 @@
       "created_at": "2026-07-31T13:48:50.272589+00:00",
       "updated_at": "2026-08-03T22:40:08.775147+00:00",
       "primary_attribute": "dex",
-      "secondary_attribute": "wis"
+      "secondary_attribute": "con"
     },
     {
       "class_key": "assassin",
@@ -117,8 +117,8 @@
       "base_ac": 10,
       "crit_range": 19,
       "level_bonuses": {
-        "cha": 1,
-        "dex": 1
+        "dex": 1,
+        "con": 1
       },
       "weapon_proficiencies": [
         "dagger",
@@ -129,7 +129,7 @@
       "created_at": "2026-07-31T13:48:50.272589+00:00",
       "updated_at": "2026-08-03T22:40:08.775147+00:00",
       "primary_attribute": "dex",
-      "secondary_attribute": "cha"
+      "secondary_attribute": "con"
     },
     {
       "class_key": "healer",
@@ -144,8 +144,8 @@
       "base_ac": 9,
       "crit_range": 20,
       "level_bonuses": {
-        "con": 1,
-        "wis": 1
+        "int": 1,
+        "con": 1
       },
       "weapon_proficiencies": [
         "mace",
@@ -155,7 +155,7 @@
       "admin_notes": null,
       "created_at": "2026-07-31T13:48:50.272589+00:00",
       "updated_at": "2026-08-03T22:40:08.775147+00:00",
-      "primary_attribute": "wis",
+      "primary_attribute": "int",
       "secondary_attribute": "con"
     },
     {
@@ -171,8 +171,8 @@
       "base_ac": 9,
       "crit_range": 20,
       "level_bonuses": {
-        "cha": 1,
-        "int": 1
+        "int": 1,
+        "con": 1
       },
       "weapon_proficiencies": [
         "sword",
@@ -182,8 +182,8 @@
       "admin_notes": null,
       "created_at": "2026-07-31T13:48:50.272589+00:00",
       "updated_at": "2026-08-03T22:40:08.775147+00:00",
-      "primary_attribute": "cha",
-      "secondary_attribute": "int"
+      "primary_attribute": "int",
+      "secondary_attribute": "con"
     },
     {
       "class_key": "templar",
@@ -198,8 +198,8 @@
       "base_ac": 12,
       "crit_range": 20,
       "level_bonuses": {
-        "con": 1,
-        "wis": 1
+        "str": 1,
+        "con": 1
       },
       "weapon_proficiencies": [
         "sword",
@@ -209,7 +209,7 @@
       "admin_notes": null,
       "created_at": "2026-07-31T13:48:50.272589+00:00",
       "updated_at": "2026-08-03T22:40:08.775147+00:00",
-      "primary_attribute": "wis",
+      "primary_attribute": "str",
       "secondary_attribute": "con"
     }
   ],
@@ -341,7 +341,7 @@
           "terms": [
             {
               "role": "secondary",
-              "stat": "cha",
+              "stat": "dex",
               "source": "stat",
               "clampAtZero": true,
               "mult": 0.111111
@@ -606,8 +606,8 @@
         "id": "15392ac1-f749-41e6-a696-8b95446a5a81",
         "ability_key": "cloak_of_shadows",
         "label": "Cloak of Shadows",
-        "description": "Wrap yourself in shadow. Dodge chance scales with CHA (theatrical misdirection), duration scales with DEX.",
-        "tooltip": "Chance to dodge attacks. Dodge scales with CHA, duration with DEX.",
+        "description": "Wrap yourself in shadow. Dodge chance scales with DEX (theatrical misdirection), duration scales with CON.",
+        "tooltip": "Chance to dodge attacks. Dodge scales with DEX, duration with CON.",
         "mechanic_key": "evasion_buff",
         "ability_type": "buff",
         "damage_type": null,
@@ -618,13 +618,13 @@
         "amount_calc": {
           "cap": 0.6,
           "base": 0.4,
-          "note": "CHA dodge chance",
+          "note": "DEX dodge chance",
           "unit": "percent",
           "floor": null,
           "terms": [
             {
               "mult": 0.003333,
-              "stat": "cha",
+              "stat": "dex",
               "source": "stat",
               "clampAtZero": true
             }
@@ -634,12 +634,12 @@
         "duration_calc": {
           "cap": 15000,
           "base": 10000,
-          "note": "DEX duration",
+          "note": "CON duration",
           "unit": "ms",
           "terms": [
             {
               "mult": 125,
-              "stat": "dex",
+              "stat": "con",
               "source": "stat"
             }
           ],
@@ -661,7 +661,7 @@
         "base_ability_id": "95177aa3-aef1-4354-8d44-4417db159bb9",
         "class_scale": 1,
         "primary_attribute": "dex",
-        "secondary_attribute": "cha",
+        "secondary_attribute": "con",
         "applied_status": null,
         "on_hit_effect": null,
         "status_trigger": null,
@@ -699,13 +699,13 @@
           "amount_calc": {
             "cap": 0.6,
             "base": 0.4,
-            "note": "CHA dodge chance",
+            "note": "DEX dodge chance",
             "unit": "percent",
             "floor": null,
             "terms": [
               {
                 "mult": 0.003333,
-                "stat": "cha",
+                "stat": "dex",
                 "source": "stat",
                 "clampAtZero": true
               }
@@ -715,12 +715,12 @@
           "duration_calc": {
             "cap": 15000,
             "base": 10000,
-            "note": "DEX duration",
+            "note": "CON duration",
             "unit": "ms",
             "terms": [
               {
                 "mult": 125,
-                "stat": "dex",
+                "stat": "con",
                 "source": "stat"
               }
             ],
@@ -761,8 +761,8 @@
         "id": "a1f5439f-fa97-48d1-b8bd-ee2d5009dca0",
         "ability_key": "envenom",
         "label": "Envenom",
-        "description": " Stance. Each hit may apply a stackable poison DoT — proc chance scales with DEX, max stack ceiling scales with CHA. Mutually exclusive with Orbs of Fire. Click again to drop.",
-        "tooltip": "Hits may apply stacking poison. Proc scales with DEX, max stacks with CHA. Stance.",
+        "description": " Stance. Each hit may apply a stackable poison DoT — proc chance scales with DEX, max stack ceiling scales with DEX. Mutually exclusive with Orbs of Fire. Click again to drop.",
+        "tooltip": "Hits may apply stacking poison. Proc scales with DEX, max stacks with DEX. Stance.",
         "mechanic_key": "stack_apply",
         "ability_type": "buff",
         "damage_type": "poison",
@@ -803,7 +803,7 @@
             "unit": "count",
             "terms": [
               {
-                "stat": "cha",
+                "stat": "dex",
                 "source": "stat",
                 "clampAtZero": true,
                 "mult": 0.111111
@@ -829,11 +829,11 @@
         "mechanic_calcs": {
           "max_stacks": {
             "base": 3,
-            "note": "CHA stack ceiling",
+            "note": "DEX stack ceiling",
             "unit": "count",
             "terms": [
               {
-                "stat": "cha",
+                "stat": "dex",
                 "source": "stat",
                 "clampAtZero": true,
                 "mult": 0.111111
@@ -847,7 +847,7 @@
         "base_ability_id": "550593c5-69d8-4b8d-9c21-2e8ffc6cf63e",
         "class_scale": 1,
         "primary_attribute": "dex",
-        "secondary_attribute": "cha",
+        "secondary_attribute": "dex",
         "applied_status": "poison",
         "on_hit_effect": null,
         "status_trigger": "weapon_hit",
@@ -909,11 +909,11 @@
           "mechanic_calcs": {
             "max_stacks": {
               "base": 3,
-              "note": "CHA stack ceiling",
+              "note": "DEX stack ceiling",
               "unit": "count",
               "terms": [
                 {
-                  "stat": "cha",
+                  "stat": "dex",
                   "source": "stat",
                   "clampAtZero": true,
                   "mult": 0.111111
@@ -961,8 +961,8 @@
         "id": "c3f0c24d-3a32-49d2-8968-7cdd5404f8b2",
         "ability_key": "eviscerate",
         "label": "Eviscerate",
-        "description": "A vicious finisher. Rolls your equipped weapon damage + DEX + ability bonus, then multiplied by consumed poison stacks (per-stack bonus scales with CHA showmanship). Unarmed falls back to 1d4.",
-        "tooltip": "Rolls weapon damage + DEX + bonus, multiplied by poison stacks (CHA).",
+        "description": "A vicious finisher. Rolls your equipped weapon damage + DEX + ability bonus, then multiplied by consumed poison stacks (per-stack bonus scales with DEX showmanship). Unarmed falls back to 1d4.",
+        "tooltip": "Rolls weapon damage + DEX + bonus, multiplied by poison stacks (DEX).",
         "mechanic_key": "stack_consume",
         "ability_type": "damage",
         "damage_type": "physical",
@@ -1018,7 +1018,7 @@
           "weapon_based": true,
           "accuracy_stat": "dex",
           "weapon_scaled": true,
-          "per_stack_stat": "cha"
+          "per_stack_stat": "dex"
         },
         "combat_text": {
           "hit_text": "eviscerates {target}, detonating {stacks} poison stack{plural}! [{damage}]",
@@ -1033,13 +1033,13 @@
           "per_stack_multiplier": {
             "cap": null,
             "base": 0.5,
-            "note": "CHA bonus per consumed poison stack",
+            "note": "DEX bonus per consumed poison stack",
             "unit": "multiplier",
             "floor": null,
             "terms": [
               {
                 "mult": 0.005,
-                "stat": "cha",
+                "stat": "dex",
                 "source": "stat",
                 "clampAtZero": true
               }
@@ -1052,7 +1052,7 @@
         "base_ability_id": "9a6f6c63-a79f-438f-bd5f-07dcba8e8eb1",
         "class_scale": 1,
         "primary_attribute": "dex",
-        "secondary_attribute": "cha",
+        "secondary_attribute": "dex",
         "applied_status": null,
         "on_hit_effect": null,
         "status_trigger": null,
@@ -1131,13 +1131,13 @@
             "per_stack_multiplier": {
               "cap": null,
               "base": 0.5,
-              "note": "CHA bonus per consumed poison stack",
+              "note": "DEX bonus per consumed poison stack",
               "unit": "multiplier",
               "floor": null,
               "terms": [
                 {
                   "mult": 0.005,
-                  "stat": "cha",
+                  "stat": "dex",
                   "source": "stat",
                   "clampAtZero": true
                 }
@@ -1189,8 +1189,8 @@
         "id": "732a486b-a3c0-4a92-9e7a-eb2213420c5e",
         "ability_key": "shadowstep",
         "label": "Shadowstep",
-        "description": "Vanish into shadow — duration scales with DEX, and your next strike from stealth deals an ambush multiplier scaling with CHA (cap ×2.5).",
-        "tooltip": "Vanish into stealth; next strike is an ambush. Duration scales with DEX, ambush with CHA.",
+        "description": "Vanish into shadow — duration scales with CON, and your next strike from stealth deals an ambush multiplier scaling with DEX (cap ×2.5).",
+        "tooltip": "Vanish into stealth; next strike is an ambush. Duration scales with CON, ambush with DEX.",
         "mechanic_key": "stealth_buff",
         "ability_type": "buff",
         "damage_type": null,
@@ -1201,13 +1201,13 @@
         "amount_calc": {
           "cap": 2.5,
           "base": 2,
-          "note": "CHA ambush multiplier",
+          "note": "DEX ambush multiplier",
           "unit": "multiplier",
           "floor": null,
           "terms": [
             {
               "mult": 0.0125,
-              "stat": "cha",
+              "stat": "dex",
               "source": "stat",
               "clampAtZero": true
             }
@@ -1217,12 +1217,12 @@
         "duration_calc": {
           "cap": 25000,
           "base": 15000,
-          "note": "DEX duration",
+          "note": "CON duration",
           "unit": "ms",
           "terms": [
             {
               "mult": 250,
-              "stat": "dex",
+              "stat": "con",
               "source": "stat"
             }
           ],
@@ -1230,8 +1230,8 @@
         },
         "interval_ms": null,
         "effect_config": {
-          "ambush_stat": "cha",
-          "duration_stat": "dex",
+          "ambush_stat": "dex",
+          "duration_stat": "con",
           "consumed_on_attack": true
         },
         "combat_text": {
@@ -1246,7 +1246,7 @@
         "base_ability_id": "ad31b982-ba5a-4c2a-8be9-967da01368d0",
         "class_scale": 1,
         "primary_attribute": "dex",
-        "secondary_attribute": "cha",
+        "secondary_attribute": "con",
         "applied_status": null,
         "on_hit_effect": null,
         "status_trigger": null,
@@ -1284,13 +1284,13 @@
           "amount_calc": {
             "cap": 2.5,
             "base": 2,
-            "note": "CHA ambush multiplier",
+            "note": "DEX ambush multiplier",
             "unit": "multiplier",
             "floor": null,
             "terms": [
               {
                 "mult": 0.0125,
-                "stat": "cha",
+                "stat": "dex",
                 "source": "stat",
                 "clampAtZero": true
               }
@@ -1300,12 +1300,12 @@
           "duration_calc": {
             "cap": 25000,
             "base": 15000,
-            "note": "DEX duration",
+            "note": "CON duration",
             "unit": "ms",
             "terms": [
               {
                 "mult": 250,
-                "stat": "dex",
+                "stat": "con",
                 "source": "stat"
               }
             ],
@@ -1350,8 +1350,8 @@
         "id": "f5f7e271-4036-45ea-9764-0eba6d5b0e3b",
         "ability_key": "crescendo",
         "label": "Crescendo",
-        "description": "A rising melody that heals all nearby allies over time. Heal/tick scales with CHA; duration scales with INT.",
-        "tooltip": "Heal nearby allies over time. Heal scales with CHA, duration with INT.",
+        "description": "A rising melody that heals all nearby allies over time. Heal/tick scales with INT; duration scales with CON.",
+        "tooltip": "Heal nearby allies over time. Heal scales with INT, duration with CON.",
         "mechanic_key": "party_regen",
         "ability_type": "heal",
         "damage_type": null,
@@ -1369,7 +1369,7 @@
             {
               "mult": 0.25,
               "role": "primary",
-              "stat": "cha",
+              "stat": "int",
               "source": "stat"
             }
           ],
@@ -1384,7 +1384,7 @@
             {
               "mult": 250,
               "role": "secondary",
-              "stat": "int",
+              "stat": "con",
               "source": "stat",
               "clampAtZero": true
             }
@@ -1393,10 +1393,10 @@
         },
         "interval_ms": 3000,
         "effect_config": {
-          "stat": "cha",
+          "stat": "int",
           "source": "bard",
           "resolved_by": "client-loop",
-          "duration_stat": "int",
+          "duration_stat": "con",
           "ticking_party_heal": true
         },
         "combat_text": {
@@ -1411,8 +1411,8 @@
         "calc_version": 2,
         "base_ability_id": "b25512a8-2f0a-46cd-bcbb-318b21970333",
         "class_scale": 1,
-        "primary_attribute": "cha",
-        "secondary_attribute": "int",
+        "primary_attribute": "int",
+        "secondary_attribute": "con",
         "applied_status": null,
         "on_hit_effect": null,
         "status_trigger": null,
@@ -1521,8 +1521,8 @@
         "id": "f354c794-b2ba-4a92-b090-57c247ed9b79",
         "ability_key": "cutting_words",
         "label": "Cutting Words",
-        "description": "Unleash a barbed insult that wounds your target, scaling with CHA",
-        "tooltip": "Damage one target. Scales with CHA.",
+        "description": "Unleash a barbed insult that wounds your target, scaling with INT",
+        "tooltip": "Damage one target. Scales with INT.",
         "mechanic_key": "spell_attack",
         "ability_type": "damage",
         "damage_type": "psychic",
@@ -1540,7 +1540,7 @@
             {
               "mult": 0.5,
               "role": "primary",
-              "stat": "cha",
+              "stat": "int",
               "source": "stat",
               "rounding": "round",
               "clampAtZero": true
@@ -1558,9 +1558,9 @@
         "duration_calc": null,
         "interval_ms": null,
         "effect_config": {
-          "stat": "cha",
+          "stat": "int",
           "resolved_by": "combat-tick",
-          "accuracy_stat": "cha"
+          "accuracy_stat": "int"
         },
         "combat_text": {
           "hit_verb": "mocks",
@@ -1574,14 +1574,14 @@
         "calc_version": 2,
         "base_ability_id": "bdf214f8-8de2-4e38-99b8-451a6ff9d57c",
         "class_scale": 1,
-        "primary_attribute": "cha",
+        "primary_attribute": "int",
         "secondary_attribute": null,
         "applied_status": null,
         "on_hit_effect": null,
         "status_trigger": null,
         "status_chance_pct": null,
         "status_application_enabled": false,
-        "accuracy_stat": "cha",
+        "accuracy_stat": "int",
         "base": {
           "id": "bdf214f8-8de2-4e38-99b8-451a6ff9d57c",
           "base_key": "spell_attack",
@@ -1680,8 +1680,8 @@
         "id": "b5d950b4-972d-4077-b5da-e6a786f203df",
         "ability_key": "dissonance",
         "label": "Dissonance",
-        "description": "A discordant note that reduces your target's damage. Reduction magnitude scales with CHA (cutting cadence), duration scales with INT.",
-        "tooltip": "Reduce target's damage. Reduction scales with CHA, duration with INT.",
+        "description": "A discordant note that reduces your target's damage. Reduction magnitude scales with INT (cutting cadence), duration scales with INT.",
+        "tooltip": "Reduce target's damage. Reduction scales with INT, duration with INT.",
         "mechanic_key": "control_debuff",
         "ability_type": "debuff",
         "damage_type": "psychic",
@@ -1692,13 +1692,13 @@
         "amount_calc": {
           "cap": 0.4,
           "base": 0.25,
-          "note": "CHA-scaled outgoing-damage reduction",
+          "note": "INT-scaled outgoing-damage reduction",
           "unit": "percent",
           "floor": null,
           "terms": [
             {
               "mult": 0.002222,
-              "stat": "cha",
+              "stat": "int",
               "source": "stat",
               "clampAtZero": true
             }
@@ -1723,7 +1723,7 @@
         "interval_ms": null,
         "effect_config": {
           "control_mode": "damage_reduction",
-          "magnitude_stat": "cha"
+          "magnitude_stat": "int"
         },
         "combat_text": {
           "activate_text": "{ability}! {target}'s damage reduced by {pct}% for {seconds}s."
@@ -1736,8 +1736,8 @@
         "calc_version": 2,
         "base_ability_id": "457450df-0778-4f3f-8884-303130755ce7",
         "class_scale": 1,
-        "primary_attribute": "cha",
-        "secondary_attribute": null,
+        "primary_attribute": "int",
+        "secondary_attribute": "int",
         "applied_status": null,
         "on_hit_effect": null,
         "status_trigger": null,
@@ -1839,8 +1839,8 @@
         "id": "6fd94057-a79d-46b4-a939-2e68f0cf5823",
         "ability_key": "grand_finale",
         "label": "Grand Finale",
-        "description": "Unleash a devastating crescendo of sound (CHA-scaled damage). INT sharpens the killing note — each point of INT widens the crit-edge.",
-        "tooltip": "Burst damage on one target. Damage scales with CHA, crit-edge with INT.",
+        "description": "Unleash a devastating crescendo of sound (INT-scaled damage). INT sharpens the killing note — each point of INT widens the crit-edge.",
+        "tooltip": "Burst damage on one target. Damage scales with INT, crit-edge with INT.",
         "mechanic_key": "burst_damage",
         "ability_type": "damage",
         "damage_type": "psychic",
@@ -1851,13 +1851,13 @@
         "amount_calc": {
           "cap": null,
           "base": 0,
-          "note": "CHA-scaled burst; no additional bonus die",
+          "note": "INT-scaled burst; no additional bonus die",
           "unit": "hp",
           "floor": 8,
           "terms": [
             {
               "mult": 1,
-              "stat": "cha",
+              "stat": "int",
               "source": "stat",
               "rounding": "round",
               "clampAtZero": true
@@ -1875,9 +1875,9 @@
         "duration_calc": null,
         "interval_ms": null,
         "effect_config": {
-          "stat": "cha",
+          "stat": "int",
           "resolved_by": "combat-tick",
-          "accuracy_stat": "cha",
+          "accuracy_stat": "int",
           "crit_edge_stat": "int",
           "crit_threshold_floor": 17
         },
@@ -1912,14 +1912,14 @@
         "calc_version": 2,
         "base_ability_id": "78844c95-78f5-4348-b20b-3447b2dd6fa2",
         "class_scale": 1,
-        "primary_attribute": "cha",
+        "primary_attribute": "int",
         "secondary_attribute": "int",
         "applied_status": null,
         "on_hit_effect": null,
         "status_trigger": null,
         "status_chance_pct": null,
         "status_application_enabled": false,
-        "accuracy_stat": "cha",
+        "accuracy_stat": "int",
         "base": {
           "id": "78844c95-78f5-4348-b20b-3447b2dd6fa2",
           "base_key": "burst_damage",
@@ -1952,13 +1952,13 @@
           "amount_calc": {
             "cap": null,
             "base": 0,
-            "note": "CHA-scaled burst; no additional bonus die",
+            "note": "INT-scaled burst; no additional bonus die",
             "unit": "hp",
             "floor": 8,
             "terms": [
               {
                 "mult": 1,
-                "stat": "cha",
+                "stat": "int",
                 "source": "stat",
                 "rounding": "round",
                 "clampAtZero": true
@@ -2034,7 +2034,7 @@
         "ability_key": "inspire",
         "label": "Inspire",
         "description": "A song that grants you and your party flat HP & CP regen, scaling with your Charisma. Duration scales with Intelligence (60–180s). Recasting refreshes the duration and keeps the stronger regen values.",
-        "tooltip": "Grant party HP & CP regen. Regen scales with CHA, duration with INT.",
+        "tooltip": "Grant party HP & CP regen. Regen scales with INT, duration with INT.",
         "mechanic_key": "regen_buff",
         "ability_type": "buff",
         "damage_type": null,
@@ -2045,13 +2045,13 @@
         "amount_calc": {
           "cap": null,
           "base": 2,
-          "note": "CHA HP regen per tick",
+          "note": "INT HP regen per tick",
           "unit": "hp",
           "floor": 2,
           "terms": [
             {
               "mult": 0.25,
-              "stat": "cha",
+              "stat": "int",
               "source": "stat",
               "clampAtZero": true
             }
@@ -2078,13 +2078,13 @@
         "effect_config": {
           "cp_calc": {
             "base": 1,
-            "note": "CHA CP regen per tick",
+            "note": "INT CP regen per tick",
             "unit": "flat",
             "floor": 1,
             "terms": [
               {
                 "mult": 0.125,
-                "stat": "cha",
+                "stat": "int",
                 "source": "stat",
                 "rounding": "ceil",
                 "clampAtZero": true
@@ -2092,8 +2092,8 @@
             ],
             "attrScale": "raw"
           },
-          "cp_stat": "cha",
-          "hp_stat": "cha",
+          "cp_stat": "int",
+          "hp_stat": "int",
           "duration_stat": "int",
           "refresh_policy": "best_of",
           "min_cp_per_tick": 1
@@ -2109,13 +2109,13 @@
         "mechanic_calcs": {
           "cp_per_tick": {
             "base": 1,
-            "note": "CHA CP regen per tick",
+            "note": "INT CP regen per tick",
             "unit": "flat",
             "floor": 1,
             "terms": [
               {
                 "mult": 0.125,
-                "stat": "cha",
+                "stat": "int",
                 "source": "stat",
                 "rounding": "ceil",
                 "clampAtZero": true
@@ -2127,7 +2127,7 @@
         "calc_version": 2,
         "base_ability_id": "8926f372-30de-4171-af37-a10bbefadd01",
         "class_scale": 1,
-        "primary_attribute": "cha",
+        "primary_attribute": "int",
         "secondary_attribute": "int",
         "applied_status": null,
         "on_hit_effect": null,
@@ -2169,13 +2169,13 @@
           "amount_calc": {
             "cap": null,
             "base": 2,
-            "note": "CHA HP regen per tick",
+            "note": "INT HP regen per tick",
             "unit": "hp",
             "floor": 2,
             "terms": [
               {
                 "mult": 0.25,
-                "stat": "cha",
+                "stat": "int",
                 "source": "stat",
                 "clampAtZero": true
               }
@@ -2202,13 +2202,13 @@
           "mechanic_calcs": {
             "cp_per_tick": {
               "base": 1,
-              "note": "CHA CP regen per tick",
+              "note": "INT CP regen per tick",
               "unit": "flat",
               "floor": 1,
               "terms": [
                 {
                   "mult": 0.125,
-                  "stat": "cha",
+                  "stat": "int",
                   "source": "stat",
                   "rounding": "ceil",
                   "clampAtZero": true
@@ -2220,13 +2220,13 @@
           "effect_config": {
             "cp_calc": {
               "base": 1,
-              "note": "CHA CP regen per tick",
+              "note": "INT CP regen per tick",
               "unit": "flat",
               "floor": 1,
               "terms": [
                 {
                   "mult": 0.125,
-                  "stat": "cha",
+                  "stat": "int",
                   "source": "stat",
                   "rounding": "ceil",
                   "clampAtZero": true
@@ -2272,8 +2272,8 @@
         "id": "998d93d1-f1c6-4f0c-a733-b06679ddaf2a",
         "ability_key": "divine_aegis",
         "label": "Divine Aegis",
-        "description": "Create an absorb shield on a targeted ally (or self). Pool scales with WIS; duration (up to 60s) scales with CON.",
-        "tooltip": "Shield an ally with an absorb pool. Pool scales with WIS, duration with CON.",
+        "description": "Create an absorb shield on a targeted ally (or self). Pool scales with CON; duration (up to 60s) scales with CON.",
+        "tooltip": "Shield an ally with an absorb pool. Pool scales with CON, duration with CON.",
         "mechanic_key": "absorb_buff",
         "ability_type": "buff",
         "damage_type": null,
@@ -2291,7 +2291,7 @@
             {
               "mult": 0.5,
               "role": "primary",
-              "stat": "wis",
+              "stat": "con",
               "source": "stat"
             },
             {
@@ -2320,7 +2320,7 @@
         },
         "interval_ms": null,
         "effect_config": {
-          "stat": "wis",
+          "stat": "con",
           "resolved_by": "client-cast",
           "absorb_shield": true,
           "duration_stat": "con"
@@ -2337,7 +2337,7 @@
         "calc_version": 2,
         "base_ability_id": "2a4bbf60-cd51-476e-9375-1effa052eeea",
         "class_scale": 1,
-        "primary_attribute": "wis",
+        "primary_attribute": "con",
         "secondary_attribute": "con",
         "applied_status": null,
         "on_hit_effect": null,
@@ -2384,7 +2384,7 @@
               {
                 "mult": 0.5,
                 "role": "primary",
-                "stat": "wis",
+                "stat": "con",
                 "source": "stat"
               },
               {
@@ -2452,7 +2452,7 @@
         "ability_key": "heal",
         "label": "Heal",
         "description": "Restore HP based on your Wisdom",
-        "tooltip": "Restore your HP. Scales with WIS.",
+        "tooltip": "Restore your HP. Scales with INT.",
         "mechanic_key": "heal",
         "ability_type": "heal",
         "damage_type": null,
@@ -2463,14 +2463,14 @@
         "amount_calc": {
           "cap": null,
           "base": 0,
-          "note": "WIS magnitude",
+          "note": "INT magnitude",
           "unit": "hp",
           "floor": 3,
           "terms": [
             {
               "mult": 0.75,
               "role": "primary",
-              "stat": "wis",
+              "stat": "int",
               "source": "stat"
             },
             {
@@ -2495,7 +2495,7 @@
         "calc_version": 2,
         "base_ability_id": "721f9684-0578-449e-aee5-099664d42588",
         "class_scale": 1,
-        "primary_attribute": "wis",
+        "primary_attribute": "int",
         "secondary_attribute": null,
         "applied_status": null,
         "on_hit_effect": null,
@@ -2534,7 +2534,7 @@
           "amount_calc": {
             "cap": null,
             "base": 0,
-            "note": "WIS magnitude",
+            "note": "primary attribute magnitude",
             "unit": "hp",
             "floor": 3,
             "terms": [
@@ -2585,8 +2585,8 @@
         "id": "0d5a72d7-8442-438c-9ab3-d81d60447b2c",
         "ability_key": "purifying_light",
         "label": "Purifying Light",
-        "description": "A wave of divine radiance that heals all nearby allies over time. Heal/tick scales with WIS; duration scales with CON (stamina sustains the radiance).",
-        "tooltip": "Heal nearby allies over time. Heal scales with WIS, duration with CON.",
+        "description": "A wave of divine radiance that heals all nearby allies over time. Heal/tick scales with INT; duration scales with CON (stamina sustains the radiance).",
+        "tooltip": "Heal nearby allies over time. Heal scales with INT, duration with CON.",
         "mechanic_key": "party_regen",
         "ability_type": "heal",
         "damage_type": null,
@@ -2604,7 +2604,7 @@
             {
               "mult": 0.25,
               "role": "primary",
-              "stat": "wis",
+              "stat": "int",
               "source": "stat"
             }
           ],
@@ -2628,7 +2628,7 @@
         },
         "interval_ms": 3000,
         "effect_config": {
-          "stat": "wis",
+          "stat": "int",
           "source": "healer",
           "resolved_by": "client-loop",
           "duration_stat": "con",
@@ -2646,7 +2646,7 @@
         "calc_version": 2,
         "base_ability_id": "b25512a8-2f0a-46cd-bcbb-318b21970333",
         "class_scale": 1,
-        "primary_attribute": "wis",
+        "primary_attribute": "int",
         "secondary_attribute": "con",
         "applied_status": null,
         "on_hit_effect": null,
@@ -2756,8 +2756,8 @@
         "id": "c105a5a4-b9c4-4b69-ba3b-594851390136",
         "ability_key": "smite",
         "label": "Smite",
-        "description": "Channel a burst of divine light at your target, scaling with WIS",
-        "tooltip": "Damage one target. Scales with WIS.",
+        "description": "Channel a burst of divine light at your target, scaling with INT",
+        "tooltip": "Damage one target. Scales with INT.",
         "mechanic_key": "spell_attack",
         "ability_type": "damage",
         "damage_type": "holy",
@@ -2775,7 +2775,7 @@
             {
               "mult": 0.5,
               "role": "primary",
-              "stat": "wis",
+              "stat": "int",
               "source": "stat",
               "rounding": "round",
               "clampAtZero": true
@@ -2793,9 +2793,9 @@
         "duration_calc": null,
         "interval_ms": null,
         "effect_config": {
-          "stat": "wis",
+          "stat": "int",
           "resolved_by": "combat-tick",
-          "accuracy_stat": "wis"
+          "accuracy_stat": "int"
         },
         "combat_text": {
           "hit_verb": "smites",
@@ -2809,14 +2809,14 @@
         "calc_version": 2,
         "base_ability_id": "bdf214f8-8de2-4e38-99b8-451a6ff9d57c",
         "class_scale": 1,
-        "primary_attribute": "wis",
+        "primary_attribute": "int",
         "secondary_attribute": null,
         "applied_status": null,
         "on_hit_effect": null,
         "status_trigger": null,
         "status_chance_pct": null,
         "status_application_enabled": false,
-        "accuracy_stat": "wis",
+        "accuracy_stat": "int",
         "base": {
           "id": "bdf214f8-8de2-4e38-99b8-451a6ff9d57c",
           "base_key": "spell_attack",
@@ -2915,8 +2915,8 @@
         "id": "bf636e4c-09e3-43ae-b426-58ac34997f1a",
         "ability_key": "transfer_health",
         "label": "Transfer Health",
-        "description": "Sacrifice your own HP (amount = WIS) to heal a targeted ally. CON sets your safety floor — hardy healers can give more without dropping themselves low.",
-        "tooltip": "Sacrifice HP to heal an ally. Scales with WIS; CON sets your safety floor.",
+        "description": "Sacrifice your own HP (amount = INT) to heal a targeted ally. CON sets your safety floor — hardy healers can give more without dropping themselves low.",
+        "tooltip": "Sacrifice HP to heal an ally. Scales with INT; CON sets your safety floor.",
         "mechanic_key": "hp_transfer",
         "ability_type": "heal",
         "damage_type": null,
@@ -2927,13 +2927,13 @@
         "amount_calc": {
           "cap": null,
           "base": 0,
-          "note": "WIS magnitude",
+          "note": "INT magnitude",
           "unit": "hp",
           "floor": 3,
           "terms": [
             {
               "mult": 0.5,
-              "stat": "wis",
+              "stat": "int",
               "source": "stat"
             },
             {
@@ -2948,7 +2948,7 @@
         "interval_ms": null,
         "effect_config": {
           "reserve_stat": "con",
-          "magnitude_stat": "wis",
+          "magnitude_stat": "int",
           "min_reserve_hp": 1,
           "reserve_hp_calc": {
             "base": 0,
@@ -2992,7 +2992,7 @@
         "calc_version": 2,
         "base_ability_id": "d4e8cb5d-5bf0-488f-accf-2684291ec82a",
         "class_scale": 1,
-        "primary_attribute": "wis",
+        "primary_attribute": "int",
         "secondary_attribute": "con",
         "applied_status": null,
         "on_hit_effect": null,
@@ -3030,13 +3030,13 @@
           "amount_calc": {
             "cap": null,
             "base": 0,
-            "note": "WIS magnitude",
+            "note": "INT magnitude",
             "unit": "hp",
             "floor": 3,
             "terms": [
               {
                 "mult": 0.5,
-                "stat": "wis",
+                "stat": "int",
                 "source": "stat"
               },
               {
@@ -3306,8 +3306,8 @@
         "id": "064fa8e8-eb5c-4b32-94b2-6f39530962d3",
         "ability_key": "barrage",
         "label": "Barrage",
-        "description": "Fire a volley of arrows. Each arrow rolls your equipped weapon damage (unarmed: 1d4) + half DEX. Arrow count scales with WIS: 2 base, +1 with DEX≥3, +1 more with WIS≥4 (max 4).",
-        "tooltip": "Volley of arrows. Each rolls weapon damage + half DEX; count scales with WIS.",
+        "description": "Fire a volley of arrows. Each arrow rolls your equipped weapon damage (unarmed: 1d4) + half DEX. Arrow count scales with DEX: 2 base, +1 with DEX≥3, +1 more with DEX≥4 (max 4).",
+        "tooltip": "Volley of arrows. Each rolls weapon damage + half DEX; count scales with DEX.",
         "mechanic_key": "multi_attack",
         "ability_type": "damage",
         "damage_type": "physical",
@@ -3365,7 +3365,7 @@
                 "source": "stat_threshold"
               },
               {
-                "stat": "wis",
+                "stat": "dex",
                 "steps": [
                   {
                     "at": 18,
@@ -3391,7 +3391,7 @@
           "arrow_count": {
             "cap": 4,
             "base": 2,
-            "note": "DEX/WIS arrow ladder",
+            "note": "DEX arrow thresholds at 16 and 18",
             "unit": "count",
             "terms": [
               {
@@ -3405,7 +3405,7 @@
                 "source": "stat_threshold"
               },
               {
-                "stat": "wis",
+                "stat": "dex",
                 "steps": [
                   {
                     "at": 18,
@@ -3422,7 +3422,7 @@
         "base_ability_id": "4f88b333-70a7-40d5-9de0-62af1bd59524",
         "class_scale": 1,
         "primary_attribute": "dex",
-        "secondary_attribute": "wis",
+        "secondary_attribute": "dex",
         "applied_status": null,
         "on_hit_effect": null,
         "status_trigger": null,
@@ -3494,7 +3494,7 @@
             "arrow_count": {
               "cap": 4,
               "base": 2,
-              "note": "DEX/WIS arrow ladder",
+              "note": "DEX arrow thresholds at 16 and 18",
               "unit": "count",
               "terms": [
                 {
@@ -3508,7 +3508,7 @@
                   "source": "stat_threshold"
                 },
                 {
-                  "stat": "wis",
+                  "stat": "dex",
                   "steps": [
                     {
                       "at": 18,
@@ -3544,7 +3544,7 @@
                   "source": "stat_threshold"
                 },
                 {
-                  "stat": "wis",
+                  "stat": "dex",
                   "steps": [
                     {
                       "at": 18,
@@ -3587,8 +3587,8 @@
         "id": "1a7d1ae0-10d9-4963-8b4f-713ed1c4be44",
         "ability_key": "disengage",
         "label": "Disengage",
-        "description": "Leap backward — dodge all attacks briefly. Dodge duration scales with DEX, next-strike bonus damage scales with WIS (calm aim).",
-        "tooltip": "Dodge briefly; next strike deals bonus damage. Bonus scales with WIS, duration with DEX.",
+        "description": "Leap backward — dodge all attacks briefly. Dodge duration scales with CON, next-strike bonus damage scales with DEX (calm aim).",
+        "tooltip": "Dodge briefly; next strike deals bonus damage. Bonus scales with DEX, duration with CON.",
         "mechanic_key": "evasion_buff",
         "ability_type": "buff",
         "damage_type": null,
@@ -3599,13 +3599,13 @@
         "amount_calc": {
           "cap": 1.7,
           "base": 1.3,
-          "note": "WIS next-hit damage multiplier",
+          "note": "DEX next-hit damage multiplier",
           "unit": "multiplier",
           "floor": null,
           "terms": [
             {
               "mult": 0.005556,
-              "stat": "wis",
+              "stat": "dex",
               "source": "stat",
               "clampAtZero": true
             }
@@ -3615,12 +3615,12 @@
         "duration_calc": {
           "cap": 8000,
           "base": 5000,
-          "note": "DEX dodge duration",
+          "note": "CON dodge duration",
           "unit": "ms",
           "terms": [
             {
               "mult": 125,
-              "stat": "dex",
+              "stat": "con",
               "source": "stat"
             }
           ],
@@ -3644,7 +3644,7 @@
         "base_ability_id": "fa267b71-a1d1-4662-9b8b-3e71c9eff2fe",
         "class_scale": 1,
         "primary_attribute": "dex",
-        "secondary_attribute": "wis",
+        "secondary_attribute": "con",
         "applied_status": null,
         "on_hit_effect": null,
         "status_trigger": null,
@@ -3682,13 +3682,13 @@
           "amount_calc": {
             "cap": 1.7,
             "base": 1.3,
-            "note": "WIS next-hit damage multiplier",
+            "note": "DEX next-hit damage multiplier",
             "unit": "multiplier",
             "floor": null,
             "terms": [
               {
                 "mult": 0.005556,
-                "stat": "wis",
+                "stat": "dex",
                 "source": "stat",
                 "clampAtZero": true
               }
@@ -3698,12 +3698,12 @@
           "duration_calc": {
             "cap": 8000,
             "base": 5000,
-            "note": "DEX dodge duration",
+            "note": "CON dodge duration",
             "unit": "ms",
             "terms": [
               {
                 "mult": 125,
-                "stat": "dex",
+                "stat": "con",
                 "source": "stat"
               }
             ],
@@ -3746,8 +3746,8 @@
         "id": "05620e9d-22c0-48f3-818f-3c4ba7b15f34",
         "ability_key": "eagle_eye",
         "label": "Eagle Eye",
-        "description": " Stance. Widens your critical hit range based on a blend of DEX (precision) and WIS (attunement) while active. Click again to drop.",
-        "tooltip": "Widen your crit range. Scales with DEX and WIS. Stance.",
+        "description": " Stance. Widens your critical hit range based on a blend of DEX (precision) and DEX (attunement) while active. Click again to drop.",
+        "tooltip": "Widen your crit range. Scales with DEX. Stance.",
         "mechanic_key": "offense_buff",
         "ability_type": "buff",
         "damage_type": null,
@@ -3758,19 +3758,13 @@
         "amount_calc": {
           "cap": 5,
           "base": 0,
-          "note": "DEX+WIS blend — crit range widening",
+          "note": "DEX critical-range bonus; former equal DEX/WIS inputs preserved as 0.25 x DEX",
           "unit": "flat",
           "floor": 1,
           "terms": [
             {
-              "mult": 0.125,
+              "mult": 0.25,
               "stat": "dex",
-              "source": "stat",
-              "clampAtZero": true
-            },
-            {
-              "mult": 0.125,
-              "stat": "wis",
               "source": "stat",
               "clampAtZero": true
             }
@@ -3841,19 +3835,13 @@
           "amount_calc": {
             "cap": 5,
             "base": 0,
-            "note": "DEX+WIS blend — crit range widening",
+            "note": "DEX critical-range bonus; former equal DEX/WIS inputs preserved as 0.25 x DEX",
             "unit": "flat",
             "floor": 1,
             "terms": [
               {
-                "mult": 0.125,
+                "mult": 0.25,
                 "stat": "dex",
-                "source": "stat",
-                "clampAtZero": true
-              },
-              {
-                "mult": 0.125,
-                "stat": "wis",
                 "source": "stat",
                 "clampAtZero": true
               }
@@ -3904,8 +3892,8 @@
         "id": "5d3812e1-58a2-42b1-be79-8b794cf39d40",
         "ability_key": "natures_snare",
         "label": "Nature's Snare",
-        "description": "Entangle your target. Damage-reduction magnitude scales with DEX (precise binding), duration scales with WIS.",
-        "tooltip": "Reduce target's damage. Reduction scales with DEX, duration with WIS.",
+        "description": "Entangle your target. Damage-reduction magnitude scales with DEX (precise binding), duration scales with DEX.",
+        "tooltip": "Reduce target's damage. Reduction scales with DEX, duration with DEX.",
         "mechanic_key": "control_debuff",
         "ability_type": "debuff",
         "damage_type": "nature",
@@ -3932,12 +3920,12 @@
         "duration_calc": {
           "cap": 15000,
           "base": 8000,
-          "note": "WIS duration",
+          "note": "DEX duration",
           "unit": "ms",
           "terms": [
             {
               "mult": 250,
-              "stat": "wis",
+              "stat": "dex",
               "source": "stat",
               "clampAtZero": true
             }
@@ -4000,13 +3988,13 @@
           "amount_calc": {
             "cap": 0.4,
             "base": 0.25,
-            "note": "WIS-scaled damage reduction (live formula uses the scaling stat)",
+            "note": "DEX-scaled damage reduction (live formula uses the scaling stat)",
             "unit": "percent",
             "floor": null,
             "terms": [
               {
                 "mult": 0.002222,
-                "stat": "wis",
+                "stat": "dex",
                 "source": "stat",
                 "clampAtZero": true
               }
@@ -4016,12 +4004,12 @@
           "duration_calc": {
             "cap": 15000,
             "base": 8000,
-            "note": "WIS duration",
+            "note": "DEX duration",
             "unit": "ms",
             "terms": [
               {
                 "mult": 250,
-                "stat": "wis",
+                "stat": "dex",
                 "source": "stat",
                 "clampAtZero": true
               }
@@ -4074,13 +4062,13 @@
         "amount_calc": {
           "cap": null,
           "base": 2,
-          "note": "WIS heal/burn per tick, x0.65 balance rider",
+          "note": "STR heal/burn per tick, x0.65 balance rider",
           "unit": "hp",
           "floor": null,
           "terms": [
             {
               "mult": 0.25,
-              "stat": "wis",
+              "stat": "str",
               "source": "stat",
               "clampAtZero": true
             }
@@ -4118,7 +4106,7 @@
         "effect_config": {
           "resolved_by": "combat-tick",
           "heals_allies": true,
-          "magnitude_stat": "wis",
+          "magnitude_stat": "str",
           "damages_enemies": true,
           "magnitude_reduction": 0.35
         },
@@ -4135,7 +4123,7 @@
         "calc_version": 2,
         "base_ability_id": "19ee0406-aea3-4a03-bc6d-c2299cea9761",
         "class_scale": 1,
-        "primary_attribute": "wis",
+        "primary_attribute": "str",
         "secondary_attribute": "con",
         "applied_status": null,
         "on_hit_effect": null,
@@ -4176,13 +4164,13 @@
           "amount_calc": {
             "cap": null,
             "base": 2,
-            "note": "WIS heal/burn per tick, x0.65 balance rider",
+            "note": "STR heal/burn per tick, x0.65 balance rider",
             "unit": "hp",
             "floor": null,
             "terms": [
               {
                 "mult": 0.25,
-                "stat": "wis",
+                "stat": "str",
                 "source": "stat",
                 "clampAtZero": true
               }
@@ -4258,8 +4246,8 @@
         "id": "3c4dbeea-0ee4-41a2-8646-a2a9e2b074fe",
         "ability_key": "divine_challenge",
         "label": "Divine Challenge",
-        "description": "Reduces each incoming hit by a flat amount. Mitigation scales with WIS (min 6, up to ~24 at high WIS), duration scales with CON.",
-        "tooltip": "Flat damage reduction per hit. Min 6, up to ~24 at high WIS; duration scales with CON.",
+        "description": "Reduces each incoming hit by a flat amount. Mitigation scales with STR (min 6, up to ~24 at high STR), duration scales with CON.",
+        "tooltip": "Flat damage reduction per hit. Min 6, up to ~24 at high STR; duration scales with CON.",
         "mechanic_key": "mitigation_buff",
         "ability_type": "buff",
         "damage_type": null,
@@ -4270,13 +4258,13 @@
         "amount_calc": {
           "cap": 24,
           "base": 6,
-          "note": "WIS flat mitigation per hit",
+          "note": "STR flat mitigation per hit",
           "unit": "flat",
           "floor": null,
           "terms": [
             {
               "mult": 0.2,
-              "stat": "wis",
+              "stat": "str",
               "source": "stat",
               "clampAtZero": true
             }
@@ -4316,8 +4304,8 @@
         "calc_version": 2,
         "base_ability_id": "a0d6f85b-807f-4c70-8f55-826d230f48d0",
         "class_scale": 1,
-        "primary_attribute": "wis",
-        "secondary_attribute": null,
+        "primary_attribute": "str",
+        "secondary_attribute": "con",
         "applied_status": null,
         "on_hit_effect": null,
         "status_trigger": null,
@@ -4356,13 +4344,13 @@
           "amount_calc": {
             "cap": 24,
             "base": 6,
-            "note": "WIS flat mitigation per hit",
+            "note": "STR flat mitigation per hit",
             "unit": "flat",
             "floor": null,
             "terms": [
               {
                 "mult": 0.2,
-                "stat": "wis",
+                "stat": "str",
                 "source": "stat",
                 "clampAtZero": true
               }
@@ -4422,8 +4410,8 @@
         "id": "70cd4011-dd9d-41f1-b588-82ad58ee3cae",
         "ability_key": "holy_shield",
         "label": "Holy Shield",
-        "description": " Stance. Attackers who strike you take holy damage in return — WIS scaling reduced 20%, with a CON kicker (CON adds to retaliation damage). Once per attacker per tick. Click again to drop.",
-        "tooltip": "Attackers take holy damage in return. WIS scaling reduced 20%, CON adds a kicker. Stance.",
+        "description": "A radiant shield retaliates against attackers. Retaliation scales with STR. Click again to drop.",
+        "tooltip": "Retaliate against attackers. Retaliation scales with STR. Stance.",
         "mechanic_key": "reactive_holy",
         "ability_type": "buff",
         "damage_type": "holy",
@@ -4442,9 +4430,9 @@
         },
         "interval_ms": null,
         "effect_config": {
-          "kicker_stat": "con",
+          "kicker_stat": "str",
           "resolved_by": "combat-tick",
-          "magnitude_stat": "wis",
+          "magnitude_stat": "str",
           "once_per_attacker_per_tick": true
         },
         "combat_text": {
@@ -4464,14 +4452,14 @@
             "terms": [
               {
                 "mult": 0.2,
-                "stat": "wis",
+                "stat": "str",
                 "source": "stat",
                 "rounding": "floor",
                 "clampAtZero": true
               },
               {
                 "mult": 0.25,
-                "stat": "con",
+                "stat": "str",
                 "source": "stat",
                 "clampAtZero": true
               },
@@ -4489,7 +4477,7 @@
         "calc_version": 2,
         "base_ability_id": "aea6f4f1-d64e-49f8-9654-66146fd6279f",
         "class_scale": 1,
-        "primary_attribute": "wis",
+        "primary_attribute": "str",
         "secondary_attribute": "con",
         "applied_status": null,
         "on_hit_effect": null,
@@ -4540,20 +4528,20 @@
             "retaliation_damage": {
               "cap": null,
               "base": 2,
-              "note": "WIS core (-20%) + CON kicker + level/4",
+              "note": "STR retaliation; former WIS and offensive CON terms combined on STR",
               "unit": "hp",
               "floor": 1,
               "terms": [
                 {
                   "mult": 0.2,
-                  "stat": "wis",
+                  "stat": "str",
                   "source": "stat",
                   "rounding": "floor",
                   "clampAtZero": true
                 },
                 {
                   "mult": 0.25,
-                  "stat": "con",
+                  "stat": "str",
                   "source": "stat",
                   "clampAtZero": true
                 },
@@ -4570,11 +4558,11 @@
           },
           "effect_config": {
             "stat_roles": {
-              "kicker_stat": "secondary",
               "magnitude_stat": "primary"
             },
             "resolved_by": "combat-tick",
-            "once_per_attacker_per_tick": true
+            "once_per_attacker_per_tick": true,
+            "kicker_stat": "str"
           },
           "supports_secondary_scaling": true
         }
@@ -4606,8 +4594,8 @@
         "id": "ea72a37f-1504-4c6c-a36d-0ea93b5598f7",
         "ability_key": "judgment",
         "label": "Judgment",
-        "description": "Pass divine judgment, dealing holy damage scaling with WIS",
-        "tooltip": "Holy damage to one target. Scales with WIS.",
+        "description": "Pass divine judgment, dealing holy damage scaling with STR",
+        "tooltip": "Holy damage to one target. Scales with STR.",
         "mechanic_key": "spell_attack",
         "ability_type": "damage",
         "damage_type": "holy",
@@ -4625,7 +4613,7 @@
             {
               "mult": 0.5,
               "role": "primary",
-              "stat": "wis",
+              "stat": "str",
               "source": "stat",
               "rounding": "round",
               "clampAtZero": true
@@ -4644,9 +4632,9 @@
         "duration_calc": null,
         "interval_ms": null,
         "effect_config": {
-          "stat": "wis",
+          "stat": "str",
           "resolved_by": "combat-tick",
-          "accuracy_stat": "wis"
+          "accuracy_stat": "str"
         },
         "combat_text": {
           "hit": "{attacker} passes divine judgment upon {target}!",
@@ -4662,14 +4650,14 @@
         "calc_version": 2,
         "base_ability_id": "bdf214f8-8de2-4e38-99b8-451a6ff9d57c",
         "class_scale": 1,
-        "primary_attribute": "wis",
+        "primary_attribute": "str",
         "secondary_attribute": null,
         "applied_status": null,
         "on_hit_effect": null,
         "status_trigger": null,
         "status_chance_pct": null,
         "status_application_enabled": false,
-        "accuracy_stat": "wis",
+        "accuracy_stat": "str",
         "base": {
           "id": "bdf214f8-8de2-4e38-99b8-451a6ff9d57c",
           "base_key": "spell_attack",
@@ -4768,8 +4756,8 @@
         "id": "911d6962-b3ba-4790-b2dd-952d65ef7724",
         "ability_key": "shield_wall",
         "label": "Shield Wall",
-        "description": " Stance. Dual-primary: WIS adds bonus block chance (+25.5% floor, up to +46.75% at high WIS), CON adds bonus block amount (+~4 floor, up to +~9 at high CON). Final block chance capped at 95%. Requires a shield equipped to benefit. Click again to drop.",
-        "tooltip": "Boost block chance and amount. Chance scales with WIS, amount with CON. Stance.",
+        "description": " Stance. Dual-primary: STR adds bonus block chance (+25.5% floor, up to +46.75% at high STR), CON adds bonus block amount (+~4 floor, up to +~9 at high CON). Final block chance capped at 95%. Requires a shield equipped to benefit. Click again to drop.",
+        "tooltip": "Boost block chance and amount. Chance scales with STR, amount with CON. Stance.",
         "mechanic_key": "block_buff",
         "ability_type": "buff",
         "damage_type": null,
@@ -4782,7 +4770,7 @@
         "interval_ms": null,
         "effect_config": {
           "amount_stat": "con",
-          "chance_stat": "wis",
+          "chance_stat": "str",
           "resolved_by": "combat-tick",
           "requires_shield": true,
           "block_chance_cap": 0.95
@@ -4813,13 +4801,13 @@
           "block_chance": {
             "cap": 0.4675,
             "base": 0.255,
-            "note": "WIS bonus block chance (clamped to 95% at the call site)",
+            "note": "STR bonus block chance (clamped to 95% at the call site)",
             "unit": "percent",
             "floor": null,
             "terms": [
               {
                 "mult": 0.004722,
-                "stat": "wis",
+                "stat": "str",
                 "source": "stat",
                 "clampAtZero": true
               }
@@ -4831,7 +4819,7 @@
         "calc_version": 2,
         "base_ability_id": "908d4e40-a1dc-4775-b179-31ff6622de77",
         "class_scale": 1,
-        "primary_attribute": "wis",
+        "primary_attribute": "str",
         "secondary_attribute": "con",
         "applied_status": null,
         "on_hit_effect": null,
@@ -4891,13 +4879,13 @@
             "block_chance": {
               "cap": 0.4675,
               "base": 0.255,
-              "note": "WIS bonus block chance (clamped to 95% at the call site)",
+              "note": "STR bonus block chance (clamped to 95% at the call site)",
               "unit": "percent",
               "floor": null,
               "terms": [
                 {
                   "mult": 0.004722,
-                  "stat": "wis",
+                  "stat": "str",
                   "source": "stat",
                   "clampAtZero": true
                 }
@@ -4989,7 +4977,7 @@
         "base_ability_id": "a01693f7-eeea-4240-b781-3602ad933184",
         "class_scale": 1,
         "primary_attribute": "str",
-        "secondary_attribute": null,
+        "secondary_attribute": "con",
         "applied_status": null,
         "on_hit_effect": null,
         "status_trigger": null,
@@ -5151,13 +5139,13 @@
         "base_ability_id": "b126f16f-0358-4280-98a6-0aa211c14470",
         "class_scale": 1,
         "primary_attribute": "str",
-        "secondary_attribute": null,
+        "secondary_attribute": "con",
         "applied_status": null,
         "on_hit_effect": null,
         "status_trigger": null,
         "status_chance_pct": null,
         "status_application_enabled": false,
-        "accuracy_stat": "dex",
+        "accuracy_stat": "str",
         "base": {
           "id": "b126f16f-0358-4280-98a6-0aa211c14470",
           "base_key": "weapon_attack",
@@ -5271,8 +5259,8 @@
         "id": "d764d41e-1782-4cb0-b6d8-5c47ba3c38e1",
         "ability_key": "rend",
         "label": "Rend",
-        "description": "Apply stackable Bleed that ticks every 2s. Per-tick damage scales with STR; duration scales with DEX. An initial weapon-based physical hit is deferred until its damage formula is designed.",
-        "tooltip": "Stackable STR-scaled Bleed; DEX duration. No initial weapon hit yet.",
+        "description": "Apply stackable Bleed that ticks every 2s. Per-tick damage scales with STR; duration scales with CON. An initial weapon-based physical hit is deferred until its damage formula is designed.",
+        "tooltip": "Stackable STR-scaled Bleed; CON duration. No initial weapon hit yet.",
         "mechanic_key": "dot_debuff",
         "ability_type": "debuff",
         "damage_type": "physical",
@@ -5301,12 +5289,12 @@
         "duration_calc": {
           "cap": 30000,
           "base": 20000,
-          "note": "DEX duration",
+          "note": "CON duration",
           "unit": "ms",
           "terms": [
             {
               "mult": 250,
-              "stat": "dex",
+              "stat": "con",
               "source": "stat",
               "clampAtZero": true
             }
@@ -5319,7 +5307,7 @@
           "effect_noun": "bleed",
           "effect_type": "bleed",
           "weapon_based": true,
-          "duration_stat": "dex",
+          "duration_stat": "con",
           "magnitude_stat": "str"
         },
         "combat_text": {
@@ -5335,7 +5323,7 @@
         "base_ability_id": "569fe2b0-8262-4d00-a2a4-6332ac3c5813",
         "class_scale": 1,
         "primary_attribute": "str",
-        "secondary_attribute": "dex",
+        "secondary_attribute": "con",
         "applied_status": "bleed",
         "on_hit_effect": null,
         "status_trigger": "ability_hit",
@@ -5346,7 +5334,7 @@
           "id": "569fe2b0-8262-4d00-a2a4-6332ac3c5813",
           "base_key": "dot_debuff",
           "label": "Damage Over Time",
-          "description": "Apply stackable Bleed that ticks every 2s. Per-tick damage scales with STR; duration scales with DEX. An initial weapon-based physical hit is deferred until its damage formula is designed.",
+          "description": "Apply stackable Bleed that ticks every 2s. Per-tick damage scales with STR; duration scales with CON. An initial weapon-based physical hit is deferred until its damage formula is designed.",
           "mechanic_key": "dot_debuff",
           "activation_mode": "instant",
           "default_target_type": "enemy",
@@ -5394,12 +5382,12 @@
           "duration_calc": {
             "cap": 30000,
             "base": 20000,
-            "note": "DEX duration",
+            "note": "CON duration",
             "unit": "ms",
             "terms": [
               {
                 "mult": 250,
-                "stat": "dex",
+                "stat": "con",
                 "source": "stat",
                 "clampAtZero": true
               }
@@ -5418,7 +5406,7 @@
             "weapon_based": true
           },
           "supports_secondary_scaling": true,
-          "tooltip": "Stackable STR-scaled Bleed; DEX duration. No initial weapon hit yet."
+          "tooltip": "Stackable STR-scaled Bleed; CON duration. No initial weapon hit yet."
         }
       }
     },
@@ -5492,7 +5480,7 @@
         "calc_version": 2,
         "base_ability_id": "721f9684-0578-449e-aee5-099664d42588",
         "class_scale": 1,
-        "primary_attribute": "str",
+        "primary_attribute": "con",
         "secondary_attribute": null,
         "applied_status": null,
         "on_hit_effect": null,
@@ -5531,7 +5519,7 @@
           "amount_calc": {
             "cap": null,
             "base": 0,
-            "note": "WIS magnitude",
+            "note": "primary attribute magnitude",
             "unit": "hp",
             "floor": 3,
             "terms": [
@@ -5582,8 +5570,8 @@
         "id": "8ec7f61c-23af-4c45-a492-8842a816c349",
         "ability_key": "sunder_armor",
         "label": "Sunder Armor",
-        "description": "A crushing blow that reduces your target's AC by a STR-scaled amount. Duration scales with DEX (precise strike, lasting weakness).",
-        "tooltip": "Reduce target's AC. Amount scales with STR, duration with DEX.",
+        "description": "A crushing blow that reduces your target's AC by a STR-scaled amount. Duration scales with CON (precise strike, lasting weakness).",
+        "tooltip": "Reduce target's AC. Amount scales with STR, duration with CON.",
         "mechanic_key": "control_debuff",
         "ability_type": "debuff",
         "damage_type": null,
@@ -5611,12 +5599,12 @@
         "duration_calc": {
           "cap": 20000,
           "base": 12000,
-          "note": "DEX duration",
+          "note": "CON duration",
           "unit": "ms",
           "terms": [
             {
               "mult": 250,
-              "stat": "dex",
+              "stat": "con",
               "source": "stat",
               "clampAtZero": true
             }
@@ -5639,7 +5627,7 @@
         "base_ability_id": "419c0d5b-560b-499c-a40a-d793bd4a38e3",
         "class_scale": 1,
         "primary_attribute": "str",
-        "secondary_attribute": "dex",
+        "secondary_attribute": "con",
         "applied_status": null,
         "on_hit_effect": null,
         "status_trigger": null,
@@ -5695,12 +5683,12 @@
           "duration_calc": {
             "cap": 20000,
             "base": 12000,
-            "note": "DEX duration",
+            "note": "CON duration",
             "unit": "ms",
             "terms": [
               {
                 "mult": 250,
-                "stat": "dex",
+                "stat": "con",
                 "source": "stat",
                 "clampAtZero": true
               }
@@ -5784,7 +5772,7 @@
         "base_ability_id": "f58a4f23-dac8-491d-bb1d-7a28d7deaa54",
         "class_scale": 1,
         "primary_attribute": "int",
-        "secondary_attribute": null,
+        "secondary_attribute": "con",
         "applied_status": null,
         "on_hit_effect": null,
         "status_trigger": null,
@@ -5947,7 +5935,7 @@
         "base_ability_id": "bf45052b-97f4-4ab0-b6ce-9f4936bc09d5",
         "class_scale": 1,
         "primary_attribute": "int",
-        "secondary_attribute": null,
+        "secondary_attribute": "con",
         "applied_status": null,
         "on_hit_effect": null,
         "status_trigger": null,
@@ -6122,7 +6110,7 @@
         "base_ability_id": "bdf214f8-8de2-4e38-99b8-451a6ff9d57c",
         "class_scale": 1,
         "primary_attribute": "int",
-        "secondary_attribute": null,
+        "secondary_attribute": "con",
         "applied_status": "scorched",
         "on_hit_effect": null,
         "status_trigger": "ability_hit",
@@ -6227,8 +6215,8 @@
         "id": "0075fec9-675e-42e5-8c99-fe2e4666d131",
         "ability_key": "force_shield",
         "label": "Force Shield",
-        "description": " Stance. Maintains an arcane absorb shield (WIS-scaled pool, INT-scaled regen) that re-forms out of combat. Click again to drop.",
-        "tooltip": "Maintain an arcane absorb shield. Pool scales with WIS, regen with INT. Stance.",
+        "description": " Stance. Maintains an arcane absorb shield (CON-scaled pool, INT-scaled regen) that re-forms out of combat. Click again to drop.",
+        "tooltip": "Maintain an arcane absorb shield. Pool scales with CON, regen with INT. Stance.",
         "mechanic_key": "absorb_buff",
         "ability_type": "buff",
         "damage_type": null,
@@ -6246,7 +6234,7 @@
             {
               "mult": 0.25,
               "role": "primary",
-              "stat": "wis",
+              "stat": "con",
               "source": "stat"
             },
             {
@@ -6274,7 +6262,7 @@
         },
         "interval_ms": null,
         "effect_config": {
-          "stat": "wis",
+          "stat": "con",
           "regen_stat": "int",
           "resolved_by": "client-cast",
           "absorb_shield": true,
@@ -6293,8 +6281,8 @@
         "calc_version": 2,
         "base_ability_id": "903cc89f-4f02-444f-9d6e-5005c5b076d3",
         "class_scale": 1,
-        "primary_attribute": "int",
-        "secondary_attribute": null,
+        "primary_attribute": "con",
+        "secondary_attribute": "int",
         "applied_status": null,
         "on_hit_effect": null,
         "status_trigger": null,
@@ -6340,7 +6328,7 @@
               {
                 "mult": 0.25,
                 "role": "primary",
-                "stat": "wis",
+                "stat": "con",
                 "source": "stat"
               },
               {
@@ -6369,13 +6357,11 @@
           "interval_ms": null,
           "mechanic_calcs": {},
           "effect_config": {
-            "stat_roles": {
-              "regen_stat": "primary",
-              "duration_stat": "primary"
-            },
             "resolved_by": "client-cast",
             "absorb_shield": true,
-            "reforms_out_of_combat": true
+            "reforms_out_of_combat": true,
+            "regen_stat": "int",
+            "duration_stat": "int"
           },
           "supports_secondary_scaling": false
         }
@@ -6456,7 +6442,7 @@
         "base_ability_id": "bdf214f8-8de2-4e38-99b8-451a6ff9d57c",
         "class_scale": 1,
         "primary_attribute": "int",
-        "secondary_attribute": null,
+        "secondary_attribute": "con",
         "applied_status": "chilled",
         "on_hit_effect": null,
         "status_trigger": "ability_hit",
@@ -6563,8 +6549,8 @@
         "id": "0c77f717-d48a-402d-aec4-c41ceb03c3ea",
         "ability_key": "ignite",
         "label": "Orbs of Fire",
-        "description": "Stance. While in combat, an orb of fire pulses each heartbeat at your target — proc chance and spark damage scale with INT, and each spark applies the Ignite burn (stacks/duration scale with WIS). Mutually exclusive with Envenom. Click again to drop.",
-        "tooltip": "Orbs strike your target and apply Ignite burn. Proc/spark scale with INT, burn with WIS. Stance.",
+        "description": "Stance. While in combat, an orb of fire pulses each heartbeat at your target — proc chance and spark damage scale with INT, and each spark applies the Ignite burn (stacks/duration scale with INT). Mutually exclusive with Envenom. Click again to drop.",
+        "tooltip": "Orbs strike your target and apply Ignite burn. Proc/spark scale with INT, burn with INT. Stance.",
         "mechanic_key": "stack_apply",
         "ability_type": "buff",
         "damage_type": "fire",
@@ -6592,7 +6578,7 @@
         "interval_ms": null,
         "effect_config": {
           "trigger": "pulse",
-          "dot_stat": "wis",
+          "dot_stat": "int",
           "stack_noun": "burn",
           "effect_type": "ignite",
           "resolved_by": "combat-tick",
@@ -6601,7 +6587,7 @@
           "consumes_all_cp": true,
           "dot_duration_ms": 30000,
           "dot_global_mult": 0.67,
-          "dot_duration_stat": "wis",
+          "dot_duration_stat": "int",
           "pulse_damage_base": 2,
           "pulse_damage_stat": "int",
           "dot_duration_cap_ms": 45000,
@@ -6633,7 +6619,7 @@
         "base_ability_id": "ef11aaab-4049-4825-9f11-732b8a87dfd7",
         "class_scale": 1,
         "primary_attribute": "int",
-        "secondary_attribute": "wis",
+        "secondary_attribute": "int",
         "applied_status": "ignite",
         "on_hit_effect": null,
         "status_trigger": "successful_pulse_hit",

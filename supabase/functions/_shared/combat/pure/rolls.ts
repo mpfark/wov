@@ -15,7 +15,6 @@ import {
 import {
   getAccuracyProficiency,
   getAccuracyBonus,
-  getCombatInsightBonus,
   getDexCritBonus,
   getStrDamageFloor,
   getWeaponDieForItem,
@@ -36,7 +35,7 @@ import {
   type WeaponProgressionConfig,
 } from '../../formulas/combat.ts';
 
-import { getClassCritRange, getWeaponAffinityBonus } from '../../formulas/classes.ts';
+import { getClassCritRange, getClassPrimaryValue, getWeaponAffinityBonus } from '../../formulas/classes.ts';
 import type { RngStream, TickRandom } from './rng.ts';
 import type { Attributes, ParticipantSnapshot } from './types.ts';
 
@@ -52,20 +51,16 @@ export interface SeededAttack {
 /**
  * Player → creature attack roll for every roll-based mechanic.
  *
- * Accuracy is explicit: the caller supplies the configured `accuracyStat` and
- * whether the action is weapon-based. There is no universal DEX assumption, no
- * global INT bonus, and weapon affinity's to-hit bonus applies to weapon-based
- * actions only.
- *
- *   d20 + proficiency(level) + accuracyBonus(stat mod)
- *       + Combat Insight(INT, when accuracy is not INT) + affinity(hit, weapon)
+ * ENG-ATTR-003: class primary drives accuracy and damage. Wayfarer uses the
+ * highest effective STR/DEX/INT. There is no additional universal INT hit bonus;
+ * weapon affinity's to-hit bonus applies to weapon-based actions only.
  */
 export function seededAttackRoll(input: {
   rng: TickRandom;
   attacker: ParticipantSnapshot;
   creatureId: string;
   creatureAC: number;
-  /** Configured accuracy attribute for this action (never defaulted here). */
+  /** @deprecated ENG-ATTR-003 derives class primary; retained for caller compatibility. */
   accuracyStat: AccuracyStat;
   /** True only for actions that roll the weapon die (autoattacks included). */
   weaponBased: boolean;
@@ -85,13 +80,10 @@ export function seededAttackRoll(input: {
 }): SeededAttack {
   const { rng, attacker, creatureId, creatureAC, progression, key } = input;
   const attrs = attacker.attrs;
-  const accuracyMod = (attrs as unknown as Record<string, number>)[input.accuracyStat];
-  const accuracyBonus = getAccuracyBonus(accuracyMod);
-  // Combat Insight: INT's secondary to-hit contribution. Suppressed for
-  // INT-primary actions so INT is never counted twice.
-  const insightBonus = getCombatInsightBonus(input.accuracyStat, attrs.int);
+  const primary = getClassPrimaryValue(attacker.classKey, attrs);
+  const accuracyBonus = getAccuracyBonus(primary);
   const proficiency = getAccuracyProficiency(attacker.level);
-  const strDmgMod = attrs.str / 2;
+  const primaryDamage = primary / 2;
   const dcb = getDexCritBonus(attrs.dex);
   const mileCrit = attacker.level >= 28 ? 1 : 0;
   const widened =
@@ -104,7 +96,7 @@ export function seededAttackRoll(input: {
     typeof input.critThresholdFloor === 'number'
       ? Math.max(widened, input.critThresholdFloor)
       : widened;
-  const sdf = getStrDamageFloor(attrs.str);
+  const sdf = getStrDamageFloor(primary);
   const affinity = getWeaponAffinityBonus(attacker.classKey, attacker.weapon.tag);
   const affinityHitBonus = input.weaponBased ? affinity.hitBonus : 0;
   const die = getWeaponDieForItem(
@@ -116,7 +108,7 @@ export function seededAttackRoll(input: {
   );
 
   const roll = rng.roll(input.rollStream ?? 'attack_roll', 20, attacker.id, creatureId, ...key);
-  const totalAtk = roll + proficiency + accuracyBonus + insightBonus + affinityHitBonus;
+  const totalAtk = roll + proficiency + accuracyBonus + affinityHitBonus;
   const effectiveAC = Math.max(creatureAC - (input.sunderReduction ?? 0), 0);
 
   const hit = roll >= effCrit || (roll !== 1 && totalAtk >= effectiveAC);
@@ -131,7 +123,7 @@ export function seededAttackRoll(input: {
       creatureId,
       ...key,
     );
-    const rawDmg = Math.floor(dieRoll + strDmgMod);
+    const rawDmg = Math.floor(dieRoll + primaryDamage);
     const preBuff = isCrit ? Math.max(Math.floor(rawDmg * 1.5), 1) : Math.max(rawDmg, 1 + sdf);
     baseDamage = Math.max(Math.floor(preBuff * affinity.damageMult), 1);
   }
@@ -188,7 +180,7 @@ export function seededBlock(input: {
     chance +=
       typeof b.blockChanceBonus === 'number'
         ? b.blockChanceBonus
-        : getShieldWallChanceBonus(attrs.wis);
+        : getShieldWallChanceBonus(attrs.str);
     amount +=
       typeof b.blockAmountBonus === 'number'
         ? b.blockAmountBonus

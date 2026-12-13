@@ -17,7 +17,7 @@
           "id": "spawn",
           "creature_id": "creature",
           "spawn_seq": 1,
-          "hp": 288,
+          "hp": 290,
           "is_alive": true,
           "damaged": true,
           "hostile_attempt": true,
@@ -60,7 +60,7 @@
               "terms": [
                 {
                   "role": "secondary",
-                  "stat": "cha",
+                  "stat": "dex",
                   "source": "stat",
                   "clampAtZero": true,
                   "mult": 0.111111
@@ -142,8 +142,8 @@
             "id": "creature",
             "name": "Golden Wolf"
           },
-          "hitQuality": "strong",
-          "amount": 12,
+          "hitQuality": "normal",
+          "amount": 10,
           "meta": {
             "basicAttack": true,
             "isCrit": false,
@@ -213,7 +213,7 @@
           "id": "spawn",
           "creature_id": "creature",
           "spawn_seq": 1,
-          "hp": 288,
+          "hp": 290,
           "is_alive": true,
           "damaged": true,
           "hostile_attempt": true,
@@ -256,7 +256,7 @@
               "terms": [
                 {
                   "role": "secondary",
-                  "stat": "cha",
+                  "stat": "dex",
                   "source": "stat",
                   "clampAtZero": true,
                   "mult": 0.111111
@@ -338,8 +338,8 @@
             "id": "creature",
             "name": "Golden Wolf"
           },
-          "hitQuality": "strong",
-          "amount": 12,
+          "hitQuality": "normal",
+          "amount": 10,
           "meta": {
             "basicAttack": true,
             "isCrit": false,
@@ -452,7 +452,7 @@
               "terms": [
                 {
                   "role": "secondary",
-                  "stat": "cha",
+                  "stat": "dex",
                   "source": "stat",
                   "clampAtZero": true,
                   "mult": 0.111111
@@ -648,7 +648,7 @@
               "terms": [
                 {
                   "role": "secondary",
-                  "stat": "cha",
+                  "stat": "dex",
                   "source": "stat",
                   "clampAtZero": true,
                   "mult": 0.111111

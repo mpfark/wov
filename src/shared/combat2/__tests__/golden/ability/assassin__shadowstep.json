@@ -17,7 +17,7 @@
           "id": "spawn",
           "creature_id": "creature",
           "spawn_seq": 1,
-          "hp": 288,
+          "hp": 290,
           "is_alive": true,
           "damaged": true,
           "hostile_attempt": true,
@@ -36,7 +36,7 @@
           "magnitude": 2.2,
           "config": {
             "consumed_on_attack": true,
-            "ambush_stat": "cha",
+            "ambush_stat": "con",
             "duration_stat": "dex",
             "activated_at_tick": 6,
             "expires_after_tick": 16,
@@ -126,8 +126,8 @@
             "id": "creature",
             "name": "Golden Wolf"
           },
-          "hitQuality": "strong",
-          "amount": 12,
+          "hitQuality": "normal",
+          "amount": 10,
           "meta": {
             "basicAttack": true,
             "isCrit": false,
@@ -197,7 +197,7 @@
           "id": "spawn",
           "creature_id": "creature",
           "spawn_seq": 1,
-          "hp": 288,
+          "hp": 290,
           "is_alive": true,
           "damaged": true,
           "hostile_attempt": true,
@@ -216,7 +216,7 @@
           "magnitude": 2.2,
           "config": {
             "consumed_on_attack": true,
-            "ambush_stat": "cha",
+            "ambush_stat": "con",
             "duration_stat": "dex",
             "activated_at_tick": 6,
             "expires_after_tick": 16,
@@ -306,8 +306,8 @@
             "id": "creature",
             "name": "Golden Wolf"
           },
-          "hitQuality": "strong",
-          "amount": 12,
+          "hitQuality": "normal",
+          "amount": 10,
           "meta": {
             "basicAttack": true,
             "isCrit": false,
@@ -396,7 +396,7 @@
           "magnitude": 2.2,
           "config": {
             "consumed_on_attack": true,
-            "ambush_stat": "cha",
+            "ambush_stat": "con",
             "duration_stat": "dex",
             "activated_at_tick": 6,
             "expires_after_tick": 16,
@@ -576,7 +576,7 @@
           "magnitude": 2.2,
           "config": {
             "consumed_on_attack": true,
-            "ambush_stat": "cha",
+            "ambush_stat": "con",
             "duration_stat": "dex",
             "activated_at_tick": 6,
             "expires_after_tick": 16,

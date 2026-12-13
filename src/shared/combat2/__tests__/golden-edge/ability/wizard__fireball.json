@@ -17,7 +17,7 @@
           "id": "spawn",
           "creature_id": "creature",
           "spawn_seq": 1,
-          "hp": 251,
+          "hp": 253,
           "is_alive": true,
           "damaged": true,
           "hostile_attempt": true,
@@ -125,8 +125,8 @@
             "id": "creature",
             "name": "Golden Wolf"
           },
-          "hitQuality": "strong",
-          "amount": 12,
+          "hitQuality": "normal",
+          "amount": 10,
           "meta": {
             "basicAttack": true,
             "isCrit": false,
@@ -204,7 +204,7 @@
           "id": "spawn",
           "creature_id": "creature",
           "spawn_seq": 1,
-          "hp": 263,
+          "hp": 265,
           "is_alive": true,
           "damaged": true,
           "hostile_attempt": true,
@@ -312,8 +312,8 @@
             "id": "creature",
             "name": "Golden Wolf"
           },
-          "hitQuality": "strong",
-          "amount": 12,
+          "hitQuality": "normal",
+          "amount": 10,
           "meta": {
             "basicAttack": true,
             "isCrit": false,

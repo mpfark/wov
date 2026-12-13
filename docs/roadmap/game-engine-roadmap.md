@@ -10,13 +10,13 @@ Current E/F rollout (2026-10-22): owner and published Lovable reports confirm 00
 
 ## Now — engine stabilization
 
-### ENG-ATTR-003 — Attribute Redesign stage 3 formula review
+### ENG-ATTR-003 — Attribute Redesign stage 3 implementation
 
-- **Engine area / status:** attributes and class scaling; `decision_needed` for the proposed formulas. Mik authorized documentation-only preparation on 2026-12-13.
-- **Outcome:** one reviewed before/after model covering STR/DEX/INT class-primary scaling, CON, CP/regen, accuracy/crit, all 36 class-ability references and five statuses, WIS learning, class growth/provenance and resource writers. See [the proposal](../design/attribute-redesign-stage-3-proposal.md).
-- **Preservation:** ENG-ATTR-002 and all current gameplay rules remain unchanged. No SQL installation, worker deployment, frontend activation, bonds or itemization is authorized by this preparation.
-- **Dependencies / decisions:** owner approval of CP, CON defense/stamina, removal of cross-class INT accuracy, class-growth handling, Wayfarer reference and WIS learning values; natural Familiarity rank-up and multiplayer remain separate acceptance checks. Preserve invested points, receipts, earned progress and one authoritative world heartbeat.
-- **Acceptance for implementation:** canonical composed-catalog baseline; numeric and golden/mirror regressions; minimal forward SQL with data/ACL preservation; separately authorized SQL then compatible Edge then Mik's manual frontend publication; representative class/CP/respawn and multiplayer checks. No blanket current-class reconstruction of historical growth.
+- **Engine area / status:** attributes and class scaling; `in_progress` for canonical source/catalog/tests and SQL preparation. Mik approved the revised design on 2026-12-13.
+- **Outcome:** implement STR/DEX/INT class-primary scaling, +1 primary/+1 CON growth, INT Max CP `40 + 4 × (level−1) + INT`, unchanged WIS CP regen, DEX AC/crit, CON MP, Wayfarer highest STR/DEX/INT, all 36 class-ability references and five statuses, plus WIS learning `1 + W/(W+50)` with exact carried remainder. See [the approved baseline](../design/attribute-redesign-stage-3-proposal.md).
+- **Intentional rule changes / preservation:** ENG-ATTR-003 supersedes the affected ENG-ATTR-002 coefficients and bindings. Ability identities/mechanics/statuses/procs/costs/cooldowns, existing character attributes/progression and one authoritative world heartbeat remain. No passive defense helper activation, bonds, Familiarity combat bonuses or itemization.
+- **Dependencies / decisions:** calibrate merged scaling without double-scaling, document CP effects and SQL cutover, preserve receipts/provenance and earn natural Familiarity/multiplayer acceptance separately. Cloud installation, SQL cutover and Edge deployment require Mik's separate approval after the prepared handoff.
+- **Acceptance for implementation:** canonical composed-catalog before/after baseline; numeric and golden/mirror regressions; minimal forward SQL with data/ACL preservation and native tests; separately authorized SQL then compatible Edge then Mik's manual frontend publication; representative class/CP/respawn and multiplayer checks. No blanket current-class reconstruction of historical growth.
 - **Specification sections:** Resources and attributes; Raw attributes; Combat resolution; Effects and stances; Rewards and unique items; Failure, diagnostics and verification. Related: ENG-BALANCE-001, ENG-FAMILIARITY-001, WOV-DIR-ATTR-001.
 
 ### ENG-FAMILIARITY-001 — Creature Familiarity and personal Bestiary

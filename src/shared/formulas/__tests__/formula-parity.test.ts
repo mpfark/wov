@@ -41,30 +41,29 @@ import { generateCreatureStats } from '@/shared/formulas/creatures';
 // Barrel (must match canonical)
 import * as gameData from '@/lib/game-data';
 
-describe('Resource caps — fixed snapshots (ENG-ATTR-002 raw attributes)', () => {
+describe('Resource caps — fixed snapshots (ENG-ATTR-003 raw attributes)', () => {
   it('HP = class base + CON + 5 per level', () => {
     expect(getMaxHp('warrior', 10, 1)).toBe(34);
     expect(getMaxHp('warrior', 14, 10)).toBe(83); // 24 + 14 + 45
     expect(getMaxHp('wizard', 10, 20)).toBe(121);
     expect(getMaxHp('assassin', 12, 5)).toBe(48); // 16 + 12 + 20
   });
-  it('CP = 30 + 3 per level + INT + WIS', () => {
-    expect(getMaxCp(1, 10, 10)).toBe(50);
-    expect(getMaxCp(10, 14, 14)).toBe(85);
-    expect(getMaxCp(20, 16, 16)).toBe(119);
-    expect(getMaxCp(1, 14, 10)).toBe(54);
-    expect(getMaxCp(1, 10, 14)).toBe(54);
-    expect(getMaxCp(1, 4, 8)).toBe(42);
+  it('CP = 40 + 4 per level after 1 + INT; WIS is not capacity', () => {
+    expect(getMaxCp(1, 10)).toBe(50);
+    expect(getMaxCp(10, 14)).toBe(90);
+    expect(getMaxCp(20, 16)).toBe(132);
+    expect(getMaxCp(1, 14)).toBe(54);
+    expect(getMaxCp(1, 4)).toBe(44);
   });
-  it('MP = 100 + 5 x DEX + 2 per level', () => {
+  it('MP = 100 + 5 x CON + 2 per level', () => {
     expect(getMaxMp(1, 10)).toBe(150);
     expect(getMaxMp(10, 16)).toBe(198);
     expect(getMaxMp(20, 18)).toBe(228);
   });
   it('Gear-effective caps add bonuses', () => {
     expect(getEffectiveMaxHp('warrior', 10, 5, { hp: 5 })).toBe(getMaxHp('warrior', 10, 5) + 5);
-    expect(getEffectiveMaxCp(5, 10, 10, { int: 4, wis: 4 })).toBe(getMaxCp(5, 10, 10) + 8);
-    expect(getEffectiveMaxMp(5, 10, { dex: 4 })).toBe(getMaxMp(5, 10) + 20);
+    expect(getEffectiveMaxCp(5, 10, { int: 4, wis: 4 })).toBe(getMaxCp(5, 10) + 4);
+    expect(getEffectiveMaxMp(5, 10, { con: 4, dex: 4 })).toBe(getMaxMp(5, 10) + 20);
   });
 });
 

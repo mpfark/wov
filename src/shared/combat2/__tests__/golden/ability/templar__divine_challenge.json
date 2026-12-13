@@ -17,7 +17,7 @@
           "id": "spawn",
           "creature_id": "creature",
           "spawn_seq": 1,
-          "hp": 288,
+          "hp": 290,
           "is_alive": true,
           "damaged": true,
           "hostile_attempt": true,
@@ -33,7 +33,7 @@
           "target_character_id": "hero",
           "source_character_id": "hero",
           "stacks": 1,
-          "magnitude": 9,
+          "magnitude": 10,
           "config": {
             "is_taunt": true,
             "resolved_by": "combat-tick",
@@ -107,7 +107,7 @@
             "id": "hero",
             "name": "hero"
           },
-          "amount": 9,
+          "amount": 10,
           "meta": {
             "effectKind": "mitigation",
             "mode": "flat",
@@ -127,8 +127,8 @@
             "id": "creature",
             "name": "Golden Wolf"
           },
-          "hitQuality": "strong",
-          "amount": 12,
+          "hitQuality": "normal",
+          "amount": 10,
           "meta": {
             "basicAttack": true,
             "isCrit": false,
@@ -198,7 +198,7 @@
           "id": "spawn",
           "creature_id": "creature",
           "spawn_seq": 1,
-          "hp": 288,
+          "hp": 290,
           "is_alive": true,
           "damaged": true,
           "hostile_attempt": true,
@@ -214,7 +214,7 @@
           "target_character_id": "hero",
           "source_character_id": "hero",
           "stacks": 1,
-          "magnitude": 9,
+          "magnitude": 10,
           "config": {
             "is_taunt": true,
             "resolved_by": "combat-tick",
@@ -288,7 +288,7 @@
             "id": "hero",
             "name": "hero"
           },
-          "amount": 9,
+          "amount": 10,
           "meta": {
             "effectKind": "mitigation",
             "mode": "flat",
@@ -308,8 +308,8 @@
             "id": "creature",
             "name": "Golden Wolf"
           },
-          "hitQuality": "strong",
-          "amount": 12,
+          "hitQuality": "normal",
+          "amount": 10,
           "meta": {
             "basicAttack": true,
             "isCrit": false,
@@ -395,7 +395,7 @@
           "target_character_id": "hero",
           "source_character_id": "hero",
           "stacks": 1,
-          "magnitude": 9,
+          "magnitude": 10,
           "config": {
             "is_taunt": true,
             "resolved_by": "combat-tick",
@@ -469,7 +469,7 @@
             "id": "hero",
             "name": "hero"
           },
-          "amount": 9,
+          "amount": 10,
           "meta": {
             "effectKind": "mitigation",
             "mode": "flat",
@@ -576,7 +576,7 @@
           "target_character_id": "hero",
           "source_character_id": "hero",
           "stacks": 1,
-          "magnitude": 9,
+          "magnitude": 10,
           "config": {
             "is_taunt": true,
             "resolved_by": "combat-tick",
@@ -650,7 +650,7 @@
             "id": "hero",
             "name": "hero"
           },
-          "amount": 9,
+          "amount": 10,
           "meta": {
             "effectKind": "mitigation",
             "mode": "flat",

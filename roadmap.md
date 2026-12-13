@@ -1,10 +1,13 @@
 # Roadmap — WoV Classic Modernization
 
-## Attribute Redesign stage 3 — formula preparation, Mik 2026-12-13
+## Attribute Redesign stage 3 — approved implementation, Mik 2026-12-13
 - [x] Review current engine, composed abilities, class configuration and affected live resource definitions without changing gameplay.
-- [x] Write the before/after proposal covering CP, class scaling, defensive exceptions, WIS learning, progression/provenance and all 36 class abilities plus five statuses.
-- [x] Update canonical document links and operational scope; check documentation and arithmetic.
-- [ ] Formula approval: waiting for Mik's review of the proposed values; gameplay implementation and Cloud release are not started.
+- [x] Write and review the before/after proposal covering CP, class scaling, defensive exceptions, WIS learning, progression/provenance and all 36 class abilities plus five statuses.
+- [x] Mik approved ENG-ATTR-003 with revisions: INT Max CP, WIS CP regen and diminishing-return learning, DEX AC/crit, CON MP, Wayfarer highest STR/DEX/INT, preserved progression and no broad respec.
+- [ ] Update canonical documentation and implement class/resource/combat rules with focused numeric, golden-master and mirror tests.
+- [ ] Rebind and calibrate the composed 36-ability/five-status catalog without changing identities, mechanics, costs, cooldowns, statuses or procs.
+- [ ] Document CP balance and prepare guarded forward SQL/native tests; no Cloud installation or deployment before separate approval.
+- [ ] Prepare exactly one additional respec token per existing character through the existing provenance-safe authority; never auto-rewrite attributes or refund undocumented growth.
 
 ## Whole-row creature targeting — Mik 2026-12-13
 - [x] Make the entire creature row select the target; preserve independent Attack/Inspect controls and dead-creature restrictions.

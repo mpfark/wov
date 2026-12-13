@@ -17,7 +17,7 @@
           "id": "spawn",
           "creature_id": "creature",
           "spawn_seq": 1,
-          "hp": 267,
+          "hp": 269,
           "is_alive": true,
           "damaged": true,
           "hostile_attempt": true,
@@ -87,7 +87,7 @@
           "meta": {
             "isCrit": false,
             "roll": 7,
-            "total": 26,
+            "total": 23,
             "damageType": "physical",
             "weaponDie": 3,
             "stacksConsumed": 0,
@@ -107,8 +107,8 @@
             "id": "creature",
             "name": "Golden Wolf"
           },
-          "hitQuality": "strong",
-          "amount": 12,
+          "hitQuality": "normal",
+          "amount": 10,
           "meta": {
             "basicAttack": true,
             "isCrit": false,
@@ -186,7 +186,7 @@
           "id": "spawn",
           "creature_id": "creature",
           "spawn_seq": 1,
-          "hp": 266,
+          "hp": 268,
           "is_alive": true,
           "damaged": true,
           "hostile_attempt": true,
@@ -256,7 +256,7 @@
           "meta": {
             "isCrit": false,
             "roll": 5,
-            "total": 24,
+            "total": 21,
             "damageType": "physical",
             "weaponDie": 3,
             "stacksConsumed": 0,
@@ -276,8 +276,8 @@
             "id": "creature",
             "name": "Golden Wolf"
           },
-          "hitQuality": "strong",
-          "amount": 12,
+          "hitQuality": "normal",
+          "amount": 10,
           "meta": {
             "basicAttack": true,
             "isCrit": false,
@@ -425,7 +425,7 @@
           "meta": {
             "isCrit": false,
             "roll": 5,
-            "total": 24,
+            "total": 21,
             "damageType": "physical",
             "weaponDie": 3,
             "stacksConsumed": 0,
@@ -594,7 +594,7 @@
           "meta": {
             "isCrit": false,
             "roll": 10,
-            "total": 29,
+            "total": 26,
             "damageType": "physical",
             "weaponDie": 3,
             "stacksConsumed": 0,

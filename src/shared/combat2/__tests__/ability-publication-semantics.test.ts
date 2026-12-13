@@ -7,7 +7,7 @@ import { composeAbilityRow, indexAppliedStatuses } from '../../config/compose-ab
 import { applyAssignmentOverrides } from '../../config/effective-ability';
 import { getClassScaling } from '../../formulas/classes';
 import { buildAbilityCatalog } from '../catalog';
-import { MECHANIC_HANDLERS, resolveAmount, resolveBasicAttack, type MechanicContext } from '../mechanics';
+import { decideAttack, MECHANIC_HANDLERS, resolveAmount, resolveBasicAttack, type MechanicContext } from '../mechanics';
 import { TickRandom } from '../rng';
 import { combat2TickTiming } from '../time';
 
@@ -134,4 +134,140 @@ it('publishes Battle Cry chance reduction separately from critical damage soften
   expect(ability.config.crit_chance_reduction_pct).toBe(.10);
   expect(ability.config.crit_softening_pct).toBeUndefined();
   expect(MECHANIC_HANDLERS[ability.mechanic](context(), ability).effects[0].config?.crit_chance_reduction_pct).toBe(.10);
+});
+
+describe('ENG-ATTR-003 composed attribute bindings', () => {
+  const allowed = {
+    power_strike: ['str'], second_wind: ['con'], battle_cry: ['str'], rend: ['str', 'con'], sunder_armor: ['str', 'con'],
+    aimed_shot: ['dex'], eagle_eye: ['dex'], barrage: ['dex'], natures_snare: ['dex'], disengage: ['dex', 'con'],
+    backstab: ['dex'], shadowstep: ['dex', 'con'], envenom: ['dex'], eviscerate: ['dex'], cloak_of_shadows: ['dex', 'con'],
+    fireball: ['int'], frostbolt: ['int'], force_shield: ['con', 'int'], arcane_surge: ['int'], orbs_of_fire: ['int'], conflagrate: ['int'],
+    smite: ['int'], heal: ['int'], transfer_health: ['int', 'con'], purifying_light: ['int', 'con'], divine_aegis: ['con'],
+    cutting_words: ['int'], inspire: ['int'], dissonance: ['int'], crescendo: ['int', 'con'], grand_finale: ['int'],
+    judgment: ['str'], holy_shield: ['str'], shield_wall: ['str', 'con'], consecrate: ['str', 'con'], divine_challenge: ['str', 'con'],
+  } as const;
+
+  function statsIn(value: unknown, found = new Set<string>()): Set<string> {
+    if (!value || typeof value !== 'object') return found;
+    if (Array.isArray(value)) {
+      for (const item of value) statsIn(item, found);
+      return found;
+    }
+    for (const [key, child] of Object.entries(value)) {
+      if ((key === 'stat' || key.endsWith('_stat')) && typeof child === 'string'
+          && ['str', 'dex', 'con', 'int', 'wis', 'cha'].includes(child)) found.add(child);
+      else if (child && typeof child === 'object') statsIn(child, found);
+    }
+    return found;
+  }
+
+  it.each(Object.keys(allowed))('%s has only its approved composed stats', key => {
+    const ability = published.abilities.find(row => row.classAbilityKey === key);
+    expect(ability, key).toBeDefined();
+    const found = statsIn({
+      amount: ability!.amountCalc, duration: ability!.durationCalc,
+      mechanics: ability!.mechanicCalcs, config: ability!.effectConfig,
+    });
+    expect([...found].sort()).toEqual([...allowed[key as keyof typeof allowed]].sort());
+  });
+
+  it('covers exactly the approved 36 assignments', () => {
+    expect(Object.keys(allowed)).toHaveLength(36);
+    expect(new Set(published.abilities.map(row => row.classAbilityKey))).toEqual(new Set(Object.keys(allowed)));
+  });
+
+  it('Eagle Eye preserves the former equal-stat result at 0.25 DEX and ignores WIS', () => {
+    const ctx = context();
+    ctx.actor = { ...ctx.actor, dex: 12, wis: 12 };
+    expect(resolveAmount(ctx, spec('eagle_eye'), 'test', null)).toBe(3);
+    ctx.actor = { ...ctx.actor, wis: 100 };
+    expect(resolveAmount(ctx, spec('eagle_eye'), 'test', null)).toBe(3);
+    expect(spec('eagle_eye').amountCalc!.terms).toHaveLength(1);
+    expect(spec('eagle_eye').amountCalc!.terms[0]).toMatchObject({ stat: 'dex', mult: 0.25 });
+  });
+
+  it.each([[15, 2], [16, 3], [17, 3], [18, 4]])('Barrage at DEX %i fires %i arrows', (dex, attacks) => {
+    const ctx = context();
+    ctx.actor = { ...ctx.actor, dex, wis: 100 };
+    const result = MECHANIC_HANDLERS.multi_attack(ctx, spec('barrage'));
+    expect(result.events.find(event => event.kind === 'multi_attack_summary')?.meta?.attacks).toBe(attacks);
+    const embedded = spec('barrage').config.arrow_count_calc as any;
+    const runtime = spec('barrage').mechanicCalcs.arrow_count;
+    expect(embedded).toMatchObject({ base: runtime.base, cap: runtime.cap });
+    expect(embedded.terms.map((term: any) => ({ stat: term.stat, steps: term.steps })))
+      .toEqual(runtime.terms.map(term => ({ stat: term.stat, steps: term.steps })));
+  });
+
+  it('Grand Finale uses INT once for burst and retains its INT crit edge', () => {
+    const ctx = context();
+    ctx.actor = { ...ctx.actor, int: 20, cha: 200, level: 20 };
+    expect(resolveAmount(ctx, spec('grand_finale'), 'test', null)).toBe(50);
+    expect(spec('grand_finale').mechanicCalcs.crit_edge.terms[0]).toMatchObject({ stat: 'int', mult: 0.125 });
+    expect(spec('grand_finale').accuracyStat).toBe('int');
+  });
+
+  it('Envenom uses DEX for both actual and embedded stack limits', () => {
+    const ctx = { ...context(), creature: undefined };
+    ctx.actor = { ...ctx.actor, dex: 18, cha: 0 };
+    const effect = MECHANIC_HANDLERS.stack_apply(ctx, spec('envenom')).effects[0];
+    expect(effect.config?.max_stacks).toBe(4);
+    for (const calc of [spec('envenom').mechanicCalcs.max_stacks, spec('envenom').config.max_stacks_calc]) {
+      expect((calc as any).terms.every((term: any) => term.stat === 'dex')).toBe(true);
+    }
+  });
+
+  it('Force Shield uses CON pool and INT reformation without replacing ward remaining', () => {
+    const ability = spec('force_shield');
+    expect(ability.config.regen_stat).toBe('int');
+    expect(ability.config.duration_stat).toBe('int');
+    const ctx = { ...context(), creature: undefined };
+    ctx.actor = { ...ctx.actor, class: 'wizard', con: 16, int: 20, level: 20 };
+    const effect = MECHANIC_HANDLERS.absorb_buff(ctx, ability).effects[0];
+    expect(effect.magnitude).toBe(14);
+    ctx.actor = { ...ctx.actor, int: 80 };
+    expect(MECHANIC_HANDLERS.absorb_buff(ctx, ability).effects[0].magnitude).toBe(14);
+  });
+
+  it('Orbs of Fire uses INT for pulse, Ignite damage and duration and ignores WIS', () => {
+    const ability = spec('ignite');
+    expect(ability.config).toMatchObject({
+      pulse_damage_stat: 'int', dot_stat: 'int', dot_duration_stat: 'int',
+    });
+    const ctx = { ...context(), creature: undefined };
+    ctx.actor = { ...ctx.actor, class: 'wizard', int: 20, wis: 10 };
+    const first = MECHANIC_HANDLERS.stack_apply(ctx, ability).effects[0];
+    ctx.actor = { ...ctx.actor, wis: 100 };
+    const second = MECHANIC_HANDLERS.stack_apply(ctx, ability).effects[0];
+    expect(second.config).toEqual(first.config);
+  });
+
+  it('Holy Shield binds all retaliation terms to STR, including the former CON kicker', () => {
+    const ability = spec('holy_shield');
+    expect(ability.config.kicker_stat).toBe('str');
+    expect(ability.mechanicCalcs.retaliation_damage.terms.map(term => term.stat)).toEqual(['str', 'str', undefined]);
+    expect(ability.mechanicCalcs.retaliation_damage.terms.map(term => term.mult)).toEqual([0.2, 0.25, 0.25]);
+  });
+});
+
+describe('ENG-ATTR-003 active Combat2 basic attacks', () => {
+  it('uses class primary for accuracy and damage without universal INT accuracy', () => {
+    const ctx = context();
+    ctx.actor = { ...ctx.actor, class: 'warrior', str: 16, dex: 14, int: 10 };
+    const low = decideAttack(ctx, spec('power_strike'), 0, 'test');
+    const lowDamage = resolveBasicAttack(ctx).creatureDamage;
+    ctx.actor = { ...ctx.actor, int: 40 };
+    expect(decideAttack(ctx, spec('power_strike'), 0, 'test').total).toBe(low.total);
+    expect(resolveBasicAttack(ctx).creatureDamage).toBe(lowDamage);
+    ctx.actor = { ...ctx.actor, int: 10, str: 30 };
+    expect(decideAttack(ctx, spec('power_strike'), 0, 'test').total).toBeGreaterThan(low.total);
+    expect(resolveBasicAttack(ctx).creatureDamage).toBeGreaterThan(lowDamage!);
+  });
+
+  it('Wayfarer switches basic accuracy to the highest of STR/DEX/INT', () => {
+    const ctx = context();
+    ctx.actor = { ...ctx.actor, class: 'classless', str: 18, dex: 14, int: 10 };
+    const strength = decideAttack(ctx, spec('power_strike'), 0, 'test').total;
+    ctx.actor = { ...ctx.actor, int: 20 };
+    expect(decideAttack(ctx, spec('power_strike'), 0, 'test').total).toBe(strength + 1);
+  });
 });

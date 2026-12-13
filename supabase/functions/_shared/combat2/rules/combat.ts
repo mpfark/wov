@@ -1,8 +1,8 @@
 /**
  * combat.ts — Combat math: AC, hit/crit/anti-crit, shield block, creature damage.
  *
- * CANONICAL OWNER for: calculateAC, getEffectiveAC, getInt/Dex/Wis/Str cross-stat
- * bonuses, shield block, creature damage die, level-gap multiplier, hit quality,
+ * CANONICAL OWNER for: calculateAC, getEffectiveAC, DEX critical range,
+ * shield block, creature damage die, level-gap multiplier, hit quality,
  * attack resolution, offensive/defensive buff application.
  *
  * Pure TS, zero deps. Mirrored byte-for-byte to
@@ -27,8 +27,8 @@ import {
 
 // ── Weapon-based autoattack dice ─────────────────────────────────
 //
-// Basic autoattacks are weapon-based. The weapon's die + STR modifier is
-// the entire damage formula — class no longer determines dice. The two-
+// Basic autoattacks are weapon-based. The weapon's die + class-primary / 2
+// is the entire attribute damage formula — class no longer determines dice. The two-
 // handed benefit lives entirely in the larger die (no separate multiplier).
 //
 // Tuning dial: if 2H weapons feel weak in playtest, bump the `twoHand`
@@ -144,17 +144,17 @@ export function getWeaponDieForItem(
   return base + getWeaponDieProgression(itemLevel, cfg) + getRarityDieBonus(rarity);
 }
 
-/** Roll one weapon attack: 1d{weaponDie} + STR modifier. */
+/** Roll one weapon attack: 1d{weaponDie} + class-primary / 2. */
 export function rollWeaponAttackDamage(
   weaponTag: string | null | undefined,
   hands: 1 | 2,
-  str: number,
+  primary: number,
   itemLevel?: number | null,
   cfg: WeaponProgressionConfig = DEFAULT_WEAPON_PROGRESSION,
   rarity?: string | null,
 ): number {
   const die = getWeaponDieForItem(weaponTag, hands, itemLevel, cfg, rarity);
-  return Math.floor(rollDamage(1, die) + str / 2);
+  return Math.floor(rollDamage(1, die) + primary / 2);
 }
 
 // ── Accuracy ─────────────────────────────────────────────────────
@@ -186,24 +186,7 @@ export function getAccuracyBonus(attribute: number): number {
   return Math.min(8, Math.floor(Math.max(0, attribute) / 4));
 }
 
-// ── Cross-stat bonuses ───────────────────────────────────────────
-
-/** INT → Hit Bonus: sqrt curve, capped at +5 */
-export function getIntHitBonus(int: number): number {
-  return Math.min(5, Math.floor(Math.max(0, int) / 5));
-}
-
-/**
- * Combat Insight: the intentional secondary to-hit contribution INT grants to
- * attacks whose accuracy attribute is *not* INT. INT-primary attacks already
- * count INT through `getAccuracyBonus`, so they receive nothing here — INT is
- * never counted twice.
- */
-export function getCombatInsightBonus(accuracyStat: AccuracyStat, int: number): number {
-  return accuracyStat === 'int' ? 0 : getIntHitBonus(int);
-}
-
-
+// ── Universal DEX critical range ─────────────────────────────────
 
 
 /** DEX → Critical Hit Range reduction: sqrt curve, capped at +4 (16-20 max) */
@@ -259,20 +242,12 @@ export function rollBlock(dex: number, str: number): { blocked: boolean; amount:
   return { blocked, amount: blocked ? getShieldBlockAmount(str) : 0 };
 }
 
-// ── Shield Wall (Templar block_buff stance) dual-primary scaling ─
-//
-// Templar primaries are WIS + CON. Shield Wall adds:
-//   WIS → bonus block chance (values reduced 15% from prior tuning)
-//        = 0.255 + min(0.2125, WIS x 0.005)
-//        → floor +25.5%, up to +46.75% at high WIS. Final block chance
-//          is still clamped to 95% at the call site.
-//   CON → bonus block amount (values reduced 15% from prior tuning)
-//        = 4.25 + min(5.1, CON / 9)
-//        → floor +~4, up to ~+9 flat damage absorbed per block.
-//
-// Mirrored byte-for-byte in supabase/functions/_shared/formulas/combat.ts.
-export function getShieldWallChanceBonus(wis: number): number {
-  return 0.255 + Math.min(0.2125, Math.max(0, wis) * 0.005);
+// ── Shield Wall authored defensive ability ─
+// STR drives the authored block-chance contribution; CON drives block amount.
+// The final chance remains capped at the call site. This does not activate the
+// separate inactive generic shield-block helpers as passive defenses.
+export function getShieldWallChanceBonus(str: number): number {
+  return 0.255 + Math.min(0.2125, Math.max(0, str) * 0.005);
 }
 
 export function getShieldWallAmountBonus(con: number): number {
@@ -355,15 +330,11 @@ export const GLANCING_WEAK_CAP = 3;
 // ── Attack resolution helpers ────────────────────────────────────
 
 export interface AttackContext {
-  /**
-   * Effective DEX (base + equipment) — drives the autoattack to-hit roll.
-   * (Renamed from STR: hit is now DEX-based for both melee and ranged.
-   * Damage continues to scale from STR via the `str` field.)
-   */
+  /** Effective class-primary attribute — basic accuracy and damage. */
   attackerStat: number;
-  int: number;              // effective INT (base + equipment) — secondary hit bonus
-  dex: number;              // effective DEX (base + equipment) — also crit-range reduction
-  str: number;              // effective STR (base + equipment) — damage scaling + damage floor
+  int: number;              // effective INT; retained in this legacy context, no hit rider
+  dex: number;              // effective DEX — universal AC and critical-range contribution
+  str: number;              // effective STR; retained for legacy context compatibility
   level: number;
   classKey: string;         // crit threshold + weapon affinity only
   /** Extra crit range bonus from buffs (Eagle Eye) */
@@ -394,8 +365,8 @@ export interface AttackResult {
 /**
  * Resolve a single autoattack roll against a creature.
  *
- *   To-hit:  d20 + proficiency(level) + accuracy bonus (DEX) + INT Combat Insight + weapon affinity
- *   Damage:  1d{weaponDie} + STR mod        (STR damage floor on non-crits)
+ *   To-hit:  d20 + proficiency(level) + class-primary accuracy + weapon affinity
+ *   Damage:  1d{weaponDie} + class-primary / 2; DEX still owns critical range.
  *
  * Class only influences:
  *   - crit threshold (assassin 19 vs 20 for everyone else)
@@ -406,23 +377,20 @@ export function resolveAttackRoll(
   creatureAC: number,
   sunderReduction: number = 0,
 ): AttackResult {
-  // Autoattacks are weapon-based and DEX-driven for every class; INT adds
-  // Combat Insight on top of the DEX accuracy bonus.
   const accuracyBonus = getAccuracyBonus(ctx.attackerStat);
-  const insightBonus = getCombatInsightBonus('dex', ctx.int);
   const proficiency = getAccuracyProficiency(ctx.level);
-  const strDmgMod = ctx.str / 2;
+  const primaryDamage = ctx.attackerStat / 2;
   const dcb = getDexCritBonus(ctx.dex);
   const mileCrit = ctx.level >= 28 ? 1 : 0;
   const baseCrit = getClassCritRange(ctx.classKey);
   const effCrit = baseCrit - dcb - mileCrit - (ctx.critBuffBonus || 0);
-  const sdf = getStrDamageFloor(ctx.str);
+  const sdf = getStrDamageFloor(ctx.attackerStat);
   const affinity = getWeaponAffinityBonus(ctx.classKey, ctx.weaponTag);
   const hands: 1 | 2 = ctx.weaponHands === 2 ? 2 : 1;
   const die = getWeaponDieForItem(ctx.weaponTag, hands, ctx.weaponItemLevel, ctx.weaponProgression, ctx.weaponItemRarity);
 
   const roll = rollD20();
-  const totalAtk = roll + proficiency + accuracyBonus + insightBonus + affinity.hitBonus;
+  const totalAtk = roll + proficiency + accuracyBonus + affinity.hitBonus;
   const effectiveAC = Math.max(creatureAC - sunderReduction, 0);
 
   const hit = roll >= effCrit || (roll !== 1 && totalAtk >= effectiveAC);
@@ -430,7 +398,7 @@ export function resolveAttackRoll(
 
   let baseDamage = 0;
   if (hit) {
-    const rawDmg = Math.floor(rollDamage(1, die) + strDmgMod);
+    const rawDmg = Math.floor(rollDamage(1, die) + primaryDamage);
     const preBuff = isCrit ? Math.max(Math.floor(rawDmg * 1.5), 1) : Math.max(rawDmg, 1 + sdf);
     baseDamage = Math.max(Math.floor(preBuff * affinity.damageMult), 1);
   }

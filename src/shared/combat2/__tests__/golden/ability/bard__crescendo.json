@@ -17,7 +17,7 @@
           "id": "spawn",
           "creature_id": "creature",
           "spawn_seq": 1,
-          "hp": 288,
+          "hp": 290,
           "is_alive": true,
           "damaged": true,
           "hostile_attempt": true,
@@ -38,8 +38,8 @@
             "source": "healer",
             "resolved_by": "client-loop",
             "ticking_party_heal": true,
-            "stat": "cha",
-            "duration_stat": "int",
+            "stat": "int",
+            "duration_stat": "con",
             "activated_at_tick": 6,
             "expires_after_tick": 16,
             "interval_ticks": 1,
@@ -51,7 +51,7 @@
             "target_fighter_id": "f-hero",
             "target_entry_seq": 1
           },
-          "expires_at": "2026-09-09T12:00:21.500Z",
+          "expires_at": "2026-09-09T12:00:21.000Z",
           "next_due_at": "2026-09-09T12:00:04.000Z",
           "interval_ms": 2000,
           "is_reservation": false
@@ -110,7 +110,7 @@
           "amount": 6,
           "meta": {
             "effectKind": "party_regen",
-            "durationMs": 19500,
+            "durationMs": 19000,
             "intervalMs": 2000,
             "cpPerTick": 0
           },
@@ -128,8 +128,8 @@
             "id": "creature",
             "name": "Golden Wolf"
           },
-          "hitQuality": "strong",
-          "amount": 12,
+          "hitQuality": "normal",
+          "amount": 10,
           "meta": {
             "basicAttack": true,
             "isCrit": false,
@@ -199,7 +199,7 @@
           "id": "spawn",
           "creature_id": "creature",
           "spawn_seq": 1,
-          "hp": 288,
+          "hp": 290,
           "is_alive": true,
           "damaged": true,
           "hostile_attempt": true,
@@ -220,8 +220,8 @@
             "source": "healer",
             "resolved_by": "client-loop",
             "ticking_party_heal": true,
-            "stat": "cha",
-            "duration_stat": "int",
+            "stat": "int",
+            "duration_stat": "con",
             "activated_at_tick": 6,
             "expires_after_tick": 16,
             "interval_ticks": 1,
@@ -233,7 +233,7 @@
             "target_fighter_id": "f-hero",
             "target_entry_seq": 1
           },
-          "expires_at": "2026-09-09T12:00:21.500Z",
+          "expires_at": "2026-09-09T12:00:21.000Z",
           "next_due_at": "2026-09-09T12:00:04.000Z",
           "interval_ms": 2000,
           "is_reservation": false
@@ -292,7 +292,7 @@
           "amount": 6,
           "meta": {
             "effectKind": "party_regen",
-            "durationMs": 19500,
+            "durationMs": 19000,
             "intervalMs": 2000,
             "cpPerTick": 0
           },
@@ -310,8 +310,8 @@
             "id": "creature",
             "name": "Golden Wolf"
           },
-          "hitQuality": "strong",
-          "amount": 12,
+          "hitQuality": "normal",
+          "amount": 10,
           "meta": {
             "basicAttack": true,
             "isCrit": false,
@@ -402,8 +402,8 @@
             "source": "healer",
             "resolved_by": "client-loop",
             "ticking_party_heal": true,
-            "stat": "cha",
-            "duration_stat": "int",
+            "stat": "int",
+            "duration_stat": "con",
             "activated_at_tick": 6,
             "expires_after_tick": 16,
             "interval_ticks": 1,
@@ -415,7 +415,7 @@
             "target_fighter_id": "f-hero",
             "target_entry_seq": 1
           },
-          "expires_at": "2026-09-09T12:00:21.500Z",
+          "expires_at": "2026-09-09T12:00:21.000Z",
           "next_due_at": "2026-09-09T12:00:04.000Z",
           "interval_ms": 2000,
           "is_reservation": false
@@ -474,7 +474,7 @@
           "amount": 6,
           "meta": {
             "effectKind": "party_regen",
-            "durationMs": 19500,
+            "durationMs": 19000,
             "intervalMs": 2000,
             "cpPerTick": 0
           },
@@ -584,8 +584,8 @@
             "source": "healer",
             "resolved_by": "client-loop",
             "ticking_party_heal": true,
-            "stat": "cha",
-            "duration_stat": "int",
+            "stat": "int",
+            "duration_stat": "con",
             "activated_at_tick": 6,
             "expires_after_tick": 16,
             "interval_ticks": 1,
@@ -597,7 +597,7 @@
             "target_fighter_id": "f-hero",
             "target_entry_seq": 1
           },
-          "expires_at": "2026-09-09T12:00:21.500Z",
+          "expires_at": "2026-09-09T12:00:21.000Z",
           "next_due_at": "2026-09-09T12:00:04.000Z",
           "interval_ms": 2000,
           "is_reservation": false
@@ -656,7 +656,7 @@
           "amount": 6,
           "meta": {
             "effectKind": "party_regen",
-            "durationMs": 19500,
+            "durationMs": 19000,
             "intervalMs": 2000,
             "cpPerTick": 0
           },

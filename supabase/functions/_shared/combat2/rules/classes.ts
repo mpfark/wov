@@ -5,8 +5,8 @@
  * CLASS_LEVEL_BONUSES, CLASS_LABELS, CLASS_WEAPON_AFFINITY,
  * weapon/shield mechanics constants.
  *
- * Autoattacks are entirely weapon-driven (DEX to-hit, STR damage) — there is
- * no per-class autoattack profile. Class identity lives in abilities.
+ * Autoattacks are weapon-driven with class-primary accuracy and damage.
+ * Wayfarer uses the highest effective STR/DEX/INT until choosing a class.
  *
  * Phase 2 (configurable classes): the tables below are now *fallback
  * defaults* only. At runtime `setClassRegistry()` is called with the rows of
@@ -35,13 +35,13 @@ export const CLASS_BASE_AC: Record<string, number> = {
 
 /** Class-based stat bonuses awarded every 3 levels */
 export const CLASS_LEVEL_BONUSES: Record<string, Record<string, number>> = {
-  warrior: { str: 1, dex: 1 },
-  wizard:  { int: 1, wis: 1 },
-  ranger:  { dex: 1, wis: 1 },
-  assassin:   { dex: 1, cha: 1 },
-  healer:  { wis: 1, con: 1 },
-  bard:    { cha: 1, int: 1 },
-  templar: { wis: 1, con: 1 },
+  warrior: { str: 1, con: 1 },
+  wizard:  { int: 1, con: 1 },
+  ranger:  { dex: 1, con: 1 },
+  assassin: { dex: 1, con: 1 },
+  healer:  { int: 1, con: 1 },
+  bard:    { int: 1, con: 1 },
+  templar: { str: 1, con: 1 },
   classless: {},
 };
 
@@ -78,19 +78,34 @@ export const CLASS_CRIT_RANGE: Record<string, number> = {
  * `secondary` its support attribute; they tag the calc terms an ability
  * assignment may retarget through `overrides.scaling`.
  */
-export const CLASS_SCALING: Record<string, { primary: string; secondary: string | null }> = {
-  warrior: { primary: 'str', secondary: 'dex' },
-  wizard: { primary: 'int', secondary: null },
-  ranger: { primary: 'dex', secondary: 'wis' },
-  assassin: { primary: 'dex', secondary: 'cha' },
-  healer: { primary: 'wis', secondary: 'con' },
-  bard: { primary: 'cha', secondary: 'int' },
-  templar: { primary: 'wis', secondary: 'con' },
+export type ClassAttribute = 'str' | 'dex' | 'con' | 'int' | 'wis' | 'cha';
+export type ClassAttributeValues = Record<ClassAttribute, number>;
+
+export const CLASS_SCALING: Record<string, { primary: ClassAttribute; secondary: ClassAttribute | null }> = {
+  warrior: { primary: 'str', secondary: 'con' },
+  wizard: { primary: 'int', secondary: 'con' },
+  ranger: { primary: 'dex', secondary: 'con' },
+  assassin: { primary: 'dex', secondary: 'con' },
+  healer: { primary: 'int', secondary: 'con' },
+  bard: { primary: 'int', secondary: 'con' },
+  templar: { primary: 'str', secondary: 'con' },
 };
 
-export function getClassScaling(classKey: string): { primary: string | null; secondary: string | null } {
+export function getClassScaling(classKey: string): { primary: ClassAttribute | null; secondary: ClassAttribute | null } {
   const row = CLASS_SCALING[classKey];
   return { primary: row?.primary ?? null, secondary: row?.secondary ?? null };
+}
+
+/** Fixed class primary; classless Wayfarer deliberately has no fixed binding. */
+export function getClassPrimaryAttribute(classKey: string): ClassAttribute | null {
+  return isPreClass(classKey) ? null : getClassScaling(classKey).primary;
+}
+
+/** Effective class-primary value. Wayfarer uses the best of STR/DEX/INT. */
+export function getClassPrimaryValue(classKey: string, attributes: ClassAttributeValues): number {
+  if (isPreClass(classKey)) return Math.max(attributes.str, attributes.dex, attributes.int);
+  const primary = getClassPrimaryAttribute(classKey);
+  return primary ? attributes[primary] : Math.max(attributes.str, attributes.dex, attributes.int);
 }
 
 export interface ClassConfigRow {
@@ -107,6 +122,10 @@ export interface ClassConfigRow {
   status?: string | null;
   primary_attribute?: string | null;
   secondary_attribute?: string | null;
+}
+
+function isClassAttribute(value: string): value is ClassAttribute {
+  return ['str', 'dex', 'con', 'int', 'wis', 'cha'].includes(value);
 }
 
 let registryLoaded = false;
@@ -135,10 +154,13 @@ export function setClassRegistry(rows: ClassConfigRow[]): void {
     if (row.weapon_proficiencies && row.weapon_proficiencies.length > 0) {
       CLASS_WEAPON_AFFINITY[key] = [...row.weapon_proficiencies];
     }
-    if (row.primary_attribute) {
+    const configuredPrimary = row.primary_attribute;
+    const configuredSecondary = row.secondary_attribute;
+    if (configuredPrimary && isClassAttribute(configuredPrimary)
+        && (configuredSecondary == null || isClassAttribute(configuredSecondary))) {
       CLASS_SCALING[key] = {
-        primary: row.primary_attribute,
-        secondary: row.secondary_attribute ?? null,
+        primary: configuredPrimary,
+        secondary: configuredSecondary as ClassAttribute | null,
       };
     }
     registryMeta[key] = {

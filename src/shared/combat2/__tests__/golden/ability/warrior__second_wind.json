@@ -6,7 +6,7 @@
       "characters": [
         {
           "id": "hero",
-          "hp": 423,
+          "hp": 422,
           "cp": 185,
           "mp": 0,
           "died": false
@@ -17,7 +17,7 @@
           "id": "spawn",
           "creature_id": "creature",
           "spawn_seq": 1,
-          "hp": 288,
+          "hp": 290,
           "is_alive": true,
           "damaged": true,
           "hostile_attempt": true,
@@ -82,10 +82,10 @@
             "id": "hero",
             "name": "hero"
           },
-          "amount": 33,
+          "amount": 32,
           "meta": {
-            "requested": 33,
-            "applied": 33,
+            "requested": 32,
+            "applied": 32,
             "wasted": 0,
             "removedFromCaster": 0
           },
@@ -103,8 +103,8 @@
             "id": "creature",
             "name": "Golden Wolf"
           },
-          "hitQuality": "strong",
-          "amount": 12,
+          "hitQuality": "normal",
+          "amount": 10,
           "meta": {
             "basicAttack": true,
             "isCrit": false,
@@ -163,7 +163,7 @@
       "characters": [
         {
           "id": "hero",
-          "hp": 419,
+          "hp": 418,
           "cp": 185,
           "mp": 0,
           "died": false
@@ -174,7 +174,7 @@
           "id": "spawn",
           "creature_id": "creature",
           "spawn_seq": 1,
-          "hp": 288,
+          "hp": 290,
           "is_alive": true,
           "damaged": true,
           "hostile_attempt": true,
@@ -239,10 +239,10 @@
             "id": "hero",
             "name": "hero"
           },
-          "amount": 33,
+          "amount": 32,
           "meta": {
-            "requested": 33,
-            "applied": 33,
+            "requested": 32,
+            "applied": 32,
             "wasted": 0,
             "removedFromCaster": 0
           },
@@ -260,8 +260,8 @@
             "id": "creature",
             "name": "Golden Wolf"
           },
-          "hitQuality": "strong",
-          "amount": 12,
+          "hitQuality": "normal",
+          "amount": 10,
           "meta": {
             "basicAttack": true,
             "isCrit": false,
@@ -320,7 +320,7 @@
       "characters": [
         {
           "id": "hero",
-          "hp": 416,
+          "hp": 415,
           "cp": 185,
           "mp": 0,
           "died": false
@@ -396,10 +396,10 @@
             "id": "hero",
             "name": "hero"
           },
-          "amount": 33,
+          "amount": 32,
           "meta": {
-            "requested": 33,
-            "applied": 33,
+            "requested": 32,
+            "applied": 32,
             "wasted": 0,
             "removedFromCaster": 0
           },
@@ -477,7 +477,7 @@
       "characters": [
         {
           "id": "hero",
-          "hp": 421,
+          "hp": 420,
           "cp": 185,
           "mp": 0,
           "died": false
@@ -553,10 +553,10 @@
             "id": "hero",
             "name": "hero"
           },
-          "amount": 33,
+          "amount": 32,
           "meta": {
-            "requested": 33,
-            "applied": 33,
+            "requested": 32,
+            "applied": 32,
             "wasted": 0,
             "removedFromCaster": 0
           },

@@ -20,7 +20,7 @@
         "meta": {
           "isCrit": true,
           "roll": 19,
-          "total": 38,
+          "total": 35,
           "damageType": "physical",
           "weaponDie": 3
         },
@@ -38,8 +38,8 @@
           "id": "creature",
           "name": "Golden Wolf"
         },
-        "hitQuality": "strong",
-        "amount": 13,
+        "hitQuality": "normal",
+        "amount": 11,
         "meta": {
           "basicAttack": true,
           "isCrit": false,
@@ -97,7 +97,7 @@
         "meta": {
           "isCrit": true,
           "roll": 20,
-          "total": 39,
+          "total": 36,
           "damageType": "physical",
           "weaponDie": 3
         },
@@ -121,7 +121,7 @@
         "meta": {
           "isCrit": false,
           "roll": 14,
-          "total": 33,
+          "total": 30,
           "damageType": "physical",
           "weaponDie": 3
         },
@@ -145,7 +145,7 @@
         "meta": {
           "isCrit": false,
           "roll": 12,
-          "total": 31,
+          "total": 28,
           "damageType": "physical",
           "weaponDie": 3
         },
@@ -258,8 +258,8 @@
           "id": "creature",
           "name": "Golden Wolf"
         },
-        "hitQuality": "strong",
-        "amount": 15,
+        "hitQuality": "normal",
+        "amount": 12,
         "meta": {
           "basicAttack": true,
           "isCrit": false,
@@ -476,7 +476,7 @@
         "meta": {
           "isCrit": true,
           "roll": 14,
-          "total": 33,
+          "total": 30,
           "damageType": "physical",
           "weaponDie": 3,
           "criticalEdge": 4,
@@ -571,7 +571,7 @@
         "meta": {
           "isCrit": false,
           "roll": 6,
-          "total": 25,
+          "total": 22,
           "damageType": "physical",
           "weaponDie": 3,
           "criticalEdge": 4
@@ -596,7 +596,7 @@
         "meta": {
           "isCrit": true,
           "roll": 14,
-          "total": 33,
+          "total": 30,
           "damageType": "physical",
           "weaponDie": 3,
           "criticalEdge": 4
@@ -707,8 +707,8 @@
           "id": "creature",
           "name": "Golden Wolf"
         },
-        "hitQuality": "strong",
-        "amount": 15,
+        "hitQuality": "normal",
+        "amount": 12,
         "meta": {
           "basicAttack": true,
           "isCrit": false,
@@ -760,7 +760,7 @@
           200
         ]
       ],
-      "creature_hp": 1789,
+      "creature_hp": 1797,
       "effects": [
         [
           "autoattack",

@@ -1,182 +1,171 @@
-# Attribute Redesign — etape 3: før/efter-forslag
+# Attribute Redesign — etape 3: godkendt model og implementeringsbaseline
 
-WOV-DIR-ATTR-001 / ENG-ATTR-003. Udarbejdet efter Miks godkendelse af **gennemgang og formeltabel** den 13. december 2026. **Forslag til gennemgang, ikke godkendte eller implementerede regler.** ENG-ATTR-002 gælder fortsat. Ingen karakterer, abilities, items, migrationer, workers eller indstillinger ændres med dette dokument.
+WOV-DIR-ATTR-001 / ENG-ATTR-003. Mik godkendte designretningen med justeringer den 13. december 2026. Dette dokument er den godkendte implementeringsbaseline. Source, Cloud-installation, Edge-deployment og frontend-publicering er separate tilstande; se project state. Ingen Cloud-ændring eller deployment er autoriseret af dette dokument alene.
 
-## 1. Formål og grænser
+## 1. Princip og afgrænsning
 
-Alle seks attributes beholdes. En class skal primært kunne udvikle sin kampstyrke med **én hovedattribute og CON**. STR er Warrior/Templar, DEX Ranger/Assassin, INT Wizard/Healer/Bard. WIS øger vidensopbygning; CHA reserveres til den senere relationsetape. Formler bruger stadig rå værdier, aldrig modifiers.
+**En class definerer, hvad karakteren er god til. Spillerens valg af attributes definerer, hvordan karakteren er god til det.**
 
-Denne etape foreslår ændringer i class-skalering, generelle spillerformler, CP, progression og WIS/Familiarity. Den indfører ikke Class/Player Bonds, Familiarity-kampbonusser, nye evner, nye timere eller en anden kampejer. Items, gems, loot og crafting-opskrifter bevares til etape 5. Eksisterende item-attributes må naturligvis få andre afledte virkninger, når formlerne ændres; det er en konsekvens, som skal måles, ikke en påstand om uændret item-balance.
+Alle seks attributes, racebonusser og valgbare attribute points bevares. Formler bruger rå attribute-værdier direkte; der findes intet attribute→modifier-trin. Class scaling samles om STR, DEX eller INT, mens alle attributes har en universel funktion uden at blive obligatoriske.
 
-## 2. Evidens og hvad “før” betyder
+Etape 3 ændrer bevidst class- og resourceformler, angrebsbindinger og WIS-læringshastighed. Den indfører ikke Class Bonds, Player Bonds, NPC Relations, Familiarity-kampbonusser, nye passive forsvarsmekanikker eller itemization-redesign. Ability-identitet, mechanics, målregler, statuses, procs, CP costs og cooldowns bevares som udgangspunkt. Den autoritative tosekunders heartbeat og alle commit/ejerskabsregler bevares.
 
-Gennemgangen læste canonical Combat2-regler, composer, resolver, ressource- og progression-reference samt live kataloger og udvalgte installerede SQL-definitioner den 13. december 2026, ca. 11:41–11:46 UTC. Live læsninger var read-only; ingen gameplay blev kørt.
+## 2. Godkendt attribute-model
 
-- `src/shared/combat2/rules/{resources,combat,classes,economy}.ts`: kodeformler og fallback-registre.
-- `src/shared/combat2/{mechanics,resolver}.ts`: faktisk engine-anvendelse, ikke blot hjælpefunktioner.
-- `src/shared/config/{compose-ability,effective-ability,publish-abilities}.ts`: base → konkret ability → status → assignment.
-- `src/shared/combat/inventory/active-abilities.json`: repository-katalog med **36 class-ability-poster og 5 statusdefinitioner**. Det er ikke uafhængigt verificeret som det aktuelle deployede worker-bundle.
-- Live `classes`, `abilities`, `base_abilities`, `class_ability_assignments`, `applied_statuses` og `creature_familiarity_config`: nuværende authoring-data. Live assignments har 36 poster, inklusive `orbs_of_fire`, som bruger `ignite` med label-override. Biblioteket indeholder desuden alias/ikke-assigned poster som `frost_bolt`, `ignite`, `weapon_attack`; de er ikke automatisk ekstra spillerabilities.
-- Live funktioner: `sync_character_resources`, `character_create_c2_internal`, `character_sync_derived_internal`, `settle_out_of_combat_resources_without_character_stances`, `combat2_change_stance`, `combat2_regenerate_force_shields`, `apply_crafting_xp`, `sell_item`.
+| Attribute | Universel funktion | Class-specifik funktion |
+|---|---|---|
+| STR | Eksisterende carrying capacity og vægtbaserede bevægelsesomkostninger | Warrior og Templar scaling |
+| DEX | Armor Class og critical hit chance | Ranger og Assassin scaling |
+| CON | Max HP, HP regeneration, Max MP og MP regeneration | Defensive abilities, pools og relevante durations |
+| INT | Max CP | Wizard, Healer og Bard scaling |
+| WIS | CP regeneration og Creature Familiarity | Fremtidig Class Bond progression |
+| CHA | Eksisterende økonomiske funktioner | Fremtidige Player Bonds og NPC Relations |
 
-Bibliotekets arkiverede `abilities.amount_calc/effect_config` er **ikke** automatisk den effektive formel. Composerens rolle-binding og baseformler har forrang. Før implementering skal det aktuelle composed katalog bruges som numerisk baseline; authoring-data og deployet worker-katalog holdes adskilt.
+Effektive attributes følger fortsat eksisterende base/progression/gear- og durability-regler. Broken eller ugyldigt udstyr bidrager ikke. Resource caps bevares: HP 10.000 og CP/MP 5.000.
 
-Gennemgangen fandt gamle modifier-formler i det ældre afsnit “Resources and attributes” i engine-specifikationen; det senere ENG-ATTR-002-afsnit og den læste kode/SQL bruger rå attributes. Ældre beskrivelser skal afstemmes ved implementering, ikke anvendes som før-balance.
+## 3. Classes, growth og Wayfarer
 
-## 3. Class-model og level-bonusser
+`P` er classens primary attribute, `L` level. Ved eksisterende destination milestones 3/6/…/42 gives +1 P og +1 CON. Der er ikke flere automatisk tildelte point end før, og class/config-provenance og replay-regler bevares.
 
-`P` betyder classens hovedattribute, `C` effektiv CON, `L` level. “Effektiv” er base + godkendte progressionstal + gyldigt udstyr efter samme eksisterende ejerskabs- og durability-regler. Pre-class Wayfarer foreslås bruge STR som midlertidig P uden gratis attributeændring; class-skift ændrer formelbindingen, ikke automatisk investerede point.
+| Class | Primary | Automatisk growth |
+|---|---|---|
+| Warrior | STR | +1 STR, +1 CON |
+| Templar | STR | +1 STR, +1 CON |
+| Ranger | DEX | +1 DEX, +1 CON |
+| Assassin | DEX | +1 DEX, +1 CON |
+| Wizard | INT | +1 INT, +1 CON |
+| Healer | INT | +1 INT, +1 CON |
+| Bard | INT | +1 INT, +1 CON |
 
-| Class | Før: configured hoved/support | Før: bonus hver 3. level | Forslag: hoved/support | Forslag: bonus hver 3. level |
-|---|---|---|---|---|
-| Warrior | STR / DEX | +1 STR, +1 DEX | STR / CON | +1 STR, +1 CON |
-| Templar | WIS / CON | +1 WIS, +1 CON | STR / CON | +1 STR, +1 CON |
-| Ranger | DEX / WIS | +1 DEX, +1 WIS | DEX / CON | +1 DEX, +1 CON |
-| Assassin | DEX / CHA | +1 DEX, +1 CHA | DEX / CON | +1 DEX, +1 CON |
-| Wizard | INT / ingen | +1 INT, +1 WIS | INT / CON | +1 INT, +1 CON |
-| Healer | WIS / CON | +1 WIS, +1 CON | INT / CON | +1 INT, +1 CON |
-| Bard | CHA / INT | +1 CHA, +1 INT | INT / CON | +1 INT, +1 CON |
-| Wayfarer | ingen / ingen | ingen | STR / CON som formel-reference | fortsat ingen |
+Runtime-key forbliver `assassin`. Wayfarer er bevidst classless og bruger **højeste effektive værdi af STR, DEX og INT** som midlertidig P til basic damage og accuracy. Ved class-valg overtager classens faste binding. Wayfarer får ingen class milestones eller class-specifikke abilities. Universelle INT-CP, WIS-regen/læring og DEX-AC/crit gælder også Wayfarer.
 
-To class-point pr. milestone bevares; ændringen er deres fordeling. Dette er et forslag, ikke et krav om at spillere kun må vælge to attributes. Racebonusser og alle seks valgbare attributes bevares. Runtime-key er `assassin`; ingen Rogue/Assassin-omdøbning indgår.
+Eksisterende karakterer omfordeles ikke automatisk. Nye growth-regler gælder fremadrettede dokumenterede milestones; nuværende class × level må ikke bruges til at rekonstruere historik.
 
-## 4. Generelle formler: før og foreslået efter
+## 4. Generelle formler
 
-Positive attributeled clampes som før, endelige resource-caps bevares (HP 10.000, CP/MP 5.000). Tabellen angiver grundformler; gyldige flat gear-bonusser, class-baser, våbenterning, affinity, off-hand, hit-quality, crit-multiplikatorer og eksisterende effekter bevares, medmindre en særskilt række siger andet. Rounding er ved den relevante formels slutning; ingen ny attribute→modifier-funktion.
+| Område | ENG-ATTR-002 før | ENG-ATTR-003 godkendt |
+|---|---|---|
+| Max HP | class-base + CON + 5×(L−1) + flat gear HP | Uændret |
+| HP-regen | 2 + floor(sqrt(max(CON−10,0))) + gear/milestones/Inn | Uændret; ingen passiv HP-regen i kamp |
+| Max CP | 30 + 3×(L−1) + INT + WIS | **40 + 4×(L−1) + INT** |
+| CP-regen | 2 + floor(sqrt(max(WIS−10,0))) + CP-milestone | Uændret, inklusive diminishing returns og firesekunders cadence |
+| Max MP | 100 + 5×DEX + 2×(L−1) | **100 + 5×CON + 2×(L−1)** |
+| MP-regen, basisrate | round((5 + 0,25×DEX)×0,67) | **round((5 + 0,25×CON)×0,67)** |
+| Player AC | floor(class-AC + DEX/2) + gear/shield | Uændret |
+| Basic damage | weapon-roll + STR/2 og eksisterende riders | weapon-roll + **P/2** og samme riders |
+| Basic/ability accuracy | min(8,floor(accuracy-stat/4)) + proficiency; ekstra min(5,floor(INT/5)) når accuracy ikke er INT | min(8,floor(**P**/4)) + samme proficiency; **INT-ekstraled fjernet** |
+| Crit-range bonus | min(4,floor(DEX/7)) | Uændret for alle classes |
+| Creature skade/træf | Eksisterende creature-formler | Uændret |
+| STR carrying capacity | max(10,floor(STR+2)) | Uændret |
+| CHA økonomi | Eksisterende salg/køb/guld-funktioner | Uændret |
 
-| Område | Før, læst kode/SQL | Forslag efter | Konsekvens |
-|---|---|---|---|
-| Max HP | class-base + CON + 5×(L−1) + flat gear HP | Uændret | CON er fælles robusthed |
-| Max CP | 30 + 3×(L−1) + INT + WIS | 30 + 3×(L−1) + 2×P | Alle classes kan betale abilities via egen hovedattribute |
-| CP-regen | 2 + floor(sqrt(max(WIS−10,0))) + level-milestone | Samme kurve med P i stedet for WIS | Bevar firesekunders muligheder, reservationer og commit-fence |
-| Max MP | 100 + 5×DEX + 2×(L−1) | 100 + 5×CON + 2×(L−1) | Stamina er overlevelse, ikke obligatorisk DEX for alle |
-| MP-regen, basisrate | round((5 + 0,25×DEX)×0,67) | Samme med CON | Eksisterende OOC-interval, Inn og movement-charge bevares |
-| HP-regen | 2 + floor(sqrt(max(CON−10,0))) + gear/milestones/Inn | Uændret | Ingen passiv HP-regen i kamp |
-| Spiller-AC | floor(class-AC + DEX/2) + gear/shield | floor(class-AC + CON/2) + gear/shield | Fjerner DEX som universelt forsvarskrav; kræver balancekontrol |
-| Grundangreb, damage | floor((weapon-roll + STR/2) × affinity × øvrige riders) | Samme med P/2 | Ranger/Assassin behøver ikke STR; casters behøver ikke STR |
-| Grundangreb/ability, accuracy | min(8,floor(accuracy-stat/4)) + level-proficiency; ekstra min(5,floor(INT/5)) når accuracy ikke er INT | min(8,floor(P/4)) + samme proficiency; intet separat INT-led | Fjerner skjult INT-krav. Physical træf kan falde; ikke “gratis uændret balance” |
-| Crit-range-bonus | min(4,floor(DEX/7)) | min(4,floor(P/7)) | Samme cap og class-critidentitet, egen hovedattribute for alle |
-| Creature skade/træf | Creature STR/2, creature-level/die og authored attacks | Uændret | Ingen omskrivning af creature-statmodellen |
-| STR-bæreevne | max(10,floor(STR+2)) | Uændret i denne etape | STR har fortsat fysisk utility; ikke alle utilitykrav samles i P |
-| Walking/teleport/summon-pris | Walking vægt/STR; teleport region/level | Uændret | Ikke redesign af verdensnavigation |
-| CHA-priser og guldrider | Salg min(80%,40%+CHA%); køb max10% rabat; humanoid-guld max25% bonus i shared regler | Bevar eksisterende adfærd, flyt beslutningen til relations/økonomi-etapen | CHA får ikke ny relationseffekt nu; eksisterende direkte økonomi bliver ikke slettet tavst |
+DEX-classes har en naturlig AC/crit-fordel, og INT-classes en naturlig CP-fordel. Attributes skal ikke være symmetriske; samlet balance vurderes gennem representative tests.
 
-**Vigtigt om forsvar:** Shared hjælperne indeholder WIS anti-crit, DEX/STR shield-block og STR minimum-damage-floor. Den læste aktive resolver bruger i stedet creature-natural-20, authored mitigation og authored block-effekter; den kalder ikke automatisk alle disse helpers. Implementeringen skal derfor **ikke indføre passiv anti-crit eller gratis shield-block** ved blindt at ombinde helpers til CON. Aktive Shield Wall-formler behandles som ability nedenfor; inaktive/visningshelpers skal afstemmes eller fjernes efter caller-kontrol, ikke genoplives.
+**Forsvarsafgrænsning:** AC flyttes ikke til CON. WIS anti-crit, DEX/STR shield-block og STR minimum-damage-floor i inaktive helpers må ikke genoplives. Kun aktive, authored defensive abilities ombindes som eksplicit beskrevet.
 
-### CP-valget
+## 5. CP-balance og management
 
-Forslaget `2×P` bevarer max CP når de sammenlignede gamle INT/WIS begge er lig P. Det bevarer ikke den enkelte eksisterende karakters CP ved forskellige attributes. En ren level-only CP-pool er et muligt enklere alternativ, men er **ikke** valgt i dette forslag. CP costs, reserveprocenter og cooldowns ændres ikke samtidigt; nye caps og regen testes først mod eksisterende abilities.
+Forskellen mellem ny og gammel Max CP er:
 
-## 5. Hele ability-kataloget
+`[40 + 4×(L−1) + INT] − [30 + 3×(L−1) + INT + WIS] = L + 9 − WIS`.
 
-Nedenfor er repository-katalogets **komponerede stat-afhængigheder**, sammenholdt med de live læste bindinger. De er ikke tal fra en aktuel spillerkamp. Alle 36 assignments er dækket. Den generelle accuracy/crit-ændring gælder alle roll-baserede angreb; “P” bruges til offensiv/support-effekt og CON kun til robusthed, defensive pools og passende varighed. Ability-identitet, måltype, proc/status-tilvalg, sandsynlighed, antal targets, CP-pris og cooldown bevares.
+Eksempler med INT 10 og uden gear:
 
-| Class | Ability | Før: stat-led i composed reference | Foreslået binding |
-|---|---|---|---|
-| Warrior | Power Strike | STR; accuracy DEX | STR damage og accuracy |
-| Warrior | Second Wind | STR i composed katalog (bibliotekarkiv viser CON) | CON heal; eksplicit defensiv undtagelse |
-| Warrior | Battle Cry | STR | STR mitigation-magnitude |
-| Warrior | Rend | STR / DEX | STR bleed, CON varighed |
-| Warrior | Sunder Armor | STR / DEX | STR reduction, CON varighed |
-| Ranger | Aimed Shot | DEX | DEX |
-| Ranger | Eagle Eye | DEX / WIS | DEX for offensive bonusled |
-| Ranger | Barrage | DEX / WIS | DEX damage og begge arrow-thresholds; tælling skal kalibreres ved sammenlægningen |
-| Ranger | Nature’s Snare | WIS i composed duration | DEX root-varighed |
-| Ranger | Disengage | DEX / WIS | DEX evasion, CON varighed |
-| Assassin | Backstab | DEX | DEX |
-| Assassin | Shadowstep | DEX / CHA | DEX ambush og offensive riders, CON varighed |
-| Assassin | Envenom | DEX / CHA | DEX poison-magnitude og stack-kapacitet |
-| Assassin | Eviscerate | DEX / CHA | DEX damage og per-stack bonus |
-| Assassin | Cloak of Shadows | DEX / CHA | DEX evasion, CON varighed |
-| Wizard | Fireball | INT | INT |
-| Wizard | Frostbolt | INT | INT; chilled/status-tilvalg bevares |
-| Wizard | Force Shield | INT i composed katalog; installeret OOC ward bruger WIS/INT | CON ward-pool, INT reformation; alle stier samme kontrakt |
-| Wizard | Arcane Surge | INT | INT |
-| Wizard | Orbs of Fire | INT i composed katalog; binding har sekundær WIS | INT for alle offensive orb/ignite-led; ingen efterladt WIS-role |
-| Wizard | Conflagrate | INT | INT |
-| Healer | Smite | WIS | INT |
-| Healer | Heal | WIS | INT |
-| Healer | Transfer Health | WIS / CON | INT healing, CON minimum-egen-HP |
-| Healer | Purifying Light | WIS / CON | INT regen-magnitude, CON varighed |
-| Healer | Divine Aegis | WIS / CON | CON pool og varighed; INT kun hvis allerede authored reform/support-led kræver det |
-| Bard | Cutting Words | CHA | INT |
-| Bard | Inspire | CHA / INT | INT for eksisterende support/CP-led |
-| Bard | Dissonance | INT i composed katalog; primary binding CHA | INT magnitude/varighed; ingen skjult CHA-accuracy |
-| Bard | Crescendo | CHA / INT | INT magnitude, CON varighed |
-| Bard | Grand Finale | CHA / INT | INT burst og crit-edge |
-| Templar | Judgment | WIS | STR damage og accuracy |
-| Templar | Holy Shield | WIS / CON | STR retaliation, CON defensiv pool/varighed |
-| Templar | Shield Wall | WIS / CON | STR chance-led, CON block-amount; eksisterende final chance-cap bevares |
-| Templar | Consecrate | WIS / CON | STR heal/burn, CON tick-ladder |
-| Templar | Divine Challenge | WIS / CON | STR mitigation, CON varighed; eksisterende taunt bevares |
+| Level | WIS 10: før → efter | WIS 14: før → efter | WIS 18: før → efter |
+|---:|---:|---:|---:|
+| 1 | 50 → 50 | 54 → 50 | 58 → 50 |
+| 10 | 77 → 86 | 81 → 86 | 85 → 86 |
+| 20 | 107 → 126 | 111 → 126 | 115 → 126 |
+| 42 | 173 → 214 | 177 → 214 | 181 → 214 |
 
-**Ingen blanket “secondary = CON”-rewrite:** Nogle sekundære led er offensiv bonus, antal arrows, stack-count eller per-stack multiplier. De skal bruge P, ikke CON. Ikke-role-taggede hard-coded statfelter skal også gennemgås. Barrage, Grand Finale og Eagle Eye må ikke få dobbeltskalering, fordi to gamle stats samles på ét; coefficients/thresholds skal vises som eksplicitte før/efter-værdier i implementeringsbaseline.
+Formlen er valgt som godkendt udgangspunkt, ikke som påstand om identisk balance. Lave-level karakterer med meget WIS kan få mindre pulje; alle classes får til gengæld en tydelig level-vækst uden INT-investering. INT øger kun puljen, ikke regeneration eller damage for ikke-INT-classes. WIS understøtter fortsat regeneration og læring. En Warrior kan vælge STR til kampstyrke eller INT/WIS til hyppigere ability-brug; en Wizard kan ikke optimere damage, pulje og regeneration gennem INT alene.
 
-### Base, status og proc
+CP costs, reservations, cooldowns, level-milestones og firesekunders regeneration bevares. Ved cutover clampes current CP til nyt maksimum; et højere maksimum giver ikke gratis current CP. HP/MP følger samme clamp-only cutover uden healing eller genoplivning. Stance-reservationer genberegnes efter eksisterende regler uden refund eller automatisk drop.
 
-Alle baseformler (og ikke-assigned bibliotekposter) skal være gyldige efter ændringen; ingen automatisk sletning af aliases. Gennemgå `amount_calc`, `duration_calc`, `multiplierCalc`, `mechanic_calcs`, `stat_threshold`, `effect_config.stat_roles`, `accuracy_stat` og status-specifikke felter. Statusbiblioteket har Bleed, Ignite, Poison, Chilled og Scorched: genbrug samme definitioner/interval/caps, bind stat-led korrekt per konkret brug. Chilled/Scorcheds faste effekter skal ikke få ny statskalering. Optional proc og status-tilvalg forbliver authoring-valg, ikke implicit på alle angreb. Item-procs forbliver etape 5; verificér kun at generic ændringer ikke utilsigtet ombinder dem.
+## 6. Alle 36 class assignments
 
-## 6. WIS → Familiarity, ikke kampbonus
+Generel accuracy bruger P, mens DEX-crit og DEX-AC fortsat er universelle. “P” nedenfor betyder classens primary. CON bruges kun til defensive pools, overlevelse og relevante defensive durations. Coefficients/thresholds må kalibreres, hvor sammenlægning ellers giver utilsigtet dobbeltskalering; den faktiske composed før/efter-baseline og numeriske tests er bindende for disse kalibreringer.
 
-**Foreslået startværdi til godkendelse:** learning-multiplier `1 + min(0,50; 0,02×max(WIS,0))`. Effektiv WIS læses autoritativt ved den accepterede reward-claim; aldrig fra browseren. Bonus er højst 50%, ændrer hastighed men ikke ranks, unlocks eller maksimum.
+| Class | Ability | Godkendt binding |
+|---|---|---|
+| Warrior | Power Strike | STR damage og accuracy |
+| Warrior | Second Wind | CON heal |
+| Warrior | Battle Cry | STR mitigation-magnitude; mechanics uændret |
+| Warrior | Rend | STR bleed; CON duration |
+| Warrior | Sunder Armor | STR reduction; CON duration |
+| Ranger | Aimed Shot | DEX |
+| Ranger | Eagle Eye | DEX offensive bonus; kalibrer tidligere DEX/WIS-blend uden dobbeltskalering |
+| Ranger | Barrage | DEX damage og arrow thresholds; kalibrer antal og magnitude eksplicit |
+| Ranger | Nature’s Snare | DEX root-duration |
+| Ranger | Disengage | DEX evasion; CON duration |
+| Assassin | Backstab | DEX |
+| Assassin | Shadowstep | DEX ambush/offense; CON duration |
+| Assassin | Envenom | DEX poison magnitude og stack-kapacitet; kalibrer merged thresholds |
+| Assassin | Eviscerate | DEX damage og per-stack bonus |
+| Assassin | Cloak of Shadows | DEX evasion; CON duration |
+| Wizard | Fireball | INT |
+| Wizard | Frostbolt | INT; chilled/status-valg bevares |
+| Wizard | Force Shield | CON ward-pool; INT reformation; combat og OOC samme kontrakt |
+| Wizard | Arcane Surge | INT; eksisterende multiplier-mekanik bevares |
+| Wizard | Orbs of Fire | INT til alle offensive orb/Ignite-led; ingen tilbageværende WIS-offense eller dobbeltskalering |
+| Wizard | Conflagrate | INT |
+| Healer | Smite | INT |
+| Healer | Heal | INT |
+| Healer | Transfer Health | INT healing; CON minimum-egen-HP |
+| Healer | Purifying Light | INT regen-magnitude; CON duration |
+| Healer | Divine Aegis | CON pool og duration; INT kun til eksisterende authored reform/support-led |
+| Bard | Cutting Words | INT |
+| Bard | Inspire | INT support/CP-led |
+| Bard | Dissonance | INT magnitude/duration |
+| Bard | Crescendo | INT magnitude; CON duration |
+| Bard | Grand Finale | INT burst og crit-edge; kalibrer samlet magnitude/crit uden dobbeltskalering |
+| Templar | Judgment | STR damage og accuracy |
+| Templar | Holy Shield | STR retaliation; CON defensive pool/duration |
+| Templar | Shield Wall | STR chance-led; CON block-amount; eksisterende final chance-cap |
+| Templar | Consecrate | STR heal/burn; CON tick-ladder |
+| Templar | Divine Challenge | STR mitigation; CON duration; taunt bevares |
 
-Den eksisterende rarity/under-level-basis ganges med learning-multiplier **før** den endelige heltalsafrunding og minimum 1. Family XP udledes fortsat med eksisterende `family_share` fra det beregnede victory-basisbeløb, også ved NULL Species; NULL identiteter må aldrig oprettes som kunstige progressionsrækker. Replay returnerer det accepterede award, ikke en ny beregning med senere WIS/gear. Ingen ændring af kvalifikation ved damage/heal/support, last-hit-regler, Test Arena/ZZ-exclusions eller breadth.
+Ingen blanket `secondary = CON`-regel er tilladt. Offensive bonusled, arrow count, stack count og per-stack multipliers bruger P. Hard-coded statfelter, `accuracy_stat`, `amount_calc`, `duration_calc`, `multiplierCalc`, `mechanic_calcs`, `stat_threshold` og `effect_config.stat_roles` gennemgås i den composed catalog-baseline.
 
-| WIS | Multiplier | Regular Species XP, samme level | Family XP med share 0,5 |
-|---|---|---|---|
-| 0 | 1,00 | 4 | 2 |
-| 10 | 1,20 | 4 | 2 |
-| 14 | 1,28 | 5 | 2 |
-| 18 | 1,36 | 5 | 2 |
-| 25 og derover | 1,50 | 6 | 3 |
+## 7. Base, statuses og procs
 
-Heltals-XP giver trin: ét ekstra WIS-point giver ikke nødvendigvis mere XP ved hver lille sejr. Forslaget bevarer den enkle eksisterende heltalsmodel; ingen ny fractional-XP-ledger indføres alene for dette. Family-breadth kræver stadig forskellige Species; WIS kan ikke købe sig uden om erfaring. Eksisterende XP/victories/ranks/breadth bevares uden backfill og uden WIS-bonus på gamle claims.
+Base abilities og ikke-assigned aliases skal forblive gyldige. De fem statusdefinitioner Bleed, Ignite, Poison, Chilled og Scorched genbruger deres identitet, interval, caps og mechanics. Chilled/Scorcheds faste effekter får ikke ny statskalering. Optional Status Application/proc forbliver et authoring-valg. Item-procs og itemization redesign hører til etape 5; regressionstests skal kun påvise at generiske ændringer ikke ombinder dem utilsigtet.
 
-CHA får ingen ny bonds-formel her. WIS til Class Bond og CHA til Player/NPC Relations beskrives først i etape 4.
+## 8. WIS og Creature Familiarity
 
-## 7. Regneeksempler — reference, ikke live balancebevis
+Godkendt learning-multiplier ved den accepterede reward-claim:
 
-Alle eksempler uden gear, effects, affinity eller hit-rolls. Reference P/CON/INT/WIS/DEX er ens, hvor førmodellen sammenlignes. `L=10`.
+`W = max(effective WIS, 0)` og `learning multiplier = 1 + W / (W + 50)`.
 
-| Rå attributeværdi | Før max CP (INT+WIS) | Forslag max CP (2P) | Før/forslag max HP, Warrior | Før max MP (DEX) / forslag (CON) | Damage-statled før STR/2 / forslag P/2 |
-|---|---|---|---|---|---|
-| 10 | 77 | 77 | 79 | 168 / 168 | 5 / 5 |
-| 14 | 85 | 85 | 83 | 188 / 188 | 7 / 7 |
-| 18 | 93 | 93 | 87 | 208 / 208 | 9 / 9 |
+Der er intet hårdt cap; multiplicatoren nærmer sig asymptotisk 2. WIS ændrer kun læringshastighed, ikke ranks, unlocks, maksimum, breadth, deltagelse, testudelukkelser eller replay.
 
-Forskellige stats giver reelle ændringer: Templar L10, STR14/INT10/WIS18 har før 85 CP, forslag 85 CP; STR18/INT10/WIS10 har før 77 CP, forslag 93 CP. Ved P14 er accuracy-statled 3; gamle non-INT angreb med INT14 fik yderligere 2, som forsvinder. INT-casters fik ikke dette ekstra led i forvejen. Vi lover derfor **ikke identisk kampbalance** ved ren ombinding.
+| WIS | Multiplier |
+|---:|---:|
+| 0 | 1,0000 |
+| 10 | 1,1667 |
+| 14 | 1,2188 |
+| 18 | 1,2647 |
+| 25 | 1,3333 |
+| 50 | 1,5000 |
+| 100 | 1,6667 |
 
-## 8. Afhængigheder og databevaring
+**Valgt afrundingsløsning:** decimal-rest beholdes separat pr. karakter og Species/Family-progressionsrække uden forudgående afrunding til hele XP. Hver victory lægger den beregnede learning-XP til resten; hele XP-point lægges til den synlige eksisterende XP, og kun decimalresten videreføres. Dermed har også små WIS-investeringer reel værdi over flere sejre, og Family XP får også gavn af kurven. WIS 0 og eksisterende rækker starter med rest 0. Synlige XP, ranks og thresholds forbliver heltal. PostgreSQLs numeriske division kan placere et matematisk helt totalsum infinitesimalt under heltallet (for eksempel tre awards ved WIS 25); derfor bruges en repræsentationstolerance på 0,000000000001 kun ved heltalsgrænsen, og en tilsvarende negativ/nul-rest normaliseres til 0. Den ændrer ikke almindelig fractional progress. Native tests fastlåser 0/10/25 WIS og replay.
 
-| Sti | Nødvendig behandling ved senere implementering |
-|---|---|
-| Canonical engine + prediction | Samme nye regler i `src/shared/combat2`; generér kun Deno import-extensions i mirror; prediction er display-only |
-| Katalog/authoring | Bind roller og hard-coded felter; regenerér reference og runtime-katalog fra canonical composer; editor-preview skal vise samme antagelser |
-| Class-registre | Live classes og fallback skal blive enige; bevar labels, HP/AC-baser, proficiency og selectable-regler |
-| Character creation | Nye resourceformler og versions/reference-manifest; race/base stats og startudstyr uændret |
-| Allocation/respec/join/level-up | `character_sync_derived_internal` og milestones anvender samme binding; paid/invested points og receipts må ikke slettes eller automatisk omfordeles |
-| Eksisterende class-growth | Afklar opaque baseline vs eksplicitte milestone-rækker; omfordel kun dokumenterbart automatisk class-growth ved særskilt godkendt cutover, ellers tilbyd kontrolleret respec. Ingen blanket SQL der trækker WIS/CHA fra alle |
-| OOC/combat resources | `sync_character_resources`, settlement og resolver skal stemme; clamp current HP/CP/MP uden gratis healing, uden at genoplive døde; aktive stances/reservationer afstemmes sikkert |
-| Force Shield/stance | Installerede OOC ward cap bruger WIS og regen INT; korrigér sammen med aktive engine-pools. Bevar ownership, reservationer, varighed og generation/version-fences |
-| Crafting-XP/level-up | Installeret `apply_crafting_xp` bruger **2×WIS til CP**, hvor øvrige læste stier bruger INT+WIS, og har hard-coded class-growth (inkl. `rogue`). Gør resource-/growth-resultat fælles; dokumenteret afvigelse, ikke rettet nu. Opskrifter/priser/loot ændres ikke |
-| UI/manual | Attributes, class creation, Spellbook, editor, CharacterPanel, resource tooltips og Game Manual skal vise de samme nye regler; ingen phone-layout eller logarkiv |
-| Familiarity award | Samme reward-transaktion/ledger/rank-batch; configurable læringsværdi; owner-read og service-only skriveautoritet bevares |
-| Economy/movement | Bevar eksisterende implementering og pris-/loot-data; shared CHA-prisformler er ikke bevis for alle installerede køb/guldstier. Ingen økonomiaudit eller skjult prisændring |
+Replay returnerer den oprindeligt accepterede award og remainder-transition; senere WIS/gear genberegner ikke historik. Eksisterende XP/victories/ranks/breadth bevares uden retroaktiv bonus. Family share og under-level multipliers anvendes før rest-bogføringen. NULL Species/Family opretter ingen kunstig progression.
 
-## 9. Verifikation og gennemførelsesrækkefølge
+## 9. Eksisterende karakterer og respec
 
-1. Mik gennemgår denne tabel og vælger CP-, defensiv-, class-growth-, Wayfarer- og WIS-retningen. Formelgodkendelse er ikke automatisk tilladelse til Cloud-installation eller deployment.
-2. Fastfrys det relevante aktuelle composed katalog som før-reference. Sammenlign alle 36 assignments og 5 statuses, med især Barrage, Grand Finale, Eagle Eye, Force Shield og Orbs of Fire; afklar eventuelle ændringer siden denne læsning.
-3. Implementér canonical engine og mindre regressionstests for hver godkendt regel. Brug L1/10/20/42 og stats 8/10/14/18/30, forskellige P/CON og INT/WIS, gear/broken gear, CON-pools og reservegrænser. Kør Combat2 golden master og edge-mirror; forventede ændringer godkendes, ikke blot nye snapshots uden review.
-4. Forbered minimale forward-SQL-artefakter med backup/preservation, replay/version-guards og eksplicit ACL. Kontroller class-growth/respec, creation, crafting/level-up, resource settlement, stances og Familiarity i native fixtures. Historiske migrationer genafspilles ikke.
-5. Efter særskilt SQL-autorisation: installér gennem standard Lovable Drizzle og verificér faktiske definitioner/data/ACL samt uændret historik. Regenerer officielle types gennem platformen.
-6. Efter særskilt deployment-autorisation: deploy kun kompatible combat-workers og referencekatalog. Browserens prediction og serverens rules må ikke blive en blandet version i aktive kampe; cutover kræver en kort, godkendt rolig overgang.
-7. Afstem UI/manual. Mik publicerer manuelt efter backend-kompatibilitet. Kør derefter afgrænsede repræsentative kampe for alle syv classes, CP exhaustion/reservation/regen, death/respawn, gear ændringer samt multiplayer og naturlig Familiarity rank-up. Sidstnævnte er stadig åbne acceptance-kontroller fra etape 2.
+Alle nuværende attributes, investerede discretionary points, racebonusser, class growth, Renown, receipts, XP/levels, Familiarity og anden optjent progression bevares. Der må ikke udføres blanket redistribution eller subtraktion af WIS/CHA/DEX ud fra nuværende class.
 
-Acceptance kræver både korrekthed og spilfølelse; matematisk korrekthed er ikke bevis for identisk difficulty eller jævn live timing. One-authoritative-world-heartbeat, tosekunders kamp, shared-node commit og current-session-only log bevares.
+Mik har godkendt **én ekstra gratis respec-token pr. eksisterende karakter**. Tokenet bruges frivilligt gennem den eksisterende server-authoritative, provenance-begrænsede respec. Kun dokumenteret refundable discretionary investment refunderes; opaque base, race, automatisk growth, Renown og permanent rewards røres ikke. Tokenet gør ikke udokumenteret growth refundable og udløser ingen automatisk respec. Cohort, stable request identities, eksisterende token-saldo og replay skal gøre tildelingen exactly-once; Cloud-mutation afventer fortsat særskilt installationsgodkendelse.
 
-## 10. Beslutninger samlet til Mik
+## 10. Implementering og release-rækkefølge
 
-Forslaget er: **én P + CON**, **CP = level + 2P**, **P-regen**, **CON til generelt forsvar/stamina**, **P til damage/træf/crit**, **ingen ekstra universel INT-hitbonus**, **+1 P/+1 CON class-growth**, **Wayfarer STR-reference**, **WIS +2% læring pr. rå point, max50%**, og **CHA-økonomi uændret indtil senere etape**. Defensive ability-undtagelser og alle tal her er forslag. Eksisterende investerede point og earned Familiarity bevares; behandling af tidligere automatisk class-growth kræver dokumenterbar provenance og særskilt cutover-beslutning.
+1. Fastfrys composed før-katalog; implementér canonical class/resource/combat-regler og numeriske tests.
+2. Rebind/kalibrer 36 assignments og fem statuses; kør golden master, strict decoding og Edge-mirror parity. Forventede ændringer reviewes som tal, ikke blindt accepterede snapshots.
+3. Afstem creation, allocation/respec/join/level-up, crafting-XP, OOC settlement, stances/Force Shield og Familiarity i forberedt forward-SQL med native fixtures og eksplicit ACL.
+4. Dokumentér faktiske coefficients, CP-konsekvenser og afvigelser i handoff. **Stop før Cloud-installation, SQL-cutover og deployment indtil Miks særskilte godkendelse.**
+5. Efter godkendelse: SQL først, derefter kompatible combat-workers, derefter frontend og Miks manuelle publicering. Browser prediction og server rules må ikke blandes i aktive kampe.
+6. Afgrænset acceptance: L1/10/20/42, attributes 8/10/14/18/30, alle syv classes og Wayfarer, CP exhaustion/reservation/regen, gear/broken gear, Force Shield, death/respawn, multiplayer og Familiarity med lille/høj WIS.
 
-Berørte specification-afsnit: Resources and attributes; Raw attributes (ENG-ATTR-002); Combat resolution; Effects and stances; Rewards and unique items; Failure, diagnostics and verification. Roadmap: ENG-ATTR-003, relateret til ENG-BALANCE-001, ENG-FAMILIARITY-001 og WOV-DIR-ATTR-001. Denne leverance **bevarer alle aktive regler** og forbereder et senere bevidst regelsætsskifte.
+Berørte specification-afsnit: Resources and attributes; Raw attributes; Combat resolution; Effects and stances; Progression and rewards; Rewards and unique items; Failure, diagnostics and verification. Roadmap: ENG-ATTR-003, ENG-FAMILIARITY-001 og WOV-DIR-ATTR-001. Denne etape ændrer bevidst de godkendte formler, men bevarer server authority og den ene verdens-heartbeat.

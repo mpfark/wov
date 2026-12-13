@@ -17,7 +17,7 @@
           "id": "spawn",
           "creature_id": "creature",
           "spawn_seq": 1,
-          "hp": 288,
+          "hp": 290,
           "is_alive": true,
           "damaged": true,
           "hostile_attempt": true,
@@ -37,13 +37,13 @@
           "config": {
             "cp_calc": {
               "base": 1,
-              "note": "CHA CP regen per tick",
+              "note": "INT CP regen per tick",
               "unit": "flat",
               "floor": 1,
               "terms": [
                 {
                   "mult": 0.125,
-                  "stat": "cha",
+                  "stat": "int",
                   "source": "stat",
                   "rounding": "ceil",
                   "clampAtZero": true
@@ -53,8 +53,8 @@
             },
             "refresh_policy": "best_of",
             "min_cp_per_tick": 1,
-            "cp_stat": "cha",
-            "hp_stat": "cha",
+            "cp_stat": "int",
+            "hp_stat": "int",
             "duration_stat": "int",
             "activated_at_tick": 6,
             "expires_after_tick": 54,
@@ -63,7 +63,7 @@
             "presence_effect": true,
             "source_fighter_id": "f-hero",
             "source_entry_seq": 1,
-            "cp_per_tick": 3,
+            "cp_per_tick": 4,
             "target_fighter_id": "f-hero",
             "target_entry_seq": 1
           },
@@ -128,7 +128,7 @@
             "effectKind": "party_regen",
             "durationMs": 96000,
             "intervalMs": 2000,
-            "cpPerTick": 3
+            "cpPerTick": 4
           },
           "seq": 0
         },
@@ -144,8 +144,8 @@
             "id": "creature",
             "name": "Golden Wolf"
           },
-          "hitQuality": "strong",
-          "amount": 12,
+          "hitQuality": "normal",
+          "amount": 10,
           "meta": {
             "basicAttack": true,
             "isCrit": false,
@@ -215,7 +215,7 @@
           "id": "spawn",
           "creature_id": "creature",
           "spawn_seq": 1,
-          "hp": 288,
+          "hp": 290,
           "is_alive": true,
           "damaged": true,
           "hostile_attempt": true,
@@ -235,13 +235,13 @@
           "config": {
             "cp_calc": {
               "base": 1,
-              "note": "CHA CP regen per tick",
+              "note": "INT CP regen per tick",
               "unit": "flat",
               "floor": 1,
               "terms": [
                 {
                   "mult": 0.125,
-                  "stat": "cha",
+                  "stat": "int",
                   "source": "stat",
                   "rounding": "ceil",
                   "clampAtZero": true
@@ -251,8 +251,8 @@
             },
             "refresh_policy": "best_of",
             "min_cp_per_tick": 1,
-            "cp_stat": "cha",
-            "hp_stat": "cha",
+            "cp_stat": "int",
+            "hp_stat": "int",
             "duration_stat": "int",
             "activated_at_tick": 6,
             "expires_after_tick": 54,
@@ -261,7 +261,7 @@
             "presence_effect": true,
             "source_fighter_id": "f-hero",
             "source_entry_seq": 1,
-            "cp_per_tick": 3,
+            "cp_per_tick": 4,
             "target_fighter_id": "f-hero",
             "target_entry_seq": 1
           },
@@ -326,7 +326,7 @@
             "effectKind": "party_regen",
             "durationMs": 96000,
             "intervalMs": 2000,
-            "cpPerTick": 3
+            "cpPerTick": 4
           },
           "seq": 0
         },
@@ -342,8 +342,8 @@
             "id": "creature",
             "name": "Golden Wolf"
           },
-          "hitQuality": "strong",
-          "amount": 12,
+          "hitQuality": "normal",
+          "amount": 10,
           "meta": {
             "basicAttack": true,
             "isCrit": false,
@@ -433,13 +433,13 @@
           "config": {
             "cp_calc": {
               "base": 1,
-              "note": "CHA CP regen per tick",
+              "note": "INT CP regen per tick",
               "unit": "flat",
               "floor": 1,
               "terms": [
                 {
                   "mult": 0.125,
-                  "stat": "cha",
+                  "stat": "int",
                   "source": "stat",
                   "rounding": "ceil",
                   "clampAtZero": true
@@ -449,8 +449,8 @@
             },
             "refresh_policy": "best_of",
             "min_cp_per_tick": 1,
-            "cp_stat": "cha",
-            "hp_stat": "cha",
+            "cp_stat": "int",
+            "hp_stat": "int",
             "duration_stat": "int",
             "activated_at_tick": 6,
             "expires_after_tick": 54,
@@ -459,7 +459,7 @@
             "presence_effect": true,
             "source_fighter_id": "f-hero",
             "source_entry_seq": 1,
-            "cp_per_tick": 3,
+            "cp_per_tick": 4,
             "target_fighter_id": "f-hero",
             "target_entry_seq": 1
           },
@@ -524,7 +524,7 @@
             "effectKind": "party_regen",
             "durationMs": 96000,
             "intervalMs": 2000,
-            "cpPerTick": 3
+            "cpPerTick": 4
           },
           "seq": 0
         },
@@ -631,13 +631,13 @@
           "config": {
             "cp_calc": {
               "base": 1,
-              "note": "CHA CP regen per tick",
+              "note": "INT CP regen per tick",
               "unit": "flat",
               "floor": 1,
               "terms": [
                 {
                   "mult": 0.125,
-                  "stat": "cha",
+                  "stat": "int",
                   "source": "stat",
                   "rounding": "ceil",
                   "clampAtZero": true
@@ -647,8 +647,8 @@
             },
             "refresh_policy": "best_of",
             "min_cp_per_tick": 1,
-            "cp_stat": "cha",
-            "hp_stat": "cha",
+            "cp_stat": "int",
+            "hp_stat": "int",
             "duration_stat": "int",
             "activated_at_tick": 6,
             "expires_after_tick": 54,
@@ -657,7 +657,7 @@
             "presence_effect": true,
             "source_fighter_id": "f-hero",
             "source_entry_seq": 1,
-            "cp_per_tick": 3,
+            "cp_per_tick": 4,
             "target_fighter_id": "f-hero",
             "target_entry_seq": 1
           },
@@ -722,7 +722,7 @@
             "effectKind": "party_regen",
             "durationMs": 96000,
             "intervalMs": 2000,
-            "cpPerTick": 3
+            "cpPerTick": 4
           },
           "seq": 0
         },

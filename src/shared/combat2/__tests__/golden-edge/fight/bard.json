@@ -13,7 +13,7 @@
         "amount": 6,
         "meta": {
           "effectKind": "party_regen",
-          "durationMs": 19500,
+          "durationMs": 19000,
           "intervalMs": 2000,
           "cpPerTick": 0
         },
@@ -136,11 +136,11 @@
           "name": "Golden Wolf"
         },
         "hitQuality": "strong",
-        "amount": 23,
+        "amount": 25,
         "meta": {
           "isCrit": false,
           "roll": 7,
-          "total": 26,
+          "total": 23,
           "damageType": "psychic",
           "weaponDie": null
         },
@@ -392,11 +392,11 @@
           "name": "Golden Wolf"
         },
         "hitQuality": "strong",
-        "amount": 85,
+        "amount": 90,
         "meta": {
           "isCrit": true,
           "roll": 19,
-          "total": 38,
+          "total": 35,
           "damageType": "psychic",
           "weaponDie": null
         },
@@ -534,7 +534,7 @@
           "effectKind": "party_regen",
           "durationMs": 96000,
           "intervalMs": 2000,
-          "cpPerTick": 3
+          "cpPerTick": 4
         },
         "seq": 3
       },
@@ -660,9 +660,9 @@
           "requested": 6,
           "applied": 6,
           "wasted": 0,
-          "cpRequested": 3,
+          "cpRequested": 4,
           "cpApplied": 0,
-          "cpWasted": 3,
+          "cpWasted": 4,
           "effectKind": "party_regen"
         },
         "seq": 2
@@ -685,8 +685,8 @@
           "requested": 6,
           "applied": 6,
           "wasted": 0,
-          "cpRequested": 3,
-          "cpApplied": 3,
+          "cpRequested": 4,
+          "cpApplied": 4,
           "cpWasted": 0,
           "effectKind": "party_regen"
         },
@@ -703,7 +703,7 @@
         "amount": 6,
         "meta": {
           "effectKind": "party_regen",
-          "durationMs": 19500,
+          "durationMs": 19000,
           "intervalMs": 2000,
           "cpPerTick": 0
         },
@@ -781,9 +781,9 @@
           "requested": 6,
           "applied": 6,
           "wasted": 0,
-          "cpRequested": 3,
+          "cpRequested": 4,
           "cpApplied": 0,
-          "cpWasted": 3,
+          "cpWasted": 4,
           "effectKind": "party_regen"
         },
         "seq": 0
@@ -806,8 +806,8 @@
           "requested": 6,
           "applied": 6,
           "wasted": 0,
-          "cpRequested": 3,
-          "cpApplied": 3,
+          "cpRequested": 4,
+          "cpApplied": 4,
           "cpWasted": 0,
           "effectKind": "party_regen"
         },
@@ -892,11 +892,11 @@
           "name": "Golden Wolf"
         },
         "hitQuality": "strong",
-        "amount": 23,
+        "amount": 25,
         "meta": {
           "isCrit": false,
           "roll": 17,
-          "total": 36,
+          "total": 33,
           "damageType": "psychic",
           "weaponDie": null
         },
@@ -974,9 +974,9 @@
           "requested": 6,
           "applied": 6,
           "wasted": 0,
-          "cpRequested": 3,
+          "cpRequested": 4,
           "cpApplied": 0,
-          "cpWasted": 3,
+          "cpWasted": 4,
           "effectKind": "party_regen"
         },
         "seq": 0
@@ -999,8 +999,8 @@
           "requested": 6,
           "applied": 6,
           "wasted": 0,
-          "cpRequested": 3,
-          "cpApplied": 3,
+          "cpRequested": 4,
+          "cpApplied": 4,
           "cpWasted": 0,
           "effectKind": "party_regen"
         },
@@ -1057,9 +1057,24 @@
         "seq": 3
       },
       {
-        "kind": "action_rejected",
-        "outcomeReason": "insufficient_cp",
+        "kind": "debuff_applied",
         "abilityKey": "dissonance",
+        "actor": {
+          "type": "character",
+          "id": "hero",
+          "name": "hero"
+        },
+        "target": {
+          "type": "creature",
+          "id": "creature",
+          "name": "Golden Wolf"
+        },
+        "amount": 0.28999600000000003,
+        "meta": {
+          "effectKind": "control",
+          "durationMs": 12500,
+          "intervalMs": null
+        },
         "seq": 4
       },
       {
@@ -1111,7 +1126,7 @@
         "seq": 6
       }
     ],
-    "effects_after": 0
+    "effects_after": 1
   },
   {
     "final": {
@@ -1119,7 +1134,7 @@
         [
           "hero",
           370,
-          24
+          2
         ],
         [
           "ally",
@@ -1127,7 +1142,7 @@
           200
         ]
       ],
-      "creature_hp": 1753,
+      "creature_hp": 1744,
       "effects": [
         [
           "autoattack",
@@ -1142,12 +1157,6 @@
           0
         ],
         [
-          "control",
-          "dissonance",
-          1,
-          0.28999600000000003
-        ],
-        [
           "party_regen",
           "inspire",
           1,
@@ -1158,6 +1167,12 @@
           "crescendo",
           1,
           6
+        ],
+        [
+          "control",
+          "dissonance",
+          1,
+          0.28999600000000003
         ]
       ]
     }

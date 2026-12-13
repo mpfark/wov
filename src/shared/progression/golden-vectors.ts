@@ -3,9 +3,9 @@ import type { CapturedClassGrowth, ResourceProjection, StatDeltas, StatValues } 
 import type { ResourcePolicyInput } from './resource-reference';
 
 export const ORDER_GROWTH_FIXTURE = {
-  warrior: { str: 1, dex: 1 }, wizard: { int: 1, wis: 1 }, ranger: { dex: 1, wis: 1 },
-  assassin: { dex: 1, cha: 1 }, healer: { wis: 1, con: 1 }, bard: { cha: 1, int: 1 },
-  templar: { wis: 1, con: 1 }, classless: {},
+  warrior: { str: 1, con: 1 }, wizard: { int: 1, con: 1 }, ranger: { dex: 1, con: 1 },
+  assassin: { dex: 1, con: 1 }, healer: { int: 1, con: 1 }, bard: { int: 1, con: 1 },
+  templar: { str: 1, con: 1 }, classless: {},
 } as const satisfies Readonly<Record<string, StatDeltas>>;
 export function classFixture(key: keyof typeof ORDER_GROWTH_FIXTURE): CapturedClassGrowth {
   return { classKey: key, isClassless: key === 'classless', configRevision: 'configured-reference-2026-10-04', levelBonuses: { ...ORDER_GROWTH_FIXTURE[key] } };
@@ -54,11 +54,11 @@ export const RESOURCE_POLICY_VECTORS: readonly { name: string; input: ResourcePo
 ];
 const stats = (con: number, int: number, wis: number, dex: number): StatValues => ({ str: 10, cha: 10, con, int, wis, dex });
 export const RESOURCE_FORMULA_VECTORS = [
-  { name: 'raw attributes (ENG-ATTR-002)', level: 1, stats: stats(11, 11, 11, 11), gear: {}, shield: false, expected: [35, 52, 155, 17] },
-  { name: 'INT boundary', level: 1, stats: stats(11, 12, 11, 11), gear: {}, shield: false, expected: [35, 53, 155, 17] },
-  { name: 'WIS boundary', level: 1, stats: stats(11, 11, 12, 11), gear: {}, shield: false, expected: [35, 53, 155, 17] },
-  { name: 'CON boundary', level: 1, stats: stats(12, 11, 11, 11), gear: {}, shield: false, expected: [36, 52, 155, 17] },
-  { name: 'DEX boundary', level: 1, stats: stats(11, 11, 11, 12), gear: {}, shield: false, expected: [35, 52, 160, 18] },
-  { name: 'all attributes add their raw value', level: 1, stats: stats(8, 8, 8, 8), gear: {}, shield: false, expected: [32, 46, 140, 16] },
-  { name: 'preaggregated valid gear plus shield once', level: 2, stats: stats(10, 10, 10, 10), gear: { hp: 5, con: 2, int: 2, wis: 2, dex: 2, ac: 3 }, shield: true, expected: [46, 57, 162, 22] },
+  { name: 'raw attributes (ENG-ATTR-003)', level: 1, stats: stats(11, 11, 11, 11), gear: {}, shield: false, expected: [35, 51, 155, 17] },
+  { name: 'INT raises CP', level: 1, stats: stats(11, 12, 11, 11), gear: {}, shield: false, expected: [35, 52, 155, 17] },
+  { name: 'WIS does not raise CP', level: 1, stats: stats(11, 11, 12, 11), gear: {}, shield: false, expected: [35, 51, 155, 17] },
+  { name: 'CON raises HP and MP', level: 1, stats: stats(12, 11, 11, 11), gear: {}, shield: false, expected: [36, 51, 160, 17] },
+  { name: 'DEX raises AC but not MP', level: 1, stats: stats(11, 11, 11, 12), gear: {}, shield: false, expected: [35, 51, 155, 18] },
+  { name: 'all attributes add their raw value', level: 1, stats: stats(8, 8, 8, 8), gear: {}, shield: false, expected: [32, 48, 140, 16] },
+  { name: 'preaggregated valid gear plus shield once', level: 2, stats: stats(10, 10, 10, 10), gear: { hp: 5, con: 2, int: 2, wis: 2, dex: 2, ac: 3 }, shield: true, expected: [46, 56, 162, 22] },
 ] as const;

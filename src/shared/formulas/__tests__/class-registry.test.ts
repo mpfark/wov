@@ -19,13 +19,13 @@ import {
 /** Snapshot of the rows seeded into `public.classes` (Phase 1a seed). */
 const SEEDED = {
   classless: { label: 'Wayfarer', base_hp: 18, base_ac: 10, crit_range: 20, level_bonuses: {}, weapons: [] as string[] },
-  warrior:  { label: 'Warrior',  base_hp: 24, base_ac: 12, crit_range: 20, level_bonuses: { str: 1, dex: 1 }, weapons: ['sword', 'axe', 'mace'] },
-  wizard:   { label: 'Wizard',   base_hp: 16, base_ac: 9,  crit_range: 20, level_bonuses: { int: 1, wis: 1 }, weapons: ['staff', 'wand'] },
-  ranger:   { label: 'Ranger',   base_hp: 20, base_ac: 10, crit_range: 20, level_bonuses: { dex: 1, wis: 1 }, weapons: ['bow', 'dagger'] },
-  assassin: { label: 'Assassin', base_hp: 16, base_ac: 10, crit_range: 19, level_bonuses: { dex: 1, cha: 1 }, weapons: ['dagger', 'sword'] },
-  healer:   { label: 'Healer',   base_hp: 18, base_ac: 9,  crit_range: 20, level_bonuses: { wis: 1, con: 1 }, weapons: ['mace', 'staff'] },
-  bard:     { label: 'Bard',     base_hp: 16, base_ac: 9,  crit_range: 20, level_bonuses: { cha: 1, int: 1 }, weapons: ['sword', 'wand'] },
-  templar:  { label: 'Templar',  base_hp: 22, base_ac: 12, crit_range: 20, level_bonuses: { wis: 1, con: 1 }, weapons: ['sword', 'mace'] },
+  warrior:  { label: 'Warrior',  base_hp: 24, base_ac: 12, crit_range: 20, level_bonuses: { str: 1, con: 1 }, weapons: ['sword', 'axe', 'mace'] },
+  wizard:   { label: 'Wizard',   base_hp: 16, base_ac: 9,  crit_range: 20, level_bonuses: { int: 1, con: 1 }, weapons: ['staff', 'wand'] },
+  ranger:   { label: 'Ranger',   base_hp: 20, base_ac: 10, crit_range: 20, level_bonuses: { dex: 1, con: 1 }, weapons: ['bow', 'dagger'] },
+  assassin: { label: 'Assassin', base_hp: 16, base_ac: 10, crit_range: 19, level_bonuses: { dex: 1, con: 1 }, weapons: ['dagger', 'sword'] },
+  healer:   { label: 'Healer',   base_hp: 18, base_ac: 9,  crit_range: 20, level_bonuses: { int: 1, con: 1 }, weapons: ['mace', 'staff'] },
+  bard:     { label: 'Bard',     base_hp: 16, base_ac: 9,  crit_range: 20, level_bonuses: { int: 1, con: 1 }, weapons: ['sword', 'wand'] },
+  templar:  { label: 'Templar',  base_hp: 22, base_ac: 12, crit_range: 20, level_bonuses: { str: 1, con: 1 }, weapons: ['sword', 'mace'] },
 } as const;
 
 describe('class fallback tables match the seeded classes rows', () => {
@@ -82,7 +82,7 @@ describe('setClassRegistry overrides configuration in place', () => {
       base_hp: 24,
       base_ac: 12,
       crit_range: 20,
-      level_bonuses: { str: 1, dex: 1 },
+      level_bonuses: { str: 1, con: 1 },
       weapon_proficiencies: ['sword', 'axe', 'mace'],
     }]);
     expect(CLASS_BASE_HP.warrior).toBe(24);

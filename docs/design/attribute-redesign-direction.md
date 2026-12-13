@@ -1,46 +1,48 @@
-# Attribute Redesign — future design direction (WOV-DIR-ATTR-001)
+# Attribute Redesign — design direction (WOV-DIR-ATTR-001)
 
-Owner direction recorded 2026-12-12 (Mik). **Status: direction only — no implementation authorized.** No changes to attributes, combat, items or bonds until each stage below is separately started. Current rules (ENG-ATTR-002 raw attributes, [game-engine.md](game-engine.md)) remain binding until then.
+Owner direction recorded 2026-12-12 (Mik); stage 3 revised and approved 2026-12-13. Creature Identity and the first Familiarity version are complete; [ENG-ATTR-003](attribute-redesign-stage-3-proposal.md) is now the approved attribute implementation baseline. Cloud installation, deployment and Mik's manual frontend publication remain separate gates.
 
-## Guiding sentence
+## Guiding sentences
 
 Level tells how far the character has come. Gear tells what the character has found. Familiarity and Bonds tell what the character has experienced.
 
+**A class defines what the character is good at. The player's attribute choices define how the character is good at it.**
+
 ## Ambition
 
-Simplify combat scaling and itemization while adding depth to long-term character development. Build on existing systems where sensible instead of replacing them automatically.
+Simplify class scaling and later itemization while preserving meaningful individual builds and all six attributes. Build on existing systems where sensible instead of replacing them automatically.
 
 ## The six attributes (all retained)
 
-| Attribute | Identity | Primary users |
+| Attribute | Universal role | Class-specific role |
 |---|---|---|
-| STR | Physical power | Warrior, Templar |
-| DEX | Finesse and precision | Ranger, Assassin |
-| INT | Magical power and healing | Wizard, Healer, Bard |
-| CON | Robustness and survival | All classes |
-| WIS | Ability to learn, understand and master | Supports knowledge systems |
-| CHA | Ability to influence and build relationships | Supports relationship systems |
+| STR | Carrying capacity | Warrior, Templar |
+| DEX | Armor Class and critical hit chance | Ranger, Assassin |
+| INT | Max CP, magical power and healing | Wizard, Healer, Bard |
+| CON | HP/HP regeneration, MP/MP regeneration | Survival and defensive abilities for all classes |
+| WIS | CP regeneration and Creature Familiarity | Future Class Bond progression |
+| CHA | Existing economic functions | Future Player Bonds and NPC Relations |
 
-Class combat scaling is meant to converge on STR, DEX and INT (CON for survival).
+Formulas continue to use raw attributes, never modifiers. Class combat scaling converges on STR/DEX/INT with CON for survival, but CP remains INT/WIS-based rather than moving to class primary.
 
 ## WIS and CHA — clearly separated
 
-- **Wisdom** primarily supports: Creature Familiarity, Creature Family Familiarity, Class Bond.
-- **Charisma** primarily supports: Player Bonds, NPC Relations; potentially faction reputation, trade and special Bard abilities.
+- **Wisdom** supports CP regeneration, Creature Familiarity and later Class Bond progression.
+- **Charisma** retains existing economic functions and later supports Player Bonds and NPC Relations.
 
-Core principle: WIS and CHA raise the **rate** at which knowledge and relationships are built, not necessarily direct combat bonuses or the maximum potential. The accumulated Familiarity and established Bonds are what grant advantages afterwards, so benefits reflect lived experience in the world rather than worn equipment.
+WIS and CHA primarily raise the rate at which knowledge and relationships are built, not direct combat power or maximum potential. ENG-ATTR-003's WIS Familiarity curve has diminishing returns and no hard cap; ranks, unlocks and breadth stay unchanged. Bonds are not implemented in stage 3.
 
 ## Development order (one stage at a time)
 
-1. **Creature Identity & Naming** — review and simplify creature naming; coherent structure for families, species, ranks and variations. Names describe *what* a creature is, not how strong it is.
-2. **Creature Familiarity** — evolve the familiarity system so experience with creatures and their families becomes meaningful progression.
-3. **Attribute Redesign** — consolidate class scaling on STR/DEX/INT and introduce the new WIS/CHA roles; review existing dependencies including CP.
-4. **Class & Player Bonds** — evolve these systems with WIS and CHA respectively as supporting attributes.
-5. **Itemization & Balancing** — adapt items, gems, loot tables and crafting to the combined structure.
+1. **Creature Identity & Naming** — approved V3 taxonomy and names implemented.
+2. **Creature Familiarity** — first knowledge-only progression and personal Bestiary implemented; natural rank-up and multiplayer acceptance remain separate checks.
+3. **Attribute Redesign** — approved ENG-ATTR-003 class/resource formulas, composed ability bindings and WIS learning; source implementation and release evidence are tracked separately.
+4. **Class & Player Bonds** — future stage using WIS and CHA respectively.
+5. **Itemization & Balancing** — future stage for items, gems, loot and crafting.
 
-Each stage needs its own scoped specification, roadmap entry and owner approval before implementation. Mik authorized preparation of the [stage 3 before/after proposal](attribute-redesign-stage-3-proposal.md) on 2026-12-13 after the creature stages. This authorizes the formula/dependency review only; proposed values and gameplay implementation still require approval. Stage 4 bonds and stage 5 itemization remain outside this preparation.
+No stage 4 or 5 mechanics are introduced by stage 3. Existing character attributes, invested points and earned progression remain protected; historical automatic growth may only be redistributed with reliable provenance and separate approval.
 
 ## Relation to existing records
 
 - Supersedes the open-ended investigation in [attribute-model-followup.md](attribute-model-followup.md) as the intended direction for ENG-BALANCE-001's attribute work; that file stays as history.
-- ENG-ATTR-002 (raw attribute × coefficient) is kept as the formula basis.
+- ENG-ATTR-002 raw attribute × coefficient remains the mathematical basis; ENG-ATTR-003 intentionally changes the approved coefficients and bindings documented in its baseline.

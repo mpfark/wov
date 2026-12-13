@@ -109,8 +109,8 @@ export function resolveNodeTick(snapshot: NodeSnapshot, deps: ResolveDeps): Prop
       wis: fighter.wis + (bonuses.wis ?? 0), cha: fighter.cha + (bonuses.cha ?? 0),
       ac: getEffectiveAC(fighter.class ?? '', fighter.dex, bonuses, hasShield),
       max_hp: getEffectiveMaxHp(fighter.class ?? '', fighter.con, fighter.level, bonuses),
-      max_cp: getEffectiveMaxCp(fighter.level, fighter.int, fighter.wis, bonuses),
-      max_mp: getEffectiveMaxMp(fighter.level, fighter.dex, bonuses),
+      max_cp: getEffectiveMaxCp(fighter.level, fighter.int, bonuses),
+      max_mp: getEffectiveMaxMp(fighter.level, fighter.con, bonuses),
     };
   }) };
   const { encounter } = snapshot;

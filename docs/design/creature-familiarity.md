@@ -77,8 +77,14 @@ Bestiary is a character-owned journal containing only earned Species/Family rows
 
 Only a newly crossed rank creates a short structured `familiarity_rank_up` event. A batch trigger appends it to the same committed encounter batch as the victory and marks the award announced atomically. It neither creates another tick nor delays combat. Ordinary kills without a rank crossing produce no Familiarity log line.
 
+## ENG-ATTR-003 WIS learning addendum
+
+The first implementation above contained no WIS scaling. Mik's later ENG-ATTR-003 approval adds learning speed only: `W = max(effective WIS,0)` and multiplier `1 + W/(W+50)`. It has diminishing returns and no hard cap. Exact decimal learning XP is carried as a separate remainder per character and Species/Family row so small WIS investments retain value across victories; visible XP and thresholds remain integers.
+
+The multiplier applies before integer XP settlement, after existing rarity/under-level basis and Family share. Existing progress starts with remainder zero and receives no retroactive bonus. Replay returns the original award/remainder transition. Ranks, unlocks, maximum, breadth, participation, exclusions, Bestiary and hidden exact HP are unchanged.
+
 ## Explicit exclusions and future direction
 
-No WIS scaling, damage/defense/proc bonus, CP change, Class Bond, Player Bond, item change or combat rebalance is included. Real gameplay advantages remain an approved long-term direction whose concrete rules will be decided in the later Attribute Redesign and Itemization/Balancing stages.
+No damage/defense/proc bonus, Class Bond, Player Bond, item change or combat rebalance is included. Real Familiarity combat advantages remain an approved long-term direction whose concrete rules require a later decision. CP changes belong to ENG-ATTR-003's resource model, not this progression system.
 
 Affected canonical sections: **Creatures, targeting and initiation**, **Combat resolution**, **Rewards and unique items**, and **Failure, diagnostics and verification**. Roadmap ID: **ENG-FAMILIARITY-001**. The one-authoritative-world-heartbeat decision and all combat formulas are preserved; this intentionally adds only post-victory persistent knowledge progression.

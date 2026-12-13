@@ -20,7 +20,7 @@
         "meta": {
           "isCrit": true,
           "roll": 17,
-          "total": 36,
+          "total": 33,
           "damageType": "physical",
           "weaponDie": 3
         },
@@ -230,12 +230,12 @@
           "id": "creature",
           "name": "Golden Wolf"
         },
-        "hitQuality": "strong",
-        "amount": 23,
+        "hitQuality": "normal",
+        "amount": 19,
         "meta": {
           "isCrit": false,
           "roll": 3,
-          "total": 22,
+          "total": 19,
           "damageType": "physical",
           "weaponDie": 3,
           "stacksConsumed": 0,
@@ -395,7 +395,7 @@
         "meta": {
           "isCrit": false,
           "roll": 6,
-          "total": 25,
+          "total": 22,
           "damageType": "physical",
           "weaponDie": 3,
           "ambushMultiplier": 2.2
@@ -591,7 +591,7 @@
           200
         ]
       ],
-      "creature_hp": 1776,
+      "creature_hp": 1780,
       "effects": [
         [
           "autoattack",

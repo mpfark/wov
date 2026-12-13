@@ -6,14 +6,14 @@
       "characters": [
         {
           "id": "hero",
-          "hp": 372,
+          "hp": 371,
           "cp": 175,
           "mp": 0,
           "died": false
         },
         {
           "id": "ally",
-          "hp": 418,
+          "hp": 419,
           "cp": 200,
           "mp": 0,
           "died": false
@@ -24,7 +24,7 @@
           "id": "spawn",
           "creature_id": "creature",
           "spawn_seq": 1,
-          "hp": 288,
+          "hp": 290,
           "is_alive": true,
           "damaged": true,
           "hostile_attempt": true,
@@ -89,13 +89,13 @@
             "id": "ally",
             "name": "ally"
           },
-          "amount": 18,
+          "amount": 19,
           "meta": {
             "reserveHp": 4,
-            "requested": 18,
-            "applied": 18,
+            "requested": 19,
+            "applied": 19,
             "wasted": 0,
-            "removedFromCaster": 18
+            "removedFromCaster": 19
           },
           "seq": 0
         },
@@ -111,8 +111,8 @@
             "id": "creature",
             "name": "Golden Wolf"
           },
-          "hitQuality": "strong",
-          "amount": 12,
+          "hitQuality": "normal",
+          "amount": 10,
           "meta": {
             "basicAttack": true,
             "isCrit": false,
@@ -171,14 +171,14 @@
       "characters": [
         {
           "id": "hero",
-          "hp": 368,
+          "hp": 367,
           "cp": 175,
           "mp": 0,
           "died": false
         },
         {
           "id": "ally",
-          "hp": 418,
+          "hp": 419,
           "cp": 200,
           "mp": 0,
           "died": false
@@ -189,7 +189,7 @@
           "id": "spawn",
           "creature_id": "creature",
           "spawn_seq": 1,
-          "hp": 288,
+          "hp": 290,
           "is_alive": true,
           "damaged": true,
           "hostile_attempt": true,
@@ -254,13 +254,13 @@
             "id": "ally",
             "name": "ally"
           },
-          "amount": 18,
+          "amount": 19,
           "meta": {
             "reserveHp": 4,
-            "requested": 18,
-            "applied": 18,
+            "requested": 19,
+            "applied": 19,
             "wasted": 0,
-            "removedFromCaster": 18
+            "removedFromCaster": 19
           },
           "seq": 0
         },
@@ -276,8 +276,8 @@
             "id": "creature",
             "name": "Golden Wolf"
           },
-          "hitQuality": "strong",
-          "amount": 12,
+          "hitQuality": "normal",
+          "amount": 10,
           "meta": {
             "basicAttack": true,
             "isCrit": false,
@@ -336,14 +336,14 @@
       "characters": [
         {
           "id": "hero",
-          "hp": 365,
+          "hp": 364,
           "cp": 175,
           "mp": 0,
           "died": false
         },
         {
           "id": "ally",
-          "hp": 418,
+          "hp": 419,
           "cp": 200,
           "mp": 0,
           "died": false
@@ -419,13 +419,13 @@
             "id": "ally",
             "name": "ally"
           },
-          "amount": 18,
+          "amount": 19,
           "meta": {
             "reserveHp": 4,
-            "requested": 18,
-            "applied": 18,
+            "requested": 19,
+            "applied": 19,
             "wasted": 0,
-            "removedFromCaster": 18
+            "removedFromCaster": 19
           },
           "seq": 0
         },
@@ -501,14 +501,14 @@
       "characters": [
         {
           "id": "hero",
-          "hp": 370,
+          "hp": 369,
           "cp": 175,
           "mp": 0,
           "died": false
         },
         {
           "id": "ally",
-          "hp": 418,
+          "hp": 419,
           "cp": 200,
           "mp": 0,
           "died": false
@@ -584,13 +584,13 @@
             "id": "ally",
             "name": "ally"
           },
-          "amount": 18,
+          "amount": 19,
           "meta": {
             "reserveHp": 4,
-            "requested": 18,
-            "applied": 18,
+            "requested": 19,
+            "applied": 19,
             "wasted": 0,
-            "removedFromCaster": 18
+            "removedFromCaster": 19
           },
           "seq": 0
         },

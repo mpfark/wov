@@ -17,7 +17,7 @@
           "id": "spawn",
           "creature_id": "creature",
           "spawn_seq": 1,
-          "hp": 288,
+          "hp": 290,
           "is_alive": true,
           "damaged": true,
           "hostile_attempt": true,
@@ -33,12 +33,12 @@
           "target_character_id": "hero",
           "source_character_id": "hero",
           "stacks": 1,
-          "magnitude": 14,
+          "magnitude": 15,
           "config": {
             "resolved_by": "combat-tick",
             "once_per_attacker_per_tick": true,
-            "kicker_stat": "con",
-            "magnitude_stat": "wis",
+            "kicker_stat": "str",
+            "magnitude_stat": "str",
             "damage_type": "holy",
             "target_fighter_id": "f-hero",
             "target_entry_seq": 1,
@@ -105,7 +105,7 @@
             "id": "hero",
             "name": "hero"
           },
-          "amount": 14,
+          "amount": 15,
           "meta": {
             "effectKind": "reactive"
           },
@@ -123,8 +123,8 @@
             "id": "creature",
             "name": "Golden Wolf"
           },
-          "hitQuality": "strong",
-          "amount": 12,
+          "hitQuality": "normal",
+          "amount": 10,
           "meta": {
             "basicAttack": true,
             "isCrit": false,
@@ -194,7 +194,7 @@
           "id": "spawn",
           "creature_id": "creature",
           "spawn_seq": 1,
-          "hp": 288,
+          "hp": 290,
           "is_alive": true,
           "damaged": true,
           "hostile_attempt": true,
@@ -210,12 +210,12 @@
           "target_character_id": "hero",
           "source_character_id": "hero",
           "stacks": 1,
-          "magnitude": 14,
+          "magnitude": 15,
           "config": {
             "resolved_by": "combat-tick",
             "once_per_attacker_per_tick": true,
-            "kicker_stat": "con",
-            "magnitude_stat": "wis",
+            "kicker_stat": "str",
+            "magnitude_stat": "str",
             "damage_type": "holy",
             "target_fighter_id": "f-hero",
             "target_entry_seq": 1,
@@ -282,7 +282,7 @@
             "id": "hero",
             "name": "hero"
           },
-          "amount": 14,
+          "amount": 15,
           "meta": {
             "effectKind": "reactive"
           },
@@ -300,8 +300,8 @@
             "id": "creature",
             "name": "Golden Wolf"
           },
-          "hitQuality": "strong",
-          "amount": 12,
+          "hitQuality": "normal",
+          "amount": 10,
           "meta": {
             "basicAttack": true,
             "isCrit": false,
@@ -387,12 +387,12 @@
           "target_character_id": "hero",
           "source_character_id": "hero",
           "stacks": 1,
-          "magnitude": 14,
+          "magnitude": 15,
           "config": {
             "resolved_by": "combat-tick",
             "once_per_attacker_per_tick": true,
-            "kicker_stat": "con",
-            "magnitude_stat": "wis",
+            "kicker_stat": "str",
+            "magnitude_stat": "str",
             "damage_type": "holy",
             "target_fighter_id": "f-hero",
             "target_entry_seq": 1,
@@ -459,7 +459,7 @@
             "id": "hero",
             "name": "hero"
           },
-          "amount": 14,
+          "amount": 15,
           "meta": {
             "effectKind": "reactive"
           },
@@ -564,12 +564,12 @@
           "target_character_id": "hero",
           "source_character_id": "hero",
           "stacks": 1,
-          "magnitude": 14,
+          "magnitude": 15,
           "config": {
             "resolved_by": "combat-tick",
             "once_per_attacker_per_tick": true,
-            "kicker_stat": "con",
-            "magnitude_stat": "wis",
+            "kicker_stat": "str",
+            "magnitude_stat": "str",
             "damage_type": "holy",
             "target_fighter_id": "f-hero",
             "target_entry_seq": 1,
@@ -636,7 +636,7 @@
             "id": "hero",
             "name": "hero"
           },
-          "amount": 14,
+          "amount": 15,
           "meta": {
             "effectKind": "reactive"
           },

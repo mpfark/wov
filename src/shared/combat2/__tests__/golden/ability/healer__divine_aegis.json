@@ -17,7 +17,7 @@
           "id": "spawn",
           "creature_id": "creature",
           "spawn_seq": 1,
-          "hp": 288,
+          "hp": 290,
           "is_alive": true,
           "damaged": true,
           "hostile_attempt": true,
@@ -37,7 +37,7 @@
           "config": {
             "resolved_by": "client-cast",
             "absorb_shield": true,
-            "stat": "wis",
+            "stat": "con",
             "duration_stat": "con",
             "activated_at_tick": 6,
             "expires_after_tick": 25,
@@ -127,8 +127,8 @@
             "id": "creature",
             "name": "Golden Wolf"
           },
-          "hitQuality": "strong",
-          "amount": 12,
+          "hitQuality": "normal",
+          "amount": 10,
           "meta": {
             "basicAttack": true,
             "isCrit": false,
@@ -198,7 +198,7 @@
           "id": "spawn",
           "creature_id": "creature",
           "spawn_seq": 1,
-          "hp": 288,
+          "hp": 290,
           "is_alive": true,
           "damaged": true,
           "hostile_attempt": true,
@@ -218,7 +218,7 @@
           "config": {
             "resolved_by": "client-cast",
             "absorb_shield": true,
-            "stat": "wis",
+            "stat": "con",
             "duration_stat": "con",
             "activated_at_tick": 6,
             "expires_after_tick": 25,
@@ -308,8 +308,8 @@
             "id": "creature",
             "name": "Golden Wolf"
           },
-          "hitQuality": "strong",
-          "amount": 12,
+          "hitQuality": "normal",
+          "amount": 10,
           "meta": {
             "basicAttack": true,
             "isCrit": false,
@@ -399,7 +399,7 @@
           "config": {
             "resolved_by": "client-cast",
             "absorb_shield": true,
-            "stat": "wis",
+            "stat": "con",
             "duration_stat": "con",
             "activated_at_tick": 6,
             "expires_after_tick": 25,
@@ -580,7 +580,7 @@
           "config": {
             "resolved_by": "client-cast",
             "absorb_shield": true,
-            "stat": "wis",
+            "stat": "con",
             "duration_stat": "con",
             "activated_at_tick": 6,
             "expires_after_tick": 25,

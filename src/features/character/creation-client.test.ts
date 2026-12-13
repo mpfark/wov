@@ -11,7 +11,7 @@ describe('C2 creation bridge integration', () => {
     const [name, args] = mock.rpc.mock.calls[0];
     expect(name).toBe('character_create_c2');
     expect(Object.keys(args).sort()).toEqual(['_request','_name','_race','_gender','_target','_reason','_expected_revision'].sort());
-    expect(args).toMatchObject({ _name: 'Eldrin', _target: null, _reason: null, _expected_revision: 'creation-c2-v1' });
+    expect(args).toMatchObject({ _name: 'Eldrin', _target: null, _reason: null, _expected_revision: 'creation-c2-v2' });
     expect(pendingCreation('actor')).not.toBeNull();
     await requestCreation('actor', choices);
     expect(mock.rpc.mock.calls[1]).toEqual(mock.rpc.mock.calls[0]);

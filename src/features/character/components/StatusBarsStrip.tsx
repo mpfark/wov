@@ -221,13 +221,13 @@ export default function StatusBarsStrip({
   const effectiveMaxHp = getEffectiveMaxHp(character.class, character.con, character.level, equipmentBonuses);
   const hpPercent = Math.round((character.hp / effectiveMaxHp) * 100);
   const rawCp = character.cp ?? 100;
-  const maxCp = getEffectiveMaxCp(character.level, character.int, character.wis, equipmentBonuses);
+  const maxCp = getEffectiveMaxCp(character.level, character.int, equipmentBonuses);
   const cpView = getCpDisplay(rawCp, maxCp, reservedCp, stanceReservedCp);
   const cp = cpView.displayedCp;
   const cpPercent = cpView.cpPercent;
   const reservedPercent = cpView.reservedPercent;
   const mp = character.mp ?? 100;
-  const maxMp = getEffectiveMaxMp(character.level, character.dex, equipmentBonuses);
+  const maxMp = getEffectiveMaxMp(character.level, character.con, equipmentBonuses);
   const mpPercent = Math.round((mp / maxMp) * 100);
   useCombat2ResourceCapture(() => ({ ...diagnosticContext, characterId: character.id, nodeId: character.current_node_id,
     layer: 'ui_displayed', source: 'status_bars', player: { hp: character.hp, maxHp: effectiveMaxHp,

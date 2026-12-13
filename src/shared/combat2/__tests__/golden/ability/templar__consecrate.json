@@ -17,7 +17,7 @@
           "id": "spawn",
           "creature_id": "creature",
           "spawn_seq": 1,
-          "hp": 288,
+          "hp": 290,
           "is_alive": true,
           "damaged": true,
           "hostile_attempt": true,
@@ -33,13 +33,13 @@
           "target_character_id": "hero",
           "source_character_id": "hero",
           "stacks": 1,
-          "magnitude": 3,
+          "magnitude": 4,
           "config": {
             "resolved_by": "combat-tick",
             "heals_allies": true,
             "damages_enemies": true,
             "magnitude_reduction": 0.35,
-            "magnitude_stat": "wis",
+            "magnitude_stat": "str",
             "activated_at_tick": 6,
             "expires_after_tick": 10,
             "interval_ticks": 1,
@@ -104,7 +104,7 @@
             "id": "hero",
             "name": "hero"
           },
-          "amount": 3,
+          "amount": 4,
           "meta": {
             "durationMs": 8000,
             "intervalMs": 2000
@@ -123,8 +123,8 @@
             "id": "creature",
             "name": "Golden Wolf"
           },
-          "hitQuality": "strong",
-          "amount": 12,
+          "hitQuality": "normal",
+          "amount": 10,
           "meta": {
             "basicAttack": true,
             "isCrit": false,
@@ -194,7 +194,7 @@
           "id": "spawn",
           "creature_id": "creature",
           "spawn_seq": 1,
-          "hp": 288,
+          "hp": 290,
           "is_alive": true,
           "damaged": true,
           "hostile_attempt": true,
@@ -210,13 +210,13 @@
           "target_character_id": "hero",
           "source_character_id": "hero",
           "stacks": 1,
-          "magnitude": 3,
+          "magnitude": 4,
           "config": {
             "resolved_by": "combat-tick",
             "heals_allies": true,
             "damages_enemies": true,
             "magnitude_reduction": 0.35,
-            "magnitude_stat": "wis",
+            "magnitude_stat": "str",
             "activated_at_tick": 6,
             "expires_after_tick": 10,
             "interval_ticks": 1,
@@ -281,7 +281,7 @@
             "id": "hero",
             "name": "hero"
           },
-          "amount": 3,
+          "amount": 4,
           "meta": {
             "durationMs": 8000,
             "intervalMs": 2000
@@ -300,8 +300,8 @@
             "id": "creature",
             "name": "Golden Wolf"
           },
-          "hitQuality": "strong",
-          "amount": 12,
+          "hitQuality": "normal",
+          "amount": 10,
           "meta": {
             "basicAttack": true,
             "isCrit": false,
@@ -387,13 +387,13 @@
           "target_character_id": "hero",
           "source_character_id": "hero",
           "stacks": 1,
-          "magnitude": 3,
+          "magnitude": 4,
           "config": {
             "resolved_by": "combat-tick",
             "heals_allies": true,
             "damages_enemies": true,
             "magnitude_reduction": 0.35,
-            "magnitude_stat": "wis",
+            "magnitude_stat": "str",
             "activated_at_tick": 6,
             "expires_after_tick": 10,
             "interval_ticks": 1,
@@ -458,7 +458,7 @@
             "id": "hero",
             "name": "hero"
           },
-          "amount": 3,
+          "amount": 4,
           "meta": {
             "durationMs": 8000,
             "intervalMs": 2000
@@ -564,13 +564,13 @@
           "target_character_id": "hero",
           "source_character_id": "hero",
           "stacks": 1,
-          "magnitude": 3,
+          "magnitude": 4,
           "config": {
             "resolved_by": "combat-tick",
             "heals_allies": true,
             "damages_enemies": true,
             "magnitude_reduction": 0.35,
-            "magnitude_stat": "wis",
+            "magnitude_stat": "str",
             "activated_at_tick": 6,
             "expires_after_tick": 10,
             "interval_ticks": 1,
@@ -635,7 +635,7 @@
             "id": "hero",
             "name": "hero"
           },
-          "amount": 3,
+          "amount": 4,
           "meta": {
             "durationMs": 8000,
             "intervalMs": 2000

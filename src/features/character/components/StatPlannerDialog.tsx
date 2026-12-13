@@ -6,11 +6,11 @@ import { Character } from '@/features/character';
 import {
   getMpRegenRate,
   getStatRegen, getCpRegen,
-  getAccuracyBonus, getAccuracyProficiency, getCombatInsightBonus, getDexCritBonus, getWisAntiCrit,
+  getAccuracyBonus, getAccuracyProficiency, getDexCritBonus, getWisAntiCrit,
   getStrDamageFloor, getChaBuyDiscount, getChaSellMultiplier,
   getEffectiveMaxHp, getEffectiveMaxCp, getEffectiveMaxMp, getEffectiveAC,
 } from '@/lib/game-data';
-import { getClassCritRange } from '@/shared/formulas/classes';
+import { getClassCritRange, getClassPrimaryValue } from '@/shared/formulas/classes';
 
 
 
@@ -83,22 +83,21 @@ export function StatPlannerBody({ character, equipmentBonuses, onCommit, onAfter
 
       const maxHp = getEffectiveMaxHp(character.class, stats.con, character.level, equipmentBonuses);
       const ac = getEffectiveAC(character.class, stats.dex, equipmentBonuses, false);
-      const maxCp = getEffectiveMaxCp(character.level, stats.int, stats.wis, equipmentBonuses);
-      const maxMp = getEffectiveMaxMp(character.level, stats.dex, equipmentBonuses);
+      const maxCp = getEffectiveMaxCp(character.level, stats.int, equipmentBonuses);
+      const maxMp = getEffectiveMaxMp(character.level, stats.con, equipmentBonuses);
       const hpRegen = getStatRegen(eCon) + (equipmentBonuses.hp_regen || 0);
       const cpRegen = getCpRegen(eWis);
-      const mpRegen = getMpRegenRate(eDex);
+      const mpRegen = getMpRegenRate(eCon);
 
-      // Autoattacks are weapon-based for every class: DEX drives to-hit,
-      // STR drives damage.
-      const atkMod = getAccuracyBonus(eDex);
-      // INT Combat Insight applies to autoattacks (DEX-primary accuracy).
-      const insightBonus = getCombatInsightBonus('dex', eInt);
-      const totalHit = getAccuracyProficiency(character.level) + atkMod + insightBonus;
+      const primary = getClassPrimaryValue(character.class, {
+        str: eStr, dex: eDex, con: eCon, int: eInt, wis: eWis, cha: eCha,
+      });
+      const atkMod = getAccuracyBonus(primary);
+      const totalHit = getAccuracyProficiency(character.level) + atkMod;
       const dexCrit = getDexCritBonus(eDex);
       const critRange = getClassCritRange(character.class) - dexCrit;
       const wisAntiCrit = getWisAntiCrit(eWis);
-      const strFloor = getStrDamageFloor(eStr);
+      const strFloor = getStrDamageFloor(primary);
       const buyDisc = getChaBuyDiscount(eCha);
       const sellMult = getChaSellMultiplier(eCha);
 

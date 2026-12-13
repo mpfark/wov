@@ -12,20 +12,20 @@
 import {
   getAccuracyBonus,
   getAccuracyProficiency,
-  getCombatInsightBonus,
   getWeaponAffinityBonus,
   getWeaponDieForItem,
 } from '@/shared/formulas';
 
 export interface PredictionContext {
   classKey: string;
-  /** Effective DEX (drives autoattack to-hit roll). */
+  /** Effective class-primary attribute (accuracy and damage). */
   attackerStat: number;
   /** Character level (drives the accuracy proficiency term). */
   level: number;
-  int: number;
-  /** Effective STR (drives autoattack damage). */
-  str: number;
+  /** @deprecated No universal INT accuracy rider remains. */
+  int?: number;
+  /** @deprecated Use attackerStat for class-primary damage. */
+  str?: number;
   creatureAC: number;
   sunderReduction?: number;
   weaponTag?: string | null;
@@ -45,17 +45,15 @@ export interface PredictionResult {
 /**
  * Estimate average damage conservatively (weapon-die based).
  *
- *   To-hit:  d20 + proficiency(level) + DEX accuracy bonus + INT Combat Insight
- *            + weapon affinity
- *   Damage:  avg(1d{die}) + STR / 2 (× affinity)
+ *   To-hit:  d20 + proficiency(level) + class-primary accuracy + weapon affinity
+ *   Damage:  avg(1d{die}) + class-primary / 2 (× affinity)
  *
  * Returns { shouldPredict: false } if hit chance is too uncertain.
  */
 export function predictConservativeDamage(ctx: PredictionContext): PredictionResult {
-  const accuracyBonus = getAccuracyBonus(ctx.attackerStat); // DEX
-  const insightBonus = getCombatInsightBonus('dex', ctx.int); // INT Combat Insight
+  const accuracyBonus = getAccuracyBonus(ctx.attackerStat);
   const proficiency = getAccuracyProficiency(ctx.level);
-  const strDmgMod = ctx.str / 2;
+  const primaryDamage = ctx.attackerStat / 2;
   const affinity = getWeaponAffinityBonus(ctx.classKey, ctx.weaponTag);
   const effectiveAC = Math.max(ctx.creatureAC - (ctx.sunderReduction || 0), 0);
   const hands: 1 | 2 = ctx.weaponHands === 2 ? 2 : 1;
@@ -63,7 +61,7 @@ export function predictConservativeDamage(ctx: PredictionContext): PredictionRes
 
   // Estimate hit chance: roll + proficiency + accuracy + affinity >= effectiveAC
   const threshold = Math.max(
-    effectiveAC - proficiency - accuracyBonus - insightBonus - affinity.hitBonus,
+    effectiveAC - proficiency - accuracyBonus - affinity.hitBonus,
     1,
   );
   const hitChance = Math.min((21 - threshold) / 20, 1);
@@ -74,7 +72,7 @@ export function predictConservativeDamage(ctx: PredictionContext): PredictionRes
 
   // Average roll on 1d{die} is (1 + die) / 2
   const avgRoll = Math.floor((1 + die) / 2);
-  const rawDmg = Math.max(avgRoll + strDmgMod, 1);
+  const rawDmg = Math.max(avgRoll + primaryDamage, 1);
   const finalDmg = Math.max(Math.floor(rawDmg * affinity.damageMult), 1);
 
   return { predictedDamage: finalDmg, shouldPredict: true };

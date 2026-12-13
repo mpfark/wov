@@ -1,15 +1,6 @@
 /**
- * statContributions.ts — Single source of truth for what each attribute does.
- *
- * Every stat's tooltip is derived from the actual formula functions, so the UI
- * cannot drift from gameplay numbers. If a formula stops contributing what we
- * expect (e.g. CON no longer gives HP regen), the dev-only assertion below
- * fires a console.error in development.
- *
- * To add or remove a stat contribution:
- *   1. Update the corresponding formula in `src/shared/formulas/`.
- *   2. Update the matching entry here.
- *   3. The probe at the bottom verifies the formula still behaves as advertised.
+ * statContributions.ts — player-facing effects of the six raw attributes.
+ * ENG-ATTR-003 keeps class-specific offense separate from universal functions.
  */
 
 import {
@@ -18,25 +9,21 @@ import {
   getMpRegenRate,
   getMaxCp,
   getMaxMp,
-  getStrDamageFloor,
   getDexCritBonus,
-  getAccuracyBonus,
   getChaBuyDiscount,
   getChaSellMultiplier,
-  getIntHitBonus,
+  getCarryCapacity,
+  calculateAC,
+  getWisLearningMultiplier,
 } from '@/lib/game-data';
-import { getWisAntiCrit } from '@/shared/formulas/combat';
 
 export type StatKey = 'str' | 'dex' | 'con' | 'int' | 'wis' | 'cha';
 
-/** A single derived effect of a stat (e.g. "HP regen", "CP pool"). */
 interface StatEffect {
   label: string;
-  /** Live value at the player's effective stat — formatted for display. */
   value: (effective: number, level: number) => string;
 }
 
-// ── Display helpers (match conventions used in derived stat rows) ─
 const dash = '–';
 const fmtPlus = (n: number) => (n > 0 ? `+${n}` : dash);
 const fmtPct = (n: number) => (n > 0 ? `${Math.round(n * 100)}%` : dash);
@@ -46,60 +33,53 @@ const fmtCritRange = (bonus: number) => {
   return bonus > 0 ? `${lo}–20` : '20';
 };
 
-/** What each attribute contributes, derived from formulas (not hand-typed). */
 export const STAT_CONTRIBUTIONS: Record<StatKey, {
   full: string;
-  short: string; // one-line static blurb for the description row
+  short: string;
   effects: StatEffect[];
 }> = {
   str: {
     full: 'Strength',
-    short: 'Melee attack, carry capacity, minimum damage floor',
+    short: 'Warrior and Templar attacks, carrying capacity',
     effects: [
-      { label: 'Min Damage', value: e => fmtPlus(getStrDamageFloor(e)) },
+      { label: 'Carry Capacity', value: e => `${getCarryCapacity(e)}` },
     ],
   },
   dex: {
     full: 'Dexterity',
-    short: 'Ranged attack, AC bonus, Stamina pool & regen, crit chance',
+    short: 'Ranger and Assassin attacks, Armor Class, critical hit chance',
     effects: [
-      { label: 'Max Stamina', value: (e, lvl) => `${getMaxMp(lvl, e)}` },
-      { label: 'Stamina Regen', value: e => fmtRegen(getMpRegenRate(e)) },
+      { label: 'AC contribution', value: e => fmtPlus(calculateAC('classless', e) - calculateAC('classless', 0)) },
       { label: 'Crit Range', value: e => fmtCritRange(getDexCritBonus(e)) },
     ],
   },
   con: {
     full: 'Constitution',
-    short: 'Hit points and HP regeneration',
+    short: 'HP and regeneration, Movement Points, defensive abilities',
     effects: [
       { label: 'HP Regen', value: e => fmtRegen(getStatRegen(e)) },
+      { label: 'Max Stamina', value: (e, lvl) => `${getMaxMp(lvl, e)}` },
+      { label: 'Stamina Regen', value: e => fmtRegen(getMpRegenRate(e)) },
     ],
   },
   int: {
     full: 'Intelligence',
-    short: 'Concentration pool, arcane accuracy, Combat Insight',
+    short: 'Wizard, Healer and Bard scaling, Concentration pool',
     effects: [
-      { label: 'Max CP contribution', value: (e, lvl) => `${getMaxCp(lvl, e, 10) - getMaxCp(lvl, 10, 10)}` },
-      // Combat Insight: INT's secondary to-hit bonus on every attack whose
-      // accuracy attribute is not INT (INT-based abilities count INT once).
-      { label: 'Combat Insight', value: e => fmtPlus(getIntHitBonus(e)) },
-      // INT is the accuracy attribute of arcane abilities only; each ability
-      // names its own accuracy attribute.
-      { label: 'Arcane Accuracy', value: e => fmtPlus(getAccuracyBonus(e)) },
+      { label: 'Max CP contribution', value: (e, lvl) => `${getMaxCp(lvl, e) - getMaxCp(lvl, 10)}` },
     ],
   },
   wis: {
     full: 'Wisdom',
-    short: 'Perception, CP pool and regeneration, reduces incoming crit chance',
+    short: 'CP regeneration and Creature Familiarity learning speed',
     effects: [
       { label: 'CP Regen', value: e => fmtRegen(getCpRegen(e)) },
-      { label: 'Max CP contribution', value: (e, lvl) => `${getMaxCp(lvl, 10, e) - getMaxCp(lvl, 10, 10)}` },
-      { label: 'Crit Resistance', value: e => fmtPct(getWisAntiCrit(e)) },
+      { label: 'Learning bonus', value: e => fmtPct(getWisLearningMultiplier(e) - 1) },
     ],
   },
   cha: {
     full: 'Charisma',
-    short: 'Persuasion, bardic abilities, vendor prices & humanoid gold',
+    short: 'Vendor prices and humanoid gold; future relationships',
     effects: [
       { label: 'Buy Discount', value: e => {
         const v = getChaBuyDiscount(e);
@@ -113,24 +93,19 @@ export const STAT_CONTRIBUTIONS: Record<StatKey, {
   },
 };
 
-// ── Dev-only drift guard ────────────────────────────────────────
-// Probes each formula at a known input to confirm it still behaves as a
-// "contribution" (non-negative number / non-empty string). If a formula is
-// renamed, removed, or made to return something unexpected, this fires once
-// at module load in development so the mismatch is caught immediately.
+// Development-only drift guard for the displayed universal contributions.
 if (import.meta.env.DEV) {
   try {
     const probes: Array<[string, () => number]> = [
+      ['STR → carry capacity', () => getCarryCapacity(20)],
       ['CON → HP regen', () => getStatRegen(20)],
+      ['CON → MP regen', () => getMpRegenRate(20)],
+      ['CON → Max MP', () => getMaxMp(10, 20)],
+      ['INT → Max CP', () => getMaxCp(10, 20)],
       ['WIS → CP regen', () => getCpRegen(20)],
-      ['DEX → MP regen', () => getMpRegenRate(20)],
-      ['INT+WIS → Max CP', () => getMaxCp(10, 20, 20)],
-      ['DEX → Max MP', () => getMaxMp(10, 20)],
-      ['STR → Damage floor', () => getStrDamageFloor(20)],
+      ['WIS → learning', () => getWisLearningMultiplier(20)],
+      ['DEX → AC', () => calculateAC('classless', 20)],
       ['DEX → Crit bonus', () => getDexCritBonus(20)],
-      ['INT → Accuracy bonus', () => getAccuracyBonus(20)],
-      ['INT → Combat Insight', () => getIntHitBonus(20)],
-      ['WIS → Anti-crit', () => getWisAntiCrit(20)],
       ['CHA → Buy discount', () => getChaBuyDiscount(20)],
       ['CHA → Sell mult', () => getChaSellMultiplier(20)],
     ];
@@ -138,10 +113,7 @@ if (import.meta.env.DEV) {
       const v = fn();
       if (typeof v !== 'number' || Number.isNaN(v) || v < 0) {
         // eslint-disable-next-line no-console
-        console.error(
-          `[statContributions] Drift detected: "${name}" returned ${v}. ` +
-          `Update src/features/character/utils/statContributions.ts to match the new formula.`,
-        );
+        console.error(`[statContributions] Drift detected: "${name}" returned ${v}.`);
       }
     }
   } catch (err) {

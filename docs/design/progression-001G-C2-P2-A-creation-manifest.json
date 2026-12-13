@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "versions": {
-    "creation": "creation-c2-v1",
+    "creation": "creation-c2-v2",
     "race": "race-c2-v1",
     "class": "class-c2-v1",
-    "formula": "formula-c2-v1"
+    "formula": "formula-c2-v2"
   },
   "creation": {
     "baseAttributes": {
@@ -99,17 +99,18 @@
     "isSelectable": false
   },
   "formula": {
-    "modifierOffset": 10,
-    "modifierDivisor": 2,
-    "hpConMultiplier": 2,
+    "rawAttributes": true,
+    "hpConMultiplier": 1,
     "hpMin": 1,
     "hpCap": 10000,
-    "cpBase": 30,
-    "cpMentalMultiplier": 3,
+    "cpBase": 40,
+    "cpLevelMultiplier": 4,
+    "cpIntMultiplier": 1,
     "cpMin": 0,
     "cpCap": 5000,
     "mpBase": 100,
-    "mpDexMultiplier": 10,
+    "mpConMultiplier": 5,
+    "mpLevelMultiplier": 2,
     "mpMin": 0,
     "mpCap": 5000
   }
