@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-13T23:48:34Z",
+  "updated_at": "2026-12-13T23:55:33Z",
   "based_on_source_sha": "10579c09d89f4a16f1cf50643a613698da107a75",
   "status_vocabulary": [
     "authored",
@@ -3666,6 +3666,17 @@
     "evidence": "SQL0050–0052 installed/verified; matching workers deployed. Seven transition respecs committed/replayed; Latencyprobe self_reward_denied needs another authorized administrator, never bypass. Four live rounds1751–1754 at1.795–2.182s intervals and player-facing respawn verified. World restored asleep/maintenance/no combat scheduler. Smooth combat display/multiplayer/high-level/class-ability/WIS victory/optional respec-use remain unverified; one backward-cutoff departure refusal and transient location presentation need targeted follow-up. Mik manually publishes compatible frontend."
   },
   "volatile_runtime_observations": [
+    {
+      "identity": "single-polished-combat-reward-line-source-2026-12-13",
+      "status": "ready_for_manual_publish",
+      "sha": "10579c09d89f4a16f1cf50643a613698da107a75",
+      "timestamp": "2026-12-13T23:55:33Z",
+      "evidence_type": "repository",
+      "reporting_actor": "Lovable; Mik presentation request",
+      "directly_verified": true,
+      "artifact": "src/features/combat2/presentation.ts; src/features/combat/events/presentation.ts; src/features/combat/components/EventLogLine.tsx",
+      "evidence": "Presentation-only ENG-MODERNIZE-003/005 follow-up; reward values, isKiller authority, resolver, SQL and heartbeat unchanged. Matching own xp_reward/gold_reward batch rows and rewardClaims collapse by structured actor/target/amount into one combat_reward line: You gain25XP and8gold. No killing-blow wording; unmatched and other-recipient lines remain. Notable rewards use existing gold family plus accessible Sparkles Reward marker; routine reward presentation unchanged.91 focused tests pass with one unrelated pre-existing static creatureHpOverrides expectation excluded; TypeScript and no-emoji guard pass. Real Vite/React browser fixture produced modelEvents1/renderedLines1, exact25XP+8gold text, gold rgb(224,182,82), gold border, Reward label and no page errors. No live combat, database, worker or world-control action; Mik manually publishes frontend."
+    },
     {
       "identity": "fresh-session-event-combat-log-source-2026-12-13",
       "status": "ready_for_manual_publish",

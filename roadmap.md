@@ -1,5 +1,9 @@
 # Roadmap — WoV Classic Modernization
 
+## One polished creature reward line — Mik 2026-12-13
+- [x] Combine own committed XP/gold events and the matching reward claim into one line; remove killing-blow wording without changing payouts or other recipients' lines.
+- [x] Give the combined line a restrained gold reward treatment; 91 focused tests, typecheck and real-component browser rendering pass. Frontend only; no live combat or engine rule changes.
+
 ## Fresh event/combat log on each game visit — Mik 2026-12-13
 - [x] Start each mounted game visit at the latest committed combat round; do not restore earlier combat rounds or reward lines.
 - [x] Keep newly arriving events for the current visit only, with reload/browser close/crash discarding the in-memory log; 89 focused tests and typecheck pass, and authenticated entry shows a fresh log. No gameplay or server-delivery rule changes; active-fight reload remains live-unverified.

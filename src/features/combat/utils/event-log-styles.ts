@@ -378,6 +378,7 @@ export type EventLogMarker =
   | 'kill'
   | 'level_up'
   | 'loot_rare'
+  | 'reward'
   | 'quest'
   | 'telegraph'
   | 'error';

@@ -232,6 +232,31 @@ describe('Combat2 authoritative presentation model', () => {
     expect(model.character).toMatchObject({ level: 3, xp: 120, gold: 45 });
   });
 
+  it('combines own XP, gold and claim into one notable reward line without killing-blow credit', () => {
+    const state = delivery();
+    state.batches[0].events = [
+      { seq: 1, kind: 'xp_reward', actor: self, target: wolf, amount: 25 },
+      { seq: 2, kind: 'gold_reward', actor: self, target: wolf, amount: 8 },
+      { seq: 3, kind: 'xp_reward', actor: { ...self, id: 'other-character', name: 'Other' }, target: wolf, amount: 25 },
+    ];
+    state.snapshot!.rewardClaims = [{
+      creatureId: CREATURE, spawnSeq: 4, xpAwarded: 25, goldAwarded: 8,
+      isKiller: true, createdAt: '2026-09-01T00:00:02Z',
+    }];
+    const model = buildCombat2Presentation(state);
+    const ownReward = model.events.find(event => event.effectType === 'combat_reward');
+    expect(ownReward).toMatchObject({
+      type: 'reward', message: 'You gain 25 XP and 8 gold.', severity: 'notable',
+    });
+    expect(ownReward!.message).not.toContain('Killing blow');
+    expect(model.events.filter(event => event.type === 'reward')).toHaveLength(2);
+    expect(model.events.some(event => event.message === 'Other gains 25 experience.')).toBe(true);
+    const html = renderToStaticMarkup(createElement(EventLogLine, { event: ownReward! }));
+    expect(html).toContain('log-edge-notable');
+    expect(html).toContain('aria-label="Reward"');
+    expect(html).toContain('You gain 25 XP and 8 gold.');
+  });
+
   it('keeps prior reward claims as state without restoring their lines into a fresh visit log', () => {
     const state = delivery(0);
     state.lastAppliedTick = 8;
@@ -256,7 +281,7 @@ describe('Combat2 authoritative presentation model', () => {
     ];
     const model = buildCombat2Presentation(state);
     expect(new Set(model.rewardClaims.map((claim) => claim.id)).size).toBe(2);
-    expect(model.events.find((event) => event.id === `combat2-reward:${model.rewardClaims[0].id}`)?.message).toContain('Killing blow');
+    expect(model.events.find((event) => event.id === `combat2-reward:${model.rewardClaims[0].id}`)?.message).toBe('You gain 25 XP and 8 gold.');
     const malformed = delivery();
     malformed.snapshot!.rewardClaims = [{ creatureId: CREATURE, spawnSeq: 4, xpAwarded: '25' }];
     expect(() => buildCombat2Presentation(malformed)).toThrow(Combat2PresentationError);

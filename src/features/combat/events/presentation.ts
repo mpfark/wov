@@ -63,7 +63,7 @@ const TYPE_SPEC: Record<LogEventType, TypeSpec> = {
   loot: { family: 'notable', severity: 'notable', marker: 'loot_rare' },
   quest: { family: 'notable', severity: 'notable', marker: 'quest' },
   error: { family: 'notable', severity: 'notable', marker: 'error' },
-  reward: { family: 'ambient', severity: 'routine' },
+  reward: { family: 'ambient', severity: 'routine', marker: 'reward' },
   movement: { family: 'ambient', severity: 'routine' },
   system: { family: 'ambient', severity: 'routine' },
   unknown: { family: 'ambient', severity: 'routine' },
@@ -82,6 +82,7 @@ export function familyForEvent(event: GameLogEvent): EventLogFamily {
   if (spec.family === 'byAbilitySource') {
     return event.source?.kind === 'player' ? 'ability' : 'threat';
   }
+  if (event.type === 'reward' && event.severity === 'notable') return 'notable';
   if (spec.family !== 'bySource') return spec.family;
   return event.source?.kind === 'player' ? 'action' : 'threat';
 }

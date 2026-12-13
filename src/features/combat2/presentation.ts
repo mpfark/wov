@@ -316,6 +316,12 @@ function presentEvents(batches: readonly Combat2TickBatch[], characterId: string
           && event.hitQuality !== 'miss' && !['missed', 'critical_miss'].includes(event.outcomeReason ?? '')
           ? { amount: event.amount } : {}),
         ...(typeof event.abilityKey === 'string' ? { abilityKey: event.abilityKey } : {}),
+        ...((event.kind === 'xp_reward' || event.kind === 'gold_reward')
+          && typeof event.amount === 'number' && event.amount > 0 ? {
+            amount: event.amount,
+            amountKind: event.kind === 'xp_reward' ? 'xp' as const : 'gold' as const,
+            effectType: event.kind,
+          } : {}),
         ...(type === 'unknown' ? { severity: 'notable' as const } : {}),
       });
     });
@@ -352,15 +358,41 @@ function parseRewardClaims(
   return [...claims.values()];
 }
 
-function presentRewardClaims(claims: readonly Combat2PresentationRewardClaim[]): GameLogEvent[] {
-  return claims.map((claim) => ({
-    v: 1,
-    id: `combat2-reward:${claim.id}`,
-    ts: Date.parse(claim.createdAt),
-    type: 'reward',
-    message: `${claim.isKiller ? 'Killing blow; ' : ''}combat reward: ${claim.xpAwarded} XP and ${claim.goldAwarded} gold.`,
-    source: { kind: 'world' },
-  }));
+function presentCombatRewards(
+  batchEvents: readonly GameLogEvent[],
+  claims: readonly Combat2PresentationRewardClaim[],
+  characterId: string,
+): GameLogEvent[] {
+  // The batch and the reward-claim snapshot describe the same payout. Match
+  // structured identities/amounts and suppress only our own duplicate rows.
+  const consumed = new Set<string>();
+  for (const claim of claims) {
+    for (const [kind, amount] of [['xp_reward', claim.xpAwarded], ['gold_reward', claim.goldAwarded]] as const) {
+      if (amount <= 0) continue;
+      const duplicate = batchEvents.find(event => !consumed.has(event.id)
+        && event.effectType === kind && event.amount === amount
+        && event.source?.kind === 'player' && event.source.id === characterId
+        && event.target?.kind === 'creature' && event.target.id === claim.creatureId);
+      if (duplicate) consumed.add(duplicate.id);
+    }
+  }
+  const claimEvents = claims.map((claim): GameLogEvent => {
+    const rewards = [
+      claim.xpAwarded > 0 ? `${claim.xpAwarded} XP` : null,
+      claim.goldAwarded > 0 ? `${claim.goldAwarded} gold` : null,
+    ].filter((value): value is string => value !== null);
+    return {
+      v: 1,
+      id: `combat2-reward:${claim.id}`,
+      ts: Date.parse(claim.createdAt),
+      type: 'reward',
+      message: rewards.length > 0 ? `You gain ${rewards.join(' and ')}.` : 'You receive a combat reward.',
+      source: { kind: 'world' },
+      effectType: 'combat_reward',
+      severity: 'notable',
+    };
+  });
+  return [...batchEvents.filter(event => !consumed.has(event.id)), ...claimEvents];
 }
 
 export function buildCombat2Presentation(delivery: Combat2DeliverySessionState, classKey?: string): Combat2PresentationModel {
@@ -499,7 +531,7 @@ export function buildCombat2Presentation(delivery: Combat2DeliverySessionState, 
     telegraphs,
     telegraphsByCreatureLife,
     rewardClaims,
-    events: [...presentEvents(ordered, characterId, classKey), ...presentRewardClaims(visitRewardClaims)],
+    events: presentCombatRewards(presentEvents(ordered, characterId, classKey), visitRewardClaims, characterId),
     lastAppliedTick: delivery.lastAppliedTick,
   };
 }
