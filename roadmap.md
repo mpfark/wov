@@ -1,5 +1,9 @@
 # Roadmap — WoV Classic Modernization
 
+## Creature condition text at name size — Mik 2026-12-13
+- [x] Show the creature health description at the same font size as the creature name; no other roster, targeting or engine rule changes.
+- [x] 11 focused roster tests pass, including a real-component assertion that condition text and name share the same size. Frontend only; Mik manually publishes frontend.
+
 ## One polished creature reward line — Mik 2026-12-13
 - [x] Combine own committed XP/gold events and the matching reward claim into one line; remove killing-blow wording without changing payouts or other recipients' lines.
 - [x] Give the combined line a restrained gold reward treatment; 91 focused tests, typecheck and real-component browser rendering pass. Frontend only; no live combat or engine rule changes.

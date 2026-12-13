@@ -60,7 +60,7 @@ export function EngineCreatureRoster(props: Props) {
             <Combat2EffectPills effects={(props.effects?.[creature.id] ?? []).filter(effect => effect.kind !== 'autoattack')} />
           </span>
           {telegraph && <Combat2TelegraphIndicator telegraph={telegraph} encounterTick={props.encounterTick} />}
-          <span aria-label={`${creature.name} HP`} className={`shrink-0 text-[10px] ${hpReady ? condition.tone : 'text-muted-foreground'}`}>
+          <span aria-label={`${creature.name} HP`} className={`shrink-0 text-xs ${hpReady ? condition.tone : 'text-muted-foreground'}`}>
             {hpReady ? condition.label : <span role="status" aria-label={`Loading HP for ${creature.name}`}>Sizing up…</span>}
           </span>
           {shouldShowAttackControl({ authoritative: true, living, engaged, pending, legacyAvailable: false }) &&

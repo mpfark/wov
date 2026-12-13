@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-13T23:55:33Z",
+  "updated_at": "2026-12-13T23:58:41Z",
   "based_on_source_sha": "10579c09d89f4a16f1cf50643a613698da107a75",
   "status_vocabulary": [
     "authored",
@@ -4182,6 +4182,17 @@
       "directly_verified": false,
       "artifact": "docs/operations/gameplay-evening-test-checklist.md",
       "evidence": "Owner reports ordinary teleport works live and0029 was installed successfully; installed migration evidence already exists above. This is recording time, not recovered gameplay time. Exact frontend revision,resource deltas,replay/refusal/concurrency and personal waymarks are not established by this report. No fresh hosted inspection or teleport correction performed."
+    },
+    {
+      "identity": "creature-condition-text-name-size-source-2026-12-13",
+      "status": "ready_for_manual_publish",
+      "sha": "10579c09d89f4a16f1cf50643a613698da107a75",
+      "timestamp": "2026-12-13T23:58:41Z",
+      "evidence_type": "repository",
+      "reporting_actor": "Lovable; Mik presentation request",
+      "directly_verified": true,
+      "artifact": "src/features/combat2/ui/EngineCreatureRoster.tsx; src/features/combat2/ui/engine-screens.test.tsx",
+      "evidence": "Presentation-only roster change; the creature health description span moves from text-[10px] to text-xs, matching the creature name span. Condition thresholds, tones, level prefix, targeting, attack/inspect controls, roster authority, SQL, workers and world controls unchanged. 11 focused roster tests pass, including a real-component assertion that condition text and name both carry text-xs and the condition no longer carries text-[10px]. No live combat or hosted action performed; Mik manually publishes frontend."
     }
   ],
   "product_backlog": [

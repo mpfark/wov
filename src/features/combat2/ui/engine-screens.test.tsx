@@ -63,6 +63,14 @@ describe('engine creature commands', () => {
     expect(commands.onSelectTarget).not.toHaveBeenCalled();
     expect(screen.queryByRole('button', { name: 'Attack' })).toBeNull();
   });
+  it('shows the condition text at the same size as the creature name', () => {
+    roster();
+    const name = screen.getByText('Wolf');
+    const condition = screen.getByLabelText('Wolf HP');
+    expect(name).toHaveClass('text-xs');
+    expect(condition).toHaveClass('text-xs');
+    expect(condition).not.toHaveClass('text-[10px]');
+  });
 });
 const option = (id: string, levelRequired = 1): LoadoutOption => ({ abilityId: id, abilityKey: id, damageType: 'fire', isDefault: id === 'fireball',
   calc: { abilityKey: id, mechanicKey: 'spell_attack', amountCalc: null, durationCalc: null, intervalMs: null, effectConfig: {}, mechanicCalcs: {} },
