@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-13T11:46:30Z",
+  "updated_at": "2026-12-13T14:12:34Z",
   "based_on_source_sha": "10588d494e8e75de556d4ab7211a76443396086a",
   "status_vocabulary": [
     "authored",
@@ -986,15 +986,15 @@
   },
   "combat2_operational_work": [
     {
-      "identity": "ENG-ATTR-003 \u2014 stage 3 formula proposal",
+      "identity": "ENG-ATTR-003 \u2014 approved implementation preparation",
       "status": "authored",
-      "sha": null,
-      "timestamp": "2026-12-13T11:46:30Z",
+      "sha": "f3be160494b51e334dd10ea5b6b1f9aca3ad3748",
+      "timestamp": "2026-12-13T14:12:34Z",
       "evidence_type": "repository",
-      "reporting_actor": "Lovable; Mik authorized formula/dependency preparation only",
+      "reporting_actor": "Lovable; Mik approved revised rules and one voluntary respec per existing character",
       "directly_verified": true,
-      "artifact": "docs/design/attribute-redesign-stage-3-proposal.md; .lovable/reviews/attribute-redesign-review.md",
-      "evidence": "Documentation-only before/after proposal after read-only code/catalog and affected Cloud definition review. Covers36 composed class-ability references,5 statuses, class-primary/CON, CP/regen, WIS learning, growth provenance and resource writers. Current ENG-ATTR-002 rules unchanged. Proposed numeric values, historical growth cutover and gameplay implementation await Mik review. No SQL, type generation, Edge deployment, frontend activation/publication or gameplay calls. Natural Familiarity rank-up/multiplayer remain unverified."
+      "artifact": "docs/design/attribute-redesign-stage-3-proposal.md; docs/operations/attribute-redesign-stage-3-handoff.md",
+      "evidence": "Canonical class/resource/combat rules,36 composed assignments, mirrored worker source, creation revision2, manual and guarded cutover/respec artifacts prepared. 851 focused tests, final187 affected character/catalog/mirror tests and9 local native tests pass; platform build OK; signed-in manual CP formula verified. Broader UI sweep598 passed/5 existing unrelated failures; no broad test cleanup. CP balance and WIS carried fractions documented. No Cloud mutation/types generation/Edge deployment/manual publication or live gameplay acceptance. Cutover and deployment await separate Mik approval; respec campaign uses unchanged provenance-safe D4 authority with pending safe retries, never automatic attribute redistribution."
     },
     {
       "identity": "whole-row-creature-targeting",
@@ -3589,15 +3589,15 @@
     }
   ],
   "next_approved_task": {
-    "identity": "Review Attribute Redesign stage 3 formula proposal",
+    "identity": "ENG-ATTR-003 \u2014 scoped cutover and deployment approval",
     "status": "blocked",
-    "sha": null,
-    "timestamp": "2026-12-13T11:46:30Z",
+    "sha": "f3be160494b51e334dd10ea5b6b1f9aca3ad3748",
+    "timestamp": "2026-12-13T14:12:34Z",
     "evidence_type": "repository",
-    "reporting_actor": "Lovable; Mik approved preparation on 2026-12-13",
+    "reporting_actor": "Lovable; awaiting Mik separate Cloud/install/deployment approval",
     "directly_verified": true,
-    "artifact": "docs/design/attribute-redesign-stage-3-proposal.md; .lovable/reviews/attribute-redesign-review.md",
-    "evidence": "Before/after proposal prepared. Waiting for Mik to approve or revise class-primary/CON formulas, CP, WIS earning values and growth transition scope. Approval of preparation is not implementation, migration or deployment approval. All existing gameplay and prior installation/publication states preserved."
+    "artifact": "docs/operations/attribute-redesign-stage-3-handoff.md",
+    "evidence": "Local implementation/preparation and affected checks complete. Reviewed SQL artifacts and hashes are in the handoff. No installation or deployment is authorized yet. Required order: fresh narrow read-only evidence, approved quiet-window SQL cutover and verification, separately approved respec cohort/award and matching workers, compatible frontend and Mik manual publication, bounded gameplay acceptance. Bonds, itemization and Familiarity combat bonuses remain deferred."
   },
   "volatile_runtime_observations": [
     {
