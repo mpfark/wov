@@ -2,14 +2,14 @@
 
 ## Creature HP clock correction — ENG-ATTR-003 continuation, Mik 2026-12-14
 - [x] Prepare an exact guarded forward artifact for accounting, maintenance and V3 Admin; sample time after coverage locks, reuse Admin settlement time for resets, retain finite/backward-cutoff guards and all installed privileges. Fourteen disposable PostgreSQL tests pass, including three observed blocking sessions and atomic rollback.
-- [ ] Mik approved this exact artifact at09:13UTC; install once, then verify unchanged data/ACLs/history prefix and exact replacement hashes. No Edge/frontend change is required.
-- [ ] Verify ordinary player departure and active-fight reload after installation, then restore the quiet world. No multiplayer pass is claimed or required for this stabilization closure: Mik accepts it untested on 2026-12-14. Suitable class/high-level/gear tests and the other-admin respec remain separate limitations.
+- [x] Mik approved this exact artifact at09:13UTC; installed0053 once, verified exact source/generated/ledger hashes, unchanged six data fingerprints/ACLs/prior53-row history prefix and correct three bodies.147 focused source tests pass. No Edge/frontend change is required.
+- [x] Two corrected player checks pass: active Wolf departure, active-fight reload with fresh visit log/new round and departure, living return to start. Restored asleep/maintenance/three original daily jobs/zero claims;228 source plus14 native tests pass. Multiplayer is accepted untested, not claimed verified. Suitable class/high-level/gear checks and the other-admin respec remain owner-dependent limitations, separate from this completed correction.
 
 ## ENG-ATTR-003 bounded live acceptance — Mik 2026-12-14
 - [x] Verify ordinary movement and active Wolf departure through the player screen; correct premature-wake/tablet-pad assumptions in the test, not game logic. Different authored nodes share the Hearthvale Square name, while descriptions/connections update correctly.
 - [x] Natural Rat victory yields one “You killed Rat and gained 9 XP.” line; completed-fight reload/reentry stays fresh. Verify the exact WIS9 award and carried fractions. Return character to start and restore asleep/maintenance/original three daily jobs/zero live claims.
 - [x] 211 selected source regressions and three isolated PostgreSQL clock tests pass; record evidence in docs/operations/attribute-redesign-live-acceptance-2026-12-14.md. The older-transaction/newer-commit backward-cutoff failure is locally reproduced with actual helpers; guard retained, no speculative Cloud repair.
-- [ ] Forward clock correction remains subject to exact artifact review/approval across accounting, maintenance and admin callers; the historical live competing transaction is unknown. Active-fight reload remains unverified. Full multiplayer/high-level/class-ability/rank-up acceptance and live equipment feedback need suitable independently controlled characters/gear; self-respec needs another authorized administrator. Mik retains manual frontend publication.
+- [x] Approved forward clock correction installed0053 across accounting, maintenance and V3 Admin;14 native tests and two corrected player checks pass, including active-fight reload. Historical live competitor remains unknown. Mik publicationfe8510a4 confirmed09:08:18UTC; no further publication needed for SQL-only correction. Multiplayer is accepted untested; class/high-level/rank-up/live gear and other-admin self-respec remain separately recorded limitations.
 
 
 ## Creature death and reward line — Mik 2026-12-14

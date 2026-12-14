@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-14T09:13:32.116891Z",
-  "based_on_source_sha": "fe8510a4bc31e45f91571122cb380aa7bd8fd472",
+  "updated_at": "2026-12-14T09:23:34.752636Z",
+  "based_on_source_sha": "237cfbfd6055056cc53d09079a01f2130234581b",
   "status_vocabulary": [
     "authored",
     "committed",
@@ -24,6 +24,17 @@
     "evidence": "Local R2 source/config/0006/journal/snapshot/runtime identity verified against checkpoint a4bd4e923dcdd86d73cdf550cbdc7bba65b3718c. Closure reconciles operator evidence under R2 acceptance; docs/operations/progression-001F-closure.md. No runtime changes. HOSTED MULTI-SESSION BEHAVIOR UNPROVEN; NATURAL RUNTIME PATH NOT YET OBSERVED; AUTHENTICATED COMMANDS-PAUSED RUNTIME PROBE NOT EXECUTED; RP EARNING AUTHORITY GAP."
   },
   "database_migrations": [
+    {
+      "identity": "0053_creature_hp_post_lock_clock",
+      "status": "installed",
+      "sha": "237cfbfd6055056cc53d09079a01f2130234581b",
+      "timestamp": "2026-12-14T09:14:11.555129Z",
+      "evidence_type": "cloud_inspection",
+      "reporting_actor": "Lovable; Mik exact approval09:13UTC",
+      "directly_verified": true,
+      "artifact": "docs/operations/creature-hp-clock-correction-handoff.md",
+      "evidence": "Exact reviewed/generated/ledger54 SHA256b636105e42ec5048d45390d14605d61fe5f9a8104bdec319af88255dd8442336 installed once through managed Drizzle. History53->54, prefixeeaa9410f31dc96bba3bc888d79f5805 unchanged; journal prefix and snapshot chain verified. Three expected prosrc MD5s match; coverage/settlement unchanged, complete ACL/owner/definer/settings/application execution unchanged. Creature/character/inventory/encounter/projection/reward fingerprints identical before/after. Generated types hash6154656a69e681f006d208b196db1e102691ee908256d2d642ac0b2c49438f40 unchanged. No Edge/frontend change.14 native PostgreSQL and147 focused source tests pass; bounded post-installation gameplay verification running separately."
+    },
     {
       "identity": "0052_attribute_redesign_stage_3_respec_cohort",
       "status": "installed",
@@ -3655,17 +3666,39 @@
     }
   ],
   "next_approved_task": {
-    "identity": "ENG-ATTR-003 \u2014 approved creature HP clock correction and bounded verification",
-    "status": "authored",
-    "sha": "fe8510a4bc31e45f91571122cb380aa7bd8fd472",
-    "timestamp": "2026-12-14T09:13:32.116891Z",
-    "evidence_type": "repository",
-    "reporting_actor": "Lovable; Mik exact artifact approval2026-12-14T09:13Z",
+    "identity": "ENG-ATTR-003 \u2014 scoped clock stabilization complete; owner-dependent follow-ups",
+    "status": "blocked",
+    "sha": "237cfbfd6055056cc53d09079a01f2130234581b",
+    "timestamp": "2026-12-14T09:23:03.589906Z",
+    "evidence_type": "cloud_inspection",
+    "reporting_actor": "Lovable; Mik exact SQL approval and bounded gameplay permission",
     "directly_verified": true,
     "artifact": "docs/operations/creature-hp-clock-correction-handoff.md",
-    "evidence": "Exact SQL SHA256b636105e42ec5048d45390d14605d61fe5f9a8104bdec319af88255dd8442336 authored;14 local PostgreSQL tests passed. Mik approved installation of only three callers with no data/privilege change and subsequent departure verification. Not yet installed/live verified. Multiplayer accepted untested for this stabilization closure; no suitable class/high-level/gear or other-admin self-respec proof. Publication statement is intent, not completed-publication evidence."
+    "evidence": "0053 exact artifact installed/verified;228 source plus14 native tests pass. Corrected player scripts exit0: active Wolf departure and active-fight reload/fresh visit log/new round/departure, living return to original start. No backward cutoff or page errors. Earlier test mistakes caused two normal deaths/respawns,19gold loss108->89,XP14 unchanged; no progression reset. Restoration09:23:03.589906UTC asleep/maintenance/0 live claims/original3 retention jobs/history54;character13/32HP,53/53CP,147/147MP,14XP,89gold at original start. Mik publicationfe8510a4 verified separately. Scoped clock correction/acceptance complete; multiplayer accepted untested, class/high-level/rank-up/live equipped-item pulse and other-admin respec remain unverified/owner-dependent, not a blanket game acceptance. Only pending original transition action is Latencyprobe token by another authorized administrator; do not bypass self_reward_denied. Wider balance/gear tests require suitable participants/characters; multiplayer no longer required for this scoped closure."
   },
   "volatile_runtime_observations": [
+    {
+      "identity": "creature-hp-clock-post-install-acceptance-2026-12-14",
+      "status": "installed",
+      "sha": "237cfbfd6055056cc53d09079a01f2130234581b",
+      "timestamp": "2026-12-14T09:23:03.589906Z",
+      "evidence_type": "cloud_inspection",
+      "reporting_actor": "Lovable; Mik exact SQL approval and bounded gameplay permission",
+      "directly_verified": true,
+      "artifact": "docs/operations/creature-hp-clock-correction-handoff.md",
+      "evidence": "0053 exact artifact installed/verified;228 source plus14 native tests pass. Corrected player scripts exit0: active Wolf departure and active-fight reload/fresh visit log/new round/departure, living return to original start. No backward cutoff or page errors. Earlier test mistakes caused two normal deaths/respawns,19gold loss108->89,XP14 unchanged; no progression reset. Restoration09:23:03.589906UTC asleep/maintenance/0 live claims/original3 retention jobs/history54;character13/32HP,53/53CP,147/147MP,14XP,89gold at original start. Mik publicationfe8510a4 verified separately. Scoped clock correction/acceptance complete; multiplayer accepted untested, class/high-level/rank-up/live equipped-item pulse and other-admin respec remain unverified/owner-dependent, not a blanket game acceptance."
+    },
+    {
+      "identity": "mik-manual-publication-2026-12-14",
+      "status": "manually_published",
+      "sha": "fe8510a4bc31e45f91571122cb380aa7bd8fd472",
+      "timestamp": "2026-12-14T09:08:18.676256Z",
+      "evidence_type": "cloud_inspection",
+      "reporting_actor": "Mik manual action; Lovable publish_settings read",
+      "directly_verified": true,
+      "artifact": "docs/operations/creature-hp-clock-correction-handoff.md",
+      "evidence": "Publish settings confirms public published site with published_commit_shafe8510a4 and published_at09:08:18.676256UTC. No AI publish action occurred. This proves published source identity, not user gameplay acceptance. SQL-only0053 correction requires no new frontend publication."
+    },
     {
       "identity": "eng-attr-003-bounded-live-acceptance-2026-12-14",
       "status": "unknown",
