@@ -1,5 +1,9 @@
 # Roadmap — WoV Classic Modernization
 
+## Player Bonds — stage 4 proposal, Mik 2026-12-14
+- [x] Record owner direction and draft proposal in docs/design/player-bonds.md.
+- [ ] Mik decides aura values, thresholds, daily cap and resource coverage; then balance tables and implementation.
+
 ## Creature HP clock correction — ENG-ATTR-003 continuation, Mik 2026-12-14
 - [x] Prepare an exact guarded forward artifact for accounting, maintenance and V3 Admin; sample time after coverage locks, reuse Admin settlement time for resets, retain finite/backward-cutoff guards and all installed privileges. Fourteen disposable PostgreSQL tests pass, including three observed blocking sessions and atomic rollback.
 - [x] Mik approved this exact artifact at09:13UTC; installed0053 once, verified exact source/generated/ledger hashes, unchanged six data fingerprints/ACLs/prior53-row history prefix and correct three bodies.147 focused source tests pass. No Edge/frontend change is required.
