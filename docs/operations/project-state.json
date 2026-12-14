@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-13T23:58:41Z",
+  "updated_at": "2026-12-14T00:08:08Z",
   "based_on_source_sha": "10579c09d89f4a16f1cf50643a613698da107a75",
   "status_vocabulary": [
     "authored",
@@ -4193,6 +4193,17 @@
       "directly_verified": true,
       "artifact": "src/features/combat2/ui/EngineCreatureRoster.tsx; src/features/combat2/ui/engine-screens.test.tsx",
       "evidence": "Presentation-only roster change; the creature health description span moves from text-[10px] to text-xs, matching the creature name span. Condition thresholds, tones, level prefix, targeting, attack/inspect controls, roster authority, SQL, workers and world controls unchanged. 11 focused roster tests pass, including a real-component assertion that condition text and name both carry text-xs and the condition no longer carries text-[10px]. No live combat or hosted action performed; Mik manually publishes frontend."
+    },
+    {
+      "identity": "combined-creature-death-reward-line-source-2026-12-14",
+      "status": "ready_for_manual_publish",
+      "sha": "10579c09d89f4a16f1cf50643a613698da107a75",
+      "timestamp": "2026-12-14T00:08:08Z",
+      "evidence_type": "repository",
+      "reporting_actor": "Lovable; Mik revised presentation request",
+      "directly_verified": true,
+      "artifact": "src/features/combat2/presentation.ts; src/features/combat2/event-message.ts; src/features/combat/events/log-event.ts; src/features/combat2/presentation.test.ts",
+      "evidence": "Presentation-only merge of creature_died, own exact XP/gold events and matching reward claim into one notable gold line. Killer: You killed Wolf and gained 25 XP and 8 gold. Non-killer: Wolf died, you gain 25 XP and 8 gold. Natural commas/and; zero/missing parts omitted; no-reward killer/non-killer clauses covered. Optional renown is rendered only if supplied; current Combat2 claim/resolver supplies XP/gold and no combat renown was introduced. Matching other-recipient lines remain. Predicted rounds use killedBy and own structured rewards for the same display and retain stable round ids; committed claims replace predictions normally. 90 focused tests pass; the one failure is the known unrelated pre-existing static creatureHpOverrides expectation in presentation.test.ts. TypeScript and no-emoji guard pass. Real Vite/React browser fixture rendered exactly one line per killer/non-killer model, exact texts, gold rgb(224,182,82), gold border, Reward markers and no page errors. Engine specification sections Engine principles and authority, Progression and rewards, and Failure/diagnostics/verification are affected only in presentation; ENG-RT-001, payouts, resolver, authority and heartbeat rules preserved. No live combat, database, worker or world-control action; Mik manually publishes frontend."
     }
   ],
   "product_backlog": [

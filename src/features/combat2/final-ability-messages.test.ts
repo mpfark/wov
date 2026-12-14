@@ -43,6 +43,7 @@ describe('final Combat2 ability presentation', () => {
     const creature = { type: 'creature' as const, id: 'creature', name: 'Wraith' };
     expect(formatCombat2Event({ ...event('xp_reward', '', 25), target: creature }, context)).toBe('You gain 25 experience.');
     expect(formatCombat2Event({ ...event('gold_reward', '', 8), target: creature }, context)).toBe('You loot 8 gold.');
+    expect(formatCombat2Event({ ...event('renown_reward', '', 3), target: creature }, context)).toBe('You gain 3 renown.');
     expect(formatCombat2Event({ ...event('loot_drop', '', 0), target: creature }, context)).toBe('Loot drops from Wraith.');
     expect(formatCombat2Event({ ...event('loot_result', '', 0), target: creature, outcomeReason: 'no_drop' }, context)).toBe('No item drops from Wraith.');
   });

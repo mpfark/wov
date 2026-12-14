@@ -1,5 +1,9 @@
 # Roadmap — WoV Classic Modernization
 
+## Creature death and reward line — Mik 2026-12-14
+- [x] Merge creature death and the current character's actual reward into one polished line: killing blow says “You killed … and gained …”; other participants say “… died, you gain …”. Omit zero/missing reward parts and suppress only the matching duplicate rows, including predicted rounds.
+- [x] Cover killer/non-killer, XP/gold/optional-renown combinations and predicted rounds; 90 focused tests pass with the known unrelated static creatureHpOverrides expectation still failing, TypeScript/no-emoji pass, and the real browser component renders both exact gold lines without page errors. Current Combat2 supplies XP/gold, not renown; no payout, combat-resolution, ownership or heartbeat rule changes. Specification sections: Engine principles and authority; Progression and rewards; Failure, diagnostics and verification. Related ENG-RT-001 presentation is preserved.
+
 ## Creature condition text at name size — Mik 2026-12-13
 - [x] Show the creature health description at the same font size as the creature name; no other roster, targeting or engine rule changes.
 - [x] 11 focused roster tests pass, including a real-component assertion that condition text and name share the same size. Frontend only; Mik manually publishes frontend.

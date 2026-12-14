@@ -38,6 +38,8 @@ export interface Combat2PresentationRewardClaim {
   spawnSeq: number;
   xpAwarded: number;
   goldAwarded: number;
+  /** Optional until a Combat2 authority actually supplies combat renown. */
+  renownAwarded: number;
   isKiller: boolean;
   createdAt: string;
 }
@@ -284,7 +286,7 @@ const EVENT_TYPES: Record<string, LogEventType> = {
   dot_applied: 'debuff', debuff_applied: 'debuff', fighter_fled: 'positioning', fighter_exit_failed: 'error',
   boss_telegraph: 'boss_telegraph', boss_cast_evaded: 'mitigation',
   creature_died: 'kill', character_died: 'death', multi_attack_summary: 'ability',
-  xp_reward: 'reward', gold_reward: 'reward', familiarity_rank_up: 'reward', loot_drop: 'loot', loot_result: 'loot',
+  xp_reward: 'reward', gold_reward: 'reward', renown_reward: 'reward', familiarity_rank_up: 'reward', loot_drop: 'loot', loot_result: 'loot',
   item_proc_heal: 'heal', item_proc_damage: 'ability', durability_lost: 'system', equipment_broken: 'system',
 };
 
@@ -316,10 +318,11 @@ function presentEvents(batches: readonly Combat2TickBatch[], characterId: string
           && event.hitQuality !== 'miss' && !['missed', 'critical_miss'].includes(event.outcomeReason ?? '')
           ? { amount: event.amount } : {}),
         ...(typeof event.abilityKey === 'string' ? { abilityKey: event.abilityKey } : {}),
-        ...((event.kind === 'xp_reward' || event.kind === 'gold_reward')
+        ...((event.kind === 'xp_reward' || event.kind === 'gold_reward' || event.kind === 'renown_reward')
           && typeof event.amount === 'number' && event.amount > 0 ? {
             amount: event.amount,
-            amountKind: event.kind === 'xp_reward' ? 'xp' as const : 'gold' as const,
+            amountKind: event.kind === 'xp_reward' ? 'xp' as const
+              : event.kind === 'gold_reward' ? 'gold' as const : 'renown' as const,
             effectType: event.kind,
           } : {}),
         ...(type === 'unknown' ? { severity: 'notable' as const } : {}),
@@ -351,6 +354,7 @@ function parseRewardClaims(
       id, encounterId, characterId, creatureId, spawnSeq,
       xpAwarded: integerField(row, 'xpAwarded'),
       goldAwarded: integerField(row, 'goldAwarded'),
+      renownAwarded: optionalInteger(row, 'renownAwarded') ?? 0,
       isKiller: row.isKiller,
       createdAt,
     });
@@ -358,36 +362,75 @@ function parseRewardClaims(
   return [...claims.values()];
 }
 
+interface CombatRewardLineInput {
+  id: string;
+  creatureId: string;
+  creatureName?: string;
+  spawnSeq?: number;
+  xpAwarded: number;
+  goldAwarded: number;
+  renownAwarded: number;
+  isKiller: boolean;
+  createdAt: string;
+  /** Predictions retain the death event's id so their round divider stays stable. */
+  lineId?: string;
+}
+
+function joinRewardParts(parts: readonly string[]): string {
+  if (parts.length < 2) return parts[0] ?? '';
+  return `${parts.slice(0, -1).join(', ')} and ${parts.at(-1)}`;
+}
+
 function presentCombatRewards(
   batchEvents: readonly GameLogEvent[],
-  claims: readonly Combat2PresentationRewardClaim[],
+  claims: readonly CombatRewardLineInput[],
   characterId: string,
+  creatures: readonly Combat2PresentationCreature[] = [],
 ): GameLogEvent[] {
-  // The batch and the reward-claim snapshot describe the same payout. Match
-  // structured identities/amounts and suppress only our own duplicate rows.
+  // The death row, reward events and reward-claim snapshot describe one outcome.
+  // Consume only exact structured identities/amounts belonging to this character.
   const consumed = new Set<string>();
-  for (const claim of claims) {
-    for (const [kind, amount] of [['xp_reward', claim.xpAwarded], ['gold_reward', claim.goldAwarded]] as const) {
+  const claimEvents = claims.map((claim): GameLogEvent => {
+    const creature = creatures.find(row => row.creatureId === claim.creatureId
+      && (claim.spawnSeq === undefined || row.spawnSeq === claim.spawnSeq));
+    const death = batchEvents.find(event => !consumed.has(event.id)
+      && event.type === 'kill' && event.source?.kind === 'creature'
+      && event.source.id === claim.creatureId);
+    if (death) consumed.add(death.id);
+    let creatureName = claim.creatureName ?? creature?.name ?? death?.source?.name;
+    for (const [kind, amount] of [
+      ['xp_reward', claim.xpAwarded],
+      ['gold_reward', claim.goldAwarded],
+      ['renown_reward', claim.renownAwarded],
+    ] as const) {
       if (amount <= 0) continue;
       const duplicate = batchEvents.find(event => !consumed.has(event.id)
         && event.effectType === kind && event.amount === amount
         && event.source?.kind === 'player' && event.source.id === characterId
         && event.target?.kind === 'creature' && event.target.id === claim.creatureId);
-      if (duplicate) consumed.add(duplicate.id);
+      if (duplicate) {
+        consumed.add(duplicate.id);
+        creatureName ??= duplicate.target?.name;
+      }
     }
-  }
-  const claimEvents = claims.map((claim): GameLogEvent => {
+    const name = creatureName ?? 'The creature';
     const rewards = [
       claim.xpAwarded > 0 ? `${claim.xpAwarded} XP` : null,
       claim.goldAwarded > 0 ? `${claim.goldAwarded} gold` : null,
+      claim.renownAwarded > 0 ? `${claim.renownAwarded} renown` : null,
     ].filter((value): value is string => value !== null);
+    const outcome = claim.isKiller ? `You killed ${name}` : `${name} died`;
+    const message = rewards.length === 0 ? `${outcome}.`
+      : claim.isKiller ? `${outcome} and gained ${joinRewardParts(rewards)}.`
+        : `${outcome}, you gain ${joinRewardParts(rewards)}.`;
     return {
       v: 1,
-      id: `combat2-reward:${claim.id}`,
+      id: claim.lineId ?? `combat2-reward:${claim.id}`,
       ts: Date.parse(claim.createdAt),
       type: 'reward',
-      message: rewards.length > 0 ? `You gain ${rewards.join(' and ')}.` : 'You receive a combat reward.',
+      message,
       source: { kind: 'world' },
+      target: { kind: 'creature', id: claim.creatureId, name },
       effectType: 'combat_reward',
       severity: 'notable',
     };
@@ -531,7 +574,7 @@ export function buildCombat2Presentation(delivery: Combat2DeliverySessionState, 
     telegraphs,
     telegraphsByCreatureLife,
     rewardClaims,
-    events: presentCombatRewards(presentEvents(ordered, characterId, classKey), visitRewardClaims, characterId),
+    events: presentCombatRewards(presentEvents(ordered, characterId, classKey), visitRewardClaims, characterId, creatures),
     lastAppliedTick: delivery.lastAppliedTick,
   };
 }
@@ -540,5 +583,24 @@ export function buildCombat2Presentation(delivery: Combat2DeliverySessionState, 
 export function presentPredictedRound(
   tick: number, events: Combat2TickBatch['events'], characterId: string, classKey?: string,
 ): GameLogEvent[] {
-  return presentEvents([{ id: `pred-${tick}`, tick, createdAt: new Date().toISOString(), events }], characterId, classKey);
+  const batch = { id: `pred-${tick}`, tick, createdAt: new Date().toISOString(), events };
+  const rewards: CombatRewardLineInput[] = [];
+  events.forEach((event, index) => {
+    if (event.kind !== 'creature_died' || event.actor?.type !== 'creature') return;
+    const creatureId = event.actor.id;
+    const ownEvents = events.filter(other => other.actor?.type === 'character' && other.actor.id === characterId
+      && other.target?.type === 'creature' && other.target.id === creatureId);
+    const isKiller = event.meta?.killedBy === characterId;
+    if (!isKiller && !ownEvents.some(other => ['xp_reward', 'gold_reward', 'renown_reward'].includes(other.kind))) return;
+    const amount = (kind: string) => ownEvents.find(other => other.kind === kind
+      && typeof other.amount === 'number' && other.amount > 0)?.amount ?? 0;
+    const seq = typeof event.seq === 'number' ? event.seq : index;
+    rewards.push({
+      id: `${batch.id}:${seq}`, lineId: `${batch.id}:${seq}`,
+      creatureId, creatureName: event.actor.name,
+      xpAwarded: amount('xp_reward'), goldAwarded: amount('gold_reward'), renownAwarded: amount('renown_reward'),
+      isKiller, createdAt: batch.createdAt,
+    });
+  });
+  return presentCombatRewards(presentEvents([batch], characterId, classKey), rewards, characterId);
 }

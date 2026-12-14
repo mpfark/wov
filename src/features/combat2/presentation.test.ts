@@ -3,7 +3,7 @@ import type { Character } from '@/features/character';
 import type { Creature } from '@/features/creatures';
 import type { GameLogEvent } from '@/features/combat/events/log-event';
 import type { Combat2DeliverySessionState } from './useCombat2DeliverySession';
-import { buildCombat2Presentation, Combat2PresentationError, selectCombat2Reservations } from './presentation';
+import { buildCombat2Presentation, Combat2PresentationError, presentPredictedRound, selectCombat2Reservations } from './presentation';
 import { selectCombat2Character, selectCombat2Creatures, selectCombat2Events } from './presentation-selectors';
 import { decodeCombat2Intent } from './intent';
 import { combat2AbilityLabel, combat2FleeCommandRefusal } from './event-message';
@@ -232,29 +232,86 @@ describe('Combat2 authoritative presentation model', () => {
     expect(model.character).toMatchObject({ level: 3, xp: 120, gold: 45 });
   });
 
-  it('combines own XP, gold and claim into one notable reward line without killing-blow credit', () => {
+  it('combines creature death and all own rewards into one notable killing-blow line', () => {
     const state = delivery();
     state.batches[0].events = [
-      { seq: 1, kind: 'xp_reward', actor: self, target: wolf, amount: 25 },
-      { seq: 2, kind: 'gold_reward', actor: self, target: wolf, amount: 8 },
-      { seq: 3, kind: 'xp_reward', actor: { ...self, id: 'other-character', name: 'Other' }, target: wolf, amount: 25 },
+      { seq: 1, kind: 'creature_died', actor: wolf, meta: { killedBy: CHARACTER } },
+      { seq: 2, kind: 'xp_reward', actor: self, target: wolf, amount: 25 },
+      { seq: 3, kind: 'gold_reward', actor: self, target: wolf, amount: 8 },
+      { seq: 4, kind: 'renown_reward', actor: self, target: wolf, amount: 3 },
+      { seq: 5, kind: 'xp_reward', actor: { ...self, id: 'other-character', name: 'Other' }, target: wolf, amount: 25 },
     ];
     state.snapshot!.rewardClaims = [{
-      creatureId: CREATURE, spawnSeq: 4, xpAwarded: 25, goldAwarded: 8,
+      creatureId: CREATURE, spawnSeq: 4, xpAwarded: 25, goldAwarded: 8, renownAwarded: 3,
       isKiller: true, createdAt: '2026-09-01T00:00:02Z',
     }];
     const model = buildCombat2Presentation(state);
     const ownReward = model.events.find(event => event.effectType === 'combat_reward');
     expect(ownReward).toMatchObject({
-      type: 'reward', message: 'You gain 25 XP and 8 gold.', severity: 'notable',
+      type: 'reward', message: 'You killed Wolf and gained 25 XP, 8 gold and 3 renown.', severity: 'notable',
     });
-    expect(ownReward!.message).not.toContain('Killing blow');
+    expect(model.events.some(event => event.type === 'kill')).toBe(false);
     expect(model.events.filter(event => event.type === 'reward')).toHaveLength(2);
     expect(model.events.some(event => event.message === 'Other gains 25 experience.')).toBe(true);
     const html = renderToStaticMarkup(createElement(EventLogLine, { event: ownReward! }));
     expect(html).toContain('log-edge-notable');
     expect(html).toContain('aria-label="Reward"');
-    expect(html).toContain('You gain 25 XP and 8 gold.');
+    expect(html).toContain('You killed Wolf and gained 25 XP, 8 gold and 3 renown.');
+  });
+
+  it('credits a non-killer with their own reward using died rather than killed', () => {
+    const state = delivery();
+    state.batches[0].events = [
+      { seq: 1, kind: 'creature_died', actor: wolf, meta: { killedBy: 'other-character' } },
+      { seq: 2, kind: 'xp_reward', actor: self, target: wolf, amount: 25 },
+    ];
+    state.snapshot!.rewardClaims = [{
+      creatureId: CREATURE, spawnSeq: 4, xpAwarded: 25, goldAwarded: 0,
+      isKiller: false, createdAt: '2026-09-01T00:00:02Z',
+    }];
+    const model = buildCombat2Presentation(state);
+    expect(model.events.map(event => event.message)).toEqual(['Wolf died, you gain 25 XP.']);
+  });
+
+  it.each([
+    [25, 0, 0, true, 'You killed Wolf and gained 25 XP.'],
+    [25, 0, 3, false, 'Wolf died, you gain 25 XP and 3 renown.'],
+    [0, 8, 3, false, 'Wolf died, you gain 8 gold and 3 renown.'],
+    [0, 8, 0, false, 'Wolf died, you gain 8 gold.'],
+    [0, 0, 3, true, 'You killed Wolf and gained 3 renown.'],
+    [0, 0, 0, true, 'You killed Wolf.'],
+    [0, 0, 0, false, 'Wolf died.'],
+  ])('shows only actual rewards: xp=%i gold=%i renown=%i killer=%s', (xp, gold, renown, isKiller, expected) => {
+    const state = delivery();
+    const rewards = [
+      { kind: 'xp_reward', amount: xp },
+      { kind: 'gold_reward', amount: gold },
+      { kind: 'renown_reward', amount: renown },
+    ].filter(event => event.amount > 0);
+    state.batches[0].events = [
+      { seq: 1, kind: 'creature_died', actor: wolf, meta: { killedBy: isKiller ? CHARACTER : 'other-character' } },
+      ...rewards.map((event, index) => ({ ...event, seq: index + 2, actor: self, target: wolf })),
+    ];
+    state.snapshot!.rewardClaims = [{
+      creatureId: CREATURE, spawnSeq: 4, xpAwarded: xp, goldAwarded: gold, renownAwarded: renown,
+      isKiller, createdAt: '2026-09-01T00:00:02Z',
+    }];
+    const model = buildCombat2Presentation(state);
+    expect(model.events).toHaveLength(1);
+    expect(model.events[0]).toMatchObject({ effectType: 'combat_reward', message: expected });
+  });
+
+  it.each([
+    [CHARACTER, 'You killed Wolf and gained 25 XP and 8 gold.'],
+    ['other-character', 'Wolf died, you gain 25 XP and 8 gold.'],
+  ])('combines predicted death and rewards without creating an authority or payout', (killedBy, expected) => {
+    const events = presentPredictedRound(2, [
+      { seq: 1, kind: 'creature_died', actor: wolf, meta: { killedBy } },
+      { seq: 2, kind: 'xp_reward', actor: self, target: wolf, amount: 25 },
+      { seq: 3, kind: 'gold_reward', actor: self, target: wolf, amount: 8 },
+    ], CHARACTER, 'warrior');
+    expect(events).toHaveLength(1);
+    expect(events[0]).toMatchObject({ id: 'pred-2:1', effectType: 'combat_reward', message: expected });
   });
 
   it('keeps prior reward claims as state without restoring their lines into a fresh visit log', () => {
@@ -281,7 +338,7 @@ describe('Combat2 authoritative presentation model', () => {
     ];
     const model = buildCombat2Presentation(state);
     expect(new Set(model.rewardClaims.map((claim) => claim.id)).size).toBe(2);
-    expect(model.events.find((event) => event.id === `combat2-reward:${model.rewardClaims[0].id}`)?.message).toBe('You gain 25 XP and 8 gold.');
+    expect(model.events.find((event) => event.id === `combat2-reward:${model.rewardClaims[0].id}`)?.message).toBe('You killed Wolf and gained 25 XP and 8 gold.');
     const malformed = delivery();
     malformed.snapshot!.rewardClaims = [{ creatureId: CREATURE, spawnSeq: 4, xpAwarded: '25' }];
     expect(() => buildCombat2Presentation(malformed)).toThrow(Combat2PresentationError);

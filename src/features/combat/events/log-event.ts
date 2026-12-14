@@ -63,6 +63,7 @@ export type LogAmountKind =
   | 'absorb'
   | 'xp'
   | 'gold'
+  | 'renown'
   | 'resource'
   /** Number of status stacks involved (applied, held or consumed). */
   | 'stacks';
