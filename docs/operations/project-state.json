@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-14T09:23:34.752636Z",
+  "updated_at": "2026-12-14T10:19:10.177547Z",
   "based_on_source_sha": "237cfbfd6055056cc53d09079a01f2130234581b",
   "status_vocabulary": [
     "authored",
@@ -4337,6 +4337,17 @@
       "identity": "OPEN G4 creature authority findings \u2014 maintenance/Combat2 HP projection, Admin overlap and helper authority evidence",
       "artifact": "docs/operations/legacy-001G4-creature-authority-lifecycle.md",
       "evidence": "G4-R1 source legacy regen/wake-heal versus runtime HP mismatch; R2 Admin generic save/node/delete overlap; R3 effective maintenance EXECUTE evidence gap; R4 concurrency/projection risks and R5 installed/external-caller gaps. Not automatically owner-accepted, hosted-confirmed or fixed. Separate bounded follow-up authorization required; no creature behavior change."
+    },
+    {
+      "identity": "ENG-BONDS-001-owner-level-direction",
+      "status": "authored",
+      "sha": null,
+      "timestamp": "2026-12-14T10:18:00Z",
+      "evidence_type": "operator_reported",
+      "reporting_actor": "Mik; Lovable records design direction",
+      "directly_verified": false,
+      "artifact": "docs/design/player-bonds.md",
+      "evidence": "Owner chose ten levels with total +N all attributes, very slow later levels, no daily cap or calendar-time targets, no separate resource bonus. Thresholds, exact earning and CHA/WIS feedback inputs remain design work. Documentation only; no engine, Cloud, Edge or frontend changes."
     }
   ]
 }
