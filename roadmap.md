@@ -1,5 +1,10 @@
 # Roadmap — WoV Classic Modernization
 
+## Creature HP clock correction — ENG-ATTR-003 continuation, Mik 2026-12-14
+- [x] Prepare an exact guarded forward artifact for accounting, maintenance and V3 Admin; sample time after coverage locks, reuse Admin settlement time for resets, retain finite/backward-cutoff guards and all installed privileges. Fourteen disposable PostgreSQL tests pass, including three observed blocking sessions and atomic rollback.
+- [ ] Mik approved this exact artifact at09:13UTC; install once, then verify unchanged data/ACLs/history prefix and exact replacement hashes. No Edge/frontend change is required.
+- [ ] Verify ordinary player departure and active-fight reload after installation, then restore the quiet world. No multiplayer pass is claimed or required for this stabilization closure: Mik accepts it untested on 2026-12-14. Suitable class/high-level/gear tests and the other-admin respec remain separate limitations.
+
 ## ENG-ATTR-003 bounded live acceptance — Mik 2026-12-14
 - [x] Verify ordinary movement and active Wolf departure through the player screen; correct premature-wake/tablet-pad assumptions in the test, not game logic. Different authored nodes share the Hearthvale Square name, while descriptions/connections update correctly.
 - [x] Natural Rat victory yields one “You killed Rat and gained 9 XP.” line; completed-fight reload/reentry stays fresh. Verify the exact WIS9 award and carried fractions. Return character to start and restore asleep/maintenance/original three daily jobs/zero live claims.

@@ -31,6 +31,8 @@ G4A19 explicitly approves the [G4A18 simplification](../operations/legacy-001G4A
 
 [Architecture](../architecture/creature-admin-authority.md) describes local implementation versus gated activation; historical G4A17 interfaces/storage are superseded recommendations, not installed objects. Project state records the later 0024 action boundary installation; CREATURE_ADMIN_ENABLED remains false in source. This status reconciliation changes no rules and authorizes no migration, permission change, gate activation or publication.
 
+Creature HP accounting uses a cutoff sampled after the cooperating coverage locks, never transaction-start time after a lock wait. Maintenance uses one post-coverage cutoff; protected Admin settlement and rate/max cursor resets use the same cutoff. Explicit finite/backward-cutoff validation stays strict. This is a concurrency correction preserving the approved regeneration/eligibility, missing-HP, privilege and one-heartbeat rules; source/installation/runtime evidence belongs in project state.
+
 ## Information layers
 
 | Layer | Authority | Must not become |

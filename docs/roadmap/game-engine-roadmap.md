@@ -19,6 +19,8 @@ Current E/F rollout (2026-10-22): owner and published Lovable reports confirm 00
 - **Acceptance for implementation:** canonical composed-catalog before/after baseline; numeric and golden/mirror regressions; minimal forward SQL with data/ACL preservation and native tests; separately authorized SQL then compatible Edge then Mik's manual frontend publication; representative class/CP/respawn and multiplayer checks. No blanket current-class reconstruction of historical growth.
 - **Specification sections:** Resources and attributes; Raw attributes; Combat resolution; Effects and stances; Rewards and unique items; Failure, diagnostics and verification. Related: ENG-BALANCE-001, ENG-FAMILIARITY-001, WOV-DIR-ATTR-001.
 
+- **Stabilization follow-up (2026-12-14):** prepare a guarded forward correction for the reproduced creature HP transaction-start clock race, covering the shared accounting helper, maintenance and current V3 Admin settlement/reset branches. Preserve the approved Creature HP/Admin contracts, explicit cutoff guards, complete installed privileges and one heartbeat. Fourteen local PostgreSQL cases include observed independent-session waits and atomic rollback. Exact hosted installation and bounded player departure/reload verification remain separate gates. Mik accepts multiplayer untested for finishing this stabilization work; no multiplayer verification is inferred. See [the scoped handoff](../operations/creature-hp-clock-correction-handoff.md).
+
 ### ENG-FAMILIARITY-001 — Creature Familiarity and personal Bestiary
 
 - **Engine area / status:** post-victory knowledge progression; `live_verification_pending` for natural rank-up and multiplayer after the bounded ordinary-world victory passed.
