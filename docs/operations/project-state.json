@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-14T00:08:08Z",
-  "based_on_source_sha": "10579c09d89f4a16f1cf50643a613698da107a75",
+  "updated_at": "2026-12-14T09:00:30Z",
+  "based_on_source_sha": "99d8fde506d5ccebcb4061de74d26c8f45cc49ae",
   "status_vocabulary": [
     "authored",
     "committed",
@@ -3657,15 +3657,26 @@
   "next_approved_task": {
     "identity": "ENG-ATTR-003 — remaining acceptance and one refused respec",
     "status": "blocked",
-    "sha": "77cded476ba7890c706a0d5880a78d805a0abc47",
-    "timestamp": "2026-12-13T20:44:28Z",
+    "sha": "99d8fde506d5ccebcb4061de74d26c8f45cc49ae",
+    "timestamp": "2026-12-14T09:00:30Z",
     "evidence_type": "cloud_inspection",
     "reporting_actor": "Lovable; Mik scoped approvals",
     "directly_verified": true,
-    "artifact": "docs/operations/attribute-redesign-stage-3-hosted-release.md",
-    "evidence": "SQL0050–0052 installed/verified; matching workers deployed. Seven transition respecs committed/replayed; Latencyprobe self_reward_denied needs another authorized administrator, never bypass. Four live rounds1751–1754 at1.795–2.182s intervals and player-facing respawn verified. World restored asleep/maintenance/no combat scheduler. Smooth combat display/multiplayer/high-level/class-ability/WIS victory/optional respec-use remain unverified; one backward-cutoff departure refusal and transient location presentation need targeted follow-up. Mik manually publishes compatible frontend."
+    "artifact": "docs/operations/attribute-redesign-live-acceptance-2026-12-14.md",
+    "evidence": "Mik authorized all bounded investigation/gameplay08:49UTC. Player-screen movement and one active Wolf departure passed; natural Rat victory gave one combined9XP line, completed-fight reload/reentry stayed fresh, exact WIS9 award/remainders read back. World restored asleep/maintenance/three original daily jobs/zero live claims; character alive at start, progression preserved.211 selected tests and three local PostgreSQL clock tests passed. Remaining: reviewed forward clock correction after three passing isolated PostgreSQL tests reproduce the older-transaction/newer-commit backward-cutoff defect (not fixed), active-fight reload, live equipped-item flash, suitable class/high-level characters, multiplayer participants, rank-up, and one self-respec by another authorized administrator. Mik alone manually publishes frontend."
   },
   "volatile_runtime_observations": [
+    {
+      "identity": "eng-attr-003-bounded-live-acceptance-2026-12-14",
+      "status": "unknown",
+      "sha": "99d8fde506d5ccebcb4061de74d26c8f45cc49ae",
+      "timestamp": "2026-12-14T09:00:30Z",
+      "evidence_type": "cloud_inspection",
+      "reporting_actor": "Lovable; Mik08:49UTC broad bounded-test authorization",
+      "directly_verified": true,
+      "artifact": "docs/operations/attribute-redesign-live-acceptance-2026-12-14.md",
+      "evidence": "Mik authorized all bounded investigation/gameplay08:49UTC. Player-screen movement and one active Wolf departure passed; natural Rat victory gave one combined9XP line, completed-fight reload/reentry stayed fresh, exact WIS9 award/remainders read back. World restored asleep/maintenance/three original daily jobs/zero live claims; character alive at start, progression preserved.211 selected tests and three local PostgreSQL clock tests passed. Remaining: reviewed forward clock correction after three passing isolated PostgreSQL tests reproduce the older-transaction/newer-commit backward-cutoff defect (not fixed), active-fight reload, live equipped-item flash, suitable class/high-level characters, multiplayer participants, rank-up, and one self-respec by another authorized administrator. Mik alone manually publishes frontend."
+    },
     {
       "identity": "single-polished-combat-reward-line-source-2026-12-13",
       "status": "ready_for_manual_publish",

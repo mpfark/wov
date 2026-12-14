@@ -1,5 +1,12 @@
 # Roadmap — WoV Classic Modernization
 
+## ENG-ATTR-003 bounded live acceptance — Mik 2026-12-14
+- [x] Verify ordinary movement and active Wolf departure through the player screen; correct premature-wake/tablet-pad assumptions in the test, not game logic. Different authored nodes share the Hearthvale Square name, while descriptions/connections update correctly.
+- [x] Natural Rat victory yields one “You killed Rat and gained 9 XP.” line; completed-fight reload/reentry stays fresh. Verify the exact WIS9 award and carried fractions. Return character to start and restore asleep/maintenance/original three daily jobs/zero live claims.
+- [x] 211 selected source regressions and three isolated PostgreSQL clock tests pass; record evidence in docs/operations/attribute-redesign-live-acceptance-2026-12-14.md. The older-transaction/newer-commit backward-cutoff failure is locally reproduced with actual helpers; guard retained, no speculative Cloud repair.
+- [ ] Forward clock correction remains subject to exact artifact review/approval across accounting, maintenance and admin callers; the historical live competing transaction is unknown. Active-fight reload remains unverified. Full multiplayer/high-level/class-ability/rank-up acceptance and live equipment feedback need suitable independently controlled characters/gear; self-respec needs another authorized administrator. Mik retains manual frontend publication.
+
+
 ## Creature death and reward line — Mik 2026-12-14
 - [x] Merge creature death and the current character's actual reward into one polished line: killing blow says “You killed … and gained …”; other participants say “… died, you gain …”. Omit zero/missing reward parts and suppress only the matching duplicate rows, including predicted rounds.
 - [x] Cover killer/non-killer, XP/gold/optional-renown combinations and predicted rounds; 90 focused tests pass with the known unrelated static creatureHpOverrides expectation still failing, TypeScript/no-emoji pass, and the real browser component renders both exact gold lines without page errors. Current Combat2 supplies XP/gold, not renown; no payout, combat-resolution, ownership or heartbeat rule changes. Specification sections: Engine principles and authority; Progression and rewards; Failure, diagnostics and verification. Related ENG-RT-001 presentation is preserved.

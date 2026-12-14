@@ -43,3 +43,5 @@ Creature rows use a native full-row target button beside separate Attack/Inspect
 
 Class-primary attack selection belongs to the canonical class helpers, including classless highest-effective STR/DEX/INT; resource ownership stays independently INT/CON/WIS so offense never silently replaces universal functions.
 Familiarity learning fractions belong to the accepted SQL reward transaction and durable progress rows; never add a browser XP writer or retroactive learning recalculation.
+
+Creature HP clock proofs run with `node --test scripts/proofs/creature-hp-clock/postgres.test.mjs` on a disposable localhost cluster and exact accounting/settlement source, so concurrency evidence cannot mutate Cloud or weaken its guards.
