@@ -1,6 +1,6 @@
-# Player Bonds — stage 4 proposal (draft, not approved)
+# Player Bonds — stage 4 approved implementation baseline
 
-Owner direction: Mik 2026-12-14. Numeric design prepared 2026-12-15. Status: proposal for review; no schema, engine or Cloud change before approval.
+Owner direction: Mik 2026-12-14. Numeric design prepared and approved by Mik on 2026-12-15 as the local implementation baseline. SQL installation, Edge deployment, frontend publication and live acceptance remain separately authorized steps.
 
 ## Owner direction (binding)
 - Permanent, mutual relationship between exactly two characters.
@@ -17,7 +17,7 @@ Owner direction: Mik 2026-12-14. Numeric design prepared 2026-12-15. Status: pro
 - Guard against self-reinforcing progression through aura WIS/CHA.
 - Principle: you do not just get stronger by playing together; you get better at playing together, and the whole group benefits.
 
-## Proposed earning rules
+## Approved earning rules
 
 ### 1. One shared victory, one pair award
 
@@ -26,11 +26,11 @@ Bond progress is awarded only inside the existing accepted reward-claim transact
 1. both characters have the existing `qualified` participation for that exact spawn;
 2. both qualified with the same non-null `party_id_at_qualification`;
 3. both have accepted reward claims for that spawn; and
-4. the proposed challenge test below passes.
+4. the approved challenge test below passes.
 
 This uses existing reward and participation authority. Merely standing nearby does not qualify. Solo victories, Test Arena rewards, excluded test creatures and replayed reward claims give no Bond progress. A party of four can progress all six character pairs from the same qualifying victory, but each pair still needs both members to qualify independently.
 
-The first qualifying victory creates a permanent level-0 relationship automatically; there is no invitation, acceptance step or pair limit. Level 0 has no aura. This automatic formation is part of the proposal, not an approved rule.
+The first qualifying victory creates a permanent level-0 relationship automatically; there is no invitation, acceptance step or pair limit. Level 0 has no aura. Mik approved this automatic formation on 2026-12-15.
 
 A character does not need the killing blow and does not have to remain alive until victory to keep earned Bond progress. Death, departure or a later party change does not erase a contribution that already qualified under the ordinary reward rules. The stricter alive/party/node conditions apply to the aura, not retroactively to earning. This replaces the earlier draft's proposal that both had to be alive at victory.
 
@@ -83,7 +83,7 @@ The lower-pair value makes the relationship's development depend on both charact
 
 Store exact numeric progress and carry fractions across victories. Do not round each award to an integer. The user interface may display whole completed points, but level crossings use the exact stored total. CHA changes only the rate: every pair has the same thresholds and maximum level 10.
 
-### 4. Proposed ten-level thresholds
+### 4. Approved ten-level thresholds
 
 These are cumulative Bond points, not points to earn again after a level reset. Progress never resets between levels.
 
@@ -144,9 +144,9 @@ The following increments use a starting value of 10 in every attribute to make t
 
 Additional direct consequences per +1 aura are +1 carrying capacity, +1 percentage point to the CHA sell multiplier before its cap, +0.2 percentage points to the buy discount before its cap and +0.5% humanoid gold before its cap. CON HP/MP regeneration and all authored attribute-bound abilities also follow their existing formulas. No inactive defense helper is activated.
 
-For an otherwise unequipped level-1 Warrior with CON/INT 10, +10 changes Max HP 34→44 (+29%), Max CP 50→60 (+20%) and Max MP 150→200 (+33%), before offensive and regeneration effects. At level 42 with the same base attributes, the corresponding values are HP 239→249 (+4%), CP 214→224 (+5%) and MP 232→282 (+22%). Thus a veteran +10 aura is intentionally substantial for a new party member; it is not a cosmetically small bonus. The steep level 8–10 requirements and strongest-only rule are the proposed containment, not a claim that +10 is combat-neutral.
+For an otherwise unequipped level-1 Warrior with CON/INT 10, +10 changes Max HP 34→44 (+29%), Max CP 50→60 (+20%) and Max MP 150→200 (+33%), before offensive and regeneration effects. At level 42 with the same base attributes, the corresponding values are HP 239→249 (+4%), CP 214→224 (+5%) and MP 232→282 (+22%). Thus a veteran +10 aura is intentionally substantial for a new party member; it is not a cosmetically small bonus. The steep level 8–10 requirements and strongest-only rule are the approved containment, not a claim that +10 is combat-neutral.
 
-## Display and lifecycle proposal
+## Display and lifecycle rules
 
 - The party panel shows the active aura level, exact attribute bonus and the two characters providing it.
 - Each character can inspect their own pair list, exact level, progress toward the next threshold and whether each pair currently satisfies the aura conditions.
@@ -154,16 +154,14 @@ For an otherwise unequipped level-1 Warrior with CON/INT 10, +10 changes Max HP 
 - Bonds are permanent and cannot be dissolved or transferred. Deleting a character removes its pairs; changing class or account display name does not.
 - Ordinary combat log lines are not emitted for every pair award. A level-up for the current character's own pair may produce one concise reward line; the party aura change is visible in the party panel.
 
-## Open owner decision before implementation
+## Approval and release boundaries
 
-Mik decided on 2026-12-15 that both partners must be online and that pairs require different accounts. The remaining decision is whether the proposed qualification, CHA curve, ten thresholds and automatic level-0 pair formation are approved as the implementation baseline.
+Mik approved the complete qualification, CHA curve, ten thresholds and automatic level-0 pair formation on 2026-12-15, in addition to the earlier online and different-account decisions. Local source implementation and tests are authorized. Cloud installation, matching Edge deployment, Mik's manual frontend publication and live acceptance still require their own scoped approvals.
 
-No gameplay implementation or Cloud installation is authorized by the ten-level direction alone.
-
-## Technical outline (after approval)
+## Technical implementation outline
 
 - New canonical pure TypeScript rule module for challenge weight, CHA rate, thresholds and strongest-only aura selection, with concrete tests for every threshold and feedback exclusion.
 - Separate Player Bond pair and exactly-once pair-award storage with normalized character ordering. Never reuse the class-bond store. Browser reads are owner-scoped; writes occur only inside the accepted reward-claim transaction.
 - Preserve accepted reward ids, exact fractional progress and replay identity. A pair award is keyed by normalized pair plus creature/spawn generation, not by whichever member's reward claim happens to commit first.
 - Compute the aura from authoritative party/node/alive state in the engine and relevant resource synchronization paths. Browser prediction may display it but never commits attributes, progression or resources.
-- Update Combat2 golden master and generated Edge mirrors from canonical source. Prepare guarded SQL only after the rules are approved; SQL installation, Edge deployment and Mik's manual frontend publication remain separate authorized steps.
+- Update Combat2 golden master and generated Edge mirrors from canonical source. Prepare guarded SQL locally outside migration discovery; SQL installation, Edge deployment and Mik's manual frontend publication remain separate authorized steps.

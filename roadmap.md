@@ -1,11 +1,13 @@
 # Roadmap — WoV Classic Modernization
 
-## Player Bonds — stage 4 proposal, Mik 2026-12-14
-- [x] Record owner direction and draft proposal in docs/design/player-bonds.md.
-- [x] Record Mik’s ten levels (+1 through +10 all attributes), very slow later progression, no daily cap and no separate resource bonus.
-- [x] Prepare ten cumulative thresholds (10 through 10,000), qualified-victory/lower-base-CHA inputs, exact fractions, balance tables and WIS/CHA feedback protection; documentation only.
-- [x] Mik decided on 2026-12-15: both partners must be online, and Player Bonds require two different accounts.
-- [ ] Mik reviews the numeric baseline and automatic level-0 pair formation. No implementation before approval.
+## Player Bonds — ENG-BONDS-001 approved local implementation, Mik 2026-12-15
+- [x] Record owner direction and the approved ten-level design: +1 through +10 to all attributes, strongest-only whole-party aura, both partners online/alive/same party/node, different accounts, no daily cap and no separate resource bonus.
+- [x] Mik approved thresholds 10/30/70/150/300/600/1,200/2,500/5,000/10,000, qualified-victory/lower-base-CHA progression, exact fractions, WIS/CHA feedback protection and automatic level-0 pair formation.
+- [ ] Implement canonical pure Bond rules and concrete tests for every threshold, challenge/CHA inputs, exact fractions, eligibility and strongest-only selection.
+- [ ] Prepare authoritative pair/award SQL in the existing reward-claim transaction, with owner-scoped reads, private writers and native replay/concurrency/ACL tests; keep SQL outside migration discovery and do not install it.
+- [ ] Integrate authoritative aura projections, combat/resource behavior and generated Edge mirrors; preserve committed authority and one heartbeat.
+- [ ] Add owner-scoped Bond inspection and active party-aura presentation with focused tests.
+- [ ] Update golden master, handoff, hashes, project state and all affected tests. SQL installation, Edge deployment, Mik’s manual publication and multiplayer live acceptance remain separate approvals.
 
 ## Creature HP clock correction — ENG-ATTR-003 continuation, Mik 2026-12-14
 - [x] Prepare an exact guarded forward artifact for accounting, maintenance and V3 Admin; sample time after coverage locks, reuse Admin settlement time for resets, retain finite/backward-cutoff guards and all installed privileges. Fourteen disposable PostgreSQL tests pass, including three observed blocking sessions and atomic rollback.
