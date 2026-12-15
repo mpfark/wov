@@ -3,7 +3,9 @@
 ## Player Bonds — stage 4 proposal, Mik 2026-12-14
 - [x] Record owner direction and draft proposal in docs/design/player-bonds.md.
 - [x] Record Mik’s ten levels (+1 through +10 all attributes), very slow later progression, no daily cap and no separate resource bonus.
-- [ ] Next scoped design task: ten cumulative thresholds, qualification/CHA inputs, balance tables and WIS/CHA feedback protection for review; no implementation yet.
+- [x] Prepare ten cumulative thresholds (10 through 10,000), qualified-victory/lower-base-CHA inputs, exact fractions, balance tables and WIS/CHA feedback protection; documentation only.
+- [x] Mik decided on 2026-12-15: both partners must be online, and Player Bonds require two different accounts.
+- [ ] Mik reviews the numeric baseline and automatic level-0 pair formation. No implementation before approval.
 
 ## Creature HP clock correction — ENG-ATTR-003 continuation, Mik 2026-12-14
 - [x] Prepare an exact guarded forward artifact for accounting, maintenance and V3 Admin; sample time after coverage locks, reuse Admin settlement time for resets, retain finite/backward-cutoff guards and all installed privileges. Fourteen disposable PostgreSQL tests pass, including three observed blocking sessions and atomic rollback.

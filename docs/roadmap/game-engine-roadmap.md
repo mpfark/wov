@@ -12,9 +12,10 @@ Current E/F rollout (2026-10-22): owner and published Lovable reports confirm 00
 
 ### ENG-BONDS-001 — Player Bonds stage 4 design
 
-- **Status:** `decision_needed` for progression thresholds and exact earning/attribute inputs; no implementation or installation.
-- **Owner decisions (2026-12-14):** permanent mutual pairs; whole-party same-node aura when both partners are alive and in that party; strongest only, no stacking. Ten levels grant total +1 through +10 to all attributes. No daily cap, no calendar gate, no separate resource bonus; later levels progress very slowly. CHA changes speed only.
-- **Next design deliverable:** increasingly steep ten-level threshold proposal and ENG-ATTR-003 balance tables, including new party members and prevention of WIS/CHA feedback. Earlier three-tier/gentler/capped alternatives are superseded.
+- **Status:** `decision_needed` for the complete 2026-12-15 numeric proposal and automatic level-0 pair formation; no implementation or installation.
+- **Owner decisions (2026-12-14/15):** permanent mutual pairs across different accounts; whole-party same-node aura only while both partners are online, alive and in that party; strongest only, no stacking. Ten levels grant total +1 through +10 to all attributes. No daily cap, no calendar gate, no separate resource bonus; later levels progress very slowly. CHA changes speed only.
+- **Prepared design deliverable:** cumulative thresholds 10/30/70/150/300/600/1,200/2,500/5,000/10,000; shared qualified ordinary-world victories, lower-pair XP-penalty challenge with zero at the 10% floor, lower-pair base-CHA curve, exact fractions and WIS/CHA feedback exclusion. The proposal includes +1–+10 ENG-ATTR-003 balance tables and explicitly identifies +10 as substantial for low-level recipients. These values are not yet owner-approved.
+- **Next decision:** approve or revise the numeric baseline and automatic level-0 pair formation. Online requirement and different-account eligibility are decided. Earlier three-tier/gentler/capped alternatives are superseded.
 - **Specification:** Player Bonds — stage 4 owner direction; Resources and attributes; Rewards and unique items. Intentionally adds social progression later; preserves one authoritative heartbeat. Full rules and exact SQL/Edge activation need separate review/authorization.
 
 
