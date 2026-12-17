@@ -352,6 +352,23 @@ export interface SnapshotTankCandidate {
   entry_seq: number;
 }
 
+/** Server-validated permanent pair inputs; raw account ownership is deliberately not exposed. */
+export interface SnapshotPlayerBond {
+  bond_key: string;
+  level: number;
+  character_a_id: string;
+  character_b_id: string;
+  different_accounts: boolean;
+  a_online: boolean;
+  b_online: boolean;
+  a_alive: boolean;
+  b_alive: boolean;
+  a_party_id: string | null;
+  b_party_id: string | null;
+  a_node_id: string | null;
+  b_node_id: string | null;
+}
+
 export interface NodeSnapshot {
   encounter: SnapshotEncounter;
   creatures: SnapshotCreature[];
@@ -367,6 +384,8 @@ export interface NodeSnapshot {
   boss_configurations?: SnapshotBossConfiguration[];
   /** Durable qualification rows for the creature spawns of this encounter. */
   participation?: SnapshotParticipation[];
+  /** Server-scoped permanent pairs used to select one strongest aura per current node party. */
+  player_bonds?: SnapshotPlayerBond[];
   /** Unconsumed out-of-tick events surfaced by the claim. */
   pending_events?: SnapshotPendingEvent[];
   /** Ordered representatives captured with this encounter version. */

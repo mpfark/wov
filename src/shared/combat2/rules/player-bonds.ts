@@ -99,8 +99,8 @@ export interface PlayerBondAuraCandidate {
   level: number;
   characterAId: string;
   characterBId: string;
-  accountAId: string;
-  accountBId: string;
+  /** Server-derived ownership result; raw account IDs never enter participant snapshots. */
+  differentAccounts: boolean;
   aOnline: boolean;
   bOnline: boolean;
   aAlive: boolean;
@@ -125,7 +125,7 @@ export function isPlayerBondAuraEligible(
 ): boolean {
   return candidate.level > 0
     && candidate.level <= PLAYER_BOND_MAX_LEVEL
-    && candidate.accountAId !== candidate.accountBId
+    && candidate.differentAccounts
     && candidate.aOnline && candidate.bOnline
     && candidate.aAlive && candidate.bAlive
     && candidate.aPartyId === partyId && candidate.bPartyId === partyId

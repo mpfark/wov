@@ -21,8 +21,7 @@ function candidate(overrides: Partial<PlayerBondAuraCandidate> = {}): PlayerBond
     level: 1,
     characterAId: 'character-a',
     characterBId: 'character-b',
-    accountAId: 'account-a',
-    accountBId: 'account-b',
+    differentAccounts: true,
     aOnline: true,
     bOnline: true,
     aAlive: true,
@@ -111,7 +110,7 @@ describe('Player Bond earning inputs', () => {
 
 describe('strongest-only party aura', () => {
   it.each([
-    ['same account', { accountBId: 'account-a' }],
+    ['same account', { differentAccounts: false }],
     ['first partner offline', { aOnline: false }],
     ['second partner offline', { bOnline: false }],
     ['first partner dead', { aAlive: false }],

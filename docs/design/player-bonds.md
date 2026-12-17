@@ -81,7 +81,7 @@ The lower-pair value makes the relationship's development depend on both charact
 | 50 | 1.5000 |
 | 100 | 1.6667 |
 
-Store exact numeric progress and carry fractions across victories. Do not round each award to an integer. The user interface may display whole completed points, but level crossings use the exact stored total. CHA changes only the rate: every pair has the same thresholds and maximum level 10.
+Store exact numeric progress and carry fractions across victories. Do not round each award to an integer. Durable storage uses `numeric(40,18)`, preserving 18 decimal places rather than binary floating-point or integer rounding. The user interface may display whole completed points, but level crossings use the exact stored total. CHA changes only the rate: every pair has the same thresholds and maximum level 10.
 
 ### 4. Approved ten-level thresholds
 
@@ -105,10 +105,10 @@ The victory columns are mathematical examples with challenge 1.00 on every victo
 ## Aura rules
 
 - Level 0 gives no aura. At levels 1–10 the total bonus is +1 through +10 to STR, DEX, CON, INT, WIS and CHA; values are not accumulated once per level.
-- Both partners must be online, alive, accepted members of the same current party and on the same current node. Losing connection or logging out ends the aura until all conditions hold again.
+- Both partners must be online, alive, accepted members of the same current party and on the same current node. Mik confirmed on 2026-12-17 that a correct logout ends the aura immediately; after an unannounced disconnect, the aura ends when the partner's latest server-presence heartbeat is more than 30 seconds old. Browser Presence or `characters.last_online` cannot extend this lease.
 - Every accepted party member on that node receives the full aura, including a new member with no Bonds and no participation in the fight that created it.
 - Select one strongest eligible Bond for the whole node party. Bonuses never add across pairs. Equal-strength ties have identical effects; use normalized character IDs only as a stable display tiebreaker so the named provider does not flicker.
-- Re-evaluate from authoritative online, party, node and alive state whenever that state changes and at each combat round. If a condition breaks, the aura ends. No browser assertion can keep it active.
+- Re-evaluate from authoritative online, party, node and alive state whenever that state changes and at each combat round. If a provider dies mid-round, the aura ends before any later action in that same round; Mik confirmed this on 2026-12-17. If a condition breaks, the aura ends. No browser assertion can keep it active.
 - The aura is not a durable buff, has no expiry timer and is never written by the browser. It is an effective-attribute contribution selected by the authoritative engine and mirrored for display.
 - A higher resource maximum does not fill the new amount: current HP/CP/MP stays unchanged when the aura appears. If the aura disappears, current values clamp to the lower maxima without causing damage, death, healing or a refund. Existing global maxima and formula caps still apply.
 - A pair is eligible to form or progress only when its two characters belong to different accounts. The server checks ownership; character names, party membership and client claims are not proof of different owners.
@@ -151,7 +151,7 @@ For an otherwise unequipped level-1 Warrior with CON/INT 10, +10 changes Max HP 
 - The party panel shows the active aura level, exact attribute bonus and the two characters providing it.
 - Each character can inspect their own pair list, exact level, progress toward the next threshold and whether each pair currently satisfies the aura conditions.
 - Level 0 relationships are shown as developing, not as active auras. No emoji.
-- Bonds are permanent and cannot be dissolved or transferred. Deleting a character removes its pairs; changing class or account display name does not.
+- Bonds are permanent and cannot be dissolved or transferred. Mik confirmed on 2026-12-17 that ordinary soft deletion hides and deactivates a character's pairs but preserves their progress during the 30-day restoration window; restoration revives them, and only an authorized final character purge removes them. Changing class or account display name does not remove a pair.
 - Ordinary combat log lines are not emitted for every pair award. A level-up for the current character's own pair may produce one concise reward line; the party aura change is visible in the party panel.
 
 ## Approval and release boundaries

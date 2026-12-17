@@ -18,6 +18,8 @@ import { TickRandom } from './rng';
 import { ownedStackIdentity, sharedStatusIdentity } from './stack-identity';
 import { effectiveBaseCp, stanceReservationCp } from './cp';
 import { combat2PulseDue, combat2TickTiming, combat2TicksForMs, readCombat2TickTiming } from './time';
+import { applyPlayerBondAuraToFighter, clampResourcesToFighterMaxima } from './effective-attributes';
+import { selectStrongestActivePlayerBond, type PlayerBondAuraCandidate } from './rules/player-bonds';
 import {
   MECHANIC_HANDLERS,
   COMBAT2_HEARTBEAT_MS,
@@ -86,17 +88,11 @@ export function resolveNodeTick(snapshot: NodeSnapshot, deps: ResolveDeps): Prop
   }))).sort((a, b) => a.inventory_id.localeCompare(b.inventory_id));
   // Character columns are the persisted/base boundary. Equipment is applied
   // exactly once here from the immutable claimed instances; broken gear grants
-  // no stats, shield tag, weapon die, or proc.
-  snapshot = { ...snapshot, fighters: snapshot.fighters.map((fighter) => {
-    // Historical/off-node fighters remain in the encounter for attribution and
-    // rewards, but their mutable current loadout is not a dependency of this
-    // tick. A fighter present at claim stays fenced even if this resolution
-    // later kills or departs that fighter.
+  // no stats, shield tag, weapon die, or proc. Keep this no-Bond composition so
+  // a changing aura can always be removed without compounding attributes.
+  const equippedFighters = snapshot.fighters.map((fighter) => {
     if (!fighter.present) return { ...fighter, equipment: [] };
-    // Persisted maxima/AC are authoritative for an unequipped fighter and are
-    // already maintained by sync_character_resources. Re-derive only when an
-    // equipment loadout is actually present, avoiding a second base-stat path.
-    if (fighter.equipment.length === 0) return fighter;
+    if (fighter.equipment.length === 0) return { ...fighter };
     const usable = fighter.equipment.filter(item => (item.durability ?? 0) > 0);
     const bonuses: Record<string, number> = {};
     for (const item of usable) for (const [key, value] of Object.entries(effectiveItemStats({
@@ -112,7 +108,42 @@ export function resolveNodeTick(snapshot: NodeSnapshot, deps: ResolveDeps): Prop
       max_cp: getEffectiveMaxCp(fighter.level, fighter.int, bonuses),
       max_mp: getEffectiveMaxMp(fighter.level, fighter.con, bonuses),
     };
-  }) };
+  });
+  const bondBaseFighters = new Map(equippedFighters.map(fighter => [fighter.character_id, fighter]));
+  const bondInputs: PlayerBondAuraCandidate[] = (snapshot.player_bonds ?? []).map(bond => ({
+    bondKey: bond.bond_key, level: bond.level,
+    characterAId: bond.character_a_id, characterBId: bond.character_b_id,
+    differentAccounts: bond.different_accounts,
+    aOnline: bond.a_online, bOnline: bond.b_online, aAlive: bond.a_alive, bAlive: bond.b_alive,
+    aPartyId: bond.a_party_id, bPartyId: bond.b_party_id, aNodeId: bond.a_node_id, bNodeId: bond.b_node_id,
+  }));
+  const selectBondAuras = (providerActive: (characterId: string, claimedAlive: boolean) => boolean) => {
+    const partyIds = new Set<string>();
+    for (const fighter of equippedFighters) if (fighter.party_id) partyIds.add(fighter.party_id);
+    for (const bond of bondInputs) {
+      if (bond.aPartyId) partyIds.add(bond.aPartyId);
+      if (bond.bPartyId) partyIds.add(bond.bPartyId);
+    }
+    const selected = new Map<string, ReturnType<typeof selectStrongestActivePlayerBond>>();
+    for (const partyId of partyIds) {
+      const live = bondInputs.map(bond => ({
+        ...bond,
+        aAlive: providerActive(bond.characterAId, bond.aAlive),
+        bAlive: providerActive(bond.characterBId, bond.bAlive),
+      }));
+      selected.set(partyId, selectStrongestActivePlayerBond(live, partyId, snapshot.encounter.node_id));
+    }
+    return selected;
+  };
+  const bondLevelFor = (fighter: SnapshotFighter, auras: ReturnType<typeof selectBondAuras>): number =>
+    fighter.party_id ? auras.get(fighter.party_id)?.level ?? 0 : 0;
+  const initialBondAuras = selectBondAuras((characterId, claimedAlive) => {
+    const fighter = bondBaseFighters.get(characterId);
+    return claimedAlive && (!fighter || (fighter.present && fighter.hp > 0));
+  });
+  snapshot = { ...snapshot, fighters: equippedFighters.map(fighter =>
+    applyPlayerBondAuraToFighter(fighter, fighter.present && fighter.hp > 0
+      ? bondLevelFor(fighter, initialBondAuras) : 0)) };
   const { encounter } = snapshot;
   const tick = encounter.candidate_tick;
   const nowMs = encounter.tick_origin
@@ -201,6 +232,29 @@ export function resolveNodeTick(snapshot: NodeSnapshot, deps: ResolveDeps): Prop
       died: false,
     });
   }
+
+  const refreshBondAuras = (): void => {
+    if (bondInputs.length === 0) return;
+    const auras = selectBondAuras((characterId, claimedAlive) => {
+      const character = chars.get(characterId);
+      return claimedAlive && (!character || (character.present && character.hp > 0));
+    });
+    for (const character of chars.values()) {
+      const base = bondBaseFighters.get(character.fighter.character_id);
+      if (!base) continue;
+      const level = character.present && character.hp > 0 ? bondLevelFor(base, auras) : 0;
+      Object.assign(character.fighter, applyPlayerBondAuraToFighter(base, level));
+      const clamped = clampResourcesToFighterMaxima(character.fighter, character);
+      if (clamped.hp !== character.hp || clamped.cp !== character.cp || clamped.mp !== character.mp) {
+        character.hp = clamped.hp;
+        character.cp = clamped.cp;
+        character.mp = clamped.mp;
+        character.dirty = true;
+      }
+    }
+  };
+  // Establish clamp-only initial resources before any pulse or regeneration.
+  refreshBondAuras();
 
   const creatures = new Map<string, WorkingCreature>();
   for (const row of snapshot.creatures) {
@@ -725,7 +779,10 @@ export function resolveNodeTick(snapshot: NodeSnapshot, deps: ResolveDeps): Prop
           const applied = Math.min(target.hp, magnitude * Math.max(1, effect.stacks));
           target.hp -= applied;
           target.dirty = true;
-          if (target.hp === 0) target.died = true;
+          if (target.hp === 0) {
+            target.died = true;
+            refreshBondAuras();
+          }
           emit({
             kind: 'effect_pulse',
             abilityKey: effect.ability_key ?? undefined,
@@ -776,7 +833,10 @@ export function resolveNodeTick(snapshot: NodeSnapshot, deps: ResolveDeps): Prop
       proposed.fighters.push({ id: target.id, present: false });
       const died = chars.get(target.character_id)?.hp === 0;
       const workingTarget = chars.get(target.character_id);
-      if (workingTarget) workingTarget.present = false;
+      if (workingTarget) {
+        workingTarget.present = false;
+        refreshBondAuras();
+      }
       if (pending.event_type === 'fighter_depart_requested') {
         const destination = typeof pending.payload.destination_node_id === 'string' ? pending.payload.destination_node_id : null;
         const origin = typeof pending.payload.origin_node_id === 'string' ? pending.payload.origin_node_id : null;
@@ -1656,7 +1716,12 @@ export function resolveNodeTick(snapshot: NodeSnapshot, deps: ResolveDeps): Prop
     const applied = Math.min(target.hp, breakdown.applied);
     target.hp -= applied;
     target.dirty = true;
-    if (target.hp === 0) target.died = true;
+    if (target.hp === 0) {
+      target.died = true;
+      // Mik 2026-12-17: later actions in this same round no longer receive
+      // an aura supplied by the dead partner; the clamp is not damage.
+      refreshBondAuras();
+    }
 
     emit({
       kind: 'creature_attack',
