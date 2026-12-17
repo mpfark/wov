@@ -82,6 +82,8 @@ export interface Combat2DeliveryOptions {
    * current fight's rounds at once. Undefined keeps full history.
    */
   historyRounds?: number;
+  /** Resume this mounted visit's delivered cursor instead of probing past new rounds. */
+  initialTick?: number;
   onSync?: (result: Combat2SyncResult) => void;
   onStatus?: (status: 'syncing' | 'live' | 'reconnecting') => void;
   onError?: (error: Combat2DeliveryError) => void;
@@ -137,6 +139,11 @@ export class Combat2DeliveryAdapter {
 
   constructor(private readonly options: Combat2DeliveryOptions) {
     this.pageSize = Math.max(1, Math.min(options.pageSize ?? 25, 50));
+    if (options.initialTick !== undefined) {
+      this.cursor = options.initialTick;
+      this.historyStart = options.initialTick;
+      this.probed = true;
+    }
   }
 
   get lastAppliedTick(): number {

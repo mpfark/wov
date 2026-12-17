@@ -27,6 +27,7 @@ export interface UseCombat2FleeSessionOptions {
   characterId: string | null;
   nodeId: string | null;
   encounterId: string | null;
+  entrySeq?: number | null;
   adapter?: Combat2FleeAdapter;
   generateRequestId?: () => string;
   onExited(sessionKey: string): void;
@@ -48,12 +49,13 @@ export function useCombat2FleeSession({
   characterId,
   nodeId,
   encounterId,
+  entrySeq,
   adapter = defaultAdapter,
   generateRequestId = () => crypto.randomUUID(),
   onExited,
 }: UseCombat2FleeSessionOptions): Combat2FleeSession {
   const sessionKey = enabled && characterId && nodeId && encounterId
-    ? `${characterId}:${nodeId}:${encounterId}`
+    ? `${characterId}:${nodeId}:${encounterId}${entrySeq === undefined ? '' : `:${entrySeq ?? ''}`}`
     : null;
   const sessionKeyRef = useRef(sessionKey);
   sessionKeyRef.current = sessionKey;

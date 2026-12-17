@@ -30,7 +30,7 @@ export function useCombat2ClientSession(props: Combat2ClientSessionProps) {
   const entry = useCombat2EntrySession(props);
   const enteredEncounterId = entry.status === 'entered' ? entry.encounterId : null;
   const enteredSessionKey = props.enabled && props.characterId && props.nodeId && enteredEncounterId
-    ? `${props.characterId}:${props.nodeId}:${enteredEncounterId}`
+    ? `${props.characterId}:${props.nodeId}:${enteredEncounterId}:${entry.entrySeq ?? ''}`
     : null;
   const [releasedSessionKey, setReleasedSessionKey] = useState<string | null>(null);
   const [pendingFleeKey, setPendingFleeKey] = useState<string | null>(null);
@@ -42,6 +42,7 @@ export function useCombat2ClientSession(props: Combat2ClientSessionProps) {
     enabled: props.enabled,
     characterId: props.characterId,
     encounterId,
+    entrySeq: entry.entrySeq,
     preserveOnDetach: true,
   });
   const presentation = useCombat2Presentation(enteredSessionKey, delivery, props.classKey);
@@ -100,6 +101,7 @@ export function useCombat2ClientSession(props: Combat2ClientSessionProps) {
     characterId: props.characterId,
     nodeId: props.nodeId,
     encounterId,
+    entrySeq: entry.entrySeq ?? null,
     onExited,
   });
   useEffect(() => {

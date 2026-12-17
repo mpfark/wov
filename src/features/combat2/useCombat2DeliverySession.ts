@@ -45,6 +45,8 @@ export interface UseCombat2DeliverySessionOptions {
   enabled: boolean;
   characterId: string | null;
   encounterId: string | null;
+  /** A reactivated fighter is a new attachment even when the encounter id is reused. */
+  entrySeq?: number | null;
   client?: Combat2DeliveryClient;
   createController?: Combat2DeliveryControllerFactory;
   /** Keep the last authoritative snapshot/batches available after detaching. */
@@ -113,15 +115,20 @@ export function useCombat2DeliverySession({
   enabled,
   characterId,
   encounterId,
+  entrySeq,
   client = defaultClient,
   createController = defaultFactory,
   preserveOnDetach = false,
 }: UseCombat2DeliverySessionOptions): Combat2DeliverySessionState {
-  const requestedKey = enabled && characterId && encounterId ? `${characterId}:${encounterId}` : null;
+  const visitKey = characterId && encounterId ? `${characterId}:${encounterId}` : null;
+  const requestedKey = enabled && visitKey ? `${visitKey}:${entrySeq ?? ''}` : null;
   const currentKeyRef = useRef<string | null>(requestedKey);
   currentKeyRef.current = requestedKey;
   const [active, setActive] = useState<ActiveState | null>(null);
   const controllerRef = useRef<Combat2DeliveryController | null>(null);
+  // Kept only for this mounted visit. A new fight must not probe past rounds
+  // committed while its hostile entry was in flight or delivery was detached.
+  const visitStates = useRef(new Map<string, Combat2DeliverySessionState>());
 
   useEffect(() => {
     if (!requestedKey || !characterId || !encounterId) {
@@ -131,10 +138,13 @@ export function useCombat2DeliverySession({
     }
 
     const key = requestedKey;
-    setActive({ ...SYNCING_STATE, sessionKey: key });
+    const resume = visitKey ? visitStates.current.get(visitKey) : undefined;
+    setActive({ ...SYNCING_STATE, batches: resume?.batches ?? EMPTY_BATCHES,
+      lastAppliedTick: resume?.lastAppliedTick ?? 0, historyStartTick: resume?.historyStartTick, sessionKey: key });
+    let disposed = false;
 
     const applyError = (error: unknown) => {
-      if (currentKeyRef.current !== key) return;
+      if (disposed || currentKeyRef.current !== key) return;
       setActive((previous) => previous?.sessionKey === key ? {
         ...previous,
         status: errorStatus(error),
@@ -145,7 +155,7 @@ export function useCombat2DeliverySession({
     // Presentation pacing only: committed rounds are shown on a steady 2 s rhythm (ENG-RT-001).
     let firstSync = true;
     const applySync = (result: Combat2SyncResult) => {
-        if (currentKeyRef.current !== key) return;
+        if (disposed || currentKeyRef.current !== key) return;
         recordCombat2ResourceState(() => ({ characterId, layer: 'client_received', source: 'combat2_sync',
           encounterId, tick: result.encounter.tick, cursor: result.returned_through_tick, stateVersion: result.encounter.stateVersion,
           player: diagnosticPlayerResources(result.character),
@@ -155,29 +165,33 @@ export function useCombat2DeliverySession({
           if (previous?.sessionKey !== key) return previous;
           const byTick = new Map(previous.batches.map((batch) => [batch.tick, batch]));
           for (const batch of result.batches) byTick.set(batch.tick, batch);
-          return {
+          const next = {
             sessionKey: key,
-            status: 'live',
+            status: 'live' as const,
             snapshot: result,
             batches: [...byTick.values()].sort((a, b) => a.tick - b.tick),
             lastAppliedTick: result.returned_through_tick,
             historyStartTick: previous.historyStartTick ?? result.history_start_tick ?? 0,
             error: null,
           };
+          if (visitKey) visitStates.current.set(visitKey, next);
+          return next;
         });
     };
     // One paced item per round: a sync carrying several rounds is shown round by round.
     // Earlier rounds add only their log batch; the last one also applies the snapshot.
     const applyItem = (item: { result: Combat2SyncResult; final: boolean }) => {
       if (item.final) { applySync(item.result); return; }
-      if (currentKeyRef.current !== key) return;
+      if (disposed || currentKeyRef.current !== key) return;
       setActive((previous) => {
         if (previous?.sessionKey !== key) return previous;
         const byTick = new Map(previous.batches.map((batch) => [batch.tick, batch]));
         for (const batch of item.result.batches) byTick.set(batch.tick, batch);
-        return { ...previous, historyStartTick: previous.historyStartTick ?? item.result.history_start_tick ?? 0,
+        const next = { ...previous, historyStartTick: previous.historyStartTick ?? item.result.history_start_tick ?? 0,
           batches: [...byTick.values()].sort((a, b) => a.tick - b.tick),
           lastAppliedTick: Math.max(previous.lastAppliedTick ?? 0, ...item.result.batches.map((batch) => batch.tick)) };
+        if (visitKey) visitStates.current.set(visitKey, next);
+        return next;
       });
     };
     const splitSync = (result: Combat2SyncResult) => {
@@ -193,8 +207,9 @@ export function useCombat2DeliverySession({
       client,
       characterId,
       encounterId,
+      initialTick: resume?.lastAppliedTick,
       onStatus(status) {
-        if (currentKeyRef.current !== key) return;
+        if (disposed || currentKeyRef.current !== key) return;
         recordCombat2ClientEvent({event:'realtime_status_changed',encounterId,outcome:status});
         setActive((previous) => previous?.sessionKey === key
           ? { ...previous, status, error: null }
@@ -202,9 +217,17 @@ export function useCombat2DeliverySession({
       },
       onError: applyError,
       onSync(result) {
-        if (currentKeyRef.current !== key) return;
+        if (disposed || currentKeyRef.current !== key) return;
         if (firstSync) {
           firstSync = false;
+          // A terminal snapshot detaches delivery. Publish every committed log
+          // batch with it so cleanup cannot discard queued final rounds.
+          if (result.encounter.status !== 'active' || result.fighter?.present !== true
+            || result.fighter?.exitState === 'dead' || result.fighter?.exitState === 'exited'
+            || Number(result.character.hp) <= 0) {
+            pacer.showImmediately({ result, final: true });
+            return;
+          }
           // History shows at once; the current fight's first round now, the rest on the round rhythm.
           const { immediate, paced } = splitFirstSync(result.batches);
           if (!paced.length) { pacer.showImmediately({ result, final: true }); return; }
@@ -221,11 +244,12 @@ export function useCombat2DeliverySession({
     void controller.start().catch(applyError);
 
     return () => {
+      disposed = true;
       pacer.stop();
       controller.stop();
       if (controllerRef.current === controller) controllerRef.current = null;
     };
-  }, [requestedKey, characterId, encounterId, client, createController]);
+  }, [requestedKey, visitKey, characterId, encounterId, client, createController]);
 
   return useMemo(() => {
     if (!enabled) return DISABLED_STATE;

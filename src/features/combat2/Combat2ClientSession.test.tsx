@@ -180,6 +180,55 @@ describe('Combat2ClientSession application bridge', () => {
     expect(remove).toHaveBeenCalledWith(channel);
   });
 
+  it.each(['engage', 'engageAction'] as const)('keeps logging the second creature after %s reactivates the same encounter', async (action) => {
+    let secondFight = false;
+    const secondCreature = 'cccccccc-0000-4000-8000-000000000002';
+    let syncCalls = 0;
+    const rpc = vi.spyOn(supabase, 'rpc').mockImplementation((async (name: string, args: Record<string, unknown>) => {
+      if (name === 'combat_enter') return { data: { ok: true, kind: 'entered', encounter_id: ENCOUNTER, entry_seq: 1 }, error: null };
+      if (name === 'combat2_engage' || name === 'combat2_hostile_action') {
+        secondFight = true;
+        return { data: { ok: true, kind: 'queued', entry_kind: 'reentered', reactivated: true,
+          encounter_id: ENCOUNTER, entry_seq: 2 }, error: null };
+      }
+      if (name === 'combat2_sync') {
+        syncCalls += 1;
+        const tick = syncCalls === 1 ? 0 : secondFight ? 2 : 1;
+        const batches = Number(args._after_tick) < tick ? [{ id: `batch-${tick}`, tick,
+          createdAt: `2026-12-17T22:00:0${tick}Z`, events: [{ seq: 0, kind: 'attack', amount: 2,
+            actor: { type: 'character', id: CHARACTER, name: 'Tester' },
+            target: { type: 'creature', id: secondCreature, name: secondFight ? 'Second Rat' : 'First Rat' } }] }] : [];
+        return { data: { ok: true, kind: 'sync', latest_tick: tick,
+          returned_through_tick: tick, has_more: false,
+          encounter: { id: ENCOUNTER, status: secondFight ? 'active' : 'ended', tick, stateVersion: tick },
+          character: { id: CHARACTER, hp: 20, maxHp: 20, cp: 10, maxCp: 10, mp: 10, maxMp: 10, level: 1, xp: 0, gold: 0 },
+          fighter: { id: 'fighter', characterId: CHARACTER, entrySeq: secondFight ? 2 : 1, present: secondFight },
+          creatures: [{ id: 'life-2', creatureId: secondCreature, spawnSeq: 1, name: 'Second Rat', hp: 10,
+            maxHp: 10, isAlive: true, engaged: secondFight, tankFighterId: secondFight ? 'fighter' : null, pendingAction: null }],
+          effects: [], rewardClaims: [], batches }, error: null };
+      }
+      throw new Error(`unexpected RPC ${name}`);
+    }) as never);
+    const channel = { on: vi.fn(() => channel), subscribe: vi.fn(() => channel) };
+    vi.spyOn(supabase, 'channel').mockReturnValue(channel as never);
+    vi.spyOn(supabase, 'removeChannel').mockResolvedValue('ok');
+    const view = renderHook(() => useCombat2ClientSession({ enabled: true, controlled: true,
+      characterId: CHARACTER, nodeId: NODE, hasLivingCreatures: true }));
+    await waitFor(() => expect(view.result.current.sessionStatus).toBe('exited'));
+    expect(view.result.current.presentation.model?.events.some(event => event.message.includes('First Rat'))).toBe(true);
+    await act(async () => {
+      if (action === 'engage') await view.result.current.entry.engage(secondCreature);
+      else await view.result.current.entry.engageAction(secondCreature, 'fireball');
+    });
+    await waitFor(() => expect(view.result.current.actionsReady).toBe(true));
+    expect(view.result.current.sessionStatus).toBe('active');
+    expect(view.result.current.delivery.batches.map(batch => batch.tick)).toEqual([1, 2]);
+    expect(view.result.current.presentation.model?.events.some(event => event.message.includes('Second Rat'))).toBe(true);
+    expect(rpc.mock.calls.filter(([name]) => name === 'combat2_sync').map(([, args]) =>
+      (args as Record<string, unknown>)._after_tick)).toEqual([2147483647, 0, 1]);
+    view.unmount();
+  });
+
   it('passes only authoritative entry identity and contains no prohibited call path', () => {
     const bridge = readFileSync('src/features/combat2/Combat2ClientSession.tsx', 'utf8');
     const entry = readFileSync('src/features/combat2/entry.ts', 'utf8');

@@ -78,6 +78,41 @@ describe('useCombat2DeliverySession dormant integration', () => {
 });
 
 describe('useCombat2DeliverySession active lifecycle', () => {
+  it('delivers all final rounds before a terminal re-entry snapshot can detach delivery', async () => {
+    const c = controllers();
+    const view = renderHook(({ entrySeq }) => useCombat2DeliverySession({ enabled: true,
+      characterId: CHARACTER, encounterId: ENCOUNTER, entrySeq, client: unusedClient, createController: c.factory }),
+      { initialProps: { entrySeq: 1 } });
+    await waitFor(() => expect(c.options).toHaveLength(1));
+    act(() => c.options[0].onSync?.(sync([1])));
+    view.rerender({ entrySeq: 2 });
+    await waitFor(() => expect(c.options).toHaveLength(2));
+    const terminal = sync([2, 3]);
+    terminal.encounter.status = 'ended';
+    terminal.fighter = { present: false };
+    terminal.batches[0].createdAt = '2026-12-17T22:00:02Z';
+    terminal.batches[1].createdAt = '2026-12-17T22:00:04Z';
+    act(() => c.options[1].onSync?.(terminal));
+    expect(view.result.current.batches.map(batch => batch.tick)).toEqual([1, 2, 3]);
+    expect(view.result.current.snapshot?.encounter.status).toBe('ended');
+    view.unmount();
+  });
+  it('rejects an old attachment callback after the same encounter is reactivated', async () => {
+    const c = controllers();
+    const view = renderHook(({ entrySeq }) => useCombat2DeliverySession({ enabled: true,
+      characterId: CHARACTER, encounterId: ENCOUNTER, entrySeq, client: unusedClient, createController: c.factory }),
+      { initialProps: { entrySeq: 1 } });
+    await waitFor(() => expect(c.options).toHaveLength(1));
+    act(() => c.options[0].onSync?.(sync([1])));
+    view.rerender({ entrySeq: 2 });
+    await waitFor(() => expect(c.options).toHaveLength(2));
+    expect(c.options[1].initialTick).toBe(1);
+    act(() => c.options[0].onSync?.(sync([2])));
+    expect(view.result.current.snapshot).toBeNull();
+    act(() => c.options[1].onSync?.(sync([2])));
+    expect(view.result.current.batches.map(batch => batch.tick)).toEqual([1, 2]);
+    view.unmount();
+  });
   it('exposes authoritative snapshots and ordered, deduplicated batches', async () => {
     const c = controllers();
     const { result } = renderHook(() => useCombat2DeliverySession({ enabled: true, characterId: CHARACTER, encounterId: ENCOUNTER, client: unusedClient, createController: c.factory }));

@@ -29,6 +29,15 @@ function harness(responses: unknown[]) {
 }
 
 describe('Combat2DeliveryAdapter', () => {
+  it('resumes the mounted visit before a newly committed second-fight round, without a latest probe', async () => {
+    const h = harness([result([9], 9)]);
+    const adapter = new Combat2DeliveryAdapter({ client: h.client, characterId: CHARACTER,
+      encounterId: ENCOUNTER, historyRounds: 0, initialTick: 8 });
+    const out = await adapter.start();
+    expect(h.rpc.mock.calls.map(call => call[1]._after_tick)).toEqual([8]);
+    expect(out.batches.map(batch => batch.tick)).toEqual([9]);
+    adapter.stop();
+  });
   it('subscribes first and performs initial durable sync', async () => {
     const h = harness([result([])]);
     const adapter = new Combat2DeliveryAdapter({ client: h.client, characterId: CHARACTER, encounterId: ENCOUNTER });
