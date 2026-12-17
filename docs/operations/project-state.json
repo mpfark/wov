@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "updated_at": "2026-12-17T22:36:48.742878Z",
-  "based_on_source_sha": "1516b4a4c3865f8aa7aa42f6cb3f5a24eb630aa2",
+  "based_on_source_sha": "e3d6dad9b4267b2475422ac7bd95708554df5fe7",
   "status_vocabulary": [
     "authored",
     "committed",
@@ -1065,13 +1065,13 @@
     {
       "identity": "creature-taxonomy-compatibility-2026-12-17",
       "status": "authored",
-      "sha": "1516b4a4c3865f8aa7aa42f6cb3f5a24eb630aa2",
+      "sha": "e3d6dad9b4267b2475422ac7bd95708554df5fe7",
       "timestamp": "2026-12-17T22:36:48.742878Z",
       "evidence_type": "repository",
       "reporting_actor": "Lovable; Mik compatibility approval",
       "directly_verified": true,
       "artifact": "docs/operations/creature-taxonomy-handoff.md",
-      "evidence": "Family-dependent editor choices, incompatible selection clearing, shared Hound/nullable identity preservation and invalid-save preflight implemented. 18 focused source tests plus no-emoji and five exhaustive disposable PostgreSQL proofs pass; real CreatureManager intercepted-read browser check passes. Exact SQL SHA256 7d2da040ab9df09426ef56751e7a248fb62dc6427aaf3a23684d0ba47f935a4f prepared outside discovery, installation awaits scoped question answer. Existing rows, combat/Familiarity/security/general authoring gate unchanged; no Edge/gameplay/publication. Independent review pending."
+      "evidence": "Family-dependent editor choices, incompatible selection clearing, shared Hound/nullable identity preservation and invalid-save preflight implemented. 18 focused source tests plus no-emoji and five exhaustive disposable PostgreSQL proofs pass; real CreatureManager intercepted-read browser check passes. Exact SQL SHA256 a0a60d9e131973fd22a02477a605b03af3557675baeaff629ddeb3c982edad21 prepared outside discovery, installation awaits scoped question answer. Existing rows, combat/Familiarity/security/general authoring gate unchanged; no Edge/gameplay/publication. Independent review Dragon identity collision corrected before installation; separate Family/Species proof maps and existing Dragon seed pass all five native tests."
     },
     {
       "identity": "consecutive-creature-combat-log-2026-12-17",

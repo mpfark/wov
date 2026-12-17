@@ -4,7 +4,7 @@
 - [x] Filter editor Species by approved Family compatibility; clear incompatible choices and preserve shared Hound/Unclassified identities.
 - [x] Prepare an exact SQL CHECK constraint outside migration discovery; 18 source tests plus no-emoji and five disposable PostgreSQL tests pass, including every approved and rejected pair.
 - [ ] Install the save constraint after scoped Cloud approval; do not modify existing creature data.
-- [x] Complete real-editor browser verification and delivery evidence; Mik publishes manually. Independent review requested.
+- [x] Complete real-editor browser verification and delivery evidence; Mik publishes manually. Independent review Dragon identity collision corrected before installation; all native tests re-pass.
 
 ## Future combat salvage awards — Mik 2026-12-17
 - [x] Install narrowly guarded0054 salvage grant inside the newly accepted reward claim; preserve replay/XP/gold/security, no historical recovery.

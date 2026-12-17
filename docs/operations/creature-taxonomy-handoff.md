@@ -1,16 +1,16 @@
 # Creature Family/Species compatibility handoff
 
 ## Reviewed source and scope
-Starting HEAD and available origin/main: `1516b4a4c3865f8aa7aa42f6cb3f5a24eb630aa2`; project-state basis `1364f23653f24ab1cd7f1f424cf1e055c966cf7d` is an ancestor. Platform manages remote synchronization; no fetch/push performed. Exact implementation commit is recorded in the following evidence commit.
+Starting HEAD and available origin/main: `1516b4a4c3865f8aa7aa42f6cb3f5a24eb630aa2`; project-state basis `1364f23653f24ab1cd7f1f424cf1e055c966cf7d` is an ancestor. Platform manages remote synchronization; no fetch/push performed. Exact implementation commit: `e3d6dad9` (Restrict creature species choices to compatible families).
 
 Owner approval: compatible editor options, clearing invalid Species on Family change, shared Hound, nullable classifications and save protection. Scope: WOV-DIR-ATTR-001 stage 1, engine specification Creatures, targeting and initiation / Approved Creature Admin contract. Intentionally narrows allowed authored known pairs; no combat, Familiarity, resource or heartbeat rule change. Existing data and general creature-authoring gate remain unchanged.
 
 ## Artifacts and local checks
-- `docs/operations/creature-taxonomy-compatibility.sql`: SHA256 `7d2da040ab9df09426ef56751e7a248fb62dc6427aaf3a23684d0ba47f935a4f`. Add/validate one CHECK on creatures, no top-level transaction, new tables/functions/grants or row mutation. Managed tool alone registers migration/history/types.
+- `docs/operations/creature-taxonomy-compatibility.sql`: SHA256 `a0a60d9e131973fd22a02477a605b03af3557675baeaff629ddeb3c982edad21`. Add/validate one CHECK on creatures, no top-level transaction, new tables/functions/grants or row mutation. Managed tool alone registers migration/history/types.
 - `src/components/admin/creature-taxonomy.json`: 15 Families, 82 global Species, 83 allowed pairs matching the approved naming table. SQL uses stable installed V3 IDs; editor resolves keys from its catalog.
 - 18 focused source tests plus no-emoji guard pass. Five disposable localhost PostgreSQL tests pass: existing-row preservation, every approved pair, invalid insert/update atomic refusal, nullable identities and exhaustive invalid known pairs.
 - Real CreatureManager browser with intercepted catalog/creature reads: Bird excludes Wolf/Hound; switching Family clears Wolf; Hound survives Beast→Undead; Unclassified remains available. No writes or gameplay performed. Screenshot inspected; this is UI proof, not hosted mutation proof.
-- Latest platform build OK; git diff --check clean. Independent review requested; result pending at preparation time.
+- Latest platform build OK; git diff --check clean. Independent review caught a Dragon Family/Species key collision in prepared SQL. Corrected the Family UUID; proof now parses separate catalog maps and seeds existing Dragon/Dragon before applying. All five PostgreSQL tests pass again; no Cloud installation occurred.
 
 ## Minimal hosted verification and ordered delivery
 Read-only Cloud inspection 2026-12-17T22:36:48.742878Z: all current known Family/Species pairs match the approved map, all 15 Family IDs match V3; latest Drizzle id55 hash467364aa79ea429a3e06def6f92025f615adaa93dfd45a797b4f6fc6f8dd2a71 / id54 b636105e42ec5048d45390d14605d61fe5f9a8104bdec319af88255dd8442336.
