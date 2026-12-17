@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-17T13:48:39Z",
-  "based_on_source_sha": "cec7c60e62988912d2f2c408b15fe4d5520a388a",
+  "updated_at": "2026-12-17T22:19:45.140951Z",
+  "based_on_source_sha": "4f07ac68fe89dc83705a64ef183c69c8a0820a02",
   "status_vocabulary": [
     "authored",
     "committed",
@@ -1051,6 +1051,17 @@
     "evidence": "Preview is verified for empty and awarded Bestiary states, ordinary-world victory and hidden exact HP. Mik manually publishes the frontend. Natural rank-up and multiplayer acceptance remain separate verification work; no automatic publication is requested or implied."
   },
   "combat2_operational_work": [
+    {
+      "identity": "consecutive-creature-combat-log-2026-12-17",
+      "status": "ready_for_manual_publish",
+      "sha": "4f07ac68fe89dc83705a64ef183c69c8a0820a02",
+      "timestamp": "2026-12-17T22:19:45.140951Z",
+      "evidence_type": "repository",
+      "reporting_actor": "Lovable; Mik combat-log report",
+      "directly_verified": true,
+      "artifact": "docs/operations/consecutive-creature-combat-log-handoff.md",
+      "evidence": "Frontend-only correction: authoritative entry_seq distinguishes reactivated fighters in reused encounters; presentation resets terminal state, delivery resumes this mounted visit cursor/batches instead of skipping newly committed rounds, disposed callbacks are ignored, flee uses matching entry identity, and first-sync terminal snapshots deliver all batches before detachment. 90 focused tests pass; latest platform build OK. Browser exercises actual session/presentation/log hooks with intercepted RPC responses for first death, second engagement, second attack and second death; no page errors. Signed-in actual game screen also inspected without initiating gameplay. Independent review medium final-batch loss corrected and regression added. No SQL, generated types, Edge deployment, scheduler/world controls or publication. Actual two-creature hosted gameplay remains unverified; Mik manually publishes. Engine authority, one heartbeat, rewards and gameplay rules preserved; ENG-DELIVERY-001/ENG-RT-001 presentation."
+    },
     {
       "identity": "ENG-ATTR-003 — approved implementation preparation",
       "status": "authored",

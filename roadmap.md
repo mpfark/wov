@@ -1,5 +1,9 @@
 # Roadmap — WoV Classic Modernization
 
+## Consecutive creature combat log — Mik 2026-12-17
+- [x] Correct reused-encounter entry identity, resume current-visit delivery, fence detached callbacks and preserve flee behavior.
+- [x] Retain all final rounds before terminal detachment; 90 focused tests and isolated real-hook browser checks pass. No gameplay rules, SQL or Edge changes; actual hosted two-creature gameplay remains unverified and Mik publishes manually.
+
 ## Player Bonds — ENG-BONDS-001 approved local implementation, Mik 2026-12-15
 - [x] Record owner direction and the approved ten-level design: +1 through +10 to all attributes, strongest-only whole-party aura, both partners online/alive/same party/node, different accounts, no daily cap and no separate resource bonus.
 - [x] Mik approved thresholds 10/30/70/150/300/600/1,200/2,500/5,000/10,000, qualified-victory/lower-base-CHA progression, exact fractions, WIS/CHA feedback protection and automatic level-0 pair formation.
