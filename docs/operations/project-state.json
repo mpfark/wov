@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-17T22:36:48.742878Z",
-  "based_on_source_sha": "e3d6dad9b4267b2475422ac7bd95708554df5fe7",
+  "updated_at": "2026-12-17T23:07:02.899717Z",
+  "based_on_source_sha": "dddf422d7d67f29adbaa7ec9354c5486fd88d360",
   "status_vocabulary": [
     "authored",
     "committed",
@@ -24,6 +24,17 @@
     "evidence": "Local R2 source/config/0006/journal/snapshot/runtime identity verified against checkpoint a4bd4e923dcdd86d73cdf550cbdc7bba65b3718c. Closure reconciles operator evidence under R2 acceptance; docs/operations/progression-001F-closure.md. No runtime changes. HOSTED MULTI-SESSION BEHAVIOR UNPROVEN; NATURAL RUNTIME PATH NOT YET OBSERVED; AUTHENTICATED COMMANDS-PAUSED RUNTIME PROBE NOT EXECUTED; RP EARNING AUTHORITY GAP."
   },
   "database_migrations": [
+    {
+      "identity": "0055_creature_family_species_compatibility",
+      "status": "installed",
+      "sha": "dddf422d7d67f29adbaa7ec9354c5486fd88d360",
+      "timestamp": "2026-12-17T23:07:02.899717Z",
+      "evidence_type": "cloud_inspection",
+      "reporting_actor": "Lovable; Mik explicit Install save protection approval",
+      "directly_verified": true,
+      "artifact": "docs/operations/creature-taxonomy-handoff.md",
+      "evidence": "Exact reviewed/generated/ledger SHA256 a0a60d9e131973fd22a02477a605b03af3557675baeaff629ddeb3c982edad21 installed once through managed migration. CHECK validated; all459 creature rows unchanged fingerprint9c0a7d32eebf4cb49996a2d7429e1d77. Table owner/ACL/RLS, policies79a67dd6c9c64835415bc59b75c63fa8 and admin function fingerprintce03707e284c40065854491a9d5996a6 unchanged. Ledger55->56, prior prefixa41d9fcc3d505ced7d69344841ef0576 unchanged. All83 approved pairs and exhaustive invalid/null cases pass five disposable PostgreSQL tests. Tool regenerated types with no resulting diff. No Edge deployment, hosted invalid-save mutation, gameplay or frontend publication."
+    },
     {
       "identity": "0054_combat_salvage_award_correction",
       "status": "installed",
@@ -1064,14 +1075,14 @@
   "combat2_operational_work": [
     {
       "identity": "creature-taxonomy-compatibility-2026-12-17",
-      "status": "authored",
+      "status": "installed",
       "sha": "e3d6dad9b4267b2475422ac7bd95708554df5fe7",
-      "timestamp": "2026-12-17T22:36:48.742878Z",
-      "evidence_type": "repository",
-      "reporting_actor": "Lovable; Mik compatibility approval",
+      "timestamp": "2026-12-17T23:07:02.899717Z",
+      "evidence_type": "cloud_inspection",
+      "reporting_actor": "Lovable; Mik explicit Install save protection approval",
       "directly_verified": true,
       "artifact": "docs/operations/creature-taxonomy-handoff.md",
-      "evidence": "Family-dependent editor choices, incompatible selection clearing, shared Hound/nullable identity preservation and invalid-save preflight implemented. 18 focused source tests plus no-emoji and five exhaustive disposable PostgreSQL proofs pass; real CreatureManager intercepted-read browser check passes. Exact SQL SHA256 a0a60d9e131973fd22a02477a605b03af3557675baeaff629ddeb3c982edad21 prepared outside discovery, installation awaits scoped question answer. Existing rows, combat/Familiarity/security/general authoring gate unchanged; no Edge/gameplay/publication. Independent review Dragon identity collision corrected before installation; separate Family/Species proof maps and existing Dragon seed pass all five native tests."
+      "evidence": "Editor source verification remains as documented; Exact reviewed/generated/ledger SHA256 a0a60d9e131973fd22a02477a605b03af3557675baeaff629ddeb3c982edad21 installed once through managed migration. CHECK validated; all459 creature rows unchanged fingerprint9c0a7d32eebf4cb49996a2d7429e1d77. Table owner/ACL/RLS, policies79a67dd6c9c64835415bc59b75c63fa8 and admin function fingerprintce03707e284c40065854491a9d5996a6 unchanged. Ledger55->56, prior prefixa41d9fcc3d505ced7d69344841ef0576 unchanged. All83 approved pairs and exhaustive invalid/null cases pass five disposable PostgreSQL tests. Tool regenerated types with no resulting diff. No Edge deployment, hosted invalid-save mutation, gameplay or frontend publication. Frontend filtering remains ready for Mik manual publication."
     },
     {
       "identity": "consecutive-creature-combat-log-2026-12-17",

@@ -3,7 +3,7 @@
 ## Creature Family/Species safeguards — Mik 2026-12-17
 - [x] Filter editor Species by approved Family compatibility; clear incompatible choices and preserve shared Hound/Unclassified identities.
 - [x] Prepare an exact SQL CHECK constraint outside migration discovery; 18 source tests plus no-emoji and five disposable PostgreSQL tests pass, including every approved and rejected pair.
-- [ ] Install the save constraint after scoped Cloud approval; do not modify existing creature data.
+- [x] Mik approved installation; managed0055 installed exact reviewed SQL and validated the constraint. All459 creature rows, security and prior history unchanged; five native proofs pass. No hosted invalid-save mutation or frontend publication performed.
 - [x] Complete real-editor browser verification and delivery evidence; Mik publishes manually. Independent review Dragon identity collision corrected before installation; all native tests re-pass.
 
 ## Future combat salvage awards — Mik 2026-12-17

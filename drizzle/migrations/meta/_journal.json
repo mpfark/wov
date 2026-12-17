@@ -386,6 +386,13 @@
       "when": 1797546351474,
       "tag": "0054_combat_salvage_award_correction",
       "breakpoints": true
+    },
+    {
+      "idx": 55,
+      "version": "7",
+      "when": 1797548812868,
+      "tag": "0055_creature_family_species_compatibility",
+      "breakpoints": true
     }
   ]
 }
