@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-17T11:15:36Z",
-  "based_on_source_sha": "59ac7c830299c41ed93d368be4ce30842f1a443a",
+  "updated_at": "2026-12-17T13:48:39Z",
+  "based_on_source_sha": "cec7c60e62988912d2f2c408b15fe4d5520a388a",
   "status_vocabulary": [
     "authored",
     "committed",
@@ -4342,12 +4342,12 @@
       "identity": "ENG-BONDS-001-owner-level-direction",
       "status": "committed",
       "sha": "e7a29f9cef81f55f0308252e2ab404785ee70183",
-      "timestamp": "2026-12-17T11:15:36Z",
+      "timestamp": "2026-12-17T13:48:39Z",
       "evidence_type": "repository",
       "reporting_actor": "Lovable; Mik approved numeric baseline and lifecycle boundaries",
       "directly_verified": true,
       "artifact": "docs/operations/player-bonds-handoff.md",
-      "evidence": "Approved Player Bonds implemented locally at exact reviewed commit e7a29f9cef81f55f0308252e2ab404785ee70183: ten thresholds, accepted-claim exactly-once pairs, different-account rule, strongest-only whole-party aura,30-second lease/logout,same-round death removal,resource no-fill/clamp,soft-delete preservation/final purge and owner-only presentation. Five SQL candidates remain outside discovery with exact hashes in handoff.57 focused plus80 golden/roundtrip/prediction tests pass;15 progression,12 aura/resource/presentation and2 lifecycle native PostgreSQL tests pass;preview build OK. No Cloud inspection/mutation,SQL installation,Edge deployment,frontend publication or multiplayer live acceptance. Those remain separate owner approvals; hosted state unknown."
+      "evidence": "Approved Player Bonds implemented locally at exact reviewed commit e7a29f9cef81f55f0308252e2ab404785ee70183: ten thresholds, accepted-claim exactly-once pairs, different-account rule, strongest-only whole-party aura,30-second lease/logout,same-round death removal,resource no-fill/clamp,soft-delete preservation/final purge and owner-only presentation. Five SQL candidates remain outside discovery with exact hashes in handoff.57 focused plus80 golden/roundtrip/prediction tests pass;15 progression,12 aura/resource/presentation and2 lifecycle native PostgreSQL tests pass;preview build OK. A later documentation-only change adds the approved rules, canonical thresholds, aura/lifecycle behavior and dated release boundary to the admin Game Manual; it changes no engine rule or release state. No Cloud inspection/mutation,SQL installation,Edge deployment,frontend publication or multiplayer live acceptance. Those remain separate owner approvals; hosted state unknown."
     }
   ]
 }

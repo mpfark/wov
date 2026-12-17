@@ -17,6 +17,7 @@ const MANUAL_SECTIONS: { id: string; label: string }[] = [
   { id: 'combat', label: 'Combat' },
   { id: 'wimp', label: 'Wimp (Auto-Flee)' },
   { id: 'xp-rewards', label: 'XP & Rewards' },
+  { id: 'player-bonds', label: 'Player Bonds' },
   { id: 'abilities', label: 'Class Abilities' },
   { id: 'creatures', label: 'Creature Scaling' },
   { id: 'items', label: 'Items & Gear Rework' },
@@ -49,6 +50,7 @@ import {
 } from '@/lib/game-data';
 import { CLASS_ABILITIES } from '@/features/combat2/ui/class-abilities';
 import publishedAbilities from '@/shared/combat/inventory/active-abilities.json';
+import { PLAYER_BOND_THRESHOLDS } from '@/shared/combat2/rules/player-bonds';
 
 const STAT_KEYS = ['str', 'dex', 'con', 'int', 'wis', 'cha'] as const;
 const MAX_LEVEL = 42;
@@ -216,7 +218,7 @@ Character Stats & Creation
                     <p><strong className="text-foreground">CON</strong> — HP, HP regeneration, Move Points, MP regeneration and authored defensive pools or durations.</p>
                     <p><strong className="text-foreground">INT</strong> — Universal maximum Concentration Points; Wizard, Healer and Bard damage, healing and accuracy.</p>
                     <p><strong className="text-foreground">WIS</strong> — CP regeneration and Creature Familiarity learning: 1 + WIS / (WIS + 50), using nonnegative effective WIS.</p>
-                    <p><strong className="text-foreground">CHA</strong> — Existing vendor prices and humanoid gold bonuses. Bonds and NPC relations are future stages.</p>
+                    <p><strong className="text-foreground">CHA</strong> — Existing vendor prices and humanoid gold bonuses. Player Bonds use the lower partner's permanent base CHA for earning speed only; NPC relations remain a future stage.</p>
                   </div>
                   <p className="text-[10px] text-muted-foreground/70">Raw attributes are used directly. Class growth grants +1 primary and +1 CON at existing milestones. Wayfarer uses the highest effective STR, DEX or INT for attacks and receives no class growth.</p>
                 </CardContent>
@@ -458,6 +460,96 @@ XP & Creature Rewards
                   <XpBoostPanel />
                 </div>
               )}
+            </AccordionContent>
+          </AccordionItem>
+
+          {/* Player Bonds */}
+          <AccordionItem value="player-bonds" className="border border-border rounded-lg bg-card/50">
+            <AccordionTrigger data-manual-trigger className="px-4 py-3 font-display text-sm hover:no-underline">
+Player Bonds
+            </AccordionTrigger>
+            <AccordionContent className="px-4 space-y-4">
+              <div className="flex flex-wrap items-center gap-2">
+                <Badge variant="outline">Approved baseline</Badge>
+                <p className="text-xs text-muted-foreground">
+                  Status on 17 December 2026: implemented in local source only; not installed, deployed, manually published or live-verified.
+                </p>
+              </div>
+
+              <div className="space-y-2 text-xs text-muted-foreground">
+                <p>
+                  A Player Bond is a <strong className="text-foreground">permanent, mutual relationship between exactly two characters on different accounts</strong>.
+                  It rewards long-term cooperation without making a party depend on one particular player. Player Bonds are separate from Class Bonds and class mastery.
+                </p>
+                <p>
+                  The first qualifying shared victory automatically creates a level-0 pair. There is no invitation, acceptance step, pair limit, daily earning cap or calendar-time gate.
+                  Level 0 records the developing relationship but provides no aura.
+                </p>
+              </div>
+
+              <Card className="bg-card/30">
+                <CardContent className="p-3 space-y-2">
+                  <p className="text-xs font-display text-primary">Earning progress together</p>
+                  <div className="space-y-1.5 text-xs text-muted-foreground">
+                    <p>Both characters must independently qualify for the same ordinary-world creature spawn while in the same party, and both must have accepted reward claims. Standing nearby, solo victories, Test Arena rewards, excluded test creatures and replayed claims give no Bond progress.</p>
+                    <p>Each pair can earn once per creature spawn. A party of four can progress all six pairs from one victory, but both members of each pair must qualify. Neither the killing blow nor surviving until victory is required after participation has qualified.</p>
+                    <p><strong className="text-foreground">Challenge:</strong> use the lower of the pair's existing XP-penalty multipliers for that creature. At the 10% XP floor the pair earns zero Bond progress. Higher-level creatures and creature rarity give no extra Bond multiplier.</p>
+                    <p><strong className="text-foreground">CHA speed:</strong> <code className="text-primary">gain = challenge × (1 + C / (C + 50))</code>, where C is the lower partner's permanent base CHA before equipment and temporary effects. CHA changes speed only, never thresholds or maximum strength.</p>
+                    <p>Progress keeps exact fractions across victories. Equipment and Player Bond aura CHA cannot accelerate Bond earning; aura WIS is likewise excluded from Creature Familiarity learning speed.</p>
+                  </div>
+                </CardContent>
+              </Card>
+
+              <div>
+                <p className="text-xs font-display text-primary mb-1">Ten cumulative levels</p>
+                <p className="text-xs text-muted-foreground mb-2">
+                  Thresholds are total Bond points, not a fresh amount after each level. Level N grants a total +N to every attribute, not another +N stacked on earlier levels.
+                </p>
+                <Table>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead className="text-xs">Bond level</TableHead>
+                      <TableHead className="text-xs">Cumulative points</TableHead>
+                      <TableHead className="text-xs">Points from previous level</TableHead>
+                      <TableHead className="text-xs">Aura to each attribute</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {PLAYER_BOND_THRESHOLDS.map((threshold, index) => (
+                      <TableRow key={threshold}>
+                        <TableCell className="text-xs font-display">{index + 1}</TableCell>
+                        <TableCell className="text-xs">{threshold.toLocaleString()}</TableCell>
+                        <TableCell className="text-xs">{(threshold - (index === 0 ? 0 : PLAYER_BOND_THRESHOLDS[index - 1])).toLocaleString()}</TableCell>
+                        <TableCell className="text-xs">+{index + 1} to STR, DEX, CON, INT, WIS and CHA</TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+                <p className="mt-2 text-xs text-muted-foreground">
+                  Levels 6–10 contain 9,700 of the 10,000 total base points. The late levels are intentionally very slow; normal challenge and CHA determine how much shared play each threshold requires.
+                </p>
+              </div>
+
+              <Card className="bg-card/30">
+                <CardContent className="p-3 space-y-2">
+                  <p className="text-xs font-display text-primary">Party aura</p>
+                  <ul className="list-disc space-y-1 pl-4 text-xs text-muted-foreground">
+                    <li>Both bonded characters must be online, alive, accepted members of the same current party and on the same current node.</li>
+                    <li>Every accepted party member on that node receives the aura, including a new member with no Bonds and no participation in the victory that created it.</li>
+                    <li>Only the strongest eligible Bond supplies the aura. Multiple pairs never stack; equal-strength auras have identical effects.</li>
+                    <li>A correct logout removes the aura immediately. After an unannounced disconnect, it ends when the provider's latest server-presence heartbeat is more than 30 seconds old.</li>
+                    <li>If a provider dies during a combat round, the aura ends before any later action in that same round. Leaving the party or node also ends it.</li>
+                    <li>The bonus affects attributes and their ordinary derived effects only. There is no separate flat HP, CP or MP bonus. Higher maxima do not fill current resources; losing the aura clamps current values to the lower maxima without damage, healing or refunds.</li>
+                  </ul>
+                </CardContent>
+              </Card>
+
+              <div className="space-y-2 text-xs text-muted-foreground">
+                <p><strong className="text-foreground">Inspection:</strong> The party panel shows the active aura, its exact attribute bonus and both provider names. Each character can inspect their own pairs, exact level, progress toward the next threshold and whether each pair currently meets the aura conditions.</p>
+                <p><strong className="text-foreground">Permanence:</strong> Bonds cannot be dissolved or transferred. Changing class or account display name does not remove them.</p>
+                <p><strong className="text-foreground">Deletion:</strong> Soft deletion hides and deactivates a character's Bonds while preserving progress through the 30-day restoration window. Restoration revives them; only final character purge removes them.</p>
+                <p><strong className="text-foreground">Balance note:</strong> A veteran +10 aura is deliberately substantial for a new or low-level party member. The steep late-level thresholds and strongest-only rule contain it; it is not a combat-neutral cosmetic bonus.</p>
+              </div>
             </AccordionContent>
           </AccordionItem>
 
