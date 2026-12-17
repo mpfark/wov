@@ -1,5 +1,9 @@
 # Roadmap — WoV Classic Modernization
 
+## Future combat salvage awards — Mik 2026-12-17
+- [x] Install narrowly guarded0054 salvage grant inside the newly accepted reward claim; preserve replay/XP/gold/security, no historical recovery.
+- [x] Refresh the material pouch and crafting consumers on personal committed salvage, include salvage in the single victory line;136focused tests, one targeted committed-line test and seven native PostgreSQL tests pass. Browser40->41/log check passes with intercepted responses, independent review clean. Frontend awaits Mik manual publication; no real hosted victory exercised.
+
 ## Consecutive creature combat log — Mik 2026-12-17
 - [x] Correct reused-encounter entry identity, resume current-visit delivery, fence detached callbacks and preserve flee behavior.
 - [x] Retain all final rounds before terminal detachment; 90 focused tests and isolated real-hook browser checks pass. No gameplay rules, SQL or Edge changes; actual hosted two-creature gameplay remains unverified and Mik publishes manually.

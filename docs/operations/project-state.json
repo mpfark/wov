@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-17T22:19:45.140951Z",
-  "based_on_source_sha": "4f07ac68fe89dc83705a64ef183c69c8a0820a02",
+  "updated_at": "2026-12-17T22:29:46.136462Z",
+  "based_on_source_sha": "1364f23653f24ab1cd7f1f424cf1e055c966cf7d",
   "status_vocabulary": [
     "authored",
     "committed",
@@ -24,6 +24,17 @@
     "evidence": "Local R2 source/config/0006/journal/snapshot/runtime identity verified against checkpoint a4bd4e923dcdd86d73cdf550cbdc7bba65b3718c. Closure reconciles operator evidence under R2 acceptance; docs/operations/progression-001F-closure.md. No runtime changes. HOSTED MULTI-SESSION BEHAVIOR UNPROVEN; NATURAL RUNTIME PATH NOT YET OBSERVED; AUTHENTICATED COMMANDS-PAUSED RUNTIME PROBE NOT EXECUTED; RP EARNING AUTHORITY GAP."
   },
   "database_migrations": [
+    {
+      "identity": "0054_combat_salvage_award_correction",
+      "status": "installed",
+      "sha": "1364f23653f24ab1cd7f1f424cf1e055c966cf7d",
+      "timestamp": "2026-12-17T22:25:51.474Z",
+      "evidence_type": "cloud_inspection",
+      "reporting_actor": "Lovable; Mik future-only repair authorization22:23UTC",
+      "directly_verified": true,
+      "artifact": "docs/operations/combat-salvage-correction-handoff.md",
+      "evidence": "Exact reviewed/generated SQL SHA256467364aa79ea429a3e06def6f92025f615adaa93dfd45a797b4f6fc6f8dd2a71 installed once through managed Drizzle; journal54->55, prior0053 untouched. Reward core body MD5d8f51f22e47930b0edbd01eb03713554 -> bb70b1d950fdad58b9ff2b3994b11dd0; exact new-claim IF FOUND branch adds positive proposed salvage through existing add_material before XP/gold. Owner postgres, DEFINER, search_path public and postgres-only complete ACL unchanged; anon/authenticated/service_role helper EXECUTE denied. Materials fingerprint8e4c899e70b5f25447f13044de10bf95 and71claims unchanged across installation, no historical recovery. Seven native local PostgreSQL tests: exact-body/security guard, first/replay, zero/missing,1/2/4per-recipient,old claim no recovery,atomic failure,independent-session replay. No Edge deployment/world controls/live gameplay. Frontend pouch refresh and one-line salvage feedback ready for Mik manual publication,136focused source tests plus one targeted committed-line test pass; real-hook browser40->41/log verification uses intercepted responses, not live award proof. Independent review clean."
+    },
     {
       "identity": "0053_creature_hp_post_lock_clock",
       "status": "installed",
