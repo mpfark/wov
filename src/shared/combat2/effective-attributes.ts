@@ -11,7 +11,6 @@ export function applyPlayerBondAuraToFighter(fighter: SnapshotFighter, level: nu
   if (level === 0) return { ...fighter };
   const aura = getPlayerBondAura(level);
   const classKey = fighter.class ?? '';
-  const hasShield = fighter.equipment.some(item => item.slot === 'off_hand' && item.weapon_tag === 'shield');
   const acDelta = calculateAC(classKey, fighter.dex + aura.dex) - calculateAC(classKey, fighter.dex);
   const hpDelta = getMaxHp(classKey, fighter.con + aura.con, fighter.level)
     - getMaxHp(classKey, fighter.con, fighter.level);

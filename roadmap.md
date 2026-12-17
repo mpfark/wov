@@ -6,9 +6,9 @@
 - [x] Mik confirmed 2026-12-17: 30-second server-presence lease plus immediate logout removal; provider death removes the aura before later actions in the same round; soft deletion preserves inactive Bonds until final purge.
 - [x] Implement canonical pure Bond rules and 19 concrete tests for every threshold, challenge/CHA inputs, exact fractions, eligibility and strongest-only selection.
 - [x] Prepare authoritative pair/award SQL in the existing reward-claim transaction, with owner-scoped reads, private writers and 15 native replay/concurrency/ACL tests; keep SQL outside migration discovery and do not install it.
-- [ ] Integrate authoritative aura projections, 30-second presence/logout behavior, combat/resource behavior and generated Edge mirrors; preserve committed authority and one heartbeat.
-- [ ] Integrate soft-delete invisibility/restoration and final-purge removal with lifecycle dependency fences and native tests.
-- [ ] Add owner-scoped Bond inspection and active party-aura presentation with focused tests.
+- [x] Integrate authoritative aura projections, 30-second presence/logout behavior, combat/resource behavior and generated Edge mirrors; preserve committed authority and one heartbeat. Twelve native aura/resource/presentation tests pass; current resources never fill when capacity rises.
+- [x] Integrate soft-delete invisibility/restoration and final-purge removal with lifecycle dependency fences and two native tests; pair endpoints are removed only by authorized final purge.
+- [x] Add owner-scoped Bond inspection, provider names, per-pair condition status and active party-aura presentation with focused decoder/API tests; the panel stays hidden until its backend function exists.
 - [ ] Update golden master, handoff, hashes, project state and all affected tests. SQL installation, Edge deployment, Mik’s manual publication and multiplayer live acceptance remain separate approvals.
 
 ## Creature HP clock correction — ENG-ATTR-003 continuation, Mik 2026-12-14

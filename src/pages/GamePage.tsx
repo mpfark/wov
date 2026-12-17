@@ -137,7 +137,7 @@ export default function GamePage({ character, updateCharacter: writeCharacter, u
     const arena=COMBAT2_TEST_ARENA.nodes.some(node=>node.id===character.current_node_id);
     const heartbeat=()=>{if(active)void (arena?heartbeatCombat2TestPresence(COMBAT2_TEST_ARENA.id,character.id):heartbeatCombat2Presence(character.id));};
     heartbeat();
-    const timer=setInterval(heartbeat,60_000);
+    const timer=setInterval(heartbeat,10_000);
     return()=>{active=false;clearInterval(timer);};
   },[combat2OwnsSession,character.id,character.current_node_id]);
   // Reservation suspends legacy execution even before solo preflight/entry resolves.

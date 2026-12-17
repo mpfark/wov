@@ -6,6 +6,7 @@ import { getCharacterTitle } from '@/lib/game-data';
 import { Users, Crown, Shield, UserPlus, LogOut, X, Footprints, Crosshair, Sparkles } from 'lucide-react';
 import { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider } from '@/components/ui/tooltip';
 import type { ActiveBuffs } from '@/features/world/components/MapPanel';
+import PlayerBondPanel from './PlayerBondPanel';
 
 interface Props {
   character: Character;
@@ -167,6 +168,8 @@ export default function PartyPanel({
               </div>
             );
           })}
+
+          <PlayerBondPanel characterId={character.id} inParty />
 
           {/* Follow toggle */}
           {!isLeader && myMembership && (

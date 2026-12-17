@@ -26,6 +26,7 @@ import type {
   SnapshotPendingAction,
   SnapshotLootEntry,
   SnapshotItemProc,
+  SnapshotPlayerBond,
 } from './types.ts';
 import { readCombat2TickTiming } from './time.ts';
 import type { AuthoredBossCast } from './boss-catalog.ts';
@@ -517,6 +518,27 @@ export function decodeSnapshot(raw: unknown): DecodeResult {
     participation: r
       .array('snapshot.participation', root.participation)
       .map((row, i) => decodeParticipation(r, `snapshot.participation[${i}]`, row)),
+    player_bonds: root.player_bonds === undefined ? [] : r
+      .array('snapshot.player_bonds', root.player_bonds)
+      .map((row, i): SnapshotPlayerBond => {
+        const path = `snapshot.player_bonds[${i}]`;
+        const o = r.object(path, row);
+        return {
+          bond_key: r.str(`${path}.bond_key`, o.bond_key),
+          level: r.num(`${path}.level`, o.level),
+          character_a_id: r.str(`${path}.character_a_id`, o.character_a_id),
+          character_b_id: r.str(`${path}.character_b_id`, o.character_b_id),
+          different_accounts: r.bool(`${path}.different_accounts`, o.different_accounts),
+          a_online: r.bool(`${path}.a_online`, o.a_online),
+          b_online: r.bool(`${path}.b_online`, o.b_online),
+          a_alive: r.bool(`${path}.a_alive`, o.a_alive),
+          b_alive: r.bool(`${path}.b_alive`, o.b_alive),
+          a_party_id: r.strOrNull(`${path}.a_party_id`, o.a_party_id),
+          b_party_id: r.strOrNull(`${path}.b_party_id`, o.b_party_id),
+          a_node_id: r.strOrNull(`${path}.a_node_id`, o.a_node_id),
+          b_node_id: r.strOrNull(`${path}.b_node_id`, o.b_node_id),
+        };
+      }),
     pending_events: r
       .array('snapshot.pending_events', root.pending_events)
       .map((row, i) => decodePendingEvent(r, `snapshot.pending_events[${i}]`, row)),
@@ -582,6 +604,26 @@ export function decodeSnapshot(raw: unknown): DecodeResult {
         snapshot.encounter.id !== config.encounter_id) {
       r.errors.push(`snapshot.boss_configurations[${i}]: binding does not match claimed creature spawn`);
     }
+  }
+  const bondPairs = new Set<string>();
+  for (const [i, bond] of (snapshot.player_bonds ?? []).entries()) {
+    const path = `snapshot.player_bonds[${i}]`;
+    if (!uuidPattern.test(bond.character_a_id) || !uuidPattern.test(bond.character_b_id)
+        || bond.character_a_id >= bond.character_b_id) {
+      r.errors.push(`${path}: expected normalized UUID character pair`);
+    }
+    if (bond.bond_key !== `${bond.character_a_id}:${bond.character_b_id}`) {
+      r.errors.push(`${path}.bond_key: does not match normalized character pair`);
+    }
+    if (!Number.isSafeInteger(bond.level) || bond.level < 0 || bond.level > 10) {
+      r.errors.push(`${path}.level: expected integer from 0 through 10`);
+    }
+    for (const [field, value] of Object.entries({ a_party_id: bond.a_party_id, b_party_id: bond.b_party_id,
+      a_node_id: bond.a_node_id, b_node_id: bond.b_node_id })) {
+      if (value !== null && !uuidPattern.test(value)) r.errors.push(`${path}.${field}: expected UUID or null`);
+    }
+    if (bondPairs.has(bond.bond_key)) r.errors.push(`${path}.bond_key: duplicate Player Bond`);
+    bondPairs.add(bond.bond_key);
   }
   if (snapshot.boss_configurations !== undefined) {
     for (const creature of snapshot.creatures) {

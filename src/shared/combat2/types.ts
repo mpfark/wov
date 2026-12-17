@@ -561,6 +561,8 @@ export interface ProposedTick {
   loot: ProposedLoot[];
   durability: ProposedDurability[];
   equipment_fence: ProposedEquipmentFence[];
+  /** Present only when the claim contains Bond candidates; commit recomputes and compares it. */
+  player_bond_fence?: SnapshotPlayerBond[];
   events: TickEvent[];
   /** Exact intent ids the commit may mark consumed. */
   intent_ids: string[];

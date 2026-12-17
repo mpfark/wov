@@ -76,7 +76,7 @@ describe('Player Bond effective attributes', () => {
       ac: 20, max_hp: 104, max_cp: 54, max_mp: 70 });
     expect(base).toMatchObject({ str: 14, dex: 12, con: 12, int: 10, wis: 10, cha: 10,
       ac: 18, max_hp: 100, max_cp: 50, max_mp: 50 });
-    expect(applyPlayerBondAuraToFighter(effective, 0)).toEqual(base);
+    expect(applyPlayerBondAuraToFighter(base, 0)).toEqual(base);
   });
 
   it('clamps only when capacity falls and emits no damage, death or healing', () => {
@@ -101,11 +101,12 @@ describe('Player Bond effective attributes', () => {
       ],
     });
     const out = resolveNodeTick(input, { abilities: specs });
+    expect(out.player_bond_fence).toEqual(input.player_bonds);
     const attacks = out.events.filter(event => event.kind === 'creature_attack');
     expect(attacks).toHaveLength(2);
     expect(attacks[0].target?.id).toBe('provider');
-    expect(attacks[1]).toMatchObject({ target: { id: 'recipient' }, hitQuality: 'glancing' });
-    // Aura AC would be 20 (margin -6 = miss); death restores base AC 18 (margin -4 = glancing).
+    expect(attacks[1]).toMatchObject({ target: { id: 'recipient' }, hitQuality: 'normal' });
+    // Attack total is 19: aura AC 20 would glance; death restores base AC 18 for a normal hit.
     expect(out.characters).toContainEqual(expect.objectContaining({ id: 'provider', hp: 0, died: true }));
     const next = applyTick(input, out);
     expect(next.fighters.find(row => row.character_id === 'recipient')).toMatchObject({ dex: 12, ac: 18, max_hp: 500 });

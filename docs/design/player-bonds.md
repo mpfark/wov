@@ -154,9 +154,23 @@ For an otherwise unequipped level-1 Warrior with CON/INT 10, +10 changes Max HP 
 - Bonds are permanent and cannot be dissolved or transferred. Mik confirmed on 2026-12-17 that ordinary soft deletion hides and deactivates a character's pairs but preserves their progress during the 30-day restoration window; restoration revives them, and only an authorized final character purge removes them. Changing class or account display name does not remove a pair.
 - Ordinary combat log lines are not emitted for every pair award. A level-up for the current character's own pair may produce one concise reward line; the party aura change is visible in the party panel.
 
+## Local implementation evidence — 2026-12-17
+
+The implementation is complete locally but not installed. Five ordered SQL candidates live outside migration discovery:
+
+1. `player-bonds-v1.sql`: private normalized pair/progression storage, accepted-claim snapshots and exactly-once pair awards, level-crossing batch events and owner-scoped pair reads.
+2. `player-bonds-aura-v1.sql`: 30-second server-presence projection, immediate owner logout, deterministic claim projection and commit fence. The browser heartbeat is 10 seconds; this does not add a world heartbeat or a gameplay writer.
+3. `player-bonds-resources-v1.sql`: strongest-aura additions in ordinary sync, derived sync and out-of-combat settlement. New maxima do not grant current resources; CON/WIS regeneration uses the aura without changing base formulas.
+4. `player-bonds-lifecycle-v1.sql`: lifecycle child fences, soft-delete hiding/restoration and endpoint-aware final-purge removal.
+5. `player-bonds-ui-v1.sql`: owner-only pair list, per-pair aura-condition status, active aura level and provider names.
+
+The canonical TypeScript resolver composes the aura once from an unchanged no-Bond baseline, re-evaluates it after death/departure and emits the claimed fence for commit comparison. Browser prediction remains display-only. Generated Edge mirrors come from the same source. The party panel shows provider names, +N to every attribute, each own pair's exact level/progress and whether its conditions currently hold; it remains hidden if the backend presentation function is unavailable.
+
+Local verification: 57 focused Bond/presence/no-emoji tests, 80 golden-master/roundtrip/prediction tests, 15 native progression tests, 12 native aura/resource/presentation tests and two native lifecycle tests pass. No multiplayer or hosted runtime claim follows from these checks.
+
 ## Approval and release boundaries
 
-Mik approved the complete qualification, CHA curve, ten thresholds and automatic level-0 pair formation on 2026-12-15, in addition to the earlier online and different-account decisions. Local source implementation and tests are authorized. Cloud installation, matching Edge deployment, Mik's manual frontend publication and live acceptance still require their own scoped approvals.
+Mik approved the complete qualification, CHA curve, ten thresholds and automatic level-0 pair formation on 2026-12-15, in addition to the earlier online and different-account decisions. Local source implementation and tests are authorized. Cloud installation, matching Edge deployment, Mik's manual frontend publication and live acceptance still require their own scoped approvals. Install and verify the five SQL candidates in the order above before deploying the matching Combat2 Edge functions; only then is the frontend compatible for Mik's manual publication.
 
 ## Technical implementation outline
 

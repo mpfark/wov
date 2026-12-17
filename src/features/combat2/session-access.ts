@@ -40,7 +40,11 @@ export async function heartbeatCombat2TestPresence(arenaId:string,characterId:st
   } catch { return false; }
 }
 
-type WorldPresenceClient={rpc(name:'combat2_presence_heartbeat',args:{_character_id:string}):PromiseLike<{data:unknown;error:{message?:string}|null}>};
+type WorldPresenceClient={rpc(name:'combat2_presence_heartbeat'|'combat2_presence_logout',args:{_character_id:string}):PromiseLike<{data:unknown;error:{message?:string}|null}>};
 export async function heartbeatCombat2Presence(characterId:string,client:WorldPresenceClient={rpc:(name,args)=>supabase.rpc(name as never,args as never)}):Promise<boolean>{
  try{const {data,error}=await client.rpc('combat2_presence_heartbeat',{_character_id:characterId});return !error&&object(data)&&data.ok===true&&data.kind==='present';}catch{return false;}
+}
+
+export async function logoutCombat2Presence(characterId:string,client:WorldPresenceClient={rpc:(name,args)=>supabase.rpc(name as never,args as never)}):Promise<boolean>{
+ try{const {data,error}=await client.rpc('combat2_presence_logout',{_character_id:characterId});return !error&&object(data)&&data.ok===true&&data.kind==='signed_out';}catch{return false;}
 }

@@ -16,12 +16,19 @@ GRANT SELECT ON public.character_player_bonds TO authenticated;
 GRANT ALL ON public.character_player_bonds TO service_role;
 REVOKE ALL ON public.character_player_bonds FROM PUBLIC, anon;
 ALTER TABLE public.character_player_bonds ENABLE ROW LEVEL SECURITY;
-CREATE POLICY "Players read their own Player Bonds"
+CREATE OR REPLACE FUNCTION public.player_bond_pair_visible(_character_a uuid, _character_b uuid)
+RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path = pg_catalog, public, pg_temp AS $$
+  SELECT EXISTS(
+    SELECT 1 FROM public.characters a JOIN public.characters b ON b.id = _character_b
+    WHERE a.id = _character_a AND a.deleted_at IS NULL AND b.deleted_at IS NULL
+      AND (a.user_id = (select auth.uid()) OR b.user_id = (select auth.uid()))
+  );
+$$;
+REVOKE ALL ON FUNCTION public.player_bond_pair_visible(uuid,uuid) FROM PUBLIC, anon, authenticated, service_role;
+GRANT EXECUTE ON FUNCTION public.player_bond_pair_visible(uuid,uuid) TO authenticated;
+CREATE POLICY "Players read their own active Player Bonds"
 ON public.character_player_bonds FOR SELECT TO authenticated
-USING (
-  character_a_id IN (SELECT id FROM public.characters WHERE user_id = (select auth.uid()))
-  OR character_b_id IN (SELECT id FROM public.characters WHERE user_id = (select auth.uid()))
-);
+USING (public.player_bond_pair_visible(character_a_id, character_b_id));
 CREATE INDEX character_player_bonds_b_idx ON public.character_player_bonds (character_b_id, character_a_id);
 COMMENT ON TABLE public.character_player_bonds IS 'Permanent normalized character pairs; exact cumulative Bond points; level derives from approved thresholds.';
 

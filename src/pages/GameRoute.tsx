@@ -1,12 +1,13 @@
 import { useGameContext } from '@/contexts/GameContext';
 import { Navigate, useNavigate } from 'react-router-dom';
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import GamePage from './GamePage';
 import { EmailVerificationGate } from '@/components/EmailVerificationGate';
 import { LoadingScreen } from '@/components/LoadingScreen';
 import { combat2ArenaReservesLegacy } from '@/features/combat2/test-config';
 import { COMBAT2_CLIENT_ENABLED } from '@/shared/config/feature-flags';
+import { logoutCombat2Presence } from '@/features/combat2/session-access';
 import { Button } from '@/components/ui/button';
 
 export default function GameRoute() {
@@ -79,6 +80,10 @@ export default function GameRoute() {
 
 
   const isSyncedForCurrent = !!character?.id && syncedGeneration === entryGeneration;
+  const handleSignOut = useCallback(async () => {
+    if (character?.id) await logoutCombat2Presence(character.id);
+    await signOut();
+  }, [character?.id, signOut]);
 
   if (!authLoading && !charLoading && !nodesLoading && (!user || !character)) {
     return <Navigate to="/" replace />;
@@ -104,7 +109,7 @@ export default function GameRoute() {
   // set automatically. Email/password signups must click the confirmation link before
   // entering the world.
   if (user.email && !user.email_confirmed_at) {
-    return <EmailVerificationGate email={user.email} onSignOut={signOut} />;
+    return <EmailVerificationGate email={user.email} onSignOut={handleSignOut} />;
   }
 
 
@@ -116,7 +121,7 @@ export default function GameRoute() {
       updateCharacterLocal={updateCharacterLocal}
       clearCharacterFields={clearCharacterFields}
 
-      onSignOut={signOut}
+      onSignOut={handleSignOut}
       isAdmin={isAdmin}
       onOpenAdmin={() => window.open('/admin', '_blank')}
       startingNodeId={startingNode?.id ?? nodes[0]?.id}

@@ -152,6 +152,10 @@ export function resolveNodeTick(snapshot: NodeSnapshot, deps: ResolveDeps): Prop
   const rng = new TickRandom({ encounterId: encounter.id, candidateTick: tick });
   const proposed = emptyProposedTick(tick);
   proposed.equipment_fence.push(...claimedEquipment);
+  if ((snapshot.player_bonds ?? []).length > 0) {
+    proposed.player_bond_fence = [...(snapshot.player_bonds ?? [])]
+      .sort((a, b) => a.bond_key.localeCompare(b.bond_key));
+  }
   // Character stance rows are the sole durable owner. Materialize their
   // mechanics only inside this frozen snapshot; these synthetic rows are never
   // inserted into node_effect and therefore cannot duplicate reservations.
