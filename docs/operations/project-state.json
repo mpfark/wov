@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-15T11:32:38.691322Z",
-  "based_on_source_sha": "237cfbfd6055056cc53d09079a01f2130234581b",
+  "updated_at": "2026-12-17T11:15:36Z",
+  "based_on_source_sha": "59ac7c830299c41ed93d368be4ce30842f1a443a",
   "status_vocabulary": [
     "authored",
     "committed",
@@ -4340,14 +4340,14 @@
     },
     {
       "identity": "ENG-BONDS-001-owner-level-direction",
-      "status": "authored",
-      "sha": null,
-      "timestamp": "2026-12-15T11:32:38.691322Z",
+      "status": "committed",
+      "sha": "e7a29f9cef81f55f0308252e2ab404785ee70183",
+      "timestamp": "2026-12-17T11:15:36Z",
       "evidence_type": "repository",
-      "reporting_actor": "Lovable; Mik online and different-account decisions",
+      "reporting_actor": "Lovable; Mik approved numeric baseline and lifecycle boundaries",
       "directly_verified": true,
-      "artifact": "docs/design/player-bonds.md",
-      "evidence": "Numeric design proposal prepared: cumulative thresholds10/30/70/150/300/600/1200/2500/5000/10000; shared qualified ordinary-world victories; lower-pair existing XP-penalty challenge with zero at10% floor; lower-pair permanent base-CHA rate; exact fractional progress; WIS/CHA aura excluded from progression; separate Class Bond storage/rules; ENG-ATTR-003 +1 through+10 balance and low/high-level consequences documented. Mik confirmed2026-12-15 both partners online and different accounts required. Numeric baseline and automatic level-0 pair formation await approval. Documentation only; no engine, schema, Cloud, Edge or frontend changes."
+      "artifact": "docs/operations/player-bonds-handoff.md",
+      "evidence": "Approved Player Bonds implemented locally at exact reviewed commit e7a29f9cef81f55f0308252e2ab404785ee70183: ten thresholds, accepted-claim exactly-once pairs, different-account rule, strongest-only whole-party aura,30-second lease/logout,same-round death removal,resource no-fill/clamp,soft-delete preservation/final purge and owner-only presentation. Five SQL candidates remain outside discovery with exact hashes in handoff.57 focused plus80 golden/roundtrip/prediction tests pass;15 progression,12 aura/resource/presentation and2 lifecycle native PostgreSQL tests pass;preview build OK. No Cloud inspection/mutation,SQL installation,Edge deployment,frontend publication or multiplayer live acceptance. Those remain separate owner approvals; hosted state unknown."
     }
   ]
 }

@@ -9,7 +9,7 @@
 - [x] Integrate authoritative aura projections, 30-second presence/logout behavior, combat/resource behavior and generated Edge mirrors; preserve committed authority and one heartbeat. Twelve native aura/resource/presentation tests pass; current resources never fill when capacity rises.
 - [x] Integrate soft-delete invisibility/restoration and final-purge removal with lifecycle dependency fences and two native tests; pair endpoints are removed only by authorized final purge.
 - [x] Add owner-scoped Bond inspection, provider names, per-pair condition status and active party-aura presentation with focused decoder/API tests; the panel stays hidden until its backend function exists.
-- [ ] Update golden master, handoff, hashes, project state and all affected tests. SQL installation, Edge deployment, Mik’s manual publication and multiplayer live acceptance remain separate approvals.
+- [x] Update golden master, handoff, hashes, project state and all affected tests; reviewed implementation commit e7a29f9cef81f55f0308252e2ab404785ee70183 and five exact SQL hashes are recorded. SQL installation, Edge deployment, Mik’s manual publication and multiplayer live acceptance remain separate approvals.
 
 ## Creature HP clock correction — ENG-ATTR-003 continuation, Mik 2026-12-14
 - [x] Prepare an exact guarded forward artifact for accounting, maintenance and V3 Admin; sample time after coverage locks, reuse Admin settlement time for resets, retain finite/backward-cutoff guards and all installed privileges. Fourteen disposable PostgreSQL tests pass, including three observed blocking sessions and atomic rollback.
