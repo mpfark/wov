@@ -5,6 +5,7 @@ import { render, screen, fireEvent, act } from '@testing-library/react';
 import CreatureManager from '../CreatureManager';
 import { CREATURE_ADMIN_ENABLED, configuration, configurationChange, decodeCreatureResult, isIdentityOnlyCommand, mutateCreature, rewardConfiguration } from '../creature-admin';
 import { buildBossCastSave } from '../boss-cast-form';
+import { taxonomyIsCompatible } from '../creature-taxonomy';
 
 const mock = vi.hoisted(() => ({ rpc: vi.fn(), from: vi.fn(), error: vi.fn(), success: vi.fn() }));
 vi.mock('@/integrations/supabase/client', () => ({ supabase: { rpc: mock.rpc, from: mock.from } }));
@@ -34,6 +35,7 @@ function saveFixture(creating = false) {
     order: async () => ({ data: [] }) };
   const env = { bossFormRef: { current: null }, needsRefreshRef: { current: false }, CREATURE_ADMIN_ENABLED: true, CREATURE_ADMIN_GATE: 'off', loading: false, form,
     selectedId: creating ? null : 'fixture', newCreatureId: 'stable-create', baselineRef: { current: baseline },
+    taxonomyIsCompatible, families: [{ id: 'beast-id', key: 'beast', display_name: 'Beast' }], species: [{ id: 'wolf-id', key: 'wolf', display_name: 'Wolf' }],
     pendingRef, dispatchingRef, configurationChange, configuration, mutateCreature: mutate,
     buildBossCastSave, TICK_RATE_MS: 2000, toast: mock, setLoading: vi.fn(), setSelectedId: vi.fn(), setIsNew: vi.fn(),
     supabase: { rpc, from: () => query }, rewardExpected: {}, rewardRequestRef: { current: null },
@@ -101,6 +103,15 @@ describe('Creature Admin boundary', () => {
       patch: { family_id: 'beast-id', species_id: 'wolf-id', variant: 'Snow' } });
     expect(x.mutate.mock.calls[0][0].patch).not.toHaveProperty('hp');
     expect(x.mutate.mock.calls[0][0].patch).not.toHaveProperty('stats');
+  });
+  it('actual save handler refuses an incompatible Family/Species before any write', async () => {
+    const x = saveFixture();
+    Object.assign(x.form, { family_id: 'bird-id', species_id: 'wolf-id' });
+    x.env.families.push({ id: 'bird-id', key: 'bird', display_name: 'Bird' });
+    await x.run();
+    expect(x.mutate).not.toHaveBeenCalled();
+    expect(x.rpc).not.toHaveBeenCalled();
+    expect(mock.error).toHaveBeenCalledWith('Select a Species compatible with the selected Family, or choose Unclassified.');
   });
   it('actual create handler retains exact identity/payload on uncertain failure and blocks replacement', async () => {
     const x = saveFixture(true); x.mutate.mockRejectedValue(new Error('uncertain'));

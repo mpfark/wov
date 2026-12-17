@@ -1,0 +1,115 @@
+{
+  "aberration": [
+    "eye_horror"
+  ],
+  "amphibian": [
+    "salamander",
+    "toad"
+  ],
+  "arthropod": [
+    "bee",
+    "beetle",
+    "centipede",
+    "crab",
+    "midge",
+    "moth",
+    "scorpion",
+    "spider"
+  ],
+  "beast": [
+    "badger",
+    "bear",
+    "boar",
+    "camel",
+    "cat",
+    "cattle",
+    "coyote",
+    "deer",
+    "fox",
+    "goat",
+    "gopher",
+    "hare",
+    "hound",
+    "hyena",
+    "jackal",
+    "marmot",
+    "rat",
+    "sheep",
+    "squirrel",
+    "vole",
+    "wolf"
+  ],
+  "bird": [
+    "crane",
+    "crow",
+    "eagle",
+    "finch",
+    "goose",
+    "grouse",
+    "gull",
+    "hawk",
+    "heron",
+    "jay",
+    "osprey",
+    "ostrich",
+    "owl",
+    "pheasant",
+    "thrush",
+    "vulture",
+    "warbler"
+  ],
+  "construct": [
+    "animated_mask",
+    "automaton",
+    "golem"
+  ],
+  "dragon": [
+    "dragon"
+  ],
+  "elemental": [
+    "air_elemental",
+    "earth_elemental",
+    "fire_elemental",
+    "ice_elemental"
+  ],
+  "fey": [
+    "dryad",
+    "sprite"
+  ],
+  "fish": [
+    "eel",
+    "lamprey"
+  ],
+  "humanoid": [
+    "dwarf",
+    "elf",
+    "goblin",
+    "human",
+    "kobold",
+    "troll"
+  ],
+  "plant": [
+    "blight",
+    "fungus",
+    "treant",
+    "vine"
+  ],
+  "reptile": [
+    "lizard",
+    "snake",
+    "turtle"
+  ],
+  "spirit": [
+    "banshee",
+    "ghost",
+    "wisp",
+    "wraith"
+  ],
+  "undead": [
+    "ghoul",
+    "giant",
+    "hound",
+    "skeleton",
+    "zombie"
+  ]
+}

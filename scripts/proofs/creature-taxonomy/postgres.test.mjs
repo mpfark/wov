@@ -1,0 +1,36 @@
+// Disposable localhost only. Exact inspected bodies; narrowed reward-branch execution.
+import { test, after } from 'node:test';
+import assert from 'node:assert/strict';
+import { execFile, spawn } from 'node:child_process';
+import { promisify } from 'node:util';
+import { mkdtemp, readFile, chown, realpath } from 'node:fs/promises';
+import { join, dirname } from 'node:path';
+import net from 'node:net';
+import postgres from 'postgres';
+import { randomUUID } from 'node:crypto';
+const bin=dirname(await realpath('/usr/bin/initdb'));
+const root=await mkdtemp('/tmp/wov-taxonomy-');
+const identity=process.getuid?.()===0?{uid:65534,gid:65534}:{};
+if(identity.uid)await chown(root,identity.uid,identity.gid);
+const listener=net.createServer();await new Promise(r=>listener.listen(0,'127.0.0.1',r));const port=listener.address().port;await new Promise(r=>listener.close(r));
+await promisify(execFile)(join(bin,'initdb'),['-D',join(root,'data'),'-U','postgres','--auth=trust','--no-locale'],identity);
+const ctl=args=>new Promise((res,rej)=>{const c=spawn(join(bin,'pg_ctl'),args,{...identity,stdio:'ignore'});c.once('error',rej);c.once('exit',n=>n===0?res():rej(Error('pg_ctl '+n)));});
+await ctl(['-D',join(root,'data'),'-l',join(root,'server.log'),'-o',`-h 127.0.0.1 -p ${port} -k ${root}`,'-w','start']);
+const options={host:'127.0.0.1',port,username:'postgres',database:'postgres',max:1,onnotice:()=>{}};
+const sql=postgres(options);
+after(async()=>{await sql.end({timeout:1});await ctl(['-D',join(root,'data'),'-m','immediate','-w','stop']);});
+
+const migration=await readFile('docs/operations/creature-taxonomy-compatibility.sql','utf8');
+const original=await readFile('drizzle/migrations/0041_creature_identity_v3.sql','utf8');
+const manifest=JSON.parse(await readFile('src/components/admin/creature-taxonomy.json','utf8'));
+const ids=Object.fromEntries([...original.matchAll(/\('([0-9a-f-]+)','([^']+)','[^']+'\)/g)].map(m=>[m[2],m[1]]));
+await sql.unsafe('CREATE TABLE creatures(id uuid PRIMARY KEY DEFAULT gen_random_uuid(),family_id uuid,species_id uuid,hp integer DEFAULT 10);');
+const insert=(f,s)=>sql`insert into creatures(family_id,species_id) values(${f?ids[f]:null},${s?ids[s]:null})`;
+await insert('beast','wolf');await insert(null,'wolf');await insert('bird',null);
+const before=await sql`select * from creatures order by id`;
+await sql.unsafe(migration);
+test('migration preserves every existing row',async()=>assert.deepEqual(await sql`select * from creatures order by id`,before));
+test('every approved pair is accepted including shared Hound',async()=>{for(const [f,list] of Object.entries(manifest))for(const s of list)await insert(f,s);assert.equal(Object.values(manifest).flat().length,83);});
+test('Bird Wolf is rejected on insert and update, leaving rows intact',async()=>{await assert.rejects(insert('bird','wolf'),/creatures_family_species_compatible/);const r=(await sql`select id from creatures where family_id=${ids.beast} and species_id=${ids.wolf} limit 1`)[0];await assert.rejects(sql`update creatures set family_id=${ids.bird},hp=999 where id=${r.id}`,/creatures_family_species_compatible/);assert.equal((await sql`select hp from creatures where id=${r.id}`)[0].hp,10);});
+test('nullable classifications remain valid',async()=>{await insert(null,'owl');await insert('bird',null);await insert(null,null);});
+test('only the 83 approved nonnull pairs are accepted by the SQL constraint',async()=>{for(const f of Object.keys(manifest))for(const s of new Set(Object.values(manifest).flat())){if(manifest[f].includes(s))continue;await assert.rejects(insert(f,s),/creatures_family_species_compatible/);}});

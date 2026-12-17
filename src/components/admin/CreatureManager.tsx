@@ -17,6 +17,7 @@ import { FLAVOR_TOKENS } from './FlavorField';
 import { DAMAGE_TYPES, DAMAGE_TYPE_NONE } from './damage-types';
 import { renderFlavor } from '@shared/proc-log-format';
 import { bossCastFormFromCreature, buildBossCastSave, type BossCastTargeting } from './boss-cast-form';
+import { compatibleSpecies, taxonomyIsCompatible, taxonomyAfterFamilyChange } from './creature-taxonomy';
 
 
 interface IdentityOption {
@@ -289,6 +290,7 @@ export default function CreatureManager() {
     if (!/^(?:0|[1-9][0-9]*)(?:\.[0-9]{1,2})?$/.test(form.regen_percent_4s) || Number(form.regen_percent_4s) > 100) return toast.error('Regeneration requires 0–100%, at most two decimals.');
     if (selectedId && form.node_id !== baselineRef.current.node_id) return toast.error('Use guarded node assignment separately.');
     if (!form.name.trim()) return toast.error('Name is required');
+    if (!taxonomyIsCompatible(form.family_id, form.species_id, families, species)) return toast.error('Select a Species compatible with the selected Family, or choose Unclassified.');
     if (form.gold_enabled && form.gold_max < form.gold_min) return toast.error('Gold maximum must be at least the minimum.');
     if (form.item_source === 'assigned_table' && !form.loot_table_id) return toast.error('Select a loot table.');
     if (form.item_source === 'unique_boss_drop' && form.rarity !== 'boss') return toast.error('Unique boss drops require boss rarity.');
@@ -645,7 +647,7 @@ export default function CreatureManager() {
                 <div className="grid grid-cols-2 gap-2">
                   <div>
                     <label className="text-[10px] text-muted-foreground" htmlFor="creature-family">Family</label>
-                    <Select value={form.family_id ?? 'unclassified'} onValueChange={value => setForm(f => ({ ...f, family_id: value === 'unclassified' ? null : value }))}>
+                    <Select value={form.family_id ?? 'unclassified'} onValueChange={value => setForm(f => ({ ...f, ...taxonomyAfterFamilyChange(value === 'unclassified' ? null : value, f.species_id, families, species) }))}>
                       <SelectTrigger id="creature-family" className="h-8 text-xs"><SelectValue placeholder="Unclassified" /></SelectTrigger>
                       <SelectContent className="bg-popover border-border z-50 max-h-60">
                         <SelectItem value="unclassified" className="text-xs">Unclassified</SelectItem>
@@ -659,11 +661,12 @@ export default function CreatureManager() {
                       <SelectTrigger id="creature-species" className="h-8 text-xs"><SelectValue placeholder="Unclassified" /></SelectTrigger>
                       <SelectContent className="bg-popover border-border z-50 max-h-60">
                         <SelectItem value="unclassified" className="text-xs">Unclassified</SelectItem>
-                        {species.map(option => <SelectItem key={option.id} value={option.id} className="text-xs">{option.display_name}</SelectItem>)}
+                        {compatibleSpecies(form.family_id, families, species).map(option => <SelectItem key={option.id} value={option.id} className="text-xs">{option.display_name}</SelectItem>)}
                       </SelectContent>
                     </Select>
                   </div>
                 </div>
+                <p className="text-[10px] text-muted-foreground">Species choices follow the selected Family. Shared Species retain one identity across compatible Families.</p>
                 <label className="block text-[10px] text-muted-foreground" htmlFor="creature-variant">Variant (optional)</label>
                 <Input id="creature-variant" value={form.variant} maxLength={100} placeholder="Empty unless a real variation is needed"
                   onChange={e => setForm(f => ({ ...f, variant: e.target.value }))} className="h-8 text-xs" />

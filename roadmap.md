@@ -1,5 +1,11 @@
 # Roadmap — WoV Classic Modernization
 
+## Creature Family/Species safeguards — Mik 2026-12-17
+- [x] Filter editor Species by approved Family compatibility; clear incompatible choices and preserve shared Hound/Unclassified identities.
+- [x] Prepare an exact SQL CHECK constraint outside migration discovery; 18 source tests plus no-emoji and five disposable PostgreSQL tests pass, including every approved and rejected pair.
+- [ ] Install the save constraint after scoped Cloud approval; do not modify existing creature data.
+- [x] Complete real-editor browser verification and delivery evidence; Mik publishes manually. Independent review requested.
+
 ## Future combat salvage awards — Mik 2026-12-17
 - [x] Install narrowly guarded0054 salvage grant inside the newly accepted reward claim; preserve replay/XP/gold/security, no historical recovery.
 - [x] Refresh the material pouch and crafting consumers on personal committed salvage, include salvage in the single victory line;136focused tests, one targeted committed-line test and seven native PostgreSQL tests pass. Browser40->41/log check passes with intercepted responses, independent review clean. Frontend awaits Mik manual publication; no real hosted victory exercised.

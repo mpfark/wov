@@ -113,7 +113,7 @@ Forslaget indeholder fortsat **82 forskellige Species** og **83 Family/Species-k
 
 ## Implementeringsresultat og senere etaper
 
-Mik godkendte V3 og implementeringen 2026-12-13 uden behov for endnu en navnerunde. De 15 Families og 82 Species har separate, stabile UUID'er. Species er ikke underordnet Family, så Hound deles på tværs af Beast og Undead. Visningsnavn, Family, Species og Variant kan redigeres som metadata i creature administration; øvrig konfiguration beholder sin eksisterende spærring.
+Mik godkendte V3 og implementeringen 2026-12-13 uden behov for endnu en navnerunde. De 15 Families og 82 Species har separate, stabile UUID'er. Species er ikke eksklusivt underordnet én Family, så Hound deles på tværs af Beast og Undead. Owner approval 2026-12-17: authoring permits only the 83 approved Family/Species combinations listed above. The editor filters Species by Family and clears an incompatible selection when Family changes; the matching SQL constraint rejects invalid non-NULL pairs on insert/update. Either classification may remain NULL. Existing creatures and global Species/Familiarity identities are not rewritten. Visningsnavn, Family, Species og Variant kan redigeres som metadata i creature administration; øvrig konfiguration beholder sin eksisterende spærring.
 
 Alle 459 eksisterende creature-ID'er er bevaret. 218 visningsnavne er ændret, herunder tre åbenlyse oprydninger: `Blight-Bound Reaver captive` → `Blight-Bound Reaver`, `Dust-Choked Wraith outdoor` → `Dust-Choked Wraith` og `Wastes LookoutLocal Bandits` → `Wastes Lookout`. Bosser og seks testcreatures er uændrede. Ingen rækker er slået sammen.
 
