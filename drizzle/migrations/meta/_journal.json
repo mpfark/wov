@@ -379,6 +379,13 @@
       "when": 1797239637074,
       "tag": "0053_creature_hp_post_lock_clock",
       "breakpoints": true
+    },
+    {
+      "idx": 54,
+      "version": "7",
+      "when": 1797546351474,
+      "tag": "0054_combat_salvage_award_correction",
+      "breakpoints": true
     }
   ]
 }

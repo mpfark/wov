@@ -7,6 +7,8 @@ import { useCombat2Presentation } from './useCombat2Presentation';
 import { useCombat2RespawnSession } from './useCombat2RespawnSession';
 import { deriveCombat2ActionReadiness } from './action-readiness';
 import { combat2EquipmentDamageBetween, type Combat2EquipmentDamageFlash } from './equipment-damage';
+import { notifyMaterialsChanged } from '@/features/inventory/hooks/useMaterials';
+import { combat2MaterialRewardBetween } from './material-rewards';
 
 export type { Combat2EquipmentDamageFlash } from './equipment-damage';
 
@@ -56,6 +58,8 @@ export function useCombat2ClientSession(props: Combat2ClientSessionProps) {
     if (!enteredSessionKey || delivery.lastAppliedTick <= inventoryRefreshCursor.current.tick) return;
     const damage = combat2EquipmentDamageBetween(delivery.batches, props.characterId,
       inventoryRefreshCursor.current.tick, delivery.lastAppliedTick);
+    if (combat2MaterialRewardBetween(delivery.batches, props.characterId,
+      inventoryRefreshCursor.current.tick, delivery.lastAppliedTick)) notifyMaterialsChanged(props.characterId);
     inventoryRefreshCursor.current.tick = delivery.lastAppliedTick;
     if (damage.flash) setEquipmentDamageFlash(damage.flash);
     if (damage.durabilityCommitted) window.dispatchEvent(new Event('inventory:changed'));

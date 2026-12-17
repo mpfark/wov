@@ -240,6 +240,7 @@ describe('Combat2 authoritative presentation model', () => {
       { seq: 3, kind: 'gold_reward', actor: self, target: wolf, amount: 8 },
       { seq: 4, kind: 'renown_reward', actor: self, target: wolf, amount: 3 },
       { seq: 5, kind: 'xp_reward', actor: { ...self, id: 'other-character', name: 'Other' }, target: wolf, amount: 25 },
+      { seq: 6, kind: 'salvage_reward', actor: self, target: wolf, amount: 1 },
     ];
     state.snapshot!.rewardClaims = [{
       creatureId: CREATURE, spawnSeq: 4, xpAwarded: 25, goldAwarded: 8, renownAwarded: 3,
@@ -248,7 +249,7 @@ describe('Combat2 authoritative presentation model', () => {
     const model = buildCombat2Presentation(state);
     const ownReward = model.events.find(event => event.effectType === 'combat_reward');
     expect(ownReward).toMatchObject({
-      type: 'reward', message: 'You killed Wolf and gained 25 XP, 8 gold and 3 renown.', severity: 'notable',
+      type: 'reward', message: 'You killed Wolf and gained 25 XP, 8 gold, 1 salvage and 3 renown.', severity: 'notable',
     });
     expect(model.events.some(event => event.type === 'kill')).toBe(false);
     expect(model.events.filter(event => event.type === 'reward')).toHaveLength(2);
@@ -256,7 +257,7 @@ describe('Combat2 authoritative presentation model', () => {
     const html = renderToStaticMarkup(createElement(EventLogLine, { event: ownReward! }));
     expect(html).toContain('log-edge-notable');
     expect(html).toContain('aria-label="Reward"');
-    expect(html).toContain('You killed Wolf and gained 25 XP, 8 gold and 3 renown.');
+    expect(html).toContain('You killed Wolf and gained 25 XP, 8 gold, 1 salvage and 3 renown.');
   });
 
   it('credits a non-killer with their own reward using died rather than killed', () => {

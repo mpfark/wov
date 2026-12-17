@@ -286,7 +286,7 @@ const EVENT_TYPES: Record<string, LogEventType> = {
   dot_applied: 'debuff', debuff_applied: 'debuff', fighter_fled: 'positioning', fighter_exit_failed: 'error',
   boss_telegraph: 'boss_telegraph', boss_cast_evaded: 'mitigation',
   creature_died: 'kill', character_died: 'death', multi_attack_summary: 'ability',
-  xp_reward: 'reward', gold_reward: 'reward', renown_reward: 'reward', familiarity_rank_up: 'reward', loot_drop: 'loot', loot_result: 'loot',
+  xp_reward: 'reward', gold_reward: 'reward', salvage_reward: 'reward', renown_reward: 'reward', familiarity_rank_up: 'reward', loot_drop: 'loot', loot_result: 'loot',
   item_proc_heal: 'heal', item_proc_damage: 'ability', durability_lost: 'system', equipment_broken: 'system',
 };
 
@@ -318,11 +318,11 @@ function presentEvents(batches: readonly Combat2TickBatch[], characterId: string
           && event.hitQuality !== 'miss' && !['missed', 'critical_miss'].includes(event.outcomeReason ?? '')
           ? { amount: event.amount } : {}),
         ...(typeof event.abilityKey === 'string' ? { abilityKey: event.abilityKey } : {}),
-        ...((event.kind === 'xp_reward' || event.kind === 'gold_reward' || event.kind === 'renown_reward')
+        ...((event.kind === 'xp_reward' || event.kind === 'gold_reward' || event.kind === 'renown_reward' || event.kind === 'salvage_reward')
           && typeof event.amount === 'number' && event.amount > 0 ? {
             amount: event.amount,
             amountKind: event.kind === 'xp_reward' ? 'xp' as const
-              : event.kind === 'gold_reward' ? 'gold' as const : 'renown' as const,
+              : event.kind === 'gold_reward' ? 'gold' as const : event.kind === 'salvage_reward' ? 'stacks' as const : 'renown' as const,
             effectType: event.kind,
           } : {}),
         ...(type === 'unknown' ? { severity: 'notable' as const } : {}),
@@ -414,9 +414,15 @@ function presentCombatRewards(
       }
     }
     const name = creatureName ?? 'The creature';
+    const salvage = batchEvents.find(event => !consumed.has(event.id)
+      && event.effectType === 'salvage_reward' && (event.amount ?? 0) > 0
+      && event.source?.kind === 'player' && event.source.id === characterId
+      && event.target?.kind === 'creature' && event.target.id === claim.creatureId);
+    if (salvage) consumed.add(salvage.id);
     const rewards = [
       claim.xpAwarded > 0 ? `${claim.xpAwarded} XP` : null,
       claim.goldAwarded > 0 ? `${claim.goldAwarded} gold` : null,
+      salvage ? `${salvage.amount} salvage` : null,
       claim.renownAwarded > 0 ? `${claim.renownAwarded} renown` : null,
     ].filter((value): value is string => value !== null);
     const outcome = claim.isKiller ? `You killed ${name}` : `${name} died`;

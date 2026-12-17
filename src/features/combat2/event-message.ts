@@ -126,6 +126,7 @@ export function formatCombat2Event(event: Combat2SafeEvent, context: MessageCont
     }
     case 'xp_reward': return `${subject} ${verb('gains', 'gain')} ${amount ?? 0} experience.`;
     case 'gold_reward': return `${subject} ${verb('loots', 'loot')} ${amount ?? 0} gold.`;
+    case 'salvage_reward': return own && amount !== null && amount > 0 ? `You gain ${amount} salvage.` : null;
     case 'renown_reward': return `${subject} ${verb('gains', 'gain')} ${amount ?? 0} renown.`;
     case 'loot_drop': return `Loot drops from ${event.target?.name || 'the creature'}.`;
     case 'loot_result':
