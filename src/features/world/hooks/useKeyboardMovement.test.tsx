@@ -67,4 +67,43 @@ describe('useKeyboardMovement authoritative routing', () => {
     input.remove();
     dialog.remove();
   });
+
+  it('cycles on Tab without moving or attacking, and ignores held repeats', () => {
+    const onCycleTarget = vi.fn(() => true);
+    const onMove = vi.fn();
+    const onAttackFirst = vi.fn();
+    renderHook(() => useKeyboardMovement({ currentNode: node('a', 'b'), nodes: [],
+      onMove, onAttackFirst, onCycleTarget, disabled: false }));
+    expect(fireEvent.keyDown(document, { key: 'Tab' })).toBe(false);
+    fireEvent.keyDown(document, { key: 'Tab', repeat: true });
+    expect(onCycleTarget).toHaveBeenCalledTimes(1);
+    expect(onMove).not.toHaveBeenCalled();
+    expect(onAttackFirst).not.toHaveBeenCalled();
+  });
+
+  it('leaves Tab navigation alone with no targets, while disabled, or with Shift', () => {
+    const onCycleTarget = vi.fn(() => false);
+    const { rerender } = renderHook(({ disabled }) => useKeyboardMovement({
+      currentNode: node('a', 'b'), nodes: [], onMove: vi.fn(), onCycleTarget, disabled,
+    }), { initialProps: { disabled: false } });
+    expect(fireEvent.keyDown(document, { key: 'Tab' })).toBe(true);
+    expect(fireEvent.keyDown(document, { key: 'Tab', shiftKey: true })).toBe(true);
+    rerender({ disabled: true });
+    expect(fireEvent.keyDown(document, { key: 'Tab' })).toBe(true);
+    expect(onCycleTarget).toHaveBeenCalledTimes(1);
+  });
+
+  it.each(['input', 'textarea', 'select', 'button', 'a', 'editable', 'dialog', 'alertdialog', 'menu', 'listbox'])
+    ('does not hijack Tab in %s', kind => {
+      const onCycleTarget = vi.fn(() => true);
+      renderHook(() => useKeyboardMovement({ currentNode: node('a', 'b'), nodes: [],
+        onMove: vi.fn(), onCycleTarget, disabled: false }));
+      const element = document.createElement(['input', 'textarea', 'select', 'button', 'a'].includes(kind) ? kind : 'div');
+      if (kind === 'editable') element.setAttribute('contenteditable', 'true');
+      if (['dialog', 'alertdialog', 'menu', 'listbox'].includes(kind)) element.setAttribute('role', kind);
+      document.body.appendChild(element);
+      expect(fireEvent.keyDown(element, { key: 'Tab' })).toBe(true);
+      expect(onCycleTarget).not.toHaveBeenCalled();
+      element.remove();
+    });
 });

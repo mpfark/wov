@@ -50,6 +50,7 @@ import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { User, MessageCircle, Users } from 'lucide-react';
 
 import { useKeyboardMovement, type Direction } from '@/features/world';
+import { nextLivingCreatureTarget } from '@/features/world/utils/cycle-creature-target';
 
 import { useChat, parseCommand } from '@/features/chat';
 import { getNodeDisplayName, getNodeDisplayDescription } from '@/features/world';
@@ -966,7 +967,7 @@ export default function GamePage({ character, updateCharacter: writeCharacter, u
     onIncomingPlayerHp: (newHp) => wimpFleeRef.current?.(newHp) ?? false,
   });
 
-  const { inCombat, activeCombatCreatureId, engagedCreatureIds, creatureHpOverrides,
+  const { inCombat, activeCombatCreatureId, creatureHpOverrides,
     startCombat, stopCombat: stopCombatFn,
     fleeStopCombat, queueAbility, pendingCpCost } = combat;
 
@@ -1265,20 +1266,14 @@ export default function GamePage({ character, updateCharacter: writeCharacter, u
   }, [combat2BlocksLegacy, combat2Targets, combat2, ownership.locked, handleAttack, setSelectedTargetId]);
 
   const handleCycleTarget = useCallback(() => {
-    if (combat2BlocksLegacy) { if (combat2.actionsReady) combat2Targets.cycle(); return; }
-    if (isDead) return;
-    const aliveCreatures = creatures.filter(c => c.is_alive);
-    if (aliveCreatures.length === 0) return;
-    const currentIdx = aliveCreatures.findIndex(c => c.id === (selectedTargetId ?? activeCombatCreatureId));
-    const nextIdx = (currentIdx + 1) % aliveCreatures.length;
-    const next = aliveCreatures[nextIdx];
-    setSelectedTargetId(next.id);
-    const engagedSet = new Set(engagedCreatureIds);
-    if (next.is_aggressive || engagedSet.has(next.id)) {
-      if (!next.is_aggressive) emitEngage(next);
-      startCombat(next.id);
-    }
-  }, [isDead, creatures, selectedTargetId, activeCombatCreatureId, engagedCreatureIds, inCombat, startCombat, emitEngage, combat2BlocksLegacy, combat2.actionsReady, combat2Targets]);
+    if (isDead) return false;
+    const nextId = nextLivingCreatureTarget(presentedCreatures, character.current_node_id, selectedTargetId);
+    if (!nextId) return false;
+    // The same local selector as a row click, even before an encounter exists.
+    // Readiness, engagement and queued intents belong to separate action paths.
+    setSelectedTargetId(nextId);
+    return true;
+  }, [isDead, presentedCreatures, character.current_node_id, selectedTargetId, setSelectedTargetId]);
 
   // Clear selected target when changing nodes
   useEffect(() => {

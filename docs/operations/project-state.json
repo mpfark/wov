@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-23T14:44:12.867392Z",
-  "based_on_source_sha": "1ae37e0bdd045d3b7050f37b65ce70f4d60c1001",
+  "updated_at": "2026-12-23T15:01:00.872618+00:00",
+  "based_on_source_sha": "ac70b296cb11af103bdd1dbd4a6696d41039730b",
   "status_vocabulary": [
     "authored",
     "committed",
@@ -1073,6 +1073,17 @@
     "evidence": "Preview is verified for empty and awarded Bestiary states, ordinary-world victory and hidden exact HP. Mik manually publishes the frontend. Natural rank-up and multiplayer acceptance remain separate verification work; no automatic publication is requested or implied."
   },
   "combat2_operational_work": [
+    {
+      "identity": "tab-creature-targeting-2026-12-23",
+      "status": "ready_for_manual_publish",
+      "sha": "ac70b296cb11af103bdd1dbd4a6696d41039730b",
+      "timestamp": "2026-12-23T15:01:00.872618+00:00",
+      "evidence_type": "repository",
+      "reporting_actor": "Lovable; Mik Tab targeting request",
+      "directly_verified": true,
+      "artifact": "docs/operations/tab-creature-targeting-handoff.md",
+      "evidence": "Current-node living roster cycling calls the same local selector as creature row clicks before and during combat; no action readiness dependency or attack/engage submission. Form controls/dialogs/modifiers retain focus navigation; empty roster does not consume Tab.34 focused tests pass. Isolated Chromium actual-hook/roster check confirms idle cycling/wrap/dead exclusion, no attack, chat focus, removal and empty roster. No real hosted gameplay or publication. Engine targeting rules preserved (ENG-COMBAT-001/002). Starting origin/main ac70b296 matches HEAD; prior state basis is an ancestor. Git fetch is platform-owned and was not performed."
+    },
     {
       "identity": "directional-travel-feedback-2026-12-23",
       "status": "ready_for_manual_publish",

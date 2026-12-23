@@ -1,5 +1,9 @@
 # Roadmap — WoV Classic Modernization
 
+## Tab creature targeting — Mik 2026-12-23
+- [x] Cycle living current-node creatures through the same local selector as row clicks, including peaceful idle nodes; no engagement, attack or queued-intent changes.
+- [x] Preserve normal Tab focus in chat/forms/controls/dialogs and empty nodes; ignore held repeats.34 focused tests and isolated Chromium checks pass. Source only; Mik manually publishes.
+
 ## Directional travel feedback — Mik 2026-12-23
 - [x] Show the traveled compass direction instead of repeated destination names; preserve party results, queued flee and teleport wording.
 - [x] Verify input and map-click connection direction with39 focused tests and platform build OK. Presentation only; no hosted movement check or publication performed. Mik manually publishes.

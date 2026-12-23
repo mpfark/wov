@@ -106,7 +106,7 @@ interface UseKeyboardMovementOptions {
   onUseAbility?: (index: number) => void;
   onPickUpLoot?: () => void;
   onOpenChat?: () => void;
-  onCycleTarget?: () => void;
+  onCycleTarget?: () => boolean | void;
 }
 
 export function useKeyboardMovement({ currentNode, nodes: _nodes, onMove, disabled, onAttackFirst, onSearch, onUseAbility, onPickUpLoot, onOpenChat, onCycleTarget }: UseKeyboardMovementOptions) {
@@ -143,6 +143,7 @@ export function useKeyboardMovement({ currentNode, nodes: _nodes, onMove, disabl
       // Skip if typing in form element
       const tag = (e.target as HTMLElement)?.tagName?.toLowerCase();
       if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+      if ((e.target as HTMLElement)?.closest?.('[contenteditable="true"], [role="textbox"]')) return;
 
       // Skip if dialog/modal is open
       if (document.querySelector('[role="dialog"]')) return;
@@ -158,8 +159,15 @@ export function useKeyboardMovement({ currentNode, nodes: _nodes, onMove, disabl
 
       // Tab key cycles targets
       if (key === 'Tab' && onCycleTargetRef.current) {
-        e.preventDefault();
-        onCycleTargetRef.current();
+        // Preserve focus navigation in controls and overlays. A creature target
+        // button may retain mouse focus while the player cycles its selection.
+        const target = e.target as HTMLElement;
+        if (e.defaultPrevented || e.shiftKey || e.ctrlKey || e.altKey || e.metaKey
+          || (target.closest?.('button, a, [role="button"], [role="combobox"], [role="menuitem"]')
+            && !target.closest?.('button[aria-label^="Target "]'))
+          || document.querySelector('[role="alertdialog"], [role="menu"], [role="listbox"]')) return;
+        if (e.repeat) { e.preventDefault(); return; }
+        if (onCycleTargetRef.current() !== false) e.preventDefault();
         return;
       }
 
