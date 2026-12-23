@@ -38,6 +38,7 @@ export function movementIssueMessage(
 export function presentCombat2Departure(
   result: Combat2DepartureResult,
   destinationName: string,
+  direction?: string,
 ): MovementPresentation | null {
   if (result.status === 'queued') {
     return {
@@ -49,7 +50,10 @@ export function presentCombat2Departure(
   }
   if (result.status === 'moved') {
     const summary = result.members?.map(member => `${member.displayName}: ${member.status}`).join(', ');
-    return { kind: 'movement', message: summary ? `Party movement completed (${summary}).` : `You travel to ${destinationName}.` };
+    const directions: Record<string, string> = { N: 'north', NE: 'northeast', E: 'east', SE: 'southeast', S: 'south', SW: 'southwest', W: 'west', NW: 'northwest' };
+    const travelDirection = direction ? directions[direction.toUpperCase()] ?? direction.toLowerCase() : null;
+    const travel = travelDirection ? `You travel ${travelDirection}.` : 'You travel onward.';
+    return { kind: 'movement', message: summary ? `${travel} Party movement completed (${summary}).` : travel };
   }
   if (result.status === 'dead') {
     return { kind: 'error', message: 'You fall before the movement can be completed.' };

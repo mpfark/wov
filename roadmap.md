@@ -1,5 +1,9 @@
 # Roadmap — WoV Classic Modernization
 
+## Directional travel feedback — Mik 2026-12-23
+- [x] Show the traveled compass direction instead of repeated destination names; preserve party results, queued flee and teleport wording.
+- [x] Verify input and map-click connection direction with39 focused tests and platform build OK. Presentation only; no hosted movement check or publication performed. Mik manually publishes.
+
 ## Creature Family/Species safeguards — Mik 2026-12-17
 - [x] Filter editor Species by approved Family compatibility; clear incompatible choices and preserve shared Hound/Unclassified identities.
 - [x] Prepare an exact SQL CHECK constraint outside migration discovery; 18 source tests plus no-emoji and five disposable PostgreSQL tests pass, including every approved and rejected pair.

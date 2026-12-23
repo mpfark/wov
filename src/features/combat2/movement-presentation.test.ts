@@ -3,6 +3,23 @@ import { movementIssueMessage, presentCombat2Departure } from './movement-presen
 
 describe('Combat2 movement presentation', () => {
   it.each([
+    ['N', 'north'], ['NE', 'northeast'], ['E', 'east'], ['SE', 'southeast'],
+    ['S', 'south'], ['SW', 'southwest'], ['W', 'west'], ['NW', 'northwest'],
+  ])('shows %s travel without the repeated node name', (direction, name) => {
+    expect(presentCombat2Departure({
+      status: 'moved', classification: 'moved', originNodeId: 'origin',
+      destinationNodeId: 'destination', cost: 10,
+    }, 'Hearthvale Square', direction)).toEqual({ kind: 'movement', message: `You travel ${name}.` });
+  });
+
+  it('keeps unknown-direction travel neutral instead of inventing a direction', () => {
+    expect(presentCombat2Departure({
+      status: 'moved', classification: 'moved', originNodeId: 'origin',
+      destinationNodeId: 'destination', cost: 10,
+    }, 'Hearthvale Square')?.message).toBe('You travel onward.');
+  });
+
+  it.each([
     ['local_refusal', 'exit_pending', 'Movement is being finalized'],
     ['refused', 'request_pending', 'previous movement request'],
     ['refused', 'transition_conflict', 'Another transition'],

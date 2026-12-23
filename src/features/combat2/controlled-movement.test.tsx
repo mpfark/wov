@@ -51,9 +51,18 @@ describe('controlled test movement lock', () => {
     });
     expect(write).not.toHaveBeenCalled();
     expect(flee).not.toHaveBeenCalled();
-    expect(depart).toHaveBeenCalledExactlyOnceWith('other', expect.any(String));
+    expect(depart).toHaveBeenCalledExactlyOnceWith('other', expect.any(String), undefined);
     expect(JSON.stringify(log.mock.calls)).toContain('cannot teleport while in combat');
     expect(JSON.stringify(log.mock.calls)).not.toContain(MOVEMENT_UNAVAILABLE);
+  });
+
+  it.each(['NE', undefined])('passes the direction from input or the origin connection (%s)', async direction => {
+    const { options } = params();
+    options.currentNode.connections = [{ node_id: 'other', direction: 'NE' }];
+    const depart = vi.fn().mockResolvedValue(undefined);
+    const { result } = renderHook(() => useMovementActions({ ...options, authorizeCombat2Depart: depart }));
+    await act(async () => { await result.current.handleMove('other', direction); });
+    expect(depart).toHaveBeenCalledExactlyOnceWith('other', expect.any(String), 'NE');
   });
 
   it('single-flights authoritative special travel and refreshes instead of writing location locally', async () => {

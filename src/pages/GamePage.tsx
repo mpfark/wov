@@ -1011,9 +1011,9 @@ export default function GamePage({ character, updateCharacter: writeCharacter, u
     buffState, buffSetters,
   });
 
-  const authorizeCombat2Depart = useCallback(async (destinationNodeId: string, destinationName: string) => {
+  const authorizeCombat2Depart = useCallback(async (destinationNodeId: string, destinationName: string, direction?: string) => {
     const result = await authoritativeDeparture.move(destinationNodeId);
-    const presented = presentCombat2Departure(result, destinationName);
+    const presented = presentCombat2Departure(result, destinationName, direction);
     if (!presented) return;
     addLocalLogEvent(presented.kind === 'movement' ? buildMovementEvent(presented.message)
       : presented.kind === 'system' ? buildSystemEvent(presented.message)

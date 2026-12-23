@@ -193,7 +193,7 @@ export interface UseMovementActionsParams {
   /** Default-off Combat2 gate: authorize departure before physical movement. */
   authorizeCombat2Flee?: () => Promise<boolean>;
   /** Authoritative ordinary adjacent transition; when present no browser movement write follows. */
-  authorizeCombat2Depart?: (destinationNodeId: string, destinationName: string) => Promise<void>;
+  authorizeCombat2Depart?: (destinationNodeId: string, destinationName: string, direction?: string) => Promise<void>;
   /** Refresh the server-owned character row after an authoritative special transition. */
   refreshCharacter?: () => Promise<unknown> | void;
   movementBlocked?: boolean;
@@ -252,7 +252,8 @@ export function useMovementActions(params: UseMovementActionsParams) {
     if (p.authorizeCombat2Depart) {
       const target = p.getNode(nodeId);
       if (!target) { p.addLogEvent(buildErrorEvent('Invalid movement destination.')); return; }
-      await p.authorizeCombat2Depart(nodeId, getNodeDisplayName(target, p.getNodeArea(target)));
+      const travelDirection = direction ?? (p.currentNode?.connections as any[])?.find(connection => connection.node_id === nodeId)?.direction;
+      await p.authorizeCombat2Depart(nodeId, getNodeDisplayName(target, p.getNodeArea(target)), travelDirection);
       return;
     }
     const current = begin();

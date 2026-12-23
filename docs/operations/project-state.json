@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-17T23:07:02.899717Z",
-  "based_on_source_sha": "dddf422d7d67f29adbaa7ec9354c5486fd88d360",
+  "updated_at": "2026-12-23T14:44:12.867392Z",
+  "based_on_source_sha": "1ae37e0bdd045d3b7050f37b65ce70f4d60c1001",
   "status_vocabulary": [
     "authored",
     "committed",
@@ -1073,6 +1073,17 @@
     "evidence": "Preview is verified for empty and awarded Bestiary states, ordinary-world victory and hidden exact HP. Mik manually publishes the frontend. Natural rank-up and multiplayer acceptance remain separate verification work; no automatic publication is requested or implied."
   },
   "combat2_operational_work": [
+    {
+      "identity": "directional-travel-feedback-2026-12-23",
+      "status": "ready_for_manual_publish",
+      "sha": "1ae37e0bdd045d3b7050f37b65ce70f4d60c1001",
+      "timestamp": "2026-12-23T14:44:12.867392Z",
+      "evidence_type": "repository",
+      "reporting_actor": "Lovable; Mik direction wording request",
+      "directly_verified": true,
+      "artifact": "src/features/combat2/movement-presentation.ts",
+      "evidence": "Presentation only: ordinary successful movement says You travel north/northeast/etc instead of naming the destination. Input direction is captured before awaiting departure; map clicks without a direction use the origin connection. Unknown direction says onward; party member outcomes remain appended. Queued flee and special teleport wording unchanged.39 focused movement/presentation/departure tests pass; platform build OK. No movement rules, SQL, Edge or world controls changed. No hosted movement/browser check or frontend publication performed; Mik manually publishes. Local origin/main matches starting HEAD1ae37e0b and prior state basis is an ancestor; fetching is platform-owned and not performed."
+    },
     {
       "identity": "creature-taxonomy-compatibility-2026-12-17",
       "status": "installed",
